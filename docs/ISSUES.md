@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-24 20:20 ET - Child processes that watch stdin on Windows
+
+- CONFIRMED ON WINDOWS (2026-12-24 20:54 ET): the GUI seed-shape check hung on Windows (`gui/seed_check.py`, introduced by `313cbec7`); fixed in `878fb388` and verified on `main` - `tests/test_gui_seed_check_async.py` 5 passed, Typologies 62/62 rows known with no `seed_check` process left, GUI/Explorer suite 1264 passed. See CONTINUITY.
+- OPEN (lead, not reproduced): `gui/field_worker.py` also waits in a read on stdin. It starts the read after its server is up, so start-up is
+  unaffected, but a later first-time import inside a request could hang the same way. Check on Windows before changing it.
+- OPEN: `ci.yml` runs on Linux only, so Windows-only failures reach the owner's PC first. `install-check.yml` covers Windows by hand.
+
 ## 2026-12-24 08:10 ET - HF refresh upload (CLOSED - verified)
 
 - First HF dataset upload since 2026-11-14 is complete and verified: 20 shards / 37.17 GB
@@ -15,10 +22,39 @@
   evidence data must be publishable). Generated/data-path, skills-mirror and BOM checks remain.
   Reference-speaker `family_table.csv` / `land_pool.npz` / `pool.npz` are now committed.
 
-## 2026-12-22 20:20 ET - PR #90 CI repair; quarter-mesh placement (OPEN)
+## 2026-12-24 06:45 ET - GUI refresh (in progress on `claude/sweet-franklin-zp7v30`)
+
+- FIXED: Explorer hid directivity, let one run fill the results, took up to 27 s to fold near-copies, dropped a 7th compared
+  horn silently, showed `J` without its version and reported "no stored horn" when horns fitted but lacked the sort value.
+- FIXED: menu overflowed the screen, two items were called "Overview", Overview and Explorer never highlighted; Home led with a
+  tutorial and two idle-GPU cards; a month-old stopped search kept a warning in the menu on every page (now three days).
+- FIXED: Runs showed five rows per laptop screen and no angle; the run page led with ten boxes, drew a made-up target when no brief was
+  stored, and presented a star on another horn of the run as the best horn's star.
+- FIXED: the horn page hid the held angle, its place in its run and what cost it points; compare worked only inside the
+  Explorer, without angle or wobble; a horn missing from the published archive could not be starred or refined; the old Compare page
+  assumed a 700 Hz-5.5 kHz band when none was stored.
+- FIXED: throat resonances were neither shown nor sortable, and one design check said "not seen" for sweeps that could not show a
+  ripple; an Explorer limit of 0 was left out of the "what blocks this search" list; cached run summaries kept an old definition.
+- OPEN (owner): resonance decisions 1 to 3 in [the resonance note](research/THROAT_RESONANCE_2026-12-24.md): fine sweep of finalists, A/B of a
+  soft swing term under a new score name, 2000 and 7053 Hz in new briefs. Each needs GPU time or a scoring approval.
+- OPEN: beam width between the normal search points. 17 of 32 finely swept horns hide a miss over 5 degrees, mostly near 2 kHz and 7 kHz.
+- OPEN: `design/generators/grid.py::_cross_row_min_distance` holds every pair of points at once: 7.5 GB per call on the throat-sculpt test horn.
+  Three of those at a time overran a 16 GB machine and killed test workers. The number is report-only; a chunked version would give the same value.
+  Not changed here: generator source, bound to recipe identities.
+- FIXED: Typologies took 44 s; a closed GUI left its seed-shape check running (seen: four orphans, one at 2.7 GB).
+- CLOSED by the 2026-12-22 CI repair: the old PR #90 test failures (133 failures, 52 errors on a clean Linux checkout of
+  `b5b54b7d`, before any of this work). `main` was merged into this branch at 07:35 ET and is the new baseline.
+- DECIDED: the compare list holds horn keys (run + design hash) and reads the current index; `#/explorer?cmp=...&gen=` pins a published
+  archive. A horn that index lacks is listed as "not shown", never dropped. OPEN: `#/hw/quick?horn=` still drops the pin.
+- OPEN: 26 stored designs refuse to remesh because their generator changed (digest guard, expected). Their cards say
+  "no stored mesh" wherever the original mesh was not kept.
+
+## 2026-12-22 20:20 ET - PR #90 CI repair; quarter-mesh placement (CLOSED 2026-12-24)
 
 - PR #90: CI root causes fixed in this commit; merge waits for green CI. GitHub open issues: none.
-- OPEN: `component_assembly.preview_for_draft` with a run + design (or bare hash) source reads the
+- FIXED 2026-12-24 (`speaker_solve.read_whole_horn`, 10 regression tests): review, preview, session and placement now give the solved
+  case's numbers for a run + design. The report as filed:
+- `component_assembly.preview_for_draft` with a run + design (or bare hash) source reads the
   stored fundamental-domain mesh as a whole horn. On 40a696512195 (quadrants 1, 220/80 mm) it
   reports offset y 53.668 mm instead of -101.914 mm and places the horn at y 308.668 mm instead of
   314.0 mm. The `quadrants` condition is inverted, and `installed_session.select_assembly` takes its

@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import copy
 import csv
+import hashlib
 import json
 import math
 import os
+import pickle
 import re
 import subprocess
 import sys
@@ -24,6 +26,8 @@ from typing import Any
 
 import numpy as np
 import yaml
+
+from ..metrics.throat_swing import load_swing
 
 RUN_ID = re.compile(r"^[0-9]{8}T[0-9]{6}Z-[a-z]+-[0-9a-f]{6}$")
 CAMPAIGN_ID = re.compile(r"^campaign_[0-9]{8}T[0-9]{6}Z$")
@@ -58,10 +62,24 @@ PIN_FRAC = 0.02
 _SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
+#: Parsed YAML by content digest. The key IS the text, so an edited file can never be answered from
+#: here; what it saves is parsing the same 1,700 unchanged configs again on every request.
+_YAML_CACHE: dict[bytes, bytes] = {}
+_YAML_CACHE_MAX = 8192
+
+
 def _yaml_load(text: str) -> Any:
     """``yaml.safe_load`` with the libyaml C loader when available (same safe tag set, ~10x faster
-    on the hundreds of configs the read-only views parse)."""
-    return yaml.load(text, Loader=_SAFE_LOADER)  # noqa: S506 - SafeLoader family only
+    on the hundreds of configs the read-only views parse), remembered by content. Every call returns
+    its own copy, so a caller that edits the result cannot change what the next one reads."""
+    key = hashlib.blake2b(text.encode("utf-8", "surrogatepass"), digest_size=16).digest()
+    hit = _YAML_CACHE.get(key)
+    if hit is None:
+        hit = pickle.dumps(yaml.load(text, Loader=_SAFE_LOADER), protocol=5)  # noqa: S506 - SafeLoader family only
+        if len(_YAML_CACHE) >= _YAML_CACHE_MAX:
+            _YAML_CACHE.pop(next(iter(_YAML_CACHE)), None)
+        _YAML_CACHE[key] = hit
+    return pickle.loads(hit)  # noqa: S301 - bytes this process just wrote
 
 
 def clean(x: Any) -> Any:
@@ -340,11 +358,16 @@ def run_summary(run_dir: Path, run_id: str | None = None) -> dict:
     sum_id = run_id or run_dir.name
     hit = _RUN_SUMMARY_CACHE.get(key)
     if stamp is not None and hit is not None and hit[0] == stamp:
+        # The stamp says the run did not change. Read its best horn again all the same when the readings are defined
+        # differently now, or when there was nothing to read (a response file can reach the disk after its row).
+        if hit[1].get("reading") != READING or hit[1]["hold"].get("reason") == NO_RESPONSE:
+            hit[1].update(_best_reading(run_dir, hit[1].get("best_hash")))
         hit[1]["active"] = bool(nd_mtime is not None and (time.time() - nd_mtime) < 120.0)
         # The cached body was computed for this same directory; only the caller's display id can
         # differ (``_run_dirs`` may name a nested run by its relative path).
         return hit[1] if hit[1].get("id") == sum_id else dict(hit[1], id=sum_id)
     out = _run_summary(run_dir, sum_id)
+    out.update(_best_reading(run_dir, out.get("best_hash")))
     out["active"] = bool(nd_mtime is not None and (time.time() - nd_mtime) < 120.0)
     if stamp is not None:
         _RUN_SUMMARY_CACHE[key] = (stamp, dict(out))
@@ -525,6 +548,25 @@ def _run_summary(run_dir: Path, run_id: str | None = None) -> dict:
     return out
 
 
+NO_RESPONSE = "no stored response for its best design"
+READING = 2         # bump when ``home_hold`` or ``load_swing`` is defined differently: summaries cached on disk outlive the code
+
+
+def _best_reading(run_dir: Path, best_hash: str | None) -> dict:
+    """What a run's best horn does: ``hold``, its angle and wobble in each plane, and ``load_swing``. Each, or its reason.
+
+    ``explorer.query.home_hold`` and ``metrics.throat_swing.load_swing`` own the definitions, so a run and its horn cannot
+    show two numbers.
+    """
+    from ..explorer.query import home_hold
+    m = _read_json(run_dir / "designs" / str(best_hash) / "metrics.json") if best_hash else None
+    if not isinstance(m, dict):
+        why = {"reason": NO_RESPONSE if best_hash else "no design solved yet"}
+        return {"reading": READING, "hold": why, "load_swing": dict(why)}
+    return clean({"reading": READING, "hold": home_hold(m.get("freqs_hz"), m.get("bw_h_deg"), m.get("bw_v_deg")),
+                  "load_swing": load_swing(m.get("freqs_hz"), m.get("z_throat_real"))})
+
+
 def _run_algorithm(rj: dict, cfg: dict) -> str:
     algo = rj.get("algorithm")
     if isinstance(algo, str) and algo:
@@ -545,6 +587,22 @@ def list_runs(runs: Path, limit: int | None = None) -> list[dict]:
     parents = {s.get("verify_of_run_id") for s in out if s.get("verify_of_run_id")}
     if parents:
         out = [dict(s, has_verify_runs=True) if s.get("id") in parents else s for s in out]
+    return out
+
+
+def run_labels(runs: Path, run_ids) -> dict[str, dict]:
+    """What to call each run next to one of its horns: name, brief, generator and score identity.
+
+    A bare J means nothing without the version and goal it was scored with, so the cards carry both.
+    Reads the memoized run summary; a folder the run pages cannot address is left out, not guessed.
+    """
+    _ensure_disk_summary_cache(runs)
+    out = {}
+    for rid in run_ids:
+        d = _direct_run_path(runs, rid)
+        if d is not None:
+            s = run_summary(d, rid)
+            out[rid] = {k: s.get(k) for k in ("id", "name", "brief", "generator", "objective_version", "fitness")}
     return out
 
 
@@ -944,6 +1002,7 @@ def design_curves_at(design_dir: Path, config_dir: Path, h: str) -> dict | None:
         "on_axis": _rnd(np.asarray(m["on_axis_db"], float) - np.nanmean(m["on_axis_db"]), 3),
         "rip_h": _rnd(m["ripple_h_db"], 3), "rip_v": _rnd(m["ripple_v_db"], 3),
         "z_re": _rnd(m["z_throat_real"], 3) if m.get("z_throat_real") is not None else None,
+        "load_swing": load_swing(m["freqs_hz"], m.get("z_throat_real")),
         "scalars": m.get("scalars") or {},
     }
     try:
@@ -1004,7 +1063,9 @@ def sensitivity(rows: list[dict], bounds: dict) -> list[dict]:
         out.append({"key": key, "lo": lo, "hi": hi,
                     "rho": _spearman(x[fin], J[fin]),
                     "best": float(x[int(np.argmin(np.where(fin, J, np.inf)))]),
-                    "at_lo": int(np.sum(xt <= lo + tol)), "at_hi": int(np.sum(xt >= hi - tol))})
+                    "at_lo": int(np.sum(xt <= lo + tol)), "at_hi": int(np.sum(xt >= hi - tol)),
+                    "top_lo": float(xt.min()) if xt.size else None,      # do the best designs agree on it?
+                    "top_hi": float(xt.max()) if xt.size else None})
     out.sort(key=lambda s: -abs(s["rho"] or 0))
     return clean(out)
 
@@ -2138,7 +2199,7 @@ def _auto_campaign_detail(runs: Path, cid: str, snap: _Snapshot | None = None,
     # P0 scoring truth (2026-11-16): the brief's actual scored target/objective/weights, with the
     # best entry's design metrics. Additive; omitted (not null-filled) when the brief has no
     # objective block, so an existing payload shape is unchanged.
-    scoring_view = _campaign_scoring_view(runs, brief_raw, entries)
+    scoring_view = _campaign_scoring_view(runs, brief_raw, entries) if curves else None
     if scoring_view is not None:
         out["scoring_view"] = scoring_view
     if brief_raw.get("weights") is not None:
@@ -2151,8 +2212,8 @@ def _auto_campaign_detail(runs: Path, cid: str, snap: _Snapshot | None = None,
 def campaign_detail(runs: Path, cid: str, snap: _Snapshot | None = None,
                     curves: bool = True) -> dict:
     """One campaign's entries and brief target.  ``curves=False`` skips the per-design curve
-    payload (``best`` stays None) for the leaderboard, which reads standings only; the detail
-    views keep the default full payload."""
+    payload (``best`` stays None) and the scoring view for callers that read standings only (the
+    leaderboard, the family cards); the detail views keep the default full payload."""
     snap = snap if snap is not None else _snapshot(runs)
     if AUTO_ID.match(cid):
         return _auto_campaign_detail(runs, cid, snap, curves)
@@ -2201,7 +2262,7 @@ def campaign_detail(runs: Path, cid: str, snap: _Snapshot | None = None,
     # P0 scoring truth (2026-11-16): the brief's actual scored target/objective/weights, with the
     # best entry's design metrics. Additive; omitted (not null-filled) when the brief has no
     # objective block, so an existing payload shape is unchanged.
-    scoring_view = _campaign_scoring_view(runs, brief_raw, entries)
+    scoring_view = _campaign_scoring_view(runs, brief_raw, entries) if curves else None
     if scoring_view is not None:
         out["scoring_view"] = scoring_view
     if brief_raw.get("weights") is not None:
@@ -2622,6 +2683,13 @@ def _gui_catalog(root: Path) -> list[dict]:
     return [clean(e) for e in raw.get("entries", []) if isinstance(e, dict)]
 
 
+def typology_names(root: Path) -> list[dict]:
+    """The families the Typologies page lists (name, group, description), without their results."""
+    entries = catalog(root)
+    known = {e.get("name") for e in entries}
+    return entries + [e for e in _gui_catalog(root) if e.get("name") not in known]
+
+
 def _config_seed_materializes(p: Path) -> bool:
     """True when the config's own seed materializes (the honest runnable gate).
 
@@ -2798,7 +2866,7 @@ def _seed_check_start(items: list[dict]) -> dict[str, Any]:
     with open(err, "wb") as errf:
         proc = subprocess.Popen(
             [sys.executable, "-m", "hornlab_search.gui.seed_check", str(req), str(res)],
-            cwd=str(pkg_root.parent), env=env, stdin=subprocess.DEVNULL,
+            cwd=str(pkg_root.parent), env=env, stdin=subprocess.PIPE,    # held open: closing tells the child to stop
             stdout=subprocess.DEVNULL, stderr=errf, close_fds=True,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     return {"proc": proc, "result": res, "stderr": err, "workdir": work}
@@ -3013,8 +3081,12 @@ def _config_name_index(root: Path) -> list[dict]:
     return out
 
 
-def list_configs(root: Path, *, defer: bool = False, retry: bool = False) -> list[dict]:
+def list_configs(root: Path, *, defer: bool = False, retry: bool = False,
+                 only: set[str] | None = None) -> list[dict]:
     """Every runnable config under examples/ (not briefs, not the catalog), with its catalog entry.
+
+    ``only`` limits the listing to these paths (relative to ``examples/``), for a view that shows a
+    known few: the tree holds well over a thousand configs and each one has to be parsed.
 
     Additive keys (2026-12-08 GUI freeze fix; every existing key keeps its meaning):
 
@@ -3045,11 +3117,13 @@ def list_configs(root: Path, *, defer: bool = False, retry: bool = False) -> lis
     pending: list[tuple[tuple, Path]] = []
     unknown: list[dict] = []
     for p in _config_files(root):
+        rel = p.relative_to(ex).as_posix()
+        if only is not None and rel not in only:
+            continue
         try:
             raw = _yaml_load(p.read_text(encoding="utf-8-sig")) or {}
         except yaml.YAMLError:
             continue
-        rel = p.relative_to(ex).as_posix()
         e = cat.get(rel, {})
         bounds = raw.get("bounds") or {}
         # honest gate: the seed materializes (never a name substring; lecleach is live).
@@ -3249,11 +3323,12 @@ TIER_RANK = {"compare": 2, "screen": 1}
 
 def _leader_run_facts(summary: dict | None) -> dict:
     """Additive leaderboard fields from the leading run's summary: whether any of its designs were
-    verified (inline verify folder or a linked verify run), and its last activity (newest row)."""
+    verified (inline verify folder or a linked verify run), its last activity (newest row), and the angle
+    its best horn holds."""
     if not summary:
-        return {"verified": False, "last_activity": None}
+        return {"verified": False, "last_activity": None, "hold": None}
     return {"verified": bool(summary.get("has_inline_verify") or summary.get("has_verify_runs")),
-            "last_activity": summary.get("last")}
+            "last_activity": summary.get("last"), "hold": summary.get("hold")}
 
 
 _LEADERS_CACHE: dict = {}
@@ -3326,6 +3401,15 @@ def _leaders_uncached(runs: Path, snap: _Snapshot | None = None) -> list[dict]:
 # ---------------------------------------------------------------------------- typologies
 
 
+def _best_profile(runs: Path, run_id: str | None) -> dict | None:
+    """Wall cross-section of one run's best design: the only part of its curve payload a family card draws."""
+    d = _direct_run_path(runs, run_id) if run_id else None
+    h = str(run_summary(d, run_id).get("best_hash") or "") if d is not None else ""
+    if not HASH.match(h) or not (d / "designs" / h / "metrics.json").is_file():
+        return None
+    return _profile_from_mesh(d / "designs" / h / "mesh.msh")
+
+
 def typologies(root: Path, runs: Path, snap: _Snapshot | None = None, *,
                defer: bool = False) -> list[dict]:
     """Every catalog family (classical, hybrid, Magnus-native, legacy) with: parameter count, brief
@@ -3333,20 +3417,20 @@ def typologies(root: Path, runs: Path, snap: _Snapshot | None = None, *,
     (``campaign.budget_for_tier``), and its best result in the latest campaign of the strongest tier per
     brief, with the best design's size and wall cross-section.
 
-    One snapshot for the whole call; the per-campaign details keep their curve payloads (the
-    profiles are part of this view). ``defer`` is forwarded to :func:`list_configs` (the server's
+    One snapshot for the whole call. Standings come from the campaign details without their curve
+    payloads; the cross-section is read only for the results that are shown. ``defer`` is forwarded to :func:`list_configs` (the server's
     non-blocking seed check); each row also carries the config's ``seed_check`` status."""
     from hornlab_search.search.campaign import budget_for_tier, is_compatible
     snap = snap if snap is not None else _snapshot(runs, root)
     briefs = snap.briefs()
-    configs = list_configs(root, defer=defer)
+    entries = typology_names(root)
+    shown = {e.get("name") for e in entries}
+    paths = {e.get("config") for e in entries}
+    configs = list_configs(root, defer=defer, only=paths if all(paths) else None)
     cfgs = {c["catalog_name"]: c for c in configs if c.get("catalog_name")}
     # GUI-only bridge cells are not catalogued (the stock CLI cannot load them), so resolve
     # their config row by its own name; the catalog name still wins when both exist.
     cfgs_uncatalogued = {c["name"]: c for c in configs if not c.get("catalog_name")}
-    entries = catalog(root)
-    known = {e.get("name") for e in entries}
-    entries += [e for e in _gui_catalog(root) if e.get("name") not in known]
     # per family: its result in the newest campaign of each scored tier per brief THAT CONTAINS IT
     # (a later campaign that re-ran only some families must not hide the others' last result)
     results: dict[str, list[dict]] = {}
@@ -3356,27 +3440,27 @@ def typologies(root: Path, runs: Path, snap: _Snapshot | None = None, *,
         if not brief or tier not in TIER_RANK or c.get("superseded"):
             continue
         try:
-            d = campaign_detail(runs, c["id"], snap)
+            d = campaign_detail(runs, c["id"], snap, curves=False)      # standings; the section is read below
         except (FileNotFoundError, ValueError):
             continue
         ranked = sorted((e for e in d["entries"] if e.get("median_j") is not None), key=lambda e: e["median_j"])
         for e in d["entries"]:                           # ran, but nothing valid under this brief
             key = (e["name"], brief, tier)
-            if e.get("median_j") is None and not e.get("skipped") and key not in seen:
+            if e["name"] in shown and e.get("median_j") is None and not e.get("skipped") and key not in seen:
                 seen.add(key)
                 results.setdefault(e["name"], []).append({
                     "brief": brief, "tier": d["tier"], "campaign_id": c["id"], "rank": None, "of": len(ranked),
                     "median_j": None, "no_valid": True, "failures": e.get("failures")})
         for rank, e in enumerate(ranked, 1):
             key = (e["name"], brief, tier)
-            if key in seen:
+            if e["name"] not in shown or key in seen:
                 continue
             seen.add(key)
             results.setdefault(e["name"], []).append({
                 "brief": brief, "tier": d["tier"], "campaign_id": c["id"], "rank": rank, "of": len(ranked),
                 "median_j": e["median_j"], "spread": e.get("spread"), "dims": e.get("dims"),
                 "best_run_id": e.get("best_run_id"), "pinned": e.get("pinned"),
-                "profile": (e.get("best") or {}).get("profile"),
+                "profile": _best_profile(runs, e.get("best_run_id")),
                 # measured wall time per evaluation in that campaign (includes cache hits and failures)
                 "s_per_eval": (sum((j.get("wall_min") or 0) for j in e.get("jobs") or []) * 60 / e["evals"])
                               if e.get("evals") else None})

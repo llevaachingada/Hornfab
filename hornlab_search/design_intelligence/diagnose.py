@@ -941,18 +941,28 @@ def _rule_ripple(ctx: _Ctx, checks: list, findings: list) -> None:
     res = ripple_flags(ctx.freqs, re_z)
     flags = [{"f_hz": fl["hz"], "residual_db": _fin(fl["residual"]), "kind": fl["kind"],
               "width_octaves": _fin(fl["width_octaves"])} for fl in res.get("flags") or []]
+    # "Not observed" is a claim about the samples that could have shown it (01 section 4.3), so it names their span.
+    seen = [f for f in res["testable_hz"] if ctx.band_lo <= f <= ctx.band_hi]
     if flags:
         span = [min(fl["f_hz"] for fl in flags), max(fl["f_hz"] for fl in flags)]
         findings.append(_make_finding(
             ctx, code="REZ_RIPPLE", rule="R-RIPPLE", status="observed", band_hz=span, bins=[],
             measure={"unit": "", "n_flags": len(flags), "flags": flags,
                      "max_width_octaves": _fin(res.get("max_width_octaves"))}))
-    else:
+    elif seen:
         findings.append(_make_finding(
             ctx, code="REZ_RIPPLE", rule="R-RIPPLE", status="not_observed",
-            band_hz=[ctx.band_lo, ctx.band_hi], bins=[],
-            measure={"unit": "", "n_flags": 0, "status": res.get("status"),
+            band_hz=[min(seen), max(seen)], bins=[],
+            measure={"unit": "", "n_flags": 0, "n_checked": len(seen), "status": res.get("status"),
                      "max_width_octaves": _fin(res.get("max_width_octaves"))}))
+    else:
+        f = ctx.freqs[np.isfinite(re_z) & (ctx.freqs >= ctx.band_lo) & (ctx.freqs <= ctx.band_hi)]
+        findings.append(_make_finding(
+            ctx, code="REZ_RIPPLE", rule="R-RIPPLE", status="unsupported",
+            band_hz=[ctx.band_lo, ctx.band_hi], bins=[],
+            measure={"unit": "", "point_gap_oct": _fin(np.diff(np.log2(f)).min()) if f.size > 1 else None,
+                     "max_width_octaves": _fin(res.get("max_width_octaves"))},
+            missing=["grid_too_coarse_for_ripple" if f.size > 2 else "no_consecutive_finite_samples_in_band"]))
 
 
 def _rule_size(ctx: _Ctx, checks: list, findings: list) -> None:

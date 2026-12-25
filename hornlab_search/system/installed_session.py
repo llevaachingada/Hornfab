@@ -279,7 +279,7 @@ def select_assembly(source, *, box: str, model: str = "full", pose_request: Mapp
         raise SessionRefusal(REFUSED_SOURCE_DATA,
                              f"no horn mesh to resolve a pose against: {pose_path}",
                              "pass --horn-mesh with the exported full horn mesh")
-    horn_points = ss.read_mesh(pose_path)[0]
+    horn_points = ss.read_whole_horn(pose_path)[0]
     requested_offset = None
     request: dict[str, Any] = dict(pose_request or {})
     if pose_offset_mm is not None:

@@ -46,7 +46,7 @@ class StudyIndex:
         self.extra_roots = tuple(Path(p).resolve() for p in extra_roots)
         self._services: dict[Path, StudyService] = {}
         self._roots: list[dict] = []
-        self._stamp = 0.0
+        self._stamp: float | None = None        # when _roots was read; an empty answer is held too
         self._lock = threading.Lock()
 
     # ------------------------------------------------------------------ roots
@@ -95,17 +95,13 @@ class StudyIndex:
             add(path)
         runs = (self.root / "runs").resolve()
         if runs.is_dir():
+            top = str(runs)
             for dirpath, dirnames, filenames in os.walk(runs):
-                current = Path(dirpath)
-                try:
-                    depth = len(current.relative_to(runs).parts)
-                except ValueError:
-                    continue
                 if "studies.sqlite3" in filenames:
-                    add(current)
+                    add(Path(dirpath))
                     dirnames[:] = []          # a study root: do not walk its artifacts
                     continue
-                if depth >= MAX_DEPTH:
+                if dirpath[len(top):].count(os.sep) >= MAX_DEPTH:
                     dirnames[:] = []
                     continue
                 dirnames[:] = sorted(
@@ -117,7 +113,7 @@ class StudyIndex:
     def roots(self, *, force: bool = False) -> list[dict]:
         with self._lock:
             now = time.monotonic()
-            if force or not self._roots or now - self._stamp > DISCOVERY_TTL_S:
+            if force or self._stamp is None or now - self._stamp > DISCOVERY_TTL_S:
                 paths = self._discover()
                 self._roots = [
                     {"id": self._root_id(path), "label": self._rel(path), "path": path}

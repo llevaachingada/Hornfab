@@ -15,12 +15,13 @@ import mimetypes
 import os
 import sqlite3
 import threading
+import time
 import traceback
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Mapping
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 from . import data as D
 from . import data_verify as DV
@@ -70,12 +71,18 @@ def _q_bool(q: dict, key: str, default: bool | None = None):
     raise ValueError(f"{key} must be a boolean")
 
 
+#: How long the search box reuses the lists it filters. Long enough that typing never walks runs/ per key.
+JUMP_HOLD_S = 20.0
+
+
 class App:
     def __init__(self, root: Path, runs: Path | None = None, analysis_dir: Path | None = None,
                  study_service=None, study_jobs=None, study_runs=None, study_launcher=None,
                  study_roots=(), system_store: Path | None = None):
         self._inflight: dict = {}                       # single-flight GETs (see get())
         self._inflight_lock = threading.Lock()
+        self._jump_held: dict = {}                      # search box: kind -> (when, list), see _jump()
+        self._jump_lock = threading.Lock()
         self.root = root.resolve()
         # Horn + woofer system store (read-only #/hw views); the system package's isolated
         # store lives beside the repo's runs/, never inside it.
@@ -146,6 +153,24 @@ class App:
                 self.root, primary_root=primary,
                 extra_roots=self._extra_study_roots)
         return self._study_index_obj
+
+    def _explorer_view(self, pinned: str | None):
+        """The Explorer snapshot a request reads: the pinned generation exactly (404 when it is gone), else the live
+        index when it is ready, else the published one. A setup is prepared from the same view its page came from."""
+        from ..explorer import query as EX
+        if pinned is None and self._live_view is not None:
+            snap = self._live_view.current()[0]
+            if snap is not None:
+                return snap
+        return EX.load_snapshot(self.root, generation=pinned)
+
+    def _study_href(self, study_id: str) -> str | None:
+        """The page of the study that proposed a run's designs; None when no registry here holds it."""
+        try:
+            root, _service, _study = self._study_index().resolve(study_id)
+        except Exception:  # noqa: BLE001 - a link is extra; a missing or damaged registry must not hide the run
+            return None
+        return f"#/bayes/study/{study_id}/overview?root={root['id']}"
 
     def _annotate_night_studies(self, payload):
         """Name the study a running queue step prepares or runs, so Status can link to it.
@@ -377,6 +402,65 @@ class App:
                 if self._inflight.get(key) is slot:
                     del self._inflight[key]
 
+    def _jump(self, text: str) -> dict:
+        """One search over runs, horn codes, favorites, speakers, campaigns and typologies (read-only)."""
+        from ..explorer import query as EX
+        from . import data_jump as J
+        from . import data_speakers as SPK
+        from . import favorites as FAV
+
+        def held(kind, load):
+            def read():
+                with self._jump_lock:                    # one loader at a time: keystrokes wait, not pile up
+                    was = self._jump_held.get(kind)
+                    if was is None or time.monotonic() - was[0] > JUMP_HOLD_S:
+                        was = self._jump_held[kind] = (time.monotonic(), load())
+                    return was[1]
+            return read
+
+        def favorites():
+            reg = FAV.load_favorites(self.root)
+            if reg.get("error"):
+                raise ValueError(reg["error"])
+            return reg["favorites"]
+
+        def index():
+            live = self._live_view.current()[0] if self._live_view is not None else None
+            return (live, "") if live is not None else (
+                (snap := EX.load_snapshot(self.root)), f"&gen={quote(str(snap.generation))}")
+
+        def horn_page(key, pin):
+            return f"#/explorer?horn={quote(key, safe='')}{pin}"
+
+        def find_horns(prefix, limit):
+            snap, pin = index()
+            rows, total = EX.find_designs(snap, prefix, limit)
+            return [{**r, "href": horn_page(r["key"], pin)} for r in rows], total
+
+        def favorite_link(fav):
+            """The starred horn itself: its run's best design is often a different one."""
+            runs = [str(r.get("run_dir") or "") for r in (fav.get("runs") or {}).values() if isinstance(r, dict)]
+            try:
+                snap, pin = index()
+                for run in runs:
+                    if (key := f"{run}/designs/{fav.get('design_hash')}") in snap.by_key:
+                        return horn_page(key, pin), None
+            except (OSError, ValueError):
+                pass                                    # no Explorer index: the run page still opens
+            for run in runs:
+                rid = "~".join(run.split("/")[1:])
+                if rid and D._direct_run_path(self.runs, rid) is not None:
+                    return f"#/run/{rid}", None
+            return None, "run not on this computer"
+
+        return J.jump(text, {
+            "favorite": held("favorite", favorites),
+            "run": held("run", lambda: D.list_runs(self.runs)),
+            "speaker": held("speaker", lambda: SPK.speakers(self.root, runs_root=self.runs).get("speakers") or []),
+            "campaign": held("campaign", lambda: D.list_campaigns(self.runs)),
+            "typology": held("typology", lambda: D.typology_names(self.root)),
+        }, find_horns=find_horns, favorite_link=favorite_link, run_names=lambda ids: D.run_labels(self.runs, ids))
+
     def _get_uncoalesced(self, path: str, q: dict) -> object:
         parts = [unquote(p) for p in path.strip("/").split("/")[1:]]      # drop "api"
         head = parts[0] if parts else ""
@@ -418,20 +502,22 @@ class App:
                 # It always needs a published generation (a live row has no sealed cohort).
                 from ..design_intelligence import http as DIH
                 return DIH.get(self.root, EX.load_snapshot(self.root, generation=pinned), parts[2:], q)
-            snap = None
-            if pinned is None and self._live_view is not None:
-                snap = self._live_view.current()[0]
-            if snap is None:
-                snap = EX.load_snapshot(self.root, generation=pinned)
+            snap = self._explorer_view(pinned)
             if parts == ["explorer", "meta"]:
                 return EX.meta(snap)
             if parts == ["explorer", "query"]:
                 return EX.run_query(snap, q)
+            if parts == ["explorer", "curves"]:
+                out = EX.curves(snap, q)
+                names = D.run_labels(self.runs, set(out["run_ids"].values()))
+                return {**out, "runs": {f: names[r] for f, r in out["run_ids"].items() if r in names}}
             if parts == ["explorer", "obs"]:
                 det = EX.observation_detail(snap, _q_str(q, "key", ""),
                                             resolve=lambda rid: D._direct_run_path(self.runs, rid) is not None)
                 from ..explorer import launchpad as LP
                 det["lineage"] = LP.lineage(self.root, snap, det["observation"]["key"])
+                rid = det["links"].get("run_id")
+                det["run"] = D.run_labels(self.runs, [rid]).get(rid) if rid else None
                 return det
             if parts == ["explorer", "manifest"]:
                 return EX.manifest(snap, q)
@@ -638,6 +724,8 @@ class App:
         if head == "favorites":
             from . import favorites as FAV
             return FAV.load_favorites(self.root)
+        if head == "jump":
+            return self._jump(_q_str(q, "q", ""))
         if head == "analysis" and len(parts) == 1:
             return D.analysis_sets(self.analysis_dir)
         if head == "analysis" and len(parts) == 2:
@@ -645,7 +733,23 @@ class App:
         if head == "elites":
             return D.elites_catalog(self.runs, self.root)
         if head == "run" and len(parts) == 2:
-            return D.run_detail(self.runs, parts[1], root=self.root)
+            detail = D.run_detail(self.runs, parts[1], root=self.root)
+            if study := detail["summary"].get("study_id"):
+                detail["summary"]["study_href"] = self._study_href(study)
+            return detail
+        if head == "run" and len(parts) == 3 and parts[2] == "designs":
+            from . import favorites as FAV
+            from .data_run_designs import run_designs
+            return run_designs(D._resolve_run(self.runs, parts[1]), limit=_q_int(q, "limit", 8),
+                               keep=FAV.load_favorites(self.root)["by_hash"])
+        if head == "run" and len(parts) == 4 and parts[2] == "horn":
+            # One design as its own run sees it (place, score terms, limits); works before any index holds it.
+            from . import data_horn as DH
+            return DH.horn_in_run(D._resolve_run(self.runs, parts[1]), parts[1], parts[3],
+                                  tier=_q_str(q, "tier", "") or "screen")
+        if head == "horn" and len(parts) == 3 and parts[2] == "follow-ups":
+            from . import data_horn as DH
+            return {"follow_ups": DH.follow_ups(self.root, self.runs, parts[1])}
         if head == "campaigns":
             return D.list_campaigns(self.runs)
         if head == "campaign" and len(parts) == 2:
@@ -1047,9 +1151,9 @@ class App:
         if head == "explorer" and len(parts) == 2 and parts[1] in ("draft", "save-draft"):
             # Horn Explorer launchpad: draft + CPU checks, or save the checked draft to
             # examples/explorer/ (never overwrites, never launches; launching is POST /api/jobs).
-            from ..explorer import launchpad as LP, query as EX
+            from ..explorer import launchpad as LP
             b = body or {}
-            snap = EX.load_snapshot(self.root, generation=str(b.get("gen") or "") or None)
+            snap = self._explorer_view(str(b.get("gen") or "") or None)      # the view the page was read from
             kw = {k: b[k] for k in ("range_frac", "sigma0", "budget", "bounds", "apply_size_policy", "goal", "policy",
                                     "brief_override")
                   if k in b}
@@ -1064,7 +1168,8 @@ class App:
             action = str((body or {}).get("action") or "")
             if action == "star":
                 return FAV.star_run(self.root, self.runs, str(body.get("run_id") or ""),
-                                    str(body.get("owner_note") or ""), body.get("title"))
+                                    str(body.get("owner_note") or ""), body.get("title"),
+                                    design_hash=str(body.get("design_hash") or "") or None)
             if action == "retire":
                 return FAV.retire_favorite(self.root, str(body.get("id") or ""),
                                            str(body.get("note") or ""))

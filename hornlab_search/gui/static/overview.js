@@ -415,15 +415,14 @@ export async function viewOverview(root, query = "") {
           : s.tab === "params" ? paramsTabHtml(pd)
             : briefingTab(d, lastVisit, snaps, rsnaps);
   root.innerHTML = `<div class="stack" style="gap:18px">
-    <div><div class="eyebrow">Overview · live from runs/</div><h2>Project overview</h2>
-      <p class="hw-story">Where the search stands: leaders per score identity, families against each score, and what changed. Rolled up by line of work, not run folder.</p>
-      <div class="pill-row" style="margin:8px 0 0">${pill(`generated ${esc(d.generated_utc)}`)} ${pill(`${int(d.kpis && d.kpis.runs)} runs since ${esc(String(d.since_utc).slice(0, 10))}`)} ${pill(`leaders need ≥ ${esc(d.registry.min_valid_for_leader)} valid evals`)} ${pill(`${esc(d.elapsed_s)} s`)}</div>
-      ${s.tab === "briefing" ? `<div class="pill-row" style="margin:8px 0 0"><button class="btn btn-sm" id="ov-snap">Generate snapshot</button><span class="muted" style="font-size:.76rem" id="ov-snap-msg">CPU-only; writes runs/analysis/overview_&lt;date&gt;/ — it never takes the GPU lock.</span></div>` : ""}</div>
-    ${d.registry.error ? `<div class="alert error" role="alert"><b>Score identity registry:</b> ${esc(d.registry.error)}</div>` : ""}
-    <div class="ov-tabs" role="navigation" aria-label="Overview tabs">${tabBtn("briefing", "Briefing")}${tabBtn("leaders", "Leaders")}${tabBtn("typologies", "Typologies")}${tabBtn("next", "Next solves")}${tabBtn("decisions", "Decisions")}${tabBtn("params", "Parameters")}
+    <div class="page-head"><h2>Project overview</h2>
+      <div class="ov-tabs" role="navigation" aria-label="Overview tabs">${tabBtn("briefing", "Briefing")}${tabBtn("leaders", "Leaders")}${tabBtn("typologies", "Typologies")}${tabBtn("next", "Next solves")}${tabBtn("decisions", "Decisions")}${tabBtn("params", "Parameters")}</div>
       <span class="sp"></span>
-      <div class="ov-tabctl"><label class="ov-ctl">Window <select id="ov-days">${dayOpts}</select></label>
-      <label class="ov-ctl"><input type="checkbox" id="ov-legacy"${s.legacy ? " checked" : ""}> show legacy scores</label></div></div>
+      <label class="ov-ctl">Window <select id="ov-days">${dayOpts}</select></label>
+      <label class="ov-ctl"><input type="checkbox" id="ov-legacy"${s.legacy ? " checked" : ""}> show legacy scores</label>
+      ${s.tab === "briefing" ? `<button class="btn btn-sm" id="ov-snap" title="CPU only: writes runs/analysis/overview_&lt;date&gt;/ and never takes the GPU lock">Generate snapshot</button>` : ""}</div>
+    <p class="muted" style="font-size:.78rem">${int(d.kpis && d.kpis.runs)} runs since ${esc(String(d.since_utc).slice(0, 10))} · a leader needs at least ${esc(d.registry.min_valid_for_leader)} valid evaluations · read ${esc(String(d.generated_utc).slice(11, 16))} UTC in ${esc(d.elapsed_s)} s <span id="ov-snap-msg" role="status"></span></p>
+    ${d.registry.error ? `<div class="alert error" role="alert"><b>Score identity registry:</b> ${esc(d.registry.error)}</div>` : ""}
     ${body}
   </div>`;
   root.querySelector("#ov-days").addEventListener("change", e => { location.hash = hashFor({ ...s, days: Number(e.target.value) }); });

@@ -329,11 +329,6 @@ PLACEMENT_KEYS = ("spacing_mm", "projection_mm")
 #: should pin it here.
 PLACEMENT_BOX_KEY = "box"
 
-#: Quadrant code -> the mirror axes that restore the whole horn from its fundamental domain.
-#: ``mirror_quarter`` runs both axes, so the quarter is handled separately.
-_QUADRANT_MIRROR_AXES: dict[str, tuple[int, ...] | None] = {"1234": None, "14": (0,), "12": (1,),
-                                                            "1": (0, 1)}
-
 
 def _validated_placement(block, where: str) -> dict:
     """One placement block as ``{spacing_mm, projection_mm[, box]}``, or :class:`ValueError`."""
@@ -475,14 +470,7 @@ def spacing_pose_offset_mm(points_mm, tris, tags, box: str, spacing_mm: float,
         raise ValueError("horn points carry non-finite coordinates")
 
     if quadrants is not None:
-        code = str(quadrants)
-        if code not in _QUADRANT_MIRROR_AXES:
-            raise ValueError(f"unknown quadrants {quadrants!r}; known {sorted(_QUADRANT_MIRROR_AXES)}")
-        axes = _QUADRANT_MIRROR_AXES[code]
-        if axes == (0, 1):
-            points, triangles, tri_tags = solver.mirror_quarter(points, triangles, tri_tags)
-        elif axes is not None:
-            points, triangles, tri_tags = solver.mirror_axis(points, triangles, tri_tags, axes[0])
+        points, triangles, tri_tags = solver.expand_quadrants(points, triangles, tri_tags, quadrants)
 
     throat = tri_tags == int(solver.THROAT)
     if not throat.any():
@@ -499,12 +487,15 @@ def spacing_pose_offset_mm(points_mm, tris, tags, box: str, spacing_mm: float,
 def spacing_pose_offset_from_mesh(mesh_path, box: str, *, spacing_mm: float,
                                   projection_mm: float, quadrants: str | None = None
                                   ) -> tuple[float, float, float]:
-    """:func:`spacing_pose_offset_mm` from a built horn ``.msh`` (metres on disk), no solver."""
+    """:func:`spacing_pose_offset_mm` from a built horn ``.msh`` (metres on disk), no solver.
+
+    Without ``quadrants`` the mesh's own points say whether the file holds a quarter, a half or the whole horn.
+    """
     from ..system import speaker_solve as solver
 
     points_m, triangles, tri_tags = solver.read_mesh(Path(mesh_path))
-    return spacing_pose_offset_mm(points_m * 1.0e3, triangles, tri_tags, box,
-                                  spacing_mm, projection_mm, quadrants=quadrants)
+    return spacing_pose_offset_mm(points_m * 1.0e3, triangles, tri_tags, box, spacing_mm, projection_mm,
+                                  quadrants=solver.mesh_quadrants(points_m) if quadrants is None else quadrants)
 
 
 

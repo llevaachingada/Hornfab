@@ -200,7 +200,8 @@ def test_frequency_charts_and_floor_marker_are_wired():
     assert src.count(marker) == 2
     # Re-pinned after the diagonal-view refactor: `angles` is derived from D2.angles / D2.angles_d45.
     # The exact call is still asserted (f0 marker, target, belowMode, floorRays) - no loosening.
-    assert "isobarMap(svgEl, rows, angles || [], D2.freqs || F, { title: lbl, H: 300, xlim, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays })" in src
+    # 2026-12-24: the maps are as tall as the shape panel beside them, so the height is a variable now.
+    assert "isobarMap(svgEl, rows, angles || [], D2.freqs || F, { title: lbl, H: mapH, xlim, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays })" in src
     assert "${seedDerivationHtml(d.feasibility, d.objective, d.seed_policy)}" in src   # Fix D
     # charts.js: span-derived default ticks, marker lines, and a per-instance clip path
     assert "if (xlog && !xticks) xticks = logTicks(xlim[0], xlim[1]);" in charts_src

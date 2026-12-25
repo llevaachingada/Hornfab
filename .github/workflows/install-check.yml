@@ -13,6 +13,8 @@ name: Install check (manual)
 #      explorer.query path (the 72 MB owner-held bundle in docs/guides/EXPLORER_DATA_BUNDLE.md is
 #      not in git, and tools/data/explorer_bundle.py unpack needs an existing runs/ tree);
 #   4. a bounded offline test selection passes (not the full suite, no solver, no GPU).
+#   5. the GUI's seed-shape check finishes in its child process. ci.yml runs on Linux only, where a
+#      Windows pipe deadlock in that child passed unseen (2026-12-24).
 
 "on":
   workflow_dispatch:
@@ -146,3 +148,10 @@ jobs:
             -m "not slow and not gpu and not crosscheck and not native" \
             -k "query_path_imports_no_solver or sort_exact or pinned_generation or empty_archive or manifest_reproduces" \
             -p no:cacheprovider -q
+
+      - name: GUI child process (pipes behave differently on Windows)
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          "$PY" -m pytest tests/test_gui_seed_check_async.py -p no:cacheprovider -v

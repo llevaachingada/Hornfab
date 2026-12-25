@@ -374,6 +374,43 @@ def mirror_y(points, tris, tags):
     return mirror_axis(points, tris, tags, 1)
 
 
+#: What part of a symmetric horn a mesh holds -> the axes to mirror to get all of it.
+_QUADRANT_AXES: dict[str, tuple[int, ...]] = {"1234": (), "14": (0,), "12": (1,), "1": (0, 1)}
+
+
+def mesh_quadrants(points) -> str:
+    """Which part of the horn these points hold, read off the points: ``"1234"``, ``"14"``, ``"12"`` or ``"1"``.
+
+    A search meshes a quarter or half and stores that patch as ``mesh.msh``; an installed build stores the whole
+    horn.  The horn axis is x = y = 0 and the throat ring lies around it, so a whole horn always reaches below zero
+    in x and y.  Asking the points cannot go stale the way a config value or a file name can.
+    """
+    one_sided = np.asarray(points, float)[:, :2].min(axis=0) >= -1e-9
+    return next(code for code, axes in _QUADRANT_AXES.items()
+                if tuple(bool(v) for v in one_sided) == (0 in axes, 1 in axes))
+
+
+def expand_quadrants(points, tris, tags, quadrants: str):
+    """The whole horn from the part ``quadrants`` names, or :class:`ValueError` for an unknown code."""
+    code = str(quadrants)
+    if code not in _QUADRANT_AXES:
+        raise ValueError(f"unknown quadrants {quadrants!r}; known {sorted(_QUADRANT_AXES)}")
+    axes = _QUADRANT_AXES[code]
+    if axes == (0, 1):
+        return mirror_quarter(points, tris, tags)
+    return mirror_axis(points, tris, tags, axes[0]) if axes else (points, tris, tags)
+
+
+def read_whole_horn(path: Path):
+    """:func:`read_mesh`, with a stored quarter or half mirrored out to the whole horn.
+
+    Anything that places a horn needs this one: the flush height comes from the lowest rim point and a clearance
+    from every wall, and a quarter has neither below the axis.
+    """
+    points, tris, tags = read_mesh(path)
+    return expand_quadrants(points, tris, tags, mesh_quadrants(points))
+
+
 # --------------------------------------------------------------------------- cabinet halving
 
 
@@ -1535,7 +1572,8 @@ __all__ = [
     "HALF_QUADRANTS", "HALF_SYMMETRY_PLANE", "HALF_CABINET_SNAP_M", "BOXES", "ROW_SPANS",
     "declared_row_span", "frequencies", "installed_frequencies", "favorites", "read_mesh",
     "write_mesh", "signed_volume",
-    "check_closed", "mirror_quarter", "mirror_axis", "mirror_y", "triangle_quality", "triangle_area",
+    "check_closed", "mirror_quarter", "mirror_axis", "mirror_y", "mesh_quadrants", "expand_quadrants",
+    "read_whole_horn", "triangle_quality", "triangle_area",
     "halve", "half_surface_audit", "check_half_surface", "merge", "merge_half", "horn_mesh",
     "cabinet_mesh", "build", "build_installed", "BuiltCase", "mesh_result_from_info", "solve_installed",
     "solve_mesh", "solve", "compare_bl", "ResolvedCase", "resolve_case",

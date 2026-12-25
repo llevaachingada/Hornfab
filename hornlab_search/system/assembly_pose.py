@@ -232,10 +232,26 @@ def _file_sha(path: Path) -> str:
     return digest.hexdigest()
 
 
-def load_horn_points_mm(mesh_path: str | Path) -> np.ndarray:
-    """Horn surface points in millimetres (HornLab meshes are written in metres)."""
+def _whole_horn(mesh_path: str | Path) -> tuple[collision.Surface, str]:
+    """The whole horn surface (metres) and which part of it the file holds, as a quadrant code.
+
+    A run's own ``mesh.msh`` is usually a quarter.  Read as it stands, the horn has no lower half: the derived height
+    comes out half a mouth too low and no clearance below the axis is ever tested.
+    """
+    from . import speaker_solve as ss
+
     surface = collision.read_surface(mesh_path, label="horn")
-    return np.asarray(surface.points, dtype=np.float64) * 1e3
+    part = ss.mesh_quadrants(surface.points)
+    if part == "1234":
+        return surface, part
+    points, tris, _ = ss.expand_quadrants(surface.points, surface.triangles,
+                                          np.zeros(len(surface.triangles), dtype=int), part)
+    return collision.Surface(points=points, triangles=tris, label="horn"), part
+
+
+def load_horn_points_mm(mesh_path: str | Path) -> np.ndarray:
+    """Whole-horn surface points in millimetres (HornLab meshes are written in metres)."""
+    return np.asarray(_whole_horn(mesh_path)[0].points, dtype=np.float64) * 1e3
 
 
 # --------------------------------------------------------------------------- policy
@@ -334,7 +350,8 @@ def resolve_pose(
         "external_height_mm": float(cabinet["external_height_mm"]),
         "external_depth_mm": float(cabinet["external_depth_mm"]),
     }
-    pts_mm = load_horn_points_mm(path)
+    whole, stored_part = _whole_horn(path)
+    pts_mm = np.asarray(whole.points, dtype=np.float64) * 1e3
     z_min = float(pts_mm[:, 2].min())
 
     if dy_mm is None:
@@ -380,8 +397,7 @@ def resolve_pose(
         (0.0, 0.0, 1.0, translation[2] / 1e3),
         (0.0, 0.0, 0.0, 1.0),
     )
-    horn_surface = collision.transform_surface(
-        collision.read_surface(path, label="horn"), translation_mm=translation)
+    horn_surface = collision.transform_surface(whole, translation_mm=translation)
     box = collision.box_from_cabinet_mm(
         width_mm=dims["external_width_mm"], height_mm=dims["external_height_mm"],
         depth_mm=dims["external_depth_mm"])
@@ -475,6 +491,10 @@ def resolve_pose(
     }
     if policy_record is not None:
         geometry_payload["placement_policy"] = policy_record
+    if stored_part != "1234":
+        # The file is a quarter or half and the pose is the whole horn's.  Said in the identity, so a pose resolved
+        # before 2026-12-24, when such a file was taken for a whole horn, cannot share its id.  Whole-horn files: absent.
+        geometry_payload["horn_mesh_quadrants"] = stored_part
     geometry_id = C.assembly_geometry_id(geometry_payload)
     _detail: dict[str, Any] = {"geometry_payload": geometry_payload,
                                "cabinet_inputs": dict(dims),

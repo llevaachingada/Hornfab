@@ -196,6 +196,10 @@ _COLLECT_TEXT = {
     "no_applicable_bins": "stored bins at or above the plane's onset",
     "no_coverage_target_in_goal": "a coverage target for this plane in the goal",
 }
+#: Reported on the finding, but not turned into a "go and solve this again" item: nearly every search grid is too coarse for
+#: the ripple check, and on the 32 horns that have a fine sweep the search grid put the throat load at most 0.9 dB off
+#: (docs/research/THROAT_RESONANCE_2026-12-24.md).
+_NOT_WORTH_A_SOLVE = {"grid_too_coarse_for_ripple"}
 
 
 def _collect_items(findings) -> list[dict]:
@@ -203,7 +207,7 @@ def _collect_items(findings) -> list[dict]:
     for f in findings:
         if f.get("status") not in ("incomplete", "unsupported"):
             continue
-        missing = list(f.get("missing") or [])
+        missing = [m for m in f.get("missing") or [] if m not in _NOT_WORTH_A_SOLVE]
         if not missing:
             continue
         names = [_COLLECT_TEXT.get(m, m) for m in missing]

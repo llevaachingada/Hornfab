@@ -5,18 +5,43 @@
 
 import { init3d, mirrorMesh } from "./view3d.js";
 import { diTabsHtml, mountDI, cancelDI, missingExplorerGeneration } from "./explorer_di.js";
-import { NS, chart, fixedRange, AXES, isobarMap, isobarLegendHtml, globePlot, wallSection, css } from "./charts.js";
+import { HOME_WINDOW, beamDomain, beamLegendHtml, beamSvg, holdHtml, holdPlaneHtml, holdText, wireBeamHover } from "./beam.js";
+import { drawImprove, drawOverview, headHtml, historyHtml as hornHistoryHtml, hornLabel, hornModel, improveHtml, overviewHtml } from "./horn_page.js";
+import { compareHtml, drawCompare } from "./horn_compare.js";
+import { TRAY_MAX, compareHref, trayAdd, trayButtonHtml, trayHas, trayRemove } from "./tray.js";
+import { loadParamCatalog } from "./paramtips.js";
+import { wireFavoriteStar } from "./favorites.js";
 export * from "./explorer_di.js";
 
 const STYLE_ID = "explorer-style";
 const CSS = `
-.ex-grid{display:grid;grid-template-columns:minmax(270px,320px) minmax(0,1fr);gap:16px;align-items:start}
-.ex-grid>*{min-width:0}
-.ex-source{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 10px}
+.ex-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px}
+.ex-head h2{margin:0}
+.ex-head-note{color:var(--muted);font-size:.82rem;margin:0 auto 0 0}@media(max-width:1700px){.ex-head-note{display:none}.ex-head #ex-live{margin-left:auto}}
+.ex-source{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:.82rem}
 .ex-source p{margin:0}
-.ex-filters{margin:0 0 8px}
-.ex-filters>summary{cursor:pointer;font-weight:600;margin-bottom:8px}
-.ex-card-score{margin:.2em 0 .4em;font-size:.85rem}
+#ex-live{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+#ex-live [data-live-status]{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+#ex-live p{margin:0}#ex-live .ex-live-acc{margin:0!important}#ex-live .ex-live-acc[open]{flex-basis:100%}
+.ex-search{border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:8px 12px;margin:0 0 10px}
+.ex-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px}
+.ex-search .ex-bar>label,.ex-bar>.ex-field{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;margin:0;font-size:.72rem;color:var(--label);border:0;padding:0;min-width:0}
+.ex-bar .ex-dims{display:flex;align-items:center;gap:4px;font-size:.8rem;color:var(--ink)}
+.ex-search .ex-bar input[type=number]{width:4.1em;padding:4px 6px;-moz-appearance:textfield}
+.ex-bar input[type=number]::-webkit-inner-spin-button{display:none}
+.ex-bar select{max-width:15em}
+.ex-bar .btn{align-self:flex-end;min-height:32px;padding:4px 12px}
+.ex-seg{display:flex;border:1px solid var(--control-border);border-radius:6px;overflow:hidden}
+.ex-seg label{display:block;margin:0;cursor:pointer;font-size:.8rem;color:var(--ink)}
+.ex-seg label+label{border-left:1px solid var(--rule)}
+.ex-seg input{position:absolute;opacity:0;pointer-events:none}
+.ex-seg span{display:block;padding:0 9px;line-height:30px;white-space:nowrap}
+.ex-seg input:checked+span{background:var(--accent-soft);color:var(--accent-strong);font-weight:600}
+.ex-seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-2px}
+.ex-filters{margin:8px 0 0}
+.ex-filters>summary{cursor:pointer;font-size:.82rem;color:var(--label)}
+.ex-filters[open]>summary{margin-bottom:8px}
+.ex-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 14px;align-items:start}
 .ex-atlas-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:10px}
 .ex-atlas-layout>*{min-width:0}.ex-atlas-layout select{max-width:100%}
 .ex-atlas-members{display:grid;gap:5px;max-height:400px;overflow:auto}
@@ -30,7 +55,6 @@ const CSS = `
 .ex-atlas-hit{background:var(--accent-soft);color:var(--accent-strong);cursor:pointer;font-size:.65rem;line-height:1}
 .ex-atlas-hit:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 @media(max-width:600px){.ex-atlas-layout{grid-template-columns:1fr}.ex-atlas-grid{gap:1px}.ex-atlas-hit{font-size:0}}
-@media (max-width:900px){.ex-grid{grid-template-columns:1fr}}
 .ex-form fieldset{border:1px solid var(--rule);border-radius:6px;padding:8px 10px;margin:0 0 10px}
 .ex-form legend{font-weight:600;font-size:.85rem;color:var(--label);padding:0 4px}
 .ex-form label{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.85rem;margin:4px 0}
@@ -53,33 +77,43 @@ const CSS = `
 .ex-pref input,.ex-pref select{width:100%;min-width:0;font-size:.78rem}
 .ex-meth{max-height:9em;overflow:auto;font-size:.78rem;border:1px solid var(--rule);border-radius:4px;padding:3px 6px}
 .ex-meth label{justify-content:flex-start;margin:1px 0}
-.ex-tray{background:var(--surface);border-top:1px solid var(--rule);padding:6px 0;margin:8px 0}
 .ex-presets{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
-.ex-hp-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:14px;align-items:start;margin:8px 0}
-@media (max-width:900px){.ex-hp-top{grid-template-columns:1fr}}
-.ex-3d-big{height:clamp(320px,52vh,560px)!important}
-.ex-hp-isogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:8px}
-.ex-hp-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:6px}
-.ex-hp-fig{min-width:0}
-.ex-hp-fig h4{margin:.1em 0 .25em;font-size:.86rem;font-weight:600}
-.ex-hp-fig svg{width:100%;height:auto;display:block;min-height:140px}
-.ex-hp-fig p{margin:.2em 0 0}
-.ex-term{display:grid;grid-template-columns:8.2em minmax(40px,1fr) 4.2em;gap:8px;align-items:center;font-size:.8rem;margin:3px 0}
-.ex-term-name{color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ex-term-track{height:8px;border-radius:2px;background:var(--viz-canvas);overflow:hidden}
-.ex-term-track i{display:block;height:100%;background:var(--accent);opacity:.8}
-.ex-term-val{font-family:var(--f-mono);text-align:right}
-.ex-hp-params{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 14px;font-size:.82rem}
+.ex-presets .btn{font-size:.8rem;padding:3px 10px}
+.ex-presets .btn[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--accent);font-weight:600}
 #hp section.card{margin:10px 0}
-.ex-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0}
+.ex-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:10px;margin:8px 0}
 .ex-card{border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--surface);cursor:pointer;display:flex;flex-direction:column}
 .ex-card:hover,.ex-card:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.ex-thumb{width:100%;height:auto;aspect-ratio:16/10;display:block;background:var(--viz-canvas)}
-.ex-nothumb{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem}
-.ex-card-body{padding:8px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
-.ex-card-why{font-size:.82rem;margin:0;flex:1}
-.ex-card-actions{display:flex;justify-content:space-between;align-items:center}
-.ex-plain{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.ex-card-media{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);background:var(--viz-canvas)}
+.ex-thumb{width:100%;height:100%;object-fit:contain;display:block;background:var(--viz-canvas);min-height:112px}
+.ex-nothumb{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem;text-align:center;padding:4px}
+.ex-card-beam{min-height:112px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem;padding:2px 4px 0 0}
+.ex-card-body{padding:6px 10px 8px;display:flex;flex-direction:column;gap:3px;flex:1}
+.ex-card-head{display:flex;align-items:baseline;gap:8px;min-width:0}
+.ex-card-head a{color:var(--ink);text-decoration:none;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-card-head a:hover{color:var(--accent);text-decoration:underline}
+.ex-card-head .ex-pill{margin-left:auto}
+.ex-rank{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.ex-hash{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.ex-card-line{font-size:.8rem;margin:0;color:var(--label);line-height:1.4}
+.ex-card-line b{color:var(--ink)}
+.ex-card-foot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.78rem;color:var(--muted);margin-top:auto}
+.ex-card-foot>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-card-foot label{white-space:nowrap;color:var(--ink);cursor:pointer}
+.ex-card.ex-picked{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ex-res-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:4px 0 6px}
+.ex-res-head p{margin:0}.ex-res-left{color:var(--muted);font-size:.82rem}.ex-res-left a{color:var(--label)}
+.ex-res-tools{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.ex-res-tools .ex-pager{margin:0}
+.ex-tbl .beam-spark{width:120px;min-width:84px;height:30px}
+@media (max-width:1699px){.ex-tbl .hold-bar{width:38px}}
+.ex-tbl td{vertical-align:middle;padding-top:3px;padding-bottom:3px}
+.ex-tbl-name{max-width:min(18.5vw,420px);overflow:hidden;text-overflow:ellipsis}
+.ex-tbl-name a{font-weight:600;color:var(--ink);text-decoration:none}.ex-tbl-name a:hover{color:var(--accent);text-decoration:underline}
+.ex-tbl th{white-space:normal;vertical-align:bottom}
+.ex-tbl th a{color:inherit;text-decoration:none}
+.ex-tbl th a:hover{color:var(--accent)}
+.ex-tbl th[aria-sort] a{color:var(--accent)}
 .ex-viewtoggle .btn.ex-on{background:var(--accent-soft);color:var(--accent-strong);font-weight:600}
 .ex-more{margin:12px 0;border-top:1px solid var(--rule);padding-top:6px}
 .ex-guide-q{border:0;padding:0;margin:0 0 12px}.ex-guide-q legend{font-weight:600;margin-bottom:4px}
@@ -88,10 +122,11 @@ const CSS = `
 .ex-chip input:checked+span{border-color:var(--accent);background:var(--accent-soft)}
 .ex-chip input:focus-visible+span{outline:2px solid var(--accent)}
 .ex-3d{position:relative;height:clamp(260px,38vh,380px);border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--viz-canvas);margin:6px 0 2px}
-.di-tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin:10px 0 14px;overflow-x:auto}
-.di-tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--label);font:inherit;font-weight:600;padding:8px 14px;cursor:pointer;white-space:nowrap}
-.di-tab[aria-selected=true]{color:var(--accent-strong);border-bottom-color:var(--accent)}
-.di-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.di-tabs{display:flex;gap:2px;overflow-x:auto}
+.di-tabs>.di-tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--label);font:inherit;font-size:.86rem;padding:6px 12px;min-height:0;cursor:pointer;white-space:nowrap}
+.di-tabs>.di-tab:hover{color:var(--accent)}
+.di-tabs>.di-tab[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.di-tabs>.di-tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .di-goalbar{margin:0 0 12px}
 .di-goal-radios{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92rem;margin:.2em 0}
 .di-goal-radios label{display:inline-flex;gap:6px;align-items:baseline}
@@ -218,7 +253,7 @@ export function mountPublishedSwitch(host, q) {
 }
 
 export const publishedSwitchHtml = (label = "Open published archive") =>
-  `<button class="btn" type="button" data-open-published>${esc(label)}</button> <span role="status" data-published-status></span>`;
+  `<button class="btn btn-sm" type="button" data-open-published>${esc(label)}</button> <span role="status" data-published-status></span>`;
 
 export function scoreSummary(nativeJ, sharedJ) {
   return [
@@ -226,6 +261,8 @@ export function scoreSummary(nativeJ, sharedJ) {
     Number.isFinite(sharedJ) ? `Home700 V11 J ${fmt(sharedJ, 3)}` : "",
   ].filter(Boolean).join(" · ");
 }
+
+function exMark(name) { try { performance.mark("explorer:" + name); } catch { /* no performance API */ } }
 
 async function api(path, signal) {
   const r = await fetch(path, {signal});
@@ -240,8 +277,8 @@ async function api(path, signal) {
 export const FIELDS = ["w_max","h_max","d_max","w_min","h_min","d_min","family","method","tier","grade_max","evidence",
                 "cohort","dedup","size_basis","band_lo","band_hi","h_lo","h_hi","v_lo","v_hi","corridor_min_frac",
                 "corridor_min_wfrac","max_gap_oct","require_endpoints","no_multilobe","rank","sort","pref","rho",
-                "px","py","page","page_size","show","gen","one_per","width_basis","max_outside_db","max_balloon_outside_db",
-                "load_threshold","load_dwell","load_onset_max","conv","distance","source_motion","horn","view",
+                "px","py","page","page_size","show","gen","one_per","run","width_basis","max_outside_db","max_balloon_outside_db",
+                "load_threshold","load_dwell","load_onset_max","load_swing_max","conv","distance","source_motion","horn","view","cmp",
                 "tab","goal","inv","pr","g_band_lo","g_band_hi","g_h_lo","g_h_hi","g_v_lo","g_v_hi",
                 "g_max_gap_oct","g_width_basis","g_load_threshold","g_di_slope","g_di_slope_tol"];
 
@@ -294,25 +331,71 @@ function prefRow(meta, p = ["", "", "", "1", ""]) {
     <button type="button" class="btn" data-del aria-label="remove criterion">×</button></div>`;
 }
 
-function formHtml(meta, q) {
-  const sk = Object.entries(meta.sort_keys).map(([k, v]) => [k, `${v.label}${v.unit ? " [" + v.unit + "]" : ""}`]);
+/** How much of the archive to show when many stored horns are close copies of one another. */
+const SIMILAR = [["", "All", "every stored horn, copies included"],
+                 ["kind", "No near-copies", "a horn is folded into a better one of the same typology within 15 mm and 3°"],
+                 ["run", "Best per run", "each search run's best horn, with near-copies between runs folded"],
+                 ["family", "Best per typology", "one horn per typology"]];
+
+/** Short names for the sort list. The server's full definition stays on the control's title. */
+const SORT_SHORT = {home_fit_deg: "Home two-way fit", h_wobble_deg: "H wobble", v_wobble_deg: "V wobble",
+  canonical_j: "Home700 V11 J", brief_a_j_total: "Home400A J", brief_b_j_total: "Home400B J",
+  corridor_mean_dev: "Coverage: mean miss", corridor_worst_dev: "Coverage: worst miss",
+  corridor_frac: "Coverage: share of samples inside", corridor_wfrac: "Coverage: share of band inside",
+  width_mm: "Width", height_mm: "Height", depth_mm: "Depth", box_volume_l: "Box volume",
+  f_load_hz: "Loading frequency", di_slope_db_per_dec: "DI slope (stored)", di_mean_db: "Mean DI (stored)",
+  di_band_mean_db: "Mean DI over the band", di_band_slope_db_per_dec: "DI slope over the band",
+  outside_peak_db: "Strongest side beam", loading_onset_hz: "Loading onset", load_swing_db: "Load swing"};
+
+// Filters inside "More filters": counted on the closed summary so an active one is never hidden.
+const MORE_FIELDS = ["w_min","h_min","d_min","size_basis","band_lo","band_hi","h_lo","h_hi","v_lo","v_hi",
+  "corridor_min_frac","corridor_min_wfrac","max_gap_oct","width_basis","max_outside_db","require_endpoints","no_multilobe",
+  "distance","source_motion","load_onset_max","load_swing_max","load_threshold","evidence","cohort","grade_max","method","dedup","pref","px","py"];
+const MORE_DEFAULTS = {size_basis: "browse", width_basis: "legacy", source_motion: "any", evidence: "measured", cohort: "all"};
+// The server applies these when a field is absent, so leaving them out keeps the link short and the query identical.
+const FORM_DEFAULTS = {...MORE_DEFAULTS, tier: "any", rank: "sort"};
+export function activeMoreFilters(q) {
+  return MORE_FIELDS.filter(k => { const v = q.get(k); return v != null && v !== "" && v !== MORE_DEFAULTS[k]; });
+}
+
+/** Which starting point the current search still equals, so its button can show as active. */
+function activePreset(q) {
+  const plain = p => JSON.stringify([...p.entries()].filter(([k]) => !["gen", "view", "page", "run", ...DI_UI_FIELDS].includes(k)).sort());
+  return Object.keys(PRESETS).find(name => {
+    const p = new URLSearchParams();
+    for (const [k, v] of Object.entries(PRESETS[name])) (Array.isArray(v) ? v : [v]).forEach(x => p.append(k, x));
+    return plain(p) === plain(q);
+  });
+}
+
+function formHtml(meta, q, {guideHref = "", guide = false} = {}) {
+  const sk = Object.entries(meta.sort_keys).map(([k, v]) => [k, SORT_SHORT[k] || `${v.label}${v.unit ? " [" + v.unit + "]" : ""}`]);
   const fams = [["", "all typologies"], ...meta.families.map(f => [f, f])];
   const meths = new Set(q.getAll("method").flatMap(m => m.split(",")));
   const methHtml = meta.methods.map(m => `<label><input type="checkbox" data-method value="${esc(m)}"${meths.has(m) ? " checked" : ""}>
      ${esc(m)} <span class="muted">(${meta.method_counts[m] ?? 0})</span></label>`).join("");
   const prefs = q.getAll("pref").map(s => s.split(":"));
-  const rank = q.get("rank") || "sort";
-  return `<div class="ex-presets" aria-label="starting points">${Object.keys(PRESETS).map(k =>
-      `<button type="button" class="btn" data-preset="${esc(k)}">${esc(k)}</button>`).join("")}</div>
-  <form class="ex-form" id="ex-form" autocomplete="off">
-  <details class="ex-filters"><summary>Fine-tune search filters</summary>
-  <fieldset><legend title="hard limits on the solved outer size">Size</legend>
-    ${numIn("w_max", "Max width", "mm", q)}${numIn("h_max", "Max height", "mm", q)}${numIn("d_max", "Max depth", "mm", q)}
-    <details><summary class="ex-help">minimum size…</summary>
-      ${numIn("w_min", "Min width", "mm", q)}${numIn("h_min", "Min height", "mm", q)}${numIn("d_min", "Min depth", "mm", q)}</details>
-    ${sel("size_basis", "Size evidence", [["browse", "any recorded bbox (browse)"], ["recorded_scope", "recorded mounting scope only"]], q.get("size_basis") || "browse")}
-    <p class="ex-help">Mirrored outer extent of the solved surface (solve domain), never the brief envelope. Not a printed-shell or product-fit measurement. Unknown size is listed separately.</p>
-  </fieldset>
+  const rank = q.get("rank") || "sort", on = guide ? null : activePreset(q);
+  const sortKey = q.get("sort") || "canonical_j";
+  const more = activeMoreFilters(q);
+  const dim = (name, letter, word) => `<input type="number" step="any" name="${name}" value="${esc(q.get(name) || "")}" placeholder="${letter}" aria-label="Max ${word} mm">`;
+  return `<div class="ex-presets" role="group" aria-label="starting points">
+      <a class="btn" href="${esc(guideHref)}"${guide ? ' aria-current="page"' : ""}>Help me choose</a>${Object.keys(PRESETS).map(k =>
+      `<button type="button" class="btn" data-preset="${esc(k)}" aria-pressed="${k === on}">${esc(k)}</button>`).join("")}</div>
+  <form class="ex-form ex-search" id="ex-form" autocomplete="off">
+  <div class="ex-bar">
+    <div class="ex-field"><span>Fits within (mm)</span><span class="ex-dims">${dim("w_max", "W", "width")}×${dim("h_max", "H", "height")}×${dim("d_max", "D", "depth")}</span></div>
+    ${sel("family", "Typology", fams, q.get("family"))}
+    <label id="ex-sort"${rank === "pref" ? " hidden" : ""}>Sort by<select name="sort" aria-label="Sort by" title="${esc(meta.sort_keys[sortKey]?.label || "")}">${sk.map(([v, t]) =>
+      `<option value="${esc(v)}" title="${esc(meta.sort_keys[v].label)}"${v === sortKey ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+    ${sel("tier", "Solved at", [["any", "any fidelity"], ["screen", "screen"], ["verify", "verify"]], q.get("tier") || "any")}
+    <div class="ex-field"><span id="ex-similar">Close copies</span><div class="ex-seg" role="radiogroup" aria-labelledby="ex-similar">${SIMILAR.map(([v, t, why]) =>
+      `<label title="${esc(why)}"><input type="radio" name="one_per" value="${v}"${v === (q.get("one_per") || "") ? " checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div></div>
+    <button type="submit" class="btn primary">Find</button><button type="button" class="btn" id="ex-reset">Reset</button>
+    ${q.get("run") ? `<span class="ex-run-scope">Only run <a href="#/run/${esc(q.get("run"))}">${esc(q.get("run"))}</a>
+      <input type="hidden" name="run" value="${esc(q.get("run"))}"><button type="button" class="linkish" id="ex-run-clear" aria-label="search every run again">✕</button></span>` : ""}
+  </div>
+  <details class="ex-filters"><summary>More filters${more.length ? ` <b>(${more.length} active: ${esc(more.join(", ").replaceAll("_", " "))})</b>` : ""}</summary><div class="ex-filter-grid">
   <fieldset><legend title="coverage corridor on the −6 dB beam width">How wide the sound spreads</legend>
     ${numIn("band_lo", "Check from", "Hz", q)}${numIn("band_hi", "Check up to", "Hz", q)}
     ${numIn("h_lo", "Wide: at least", "°", q)}${numIn("h_hi", "Wide: at most", "°", q)}
@@ -324,29 +407,31 @@ function formHtml(meta, q) {
     ${numIn("max_outside_db", "Side beams no louder than", "dB", q, "0.5")}
     ${chk("require_endpoints", "Require band endpoints sampled", q.get("require_endpoints"))}
     ${chk("no_multilobe", "Exclude multi-lobe patterns", q.get("no_multilobe"))}
-    <p class="ex-help">Main lobe: width to the first −6 dB crossing each side; when the lobe is wider than the cut the width is only a lower bound and such a frequency counts as “not demonstrated” unless it already exceeds the maximum. Detached lobe: strongest level outside the main lobe; −6 dB means none (lower values are just the lobe skirt). Only each horn's own solved frequencies; no interpolation. “Band share” counts unsampled edges as <i>not demonstrated</i>; “sampled bins” just counts bins. The gap limit applies to edges and interior. Legacy width = outermost −6 dB crossing; a detached lobe can make it look wide.</p>
+    <details><summary class="ex-help">How these widths are measured</summary><p class="ex-help">Main lobe: width to the first −6 dB crossing each side; when the lobe is wider than the cut the width is only a lower bound and such a frequency counts as “not demonstrated” unless it already exceeds the maximum. Detached lobe: strongest level outside the main lobe; −6 dB means none (lower values are just the lobe skirt). Only each horn's own solved frequencies; no interpolation. “Band share” counts unsampled edges as <i>not demonstrated</i>; “sampled bins” just counts bins. The gap limit applies to edges and interior. Legacy width = outermost −6 dB crossing; a detached lobe can make it look wide.</p></details>
   </fieldset>
-  <fieldset><legend>Source, observation and loading</legend>
+  <fieldset><legend>Source, distance and loading</legend>
     ${sel("distance", "Observation distance", [["", "any (warn if mixed)"], ...(meta.distances || []).map(d => [String(d), d + " m"])], q.get("distance") || "")}
     ${sel("source_motion", "Source motion", [["any", "any"], ["normal", "normal (breathing cap)"], ["axial", "axial (rigid piston)"]], q.get("source_motion") || "any")}
     ${numIn("load_onset_max", "Loading onset at most", "Hz", q)}
+    ${numIn("load_swing_max", "Load swing at most", "dB", q, "0.5")}
     ${numIn("load_threshold", "Loading threshold Re(z/ρc) ≥", "", q, "0.05")}
-    <p class="ex-help">Widths and DI are finite-radius pressures at the recorded distance (2 m and 10 m exist); a ranking that mixes them is flagged. Loading is Re(z_throat)/ρc, sustained from the onset upward (default 0.7, 2 bins), from the stored throat impedance; it depends on the source model, not the distance.</p>
+    <details><summary class="ex-help">What loading means here</summary><p class="ex-help">Widths and DI are finite-radius pressures at the recorded distance (2 m and 10 m exist); a ranking that mixes them is flagged. Loading is Re(z_throat)/ρc, sustained from the onset upward (default 0.7, 2 bins), from the stored throat impedance; it depends on the source model, not the distance.</p></details>
+  </fieldset>
+  <fieldset><legend title="hard limits on the solved outer size">Minimum size and size evidence</legend>
+    ${numIn("w_min", "Min width", "mm", q)}${numIn("h_min", "Min height", "mm", q)}${numIn("d_min", "Min depth", "mm", q)}
+    ${sel("size_basis", "Size evidence", [["browse", "any recorded bbox (browse)"], ["recorded_scope", "recorded mounting scope only"]], q.get("size_basis") || "browse")}
+    <p class="ex-help">Outer size of the solved surface, mirrored to the full horn. Not a printed shell or a product fit. Horns of unknown size are listed separately.</p>
   </fieldset>
   <fieldset><legend>Which results to include</legend>
     ${sel("evidence", "Evidence", [["measured", "measured (metrics present)"], ["all", "all incl. failed/missing"]], q.get("evidence") || "measured")}
     ${sel("cohort", "Cohort", [["all", "whole archive"], ["v11_ledger", "V11 ledger (replayed)"]], q.get("cohort") || "all")}
-    ${sel("tier", "Fidelity tier", [["any", "any"], ["screen", "screen"], ["verify", "verify"]], q.get("tier") || "any")}
     ${sel("grade_max", "Ledger grade at least", [["", "any (no grade filter)"], ...meta.grades.map(g => [g, g])], q.get("grade_max") || "")}
-    ${sel("family", "Typology", fams, q.get("family"))}
     <label style="display:block">Discovery method <span class="ex-help">(none ticked = all)</span></label>
     <div class="ex-meth" role="group" aria-label="discovery method">${methHtml}</div>
     <label>Fold identical responses<input type="checkbox" name="dedup" value="1"${q.get("dedup") === "false" ? "" : " checked"}></label>
-    ${sel("one_per", "Similar horns", [["", "show all"], ["kind", "best of each kind"]], q.get("one_per"))}
   </fieldset>
-  <fieldset><legend>How to sort</legend>
-    ${sel("rank", "Rank by", [["sort", "by one value"], ["pref", "by how well it matches my targets"]], rank)}
-    <div id="ex-sort"${rank === "pref" ? " hidden" : ""}>${sel("sort", "Sort by", sk, q.get("sort") || "canonical_j")}</div>
+  <fieldset><legend>Rank by several targets at once</legend>
+    ${sel("rank", "Rank by", [["sort", "the one value in Sort by"], ["pref", "how well it matches my targets"]], rank)}
     <div id="ex-prefs"${rank === "pref" ? "" : " hidden"}>
       <div class="ex-pref ex-help"><span>criterion</span><span>direction</span><span>aim</span><span>tol.</span><span>wt</span><span></span></div>
       <div id="ex-pref-rows">${(prefs.length ? prefs : [["", "", "", "1"]]).map(p => prefRow(meta, p)).join("")}</div>
@@ -356,9 +441,7 @@ function formHtml(meta, q) {
     ${sel("px", "Trade-off X", [["", "— none —"], ...sk], q.get("px"))}
     ${sel("py", "Trade-off Y", [["", "— none —"], ...sk], q.get("py"))}
   </fieldset>
-  <div style="display:flex;gap:8px"><button type="submit" class="btn">Find horns</button>
-    <button type="button" class="btn" id="ex-reset">Reset</button></div>
-  </details>
+  </div></details>
 </form>`;
 }
 
@@ -367,8 +450,9 @@ function readForm(form) {
   for (const el of form.elements) {
     if (!el.name || el.disabled) continue;
     if (el.name === "dedup") { if (!el.checked) p.set("dedup", "false"); continue; }
+    if (el.type === "radio" && !el.checked) continue;
     if (el.type === "checkbox") { if (el.checked) p.set(el.name, "1"); continue; }
-    if (el.value !== "") p.set(el.name, el.value);
+    if (el.value !== "" && el.value !== FORM_DEFAULTS[el.name]) p.set(el.name, el.value);
   }
   for (const c of form.querySelectorAll("input[data-method]:checked")) p.append("method", c.value);
   if (p.get("rank") === "pref") {
@@ -592,7 +676,7 @@ function atlasCellHtml(cell,q,axes){
     esc((l.dims_mm || []).map(v=>fmt(v,1)).join(" × "))+' mm · '+cell.count+' observations in cell</p>'+
     '<p class="ex-help">Atlas coordinates: '+esc((l.atlas_values||[]).map(v=>fmt(v,2)).join(" × "))+' '+esc(axes.unit)+'</p>'+
     '<p class="ex-help">Methods represented: '+Object.entries(cell.methods).map(([k,v])=>esc(k)+': '+v).join(" · ")+'</p>'+
-    '<p><a class="btn" href="'+esc(hornHref(q,l.key))+'">Open horn</a> <button class="btn" data-atlas-tray="'+esc(l.key)+'">Add to compare</button></p><div data-atlas-members aria-live="polite"><button class="btn" type="button" data-atlas-member-page="0">Browse all '+cell.count+' members</button></div>';
+    '<p><a class="btn" href="'+esc(hornHref(q,l.key))+'">Open horn</a> '+trayButtonHtml(l.key,hornLabel(l.family,l.design_hash))+'</p><div data-atlas-members aria-live="polite"><button class="btn" type="button" data-atlas-member-page="0">Browse all '+cell.count+' members</button></div>';
 }
 function atlasMembersHtml(d,q,axes){
   return '<p class="ex-help">Members '+(d.page*d.page_size+1)+'–'+(d.page*d.page_size+d.rows.length)+' of '+d.count+' · original global rank</p>'+
@@ -615,7 +699,7 @@ function recipeCardsHtml(d,q){
     return '<article class="ex-recipe-card"><p><b>#'+(x.rank+1)+' · '+esc(x.family||"?")+' · '+esc(x.design_hash)+'</b> · '+fmt(x.sort_value,3)+' '+esc(d.ranking.unit||"")+'</p><p class="ex-help">'+esc((x.dims_mm||[]).map(v=>fmt(v,1)).join(" × "))+' mm · '+esc(x.method)+' · '+esc(x.tier)+'</p>'+
       '<p>'+r.count+' observation'+(r.count===1?"":"s")+' · '+r.n_recorded_contexts+' recorded response context'+(r.n_recorded_contexts===1?"":"s")+' · '+esc(Object.entries(r.tiers).map(([k,v])=>k+" "+v).join(" / "))+'</p>'+
       (r.count>1?'<p class="ex-help">Identical archived recipe bytes; realized shape and acoustic equivalence not verified.</p>':"")+
-      '<a class="btn" href="'+esc(hornHref(q,x.key))+'">Open leader</a> <button class="btn" type="button" data-recipe-compare="'+esc(x.key)+'">Compare</button> '+(r.count>1?'<button class="btn" type="button" data-recipe-group="'+esc(r.group_id)+'">Inspect all '+r.count+' contexts</button><div data-recipe-members aria-live="polite"></div>':"")+'</article>';
+      '<a class="btn" href="'+esc(hornHref(q,x.key))+'">Open leader</a> '+trayButtonHtml(x.key,hornLabel(x.family,x.design_hash))+' '+(r.count>1?'<button class="btn" type="button" data-recipe-group="'+esc(r.group_id)+'">Inspect all '+r.count+' contexts</button><div data-recipe-members aria-live="polite"></div>':"")+'</article>';
   };
   return '<p class="ex-help">'+esc(d.note)+'</p><p><b>'+c.cards+'</b> cards / '+c.ranked+' ranked observations · '+c.multi_recipe_cards+' repeated-recipe cards · '+c.unranked+' eligible without rank value</p>'+
     '<p class="ex-help">Record checks (cap '+d.artifact_cap+'): '+esc(Object.entries(d.record_checks).map(([k,v])=>k+': '+v).join(" · ")||"no repeated-hash candidates")+'</p>'+
@@ -644,79 +728,143 @@ function modelReadinessHtml(d){
     '<p>Forward-model threshold: '+(fw.any_cohort_met===true?"met in published census":"not met")+'; delta-model threshold: '+(dt.any_operator_met===true?"met in published census":"not met")+'. Meeting a threshold is not model validation.</p>';
 }
 
-function resultsHtml(r, meta, q, selKey, tray) {
+/** The coverage target drawn behind the small charts: the search's own range, or the owner's 80×50 home
+ *  window when that is the goal in use. Any other search shows no target, because none was asked for. */
+export function goalWindow(query) {
+  if (query.h_lo != null || query.v_lo != null) {
+    const at = {h: query.band_lo, v: query.band_lo};
+    return {h: query.h_lo != null ? [query.h_lo, query.h_hi] : null, v: query.v_lo != null ? [query.v_lo, query.v_hi] : null,
+            from: at, to: query.band_hi, name: "your range"};
+  }
+  return query.rank === "sort" && query.sort === "home_fit_deg" ? HOME_WINDOW : null;
+}
+
+function sortHref(q, key) {
+  const p = new URLSearchParams(q);
+  for (const k of ["page", "pref", "rho", "rank"]) p.delete(k);
+  p.set("sort", key);
+  return "#/explorer?" + p.toString();
+}
+
+/** Why nothing is listed, in terms of what can be changed. Two different situations, never one message. */
+export function emptyResultHtml(r, q) {
+  if (r.counts.ranked) return "";
+  if (r.counts.eligible) {
+    return `<div class="card" role="status"><p><b>${r.counts.eligible.toLocaleString()} horn${r.counts.eligible === 1 ? " fits" : "s fit"} your limits, but none has a value for “${esc(SORT_SHORT[r.ranking.key] || r.ranking.label)}”.</b>
+      They cannot be put in that order, and nothing was guessed for them.</p>
+      <p>${[["home_fit_deg", "home two-way fit"], ["width_mm", "width"], ["di_band_mean_db", "mean DI over the band"]].filter(([k]) => k !== r.ranking.key)
+        .map(([k, t]) => `<a class="btn" href="${esc(sortHref(q, k))}">Sort by ${t}</a>`).join(" ")}</p></div>`;
+  }
+  const admits = (r.relaxations || []).filter(x => x.admitted_if_removed > 0);
+  const stuck = (r.relaxations || []).filter(x => !x.admitted_if_removed);
+  return `<div class="card" role="status"><p><b>No stored horn meets every requirement.</b> Nothing was widened for you.${admits.length ? " Removing one limit would admit:" : ""}</p>
+    ${admits.length ? `<ul>${admits.map(x => `<li><code>${esc(x.constraint)}</code> (now ${esc(JSON.stringify(x.current))}) → ${x.admitted_if_removed.toLocaleString()} horns${
+      x.smallest_value_needed != null ? `; nearest needs ${fmt(x.smallest_value_needed, 0)} mm` : ""}${
+      x.largest_value_admitting_one != null ? `; best available share ${fmt(x.largest_value_admitting_one, 2)}` : ""}</li>`).join("")}</ul>` : ""}
+    ${stuck.length ? `<p class="ex-help">Removing only ${stuck.map(x => `<code>${esc(x.constraint)}</code>`).join(" or ")} would still leave nothing.</p>` : ""}
+    <p class="ex-help">“No observed design” is not “physically infeasible”: the archive is a biased sample of past searches.</p></div>`;
+}
+
+/** What the "Close copies" choice left out, said in its own terms. */
+export function foldedText(onePer, n) {
+  if (!n) return "";
+  const count = n.toLocaleString();
+  return onePer === "run" ? `${count} more from the same runs or near-copies`
+    : onePer === "family" ? `${count} more of the same typologies` : `${count} near-copies folded`;
+}
+
+function pagerHtml(r, where) {
+  const pg = +r.page, last = Math.max(1, Math.ceil(r.n_pool / r.page_size));
+  if (last <= 1) return "";
+  return `<div class="ex-pager" role="group" aria-label="pages (${where})"><button class="btn" type="button" data-page-step="-1" aria-label="previous page"${pg <= 0 ? " disabled" : ""}>←</button>
+      <span>page ${pg + 1} of ${last.toLocaleString()}</span>
+      <button class="btn" type="button" data-page-step="1" aria-label="next page"${r.has_more ? "" : " disabled"}>→</button></div>`;
+}
+
+const TABLE_SORTS = {home_fit_deg: 1, h_wobble_deg: 1, v_wobble_deg: 1, load_swing_db: 1, width_mm: 1, height_mm: 1, depth_mm: 1};
+
+export function tableHtml(r, q, selKey) {
+  const rk = r.ranking, bySort = rk.mode && !rk.mode.startsWith("pref") ? rk.key : null;
+  const isCorr = r.query.h_lo != null || r.query.v_lo != null, ranked = !q.get("show") || q.get("show") === "ranked";
+  const target = goalWindow(r.query), extraSort = !bySort || !TABLE_SORTS[bySort];
+  const th = (key, label, title = "", cls = "r") => `<th class="${cls}"${bySort === key ? ' aria-sort="ascending"' : ""}${title ? ` title="${esc(title)}"` : ""}><a href="${esc(sortHref(q, key))}">${label}${bySort === key ? " ▲" : ""}</a></th>`;
+  const why = x => x.pref_terms ? x.pref_terms.map(t => `${t.binding ? "<b>" : ""}${esc(t.key)} ${fmt(t.value, 2)}→${fmt(t.weighted_deviation, 2)}${t.binding ? "</b>" : ""}`).join(" · ") : "";
+  const showWhy = !ranked || r.rows.some(x => x.pref_terms);
+  const rows = r.rows.map(x => {
+    const d = x.dims_mm, cr = x.corridor || {};
+    return `<tr data-key="${esc(x.key)}" tabindex="0"${x.key === selKey ? ' class="sel"' : ""}>
+      <td>${pickHtml(x)}</td>
+      <td class="num">${x.rank == null ? "" : x.rank + 1}</td>
+      <td class="ex-tbl-name"><a href="${esc(hornHref(q, x.key))}" onclick="event.stopPropagation()" data-run-name="${esc(x.run)}">${esc(x.run.replace(/^runs\//, ""))}</a> <span class="ex-hash">${esc(x.family || "?")} ${esc(x.design_hash)}</span>${x.pareto ? ' <span class="ex-pill" title="non-dominated on the trade-off axes">front</span>' : ""}${
+        (x.n_multilobe_h || x.n_multilobe_v) ? ' <span class="ex-pill warn" title="multi-lobe at some stored frequency">lobes</span>' : ""}${
+        x.physical_id_conflict ? ' <span class="ex-pill warn" title="solver-version response variant">variant</span>' : ""}</td>
+      <td data-beam-for="${esc(x.key)}" data-spark="1"></td>
+      <td>${holdPlaneHtml(x.home, "h", {window: target === HOME_WINDOW ? target : null, bar: true, letter: false})}</td>
+      <td>${holdPlaneHtml(x.home, "v", {window: target === HOME_WINDOW ? target : null, bar: true, letter: false})}</td>
+      <td class="num">${x.home?.v_900_deg == null ? "–" : x.home.v_900_deg >= 180 ? "180+" : fmt(x.home.v_900_deg, 0)}</td>
+      <td class="num">${fmt(x.load_swing_db, 1)}</td>
+      <td class="num">${d ? fmt(d[0], 0) : "?"}</td><td class="num">${d ? fmt(d[1], 0) : "?"}</td><td class="num">${d ? fmt(d[2], 0) : "?"}</td>
+      ${extraSort ? `<td class="num">${x.sort_value == null ? "–" : fmt(x.sort_value, 3)}</td>` : ""}
+      ${isCorr ? `<td class="num">${cr.frac != null ? `${fmt(cr.wfrac_band, 2)} / ${fmt(cr.frac, 2)} / ${fmt(cr.worst_dev, 0)}°` : esc(cr.status || "")}</td>` : ""}
+      <td class="num" data-run-j="${esc(x.run)}">${fmt(x.native_j, 2)}</td>
+      ${r.rows.some(y => y.canonical_j != null) ? `<td class="num">${fmt(x.canonical_j, 2)}</td>` : ""}
+      <td>${esc(SHORT_METHOD(x.method))}</td><td>${x.tier === "verify" ? "verified" : "screen"}</td>
+      ${showWhy ? `<td class="muted" style="font-size:.72rem">${x.why ? esc(x.why) : why(x)}</td>` : ""}</tr>`;
+  }).join("");
+  return `<div class="tbl-wrap"><table class="compact ex-tbl"><thead><tr><th title="compare">⊕</th><th class="r">#</th><th>Horn</th><th>H, V width</th>
+      ${th("h_wobble_deg", "H holds", "mean −6 dB width over 0.9–8 kHz ± rms wobble about it. Click to sort by wobble; the tick on the bar is 5°.", "")}${th("v_wobble_deg", "V holds", "mean −6 dB width over 1.6–8 kHz ± rms wobble about it. Click to sort by wobble; the tick on the bar is 5°.", "")}<th class="r" title="vertical −6 dB width near 900 Hz">V at 900</th>
+      ${th("load_swing_db", "Load swing", "dB. How far throat resistance falls back after a peak, 700 Hz–8 kHz: a sign of sound coming back down the horn. Click to sort.")}
+      ${th("width_mm", "W mm")}${th("height_mm", "H mm")}${th("depth_mm", "D mm")}
+      ${extraSort ? `<th class="r" title="${esc(rk.label)}">${esc(SORT_SHORT[rk.key] || "match R")}</th>` : ""}
+      ${isCorr ? "<th class='r' title='share of the band inside your range / share of sampled frequencies inside / worst miss'>coverage fit</th>" : ""}<th class="r" title="each run's own score, for its own goal and version. Not comparable between runs.">Run J</th>${
+        r.rows.some(y => y.canonical_j != null) ? "<th class='r'>Home700 V11 J</th>" : ""}<th>Found by</th><th>Solved at</th>${showWhy ? `<th>${ranked ? "why (binding term bold)" : "reason"}</th>` : ""}</tr></thead>
+      <tbody>${rows || `<tr><td colspan="16" class="muted">nothing on this page</td></tr>`}</tbody></table></div>`;
+}
+
+function resultsHtml(r, meta, q, selKey) {
   const c = r.counts, rk = r.ranking;
   const funnel = `<ul class="ex-funnel">${r.funnel.map(s => `<li><b>${s.remaining}</b><span>${esc(s.stage)}</span></li>`).join("")}</ul>`;
   const reasons = (obj, cls) => Object.entries(obj).map(([k, v]) => `<span class="ex-pill ${cls}">${esc(k)}: ${v}</span>`).join(" ");
-  const showSel = `<label class="ex-help">Show <select id="ex-show" aria-label="which rows">${[["ranked", `ranked (${c.ranked})`],
-    ["unknown", `unknown (${c.unknown})`], ["excluded", `excluded (${c.excluded})`]].map(([v, t]) =>
-    `<option value="${v}"${q.get("show") === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
+  const show = q.get("show") || "ranked";
+  const showLink = (name, text) => name === show ? text : `<a href="${esc(withParam(q, "show", name))}">${text}</a>`;
   const isCorr = r.query.h_lo != null || r.query.v_lo != null;
-  const rows = r.rows.map(x => {
-    const d = x.dims_mm, cr = x.corridor || {};
-    const why = x.pref_terms ? x.pref_terms.map(t => `${t.binding ? "<b>" : ""}${esc(t.key)} ${fmt(t.value, 2)}→${fmt(t.weighted_deviation, 2)}${t.binding ? "</b>" : ""}`).join(" · ") : "";
-    return `<tr data-key="${esc(x.key)}" tabindex="0"${x.key === selKey ? ' class="sel"' : ""}>
-      <td><input type="checkbox" data-tray="${esc(x.key)}" aria-label="compare"${tray.has(x.key) ? " checked" : ""}></td>
-      <td class="num">${x.rank == null ? "" : x.rank + 1}</td>
-      <td><a href="${esc(hornHref(q, x.key))}" title="open the horn page" onclick="event.stopPropagation()">${esc(x.family || "?")}</a>${x.pareto ? ' <span class="ex-pill" title="non-dominated on the trade-off axes">front</span>' : ""}
-        ${(x.n_multilobe_h || x.n_multilobe_v) ? ' <span class="ex-pill warn" title="multi-lobe at some stored frequency">lobes</span>' : ""}
-        ${x.physical_id_conflict ? ' <span class="ex-pill warn" title="solver-version response variant">variant</span>' : ""}</td>
-      <td style="font-size:.75rem">${esc(x.method)}</td>
-      <td class="num">${x.sort_value == null ? "—" : fmt(x.sort_value, 3)}</td>
-      <td class="num">${d ? d.map(v => fmt(v, 0)).join("×") : "?"}</td>
-      ${isCorr ? `<td class="num">${cr.frac != null ? `${fmt(cr.wfrac_band, 2)} / ${fmt(cr.frac, 2)} / ${fmt(cr.worst_dev, 0)}°` : esc(cr.status || "")}</td>` : ""}
-      <td class="num">${fmt(x.canonical_j, 3)}</td>
-      <td class="num">${fmt(x.native_j, 3)}</td>
-      <td>${esc(x.tier)}</td>
-      <td class="muted" style="font-size:.72rem">${x.why ? esc(x.why) : why}</td></tr>`;
-  }).join("");
-  const pg = +r.page;
-  const relax = r.relaxations ? `<div class="card"><p><b>No stored horn meets every requirement.</b> Nothing was widened for you. Removing one limit would admit:</p>
-    <ul>${r.relaxations.map(x => `<li><code>${esc(x.constraint)}</code> (now ${esc(JSON.stringify(x.current))}) → ${x.admitted_if_removed} horns${
-      x.smallest_value_needed != null ? `; nearest needs ${fmt(x.smallest_value_needed, 0)} mm` : ""}${
-      x.largest_value_admitting_one != null ? `; best available share ${fmt(x.largest_value_admitting_one, 2)}` : ""}</li>`).join("")}</ul>
-    <p class="ex-help">“No observed design” is not “physically infeasible”: the archive is a biased sample of past searches.</p></div>` : "";
   const view = q.get("view") === "table" ? "table" : "cards";
   const toggle = `<div class="ex-viewtoggle" role="group" aria-label="result layout">
-      <a class="btn${view === "cards" ? " ex-on" : ""}" href="${esc(withParam(q, "view", "cards"))}">Pictures</a>
-      <a class="btn${view === "table" ? " ex-on" : ""}" href="${esc(withParam(q, "view", "table"))}">Table</a></div>`;
+      <a class="btn${view === "cards" ? " ex-on" : ""}"${view === "cards" ? ' aria-current="true"' : ""} href="${esc(withParam(q, "view", "cards"))}">Pictures</a>
+      <a class="btn${view === "table" ? " ex-on" : ""}"${view === "table" ? ' aria-current="true"' : ""} href="${esc(withParam(q, "view", "table"))}">Table</a></div>`;
   const ranking = rk.mode && rk.mode.startsWith("pref")
-    ? "sorted by how closely each horn matches what you asked (best first)"
-    : `sorted by ${esc(rk.label.toLowerCase())}${rk.better === "lower" ? " (lowest first)" : rk.better === "higher" ? " (highest first)" : ""}`;
-  return `<div class="ex-plain" role="status">
-      <p style="font-size:1.05rem;margin:.2em 0"><b>${c.ranked.toLocaleString()} horn${c.ranked === 1 ? "" : "s"}</b> match what you asked,
-        ${ranking}. <span class="muted">(${c.total.toLocaleString()} stored; ${c.excluded.toLocaleString()} don't fit, ${c.unknown.toLocaleString()} couldn't be checked because some data is missing${c.unranked_missing_sort_value ? `, ${c.unranked_missing_sort_value.toLocaleString()} lack the value used for sorting` : ""}.)</span></p>
-    ${toggle}</div>
-    <p class="ex-help">Run J is the saved score for each run’s own goal. Compare J values only when the goal and scoring version match.</p>
-    ${relax}
-    ${q.get("show") && q.get("show") !== "ranked" ? "" : isLiveGeneration(r.generation)
-      ? ""
-      : atlasControlsHtml()}
-    ${r.comparability?.warnings?.length ? `<div class="card" role="note"><p class="ex-help" style="color:var(--warn)">⚠ Some of these horns were simulated with the listener at a different distance (2 m or 10 m); beam widths are close but not identical. Pick one distance under “Source, observation and loading” for a strict comparison.</p></div>` : ""}
-    <div id="ex-tray"></div>
-    ${view === "cards" ? cardsHtml(r, q, tray) : `${showSel}
-    <div class="tbl-wrap"><table class="compact ex-tbl"><thead><tr><th title="compare">⊕</th><th>#</th><th>Typology</th><th>method</th><th>${esc(rk.label)}</th><th>W×H×D mm</th>
-      ${isCorr ? "<th title='share of the band inside your range / share of sampled frequencies inside / worst miss'>coverage fit</th>" : ""}<th>Home700 V11 J</th><th title="Score against the run's own goal">Run J</th><th>tier</th><th>${q.get("show") && q.get("show") !== "ranked" ? "reason" : "why (binding term bold)"}</th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="${isCorr ? 11 : 10}" class="muted">nothing on this page</td></tr>`}</tbody></table></div>`}
-    <div class="ex-pager"><button class="btn" id="ex-prev"${pg <= 0 ? " disabled" : ""}>← Prev</button>
-      <span>page ${pg + 1} of ${Math.max(1, Math.ceil(r.n_pool / r.page_size))}</span>
-      <button class="btn" id="ex-next"${r.has_more ? "" : " disabled"}>Next →</button></div>
-    <details class="ex-more"><summary>More views and details (counts, trade-off chart, breakdowns, export)</summary>
+    ? "closest to your targets first"
+    : `by ${esc((SORT_SHORT[rk.key] || rk.label).replace(/^./, ch => ch.toLowerCase()))}${rk.better === "lower" ? ", lowest first" : rk.better === "higher" ? ", highest first" : ""}`;
+  const left = [esc(foldedText(r.query.one_per, c.folded_similar)), c.excluded ? showLink("excluded", `${c.excluded.toLocaleString()} don't fit`) : "",
+    c.unknown ? showLink("unknown", `${c.unknown.toLocaleString()} couldn't be checked`) : "",
+    c.unranked_missing_sort_value ? `${c.unranked_missing_sort_value.toLocaleString()} lack the value used for sorting` : ""].filter(Boolean).join(" · ");
+  const more = q.get("show") && q.get("show") !== "ranked" || isLiveGeneration(r.generation) ? "" : `<details class="ex-more"><summary>Map of designs, recipe cards and model evidence</summary>${atlasControlsHtml()}</details>`;
+  const heading = show === "ranked"
+    ? `<b>${c.ranked.toLocaleString()} horn${c.ranked === 1 ? "" : "s"}</b>, <span title="${esc(rk.label)}">${ranking}</span><span class="ex-res-left">${left ? " · " + left : ""}</span>`
+    : `<b>${(show === "unknown" ? c.unknown : c.excluded).toLocaleString()} horns that ${show === "unknown" ? "couldn't be checked against your limits" : "don't fit your limits"}</b><span class="ex-res-left"> · unranked, with the reason for each · ${showLink("ranked", `back to the ${c.ranked.toLocaleString()} that fit`)}</span>`;
+  return `<div class="ex-res-head"><p role="status">${heading}</p>
+      <div class="ex-res-tools">${beamLegendHtml({window: goalWindow(r.query)})}${toggle}${pagerHtml(r, "top")}</div></div>
+    ${emptyResultHtml(r, q)}
+    ${r.comparability?.warnings?.length ? `<p class="ex-help" role="note" style="color:var(--warn)">⚠ Some of these horns were simulated with the listener at a different distance (2 m or 10 m); beam widths are close but not identical. Pick one distance under “More filters” for a strict comparison.</p>` : ""}
+    ${view === "cards" ? cardsHtml(r, q) : tableHtml(r, q, selKey)}
+    ${pagerHtml(r, "bottom")}
+    ${more}
+    <details class="ex-more"><summary>Counts, trade-off chart, breakdowns and export</summary>
 <div class="ex-counts">
       <span><b>${c.eligible}</b> eligible of ${c.total} stored observations</span>
-      <span>${c.unknown} unknown · ${c.excluded} excluded${c.unranked_missing_sort_value ? ` · ${c.unranked_missing_sort_value} lack a ranking value` : ""}${c.folded_similar ? ` · ${c.folded_similar} near-copies folded` : ""}</span>
+      <span>${c.unknown} unknown · ${c.excluded} excluded${c.unranked_missing_sort_value ? ` · ${c.unranked_missing_sort_value} lack a ranking value` : ""}${c.folded_similar ? ` · ${esc(foldedText(r.query.one_per, c.folded_similar))}` : ""}</span>
       <span class="muted">snapshot ${esc(r.generation)} · query ${esc(r.query_hash)} · ${r.latency_ms} ms</span></div>
     <details><summary>Why this many? (filter funnel)</summary>${funnel}
       <p>${reasons(r.unknown_reasons, "warn")} ${reasons(r.excluded_reasons, "")}</p></details>
     ${summaryTable(r.by_method, "method", "By discovery method")}
     ${summaryTable(r.by_family, "family", "By typology")}
     <p class="ex-help">${esc(r.summary_note)}</p>
-    ${relax}
     ${r.comparability?.warnings?.length ? `<div class="card" role="note">${r.comparability.warnings.map(w => `<p class="ex-help" style="color:var(--warn)">⚠ ${esc(w)}</p>`).join("")}</div>` : ""}
     ${scatterSvg(r.scatter, meta, selKey)}
     <p class="ex-help">Ranked by <b>${esc(rk.label)}</b> (${esc(rk.better)} is better), exact over all ${c.ranked} rankable eligible horns; ties broken by artifact path.
       ${rk.criteria ? `Criteria: ${rk.criteria.map(p => `${esc(p.key)} aim ${fmt(p.aspiration, 2)} ± ${fmt(p.tolerance, 2)} ×${fmt(p.weight, 1)}`).join("; ")}.` : ""}
-      ${isCorr ? "Corridor column: band share demonstrated / sampled-bin share / worst deviation." : ""}</p>
+      ${isCorr ? "Coverage fit column: band share demonstrated / sampled-bin share / worst deviation." : ""}
+      Run J is the saved score for each run’s own goal: compare J values only when the goal and scoring version match.</p>
     ${isLiveGeneration(r.generation) ? '<p class="ex-help">Export and study proposals are available in the published archive.</p>'
       : '<p><button class="btn" id="ex-export">Export manifest</button> <button class="btn" id="ex-proposals">Study proposals</button> <span role="status" id="ex-export-status"></span></p>'}
     </details>
@@ -732,10 +880,6 @@ function proposalsHtml(p) {
       <td class="muted" style="font-size:.72rem">${x.predicted ? esc(JSON.stringify(x.predicted).slice(0, 140)) : "—"}</td>
       <td style="font-size:.72rem">${x.observation_key ? esc(x.observation_key) : "—"}</td></tr>`).join("")}</tbody></table></div></section>`;
 }
-
-const TRAY_KEY = "hornlab.explorer.tray";
-const loadTray = () => { try { return new Set(JSON.parse(sessionStorage.getItem(TRAY_KEY) || "[]")); } catch { return new Set(); } };
-const saveTray = t => sessionStorage.setItem(TRAY_KEY, JSON.stringify([...t].slice(0, 6)));
 
 function liveAgoText(iso) {
   if (!iso) return "not scanned yet";
@@ -763,7 +907,7 @@ export function liveStripHtml(s) {
   const pending = typeof shown === "number" && s.revision > shown && !ready;
   const refresh = ready ? ' · <button type="button" class="btn" id="ex-live-show">Update results</button>'
     : pending ? " · New index data is waiting to become available for browsing." : "";
-  return `<p class="ex-help" id="ex-live-line" role="status" title="${esc(acc)}"><span class="muted">${esc(liveAgoText(s.last_scan_utc))}</span>${newBit}${refresh} · index revision ${s.revision ?? "?"} · <span class="muted">${esc(acc)}</span></p>`;
+  return `<p class="ex-help" id="ex-live-line" role="status" title="${esc(`index revision ${s.revision ?? "?"} · ${acc}`)}"><span class="muted">${esc(liveAgoText(s.last_scan_utc))}</span>${newBit}${refresh}</p>`;
 }
 
 // The accounting table: every state the index can hold, its folder count, and the recorded reasons
@@ -789,17 +933,17 @@ export function liveAccountingHtml(s) {
     return `<tr><td style="white-space:nowrap"><b>${esc(k)}</b></td><td style="text-align:right">${s.counts[k]}</td>`
       + `<td>${esc(label[k] || "")}</td><td class="muted">${reasons}</td></tr>`;
   }).join("");
-  return `<details class="ex-live-acc" style="margin:2px 0 10px"><summary class="ex-help">every solve accounted for (${s.folder_total} design folders)</summary>`
+  return `<details class="ex-live-acc" style="margin:2px 0 10px"><summary class="ex-help" title="${s.folder_total} design folders">every solve accounted for</summary>`
     + `<table class="ex-help" style="border-collapse:collapse;width:100%">`
     + `<thead><tr><th style="text-align:left">state</th><th>folders</th><th style="text-align:left">meaning</th><th style="text-align:left">recorded reasons (top 3)</th></tr></thead>`
     + `<tbody>${rows}</tbody></table>`
-    + `<p class="ex-help muted">Scanned ${esc(liveAgoText(s.last_scan_utc))}; a folder moves between states only when its stored evidence changes.</p></details>`;
+    + `<p class="ex-help muted">${s.folder_total} design folders, index revision ${s.revision ?? "?"}. Scanned ${esc(liveAgoText(s.last_scan_utc))}; a folder moves between states only when its stored evidence changes.</p></details>`;
 }
 
 function mountLiveStrip(host, generation) {
   if (!host) return;
   const resultRevision = Number(generation.slice("live-".length));
-  host.innerHTML = '<button type="button" class="btn">Check for updates</button><div data-live-status></div>';
+  host.innerHTML = '<div data-live-status></div><button type="button" class="btn btn-sm">Check for updates</button>';
   const button = host.querySelector("button");
   const status = host.querySelector("[data-live-status]");
   const check = async () => {
@@ -832,13 +976,14 @@ export async function viewExplorer(root, query = "") {
     history.replaceState(null, "", "#/explorer" + (q.toString() ? "?" + q.toString() : ""));
   }
   if (q.get("horn")) return viewHorn(root, q);
+  if (q.getAll("cmp").length) return viewCompareHorns(root, q);
   const blank = ![...q.keys()].some(k => !["gen", "view", ...DI_UI_FIELDS].includes(k));
   const guide = blank && q.get("view") === "guide";
   if (blank && !guide) for (const [k, v] of Object.entries(PRESETS[HOME_GOAL])) q.set(k, v);      // open on the main goal
-  root.innerHTML = `<header><h2 style="margin:.2em 0">Horn Explorer</h2>
-    <p class="muted" style="margin:0 0 10px">Find horns that were already solved — by any optimizer, study or manual run — by real size and measured coverage. Browsing never starts a solve.</p></header>
-    <div id="ex-source"></div><div id="ex-live"></div>
-    <div class="ex-grid"><div id="ex-left"><p class="muted" role="status">Loading Explorer…</p></div><div id="ex-right"></div></div>`;
+  root.innerHTML = `<header class="ex-head"><h2>Horn Explorer</h2>
+    <p class="ex-head-note">Every horn already solved, by any search, study or manual run. Browsing never starts a solve.</p>
+    <div id="ex-live"></div><div id="ex-source"></div></header>
+    <div id="ex-left"><p class="muted" role="status">Loading Explorer…</p></div><div id="ex-right"></div>`;
   const left = root.querySelector("#ex-left"), right = root.querySelector("#ex-right");
   let meta;
   try { meta = await api("/api/explorer/meta" + (q.get("gen") ? "?gen=" + encodeURIComponent(q.get("gen")) : "")); }
@@ -854,8 +999,8 @@ export async function viewExplorer(root, query = "") {
     const live = isLiveGeneration(generation);
     const date = generation === meta.generation ? new Date(meta.built_utc) : null;
     const dateLabel = date && Number.isFinite(+date) ? ` · ${esc(date.toLocaleString())}` : "";
-    host.innerHTML = `<div class="card ex-source"><p><b>${live ? "Live results" : "Published archive"}</b>${live ? " · Includes recent solves" : dateLabel}</p>
-      ${live ? publishedSwitchHtml("Published archive and design tools") : `<a class="btn" href="${esc(explorerHref(q, null))}">Browse live results</a>`}</div>`;
+    host.innerHTML = `<div class="ex-source"><p><b>${live ? "Live results" : "Published archive"}</b> · ${Number(meta.n_observations || 0).toLocaleString()} horns${live ? "" : dateLabel}</p>
+      ${live ? publishedSwitchHtml("Published archive and design tools") : `<a class="btn btn-sm" href="${esc(explorerHref(q, null))}">Browse live results</a>`}</div>`;
     mountPublishedSwitch(host, q);
   };
   if (meta.generation && !isLiveGeneration(meta.generation) && !q.get("gen")) q.set("gen", meta.generation);
@@ -868,11 +1013,14 @@ export async function viewExplorer(root, query = "") {
   };
   const guideParams = new URLSearchParams({view: "guide"});
   if (q.get("gen")) guideParams.set("gen", q.get("gen"));
-  left.innerHTML = (guide ? "" : `<p><a class="btn" href="#/explorer?${esc(guideParams.toString())}"><b>Help me choose a horn</b></a></p>`)
-    + '<p class="ex-help">Pick a starting point or adjust the search filters.</p>' + formHtml(meta, q);
+  left.innerHTML = formHtml(meta, q, {guide, guideHref: "#/explorer?" + guideParams.toString()});
   const form = left.querySelector("#ex-form");
+  // One-click controls apply at once; typed limits wait for Enter or "Find".
+  for (const el of form.querySelectorAll(".ex-bar select, .ex-bar input[type=radio]"))
+    el.addEventListener("change", () => applyFilters(readForm(form)));
   form.addEventListener("submit", ev => { ev.preventDefault(); applyFilters(readForm(form)); });
   left.querySelector("#ex-reset").addEventListener("click", () => applyFilters(new URLSearchParams()));
+  left.querySelector("#ex-run-clear")?.addEventListener("click", ev => { ev.target.previousElementSibling.disabled = true; applyFilters(readForm(form)); });
   form.querySelector("select[name=rank]").addEventListener("change", ev => {
     form.querySelector("#ex-sort").hidden = ev.target.value === "pref";
     form.querySelector("#ex-prefs").hidden = ev.target.value !== "pref";
@@ -885,11 +1033,12 @@ export async function viewExplorer(root, query = "") {
   for (const b of left.querySelectorAll("[data-preset]")) b.addEventListener("click", () => {
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries(PRESETS[b.dataset.preset])) (Array.isArray(v) ? v : [v]).forEach(x => p.append(k, x));
+    if (q.get("run")) p.set("run", q.get("run"));
     applyFilters(p);
   });
 
   if (guide) {
-    right.innerHTML = guidedHtml() + `<p class="ex-help">Prefer every setting? Use the full form (beside or below this), or pick one of the common goals there.</p>`;
+    right.innerHTML = guidedHtml();
     right.querySelector("#ex-guide-form").addEventListener("submit", ev => {
       ev.preventDefault();
       const f = new FormData(ev.target);
@@ -898,6 +1047,7 @@ export async function viewExplorer(root, query = "") {
     return;
   }
   right.innerHTML = `<p class="muted" role="status">Finding horns…</p>`;
+  right.setAttribute("aria-busy", "true");
   let r;
   try { r = await api("/api/explorer/query?" + serverQuery(q)); }
   catch (e) {
@@ -908,6 +1058,7 @@ export async function viewExplorer(root, query = "") {
     return;
   }
   if (!right.isConnected) return;
+  right.removeAttribute("aria-busy");
   // Pin this query to the generation that answered it: later pages, detail, export and refresh
   // reuse the same snapshot instead of silently crossing a rebuild.
   if (!q.get("gen") && r.generation && !isLiveGeneration(r.generation)) {
@@ -917,30 +1068,9 @@ export async function viewExplorer(root, query = "") {
   if (r.generation !== meta.generation) renderSource(r.generation);
   if (isLiveGeneration(r.generation)) mountLiveStrip(root.querySelector("#ex-live"), r.generation);
   let selKey = null;
-  const tray = loadTray();
   const withGen = obj => { const u = new URLSearchParams(obj); if (q.get("gen")) u.set("gen", q.get("gen")); return u; };
-  const renderTray = async () => {
-    const host = right.querySelector("#ex-tray");
-    if (!tray.size) { host.innerHTML = ""; return; }
-    const keys = [...tray];
-    host.innerHTML = `<div class="ex-tray"><b>Compare (${keys.length})</b> <button class="btn" id="ex-tray-clear">clear</button><div id="ex-tray-body" class="muted">loading…</div></div>`;
-    host.querySelector("#ex-tray-clear").addEventListener("click", () => { tray.clear(); saveTray(tray); render(); });
-    const body = host.querySelector("#ex-tray-body");
-    const ds = await Promise.allSettled(keys.map(k => api("/api/explorer/obs?" + withGen({key: k}))));
-    if (!body.isConnected) return;
-    const ok = ds.filter(d => d.status === "fulfilled").map(d => d.value);
-    const missing = keys.length - ok.length;
-    const notice = missing ? `<p role="status">${missing} selected horn${missing === 1 ? "" : "s"} could not be loaded from this index.</p>` : "";
-    if (!ok.length) { body.innerHTML = notice; return; }
-    body.innerHTML = notice + curveSvg(ok[0].curves, q, ok.slice(1).map(d => d.curves)) +
-      `<div class="tbl-wrap"><table class="compact"><thead><tr><th>Horn</th><th>Method</th><th>W×H×D (mm)</th><th>DI slope</th><th>Loading frequency (Hz)</th><th>Run J</th><th>Home700 V11 J</th></tr></thead><tbody>${
-        ok.map((d, k) => { const o = d.observation, s = o.scalars || {}, can = (o.ledger || {}).canonical || {};
-          return `<tr><td>${k ? ["dash", "dot", "dash-dot"][(k - 1) % 3] : "solid"} · ${esc(o.family)} ${esc(o.design_hash)} (${esc(o.tier)})</td><td>${esc(o.method)}</td>
-            <td class="num">${o.dims_mm ? o.dims_mm.map(v => fmt(v, 0)).join("×") : "?"}</td><td class="num">${fmt(s.di_slope_db_per_dec, 2)}</td>
-            <td class="num">${fmt(s.f_load_hz, 0)}</td><td class="num">${fmt(o.native_j, 3)}</td><td class="num">${can.status === "exact_complete" ? fmt(can.j_acoustic, 3) : "—"}</td></tr>`; }).join("")}</tbody></table></div>`;
-  };
   const render = () => {
-    right.innerHTML = resultsHtml(r, meta, q, selKey, tray);
+    right.innerHTML = resultsHtml(r, meta, q, selKey);
     exMark("list-rendered");
     const page = d => { const p = new URLSearchParams(q); p.set("page", String(+r.page + d)); go(p); };
     const atlasForm=right.querySelector("#ex-atlas-form");
@@ -990,11 +1120,6 @@ export async function viewExplorer(root, query = "") {
           }
           const b=ev.target.closest("[data-atlas-cell]");
           if(b)choose(b.dataset.atlasCell);
-          const add=ev.target.closest("[data-atlas-tray]");
-          if(add){
-            if(tray.size>=6&&!tray.has(add.dataset.atlasTray)){add.textContent="Compare full";return;}
-            tray.add(add.dataset.atlasTray);saveTray(tray);renderTray();add.textContent="Added to compare";
-          }
         },{signal});
       }catch(e){if(id===atlasSeq&&my===_gen&&host.isConnected&&!signal.aborted)host.textContent="Atlas unavailable: "+e.message;}
     };
@@ -1018,11 +1143,6 @@ export async function viewExplorer(root, query = "") {
         recipeHost.addEventListener("click",async ev=>{
           const pg=ev.target.closest("[data-recipe-page]");
           if(pg){loadRecipes(Number(pg.dataset.recipePage));return;}
-          const compare=ev.target.closest("[data-recipe-compare]");
-          if(compare){
-            if(tray.size>=6&&!tray.has(compare.dataset.recipeCompare)){compare.textContent="Compare full";return;}
-            tray.add(compare.dataset.recipeCompare);saveTray(tray);renderTray();compare.textContent="Added";return;
-          }
           const btn=ev.target.closest("[data-recipe-group],[data-recipe-member-page]");
           if(!btn)return;
           const card=btn.closest(".ex-recipe-card"),slot=card.querySelector("[data-recipe-members]");
@@ -1048,9 +1168,7 @@ export async function viewExplorer(root, query = "") {
       try{const d=await api("/api/explorer/di/model-readiness?"+withGen({}));if(host.isConnected)host.innerHTML=modelReadinessHtml(d);}
       catch(e){if(host.isConnected){host.textContent="Census unavailable: "+e.message;delete host.dataset.loaded;}}
     });
-    right.querySelector("#ex-prev")?.addEventListener("click", () => page(-1));
-    right.querySelector("#ex-next")?.addEventListener("click", () => page(1));
-    right.querySelector("#ex-show")?.addEventListener("change", ev => { const p = new URLSearchParams(q); p.set("show", ev.target.value); p.delete("page"); go(p); });
+    for (const b of right.querySelectorAll("[data-page-step]")) b.addEventListener("click", () => page(+b.dataset.pageStep));
     right.querySelector("#ex-export")?.addEventListener("click", async ev => {
       const button = ev.currentTarget, status = right.querySelector("#ex-export-status");
       button.disabled = true;
@@ -1093,415 +1211,110 @@ export async function viewExplorer(root, query = "") {
       catch (e) { if (loading.isConnected) host.innerHTML = `<p class="muted" role="status">Detail unavailable: ${esc(e.message)}</p>`; }
     };
     for (const tr of right.querySelectorAll("tr[data-key]")) {
-      tr.addEventListener("click", ev => { if (!ev.target.matches("input[data-tray]")) open(tr.dataset.key); });
+      tr.addEventListener("click", ev => { if (!ev.target.matches("[data-tray-key]")) open(tr.dataset.key); });
       tr.addEventListener("keydown", ev => { if (ev.key === "Enter") open(tr.dataset.key); });
     }
-    for (const cb of right.querySelectorAll("input[data-tray]")) cb.addEventListener("change", () => {
-      if (cb.checked) tray.add(cb.dataset.tray); else tray.delete(cb.dataset.tray);
-      saveTray(tray); renderTray();
-    });
     for (const c of right.querySelectorAll("circle[data-key]")) c.addEventListener("click", () => open(c.dataset.key));
-    renderTray();
     wireCards(right, q, r.generation);
+    paintBeams(right, r, q);
+    wireBeamHover(right);
   };
   render();
 }
 
 
 // ---------------------------------------------------------------- Horn page (#/explorer?horn=<key>)
-// One horn, everything we know, in plain words first and precise numbers second. Read-only.
+// One horn, everything we know. horn_page.js draws it; this loads it and wires the three tabs. Read-only.
 
-const METHOD_WORDS = m => {
-  if (!m) return "origin not recorded";
-  if (m.startsWith("bo_study:")) return `found by Bayesian optimisation (${m.slice(9)} policy)`;
-  if (m.startsWith("study:")) return "found in an optimisation study (policy not recorded)";
-  return ({search_cma: "found by a CMA search", search_cma_strict: "found by a CMA search (strict protocol)",
-           cma_me: "found by a diversity search (CMA-ME)", cma_mae: "found by a diversity search (CMA-MAE)",
-           verification: "a higher-fidelity re-check of an earlier horn",
-           "run_algorithm:fixed_candidate": "a hand-picked candidate", "run_algorithm:matched_screen": "a matched re-screen",
-           unknown: "origin not recorded"})[m] || m;
-};
+const HORN_TABS = ["overview", "improve", "history"];
+const SIBLINGS_SHOWN = 12;
 
-function nearestIdx(freqs, f) {
-  let best = 0;
-  for (let i = 1; i < freqs.length; i++) if (Math.abs(Math.log(freqs[i] / f)) < Math.abs(Math.log(freqs[best] / f))) best = i;
-  return Math.abs(Math.log(freqs[best] / f)) < Math.log(1.3) ? best : -1;
-}
-
-function glanceHtml(o, c) {
-  const items = [];
-  const d = o.dims_mm;
-  items.push(d ? `About <b>${fmt(d[0] / 10, 1)} × ${fmt(d[1] / 10, 1)} cm</b> at the mouth and <b>${fmt(d[2] / 10, 1)} cm</b> deep (the solved surface; a printed shell adds wall thickness).`
-               : "Its outer size was not recorded.");
-  items.push(`${METHOD_WORDS(o.method).replace(/^./, s => s.toUpperCase())}.`);
-  const shared = o.ledger?.canonical;
-  items.push(scoreSummary(o.native_j, shared?.status === "exact_complete" ? shared.j_acoustic : null)
-    + " <span class='muted'>Lower is better for the same goal and scoring version.</span>");
-  const f = c?.freqs_hz || [];
-  if (f.length) {
-    items.push(`Evidence: a ${o.tier === "verify" ? "higher-fidelity verification" : "quick screening"} solve at ${f.length} frequencies from ${fmt(f[0], 0)} Hz to ${fmt(f[f.length - 1] / 1000, 1)} kHz${o.features?.distance_m ? `, listened to from ${o.features.distance_m} m` : ""}.`);
-    const H = c.main_lobe_h_deg || c.bw_h_deg, V = c.main_lobe_v_deg || c.bw_v_deg;
-    const pts = [1000, 2000, 4000, 8000].map(x => [x, nearestIdx(f, x)]).filter(([, i]) => i >= 0 && H[i] != null && V[i] != null);
-    if (pts.length) items.push("Beam width (wide × tall): " + pts.map(([x, i]) => `<b>${fmt(H[i], 0)}° × ${fmt(V[i], 0)}°</b> at ${x >= 1000 ? x / 1000 + " kHz" : x + " Hz"}`).join(", ") + ".");
-    const di = (c.di_fullsphere_db || []).filter(v => v != null);
-    if (di.length) items.push(`Directivity rises from ${fmt(Math.min(...di), 1)} to ${fmt(Math.max(...di), 1)} dB across the solved band.`);
-    const side = [...(c.outside_peak_h_db || []), ...(c.outside_peak_v_db || [])].filter(v => v != null);
-    if (side.length) {
-      const worst = Math.max(...side);
-      items.push(worst > -6 ? `<b>Has side beams</b> (up to ${fmt(worst, 1)} dB relative to on-axis) at some frequencies.`
-                            : "No side beams above −6 dB in the stored cuts.");
-    }
-  }
-  if (o.features?.loading_onset_hz) items.push(`The driver is well loaded (Re z/ρc ≥ 0.7) from about <b>${fmt(o.features.loading_onset_hz, 0)} Hz</b> upward.`);
-  else if (o.features?.loading_status === "not_reached") items.push("The throat loading never stays above the 0.7 reference in the solved band.");
-  if (o.physical_id_conflict) items.push("⚠ Another solve of the same design with a different solver version gave different curves; both are kept.");
-  return `<ul style="margin:.3em 0 0 1.1em;padding:0;line-height:1.5">${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
-}
-
-// ── Horn-page charts ─────────────────────────────────────────────────────────────────────────────
-// The run page's own readers (charts.js) drive every figure, fed by ONE design payload per horn:
-// isobar maps first (this block), then the remaining charts when their section scrolls into view.
-const TERM_WORDS = { cov: "Coverage", rip: "Ripple", di: "Directivity", dislope: "DI slope",
-                     flat: "Flatness", load: "Loading", penalty: "Penalty" };
-
-function exMark(name) { try { performance.mark("explorer:" + name); } catch { /* no performance API */ } }
-
-function chartFail(svg, text) {
-  if (!svg) return;
-  const p = document.createElement("p");
-  p.className = "muted";
-  p.textContent = text;
-  svg.replaceWith(p);
-}
-
-function stepTicks(lo, hi, step) {
-  const t = [];
-  for (let v = lo; v <= hi + 1e-9; v += step) t.push(+v.toFixed(4));
-  return t;
-}
-
-/** Directivity maps: rectangular isobars, half globe and (when a balloon is stored) full globe. */
-function mountHornMaps(host, dp, c) {
-  const hostEl = host.querySelector("#hp-iso");
-  const legEl = host.querySelector("#hp-iso-legend");
-  const capEl = host.querySelector("#hp-iso-cap");
-  if (!hostEl) return;
-  const freqs = dp.freqs || c?.freqs_hz || [];
-  const angles = dp.angles || [];
-  const H = dp.polar_h, V = dp.polar_v;
-  const has360 = Array.isArray(dp.polar_h360) && Array.isArray(dp.angles360) && dp.polar_h360.length > 1;
-  if (!freqs.length || !angles.length || (!H && !V)) {
-    hostEl.innerHTML = `<p class="muted">No stored polar cuts for this horn.</p>`;
-    return;
-  }
-  const anyOver = [H, V, dp.polar_h360, dp.polar_v360].some(rows => Array.isArray(rows) &&
-    rows.some(r => Array.isArray(r) && r.some(v => v != null && v > 1)));
-  if (legEl) legEl.innerHTML = isobarLegendHtml({ over: anyOver });
-
-  let view = "rect";
-  try { const v = localStorage.getItem("hl.exIsoView"); if (v === "globe" || v === "globe360") view = v; } catch { /* storage blocked */ }
-  if (view === "globe360" && !has360) view = "rect";
-  const btns = [...host.querySelectorAll("[data-isoview]")];
-
-  const draw = () => {
-    hostEl.classList.toggle("iso-globes", view !== "rect");
-    hostEl.innerHTML = "";
-    const specs = view === "globe360"
-      ? [["Horizontal · full globe", dp.polar_h360, dp.angles360], ["Vertical · full globe", dp.polar_v360, dp.angles360]]
-      : [["Horizontal", H, angles], ["Vertical", V, angles]];
-    for (const [title, rows, ang] of specs) {
-      if (!rows || !ang) continue;
-      const wrap = document.createElement("div");
-      wrap.className = "map";
-      const svg = document.createElementNS(NS, "svg");
-      svg.setAttribute("class", "polar");
-      svg.setAttribute("role", "img");
-      svg.setAttribute("aria-label", title + " isobar map");
-      wrap.appendChild(svg);
-      hostEl.appendChild(wrap);
-      if (view === "rect") isobarMap(svg, rows, ang, freqs, { title, H: 280, legend: false });
-      else globePlot(svg, rows, ang, freqs, { title, H: 320, legend: false });
-    }
-    if (capEl) {
-      const f0 = freqs[0], f1 = freqs[freqs.length - 1];
-      capEl.textContent = "Level relative to on-axis, in 3 dB colour bands; thin white lines every 3 dB and the " +
-        "heavier line is the −6 dB beamwidth edge. " + freqs.length + " frequencies were solved (" +
-        fmt(f0, 0) + " Hz to " + (f1 >= 1000 ? fmt(f1 / 1000, 1) + " kHz" : fmt(f1, 0) + " Hz") +
-        "); the map is interpolated between them, and angular interpolation cannot recover unsampled lobes.";
-    }
-    for (const b of btns) b.setAttribute("aria-pressed", String(b.dataset.isoview === view));
-  };
-
-  for (const b of btns) {
-    b.disabled = b.dataset.isoview === "globe360" && !has360;
-    if (b.disabled) b.title = "No stored full-sphere balloon for this horn";
-    b.onclick = () => {
-      if (b.disabled) return;
-      view = b.dataset.isoview;
-      try { localStorage.setItem("hl.exIsoView", view); } catch { /* storage blocked */ }
-      draw();
-    };
-  }
-  draw();
-}
-
-/** On-axis response: stored curve, mean removed, fixed dB range that only expands to fit the data. */
-function drawResponseChart(svg, dp) {
-  const f = dp.freqs || [], v = dp.on_axis || [];
-  if (!svg) return;
-  if (f.length < 2 || !v.some(Number.isFinite)) return chartFail(svg, "No on-axis response stored for this horn.");
-  const range = fixedRange(AXES.onAxis, v.filter(Number.isFinite));
-  chart(svg, {
-    xlog: true, xlim: [f[0], f[f.length - 1]], ylim: [range.lo, range.hi],
-    yticks: stepTicks(range.lo, range.hi, AXES.onAxis.major), xlabel: "Hz", ylabel: "dB",
-    refLines: [{ y: 0, label: "0 dB" }],
-    series: [{ pts: f.map((x, i) => [x, v[i] ?? null]), color: css("--best"), w: 2 }],
-    markers: true, ariaLabel: "On-axis response, mean removed, versus frequency",
-  });
-}
-
-/** Directivity index, with its source stated (full-sphere or a cuts estimate). */
-function drawDiChart(svg, dp) {
-  const f = dp.freqs || [], v = dp.di || [];
-  if (!svg) return;
-  if (f.length < 2 || !v.some(Number.isFinite)) return chartFail(svg, "No directivity index stored for this horn.");
-  const range = fixedRange(AXES.di, v.filter(Number.isFinite));
-  chart(svg, {
-    xlog: true, xlim: [f[0], f[f.length - 1]], ylim: [range.lo, range.hi],
-    yticks: stepTicks(range.lo, range.hi, AXES.di.major), xlabel: "Hz", ylabel: "dB",
-    series: [{ pts: f.map((x, i) => [x, v[i] ?? null]), color: css("--best"), w: 2 }],
-    markers: true, ariaLabel: "Directivity index versus frequency",
-  });
-  const cap = svg.closest(".ex-hp-fig")?.querySelector("[data-di-cap]");
-  if (cap) cap.textContent = dp.di_source === "balloon"
-    ? "Full-sphere DI at each solved frequency."
-    : "DI estimated from the stored cuts — not a full-sphere measurement; read the shape, not the absolute level.";
-}
-
-/** Throat impedance: resistance and reactance (−Im z), normalised to ρc like the run page. */
-function drawZChart(svg, dp) {
-  const f = dp.freqs || [], re = dp.z_re || [], im = dp.z_im || [];
-  if (!svg) return;
-  const react = im.map(x => x == null ? null : -x);
-  if (f.length < 2 || !re.some(Number.isFinite)) return chartFail(svg, "No throat impedance stored for this horn.");
-  const vals = [...re, ...react].filter(Number.isFinite);
-  const range = fixedRange(AXES.zrho, vals);
-  const lo = Math.min(range.lo, 0);
-  chart(svg, {
-    xlog: true, xlim: [f[0], f[f.length - 1]], ylim: [lo, range.hi],
-    yticks: stepTicks(lo, range.hi, AXES.zrho.major), xlabel: "Hz", ylabel: "× ρc",
-    refLines: [{ y: 1, label: "1 ρc" }, { y: 0.7, label: "0.7 ρc" }],
-    hlines: [{ y: 0, color: css("--label") }],
-    series: [
-      { pts: f.map((x, i) => [x, re[i] ?? null]), color: css("--best"), w: 2 },
-      { pts: f.map((x, i) => [x, react[i] ?? null]), color: css("--best"), w: 1.6, dash: true },
-    ],
-    markers: true, ariaLabel: "Throat impedance normalised to rho c",
-  });
-}
-
-function drawWallChart(svg, dp) {
-  if (!svg) return;
-  const prof = dp.profile;
-  if (!prof || (!prof.h?.length && !prof.v?.length)) return chartFail(svg, "No wall cross-section stored for this horn.");
-  wallSection(svg, [{ profile: prof, color: css("--best"), filled: true }], { H: 280, split: true });
-}
-
-/** Exact stored score terms (raw J units); other row values are kept behind a disclosure. */
-function drawTerms(hostEl, dp) {
-  if (!hostEl) return;
-  const terms = dp.row?.terms;
-  if (!terms || typeof terms !== "object") {
-    hostEl.innerHTML = `<p class="muted">No stored score terms for this horn (study packages do not carry the search row).</p>`;
-    return;
-  }
-  const skip = new Set(["total", "n_nan", "n_in_band", "di_estimated", "term_semantics"]);
-  const order = ["cov", "rip", "di", "dislope", "flat", "load", "penalty"];
-  const numeric = Object.keys(terms).filter(k => !skip.has(k) && Number.isFinite(+terms[k]));
-  const primary = order.filter(k => numeric.includes(k));
-  const other = numeric.filter(k => !order.includes(k));
-  if (!primary.length && !other.length) { hostEl.innerHTML = `<p class="muted">No numeric score terms for this horn.</p>`; return; }
-  const shown = primary.length ? primary : other;
-  const vmax = Math.max(...shown.map(k => Math.abs(+terms[k])), 1e-9);
-  const rows = shown.map(k => {
-    const v = +terms[k], pct = Math.max(1, Math.min(100, Math.abs(v) / vmax * 100));
-    return `<div class="ex-term"><span class="ex-term-name" title="${esc(k)}">${esc(TERM_WORDS[k] || k)}</span>` +
-      `<span class="ex-term-track"><i style="width:${pct.toFixed(1)}%"></i></span>` +
-      `<span class="ex-term-val">${fmt(v, 3)}</span></div>`;
-  }).join("");
-  const extras = primary.length && other.length
-    ? `<details style="margin-top:6px"><summary class="ex-help">${other.length} other stored row values (not necessarily scored terms)</summary>
-       <div class="tbl-wrap"><table class="compact"><tbody>${other.map(k => `<tr><td class="mono">${esc(k)}</td><td class="num">${fmt(+terms[k], 3)}</td></tr>`).join("")}</tbody></table></div></details>`
-    : "";
-  hostEl.innerHTML = rows + extras;
-}
-
-/** Draw the remaining charts only when their section is near the viewport (isobars come first). */
-function mountHornCharts(host, dp) {
-  const draw = {
-    axis: () => drawResponseChart(host.querySelector('[data-exchart="axis"] svg'), dp),
-    di: () => drawDiChart(host.querySelector('[data-exchart="di"] svg'), dp),
-    z: () => drawZChart(host.querySelector('[data-exchart="z"] svg'), dp),
-    wall: () => drawWallChart(host.querySelector('[data-exchart="wall"] svg'), dp),
-    terms: () => drawTerms(host.querySelector('[data-exchart="terms"] [data-terms]'), dp),
-  };
-  const figs = [...host.querySelectorAll("[data-exchart]")];
-  const used = new Set();
-  const run = el => {
-    const k = el.dataset.exchart;
-    if (used.has(k) || !draw[k]) return;
-    used.add(k);
-    try { draw[k](); } catch (e) {
-      el.insertAdjacentHTML("beforeend", `<p class="muted">Chart unavailable: ${esc(e.message)}</p>`);
-    }
-    exMark("chart-" + k);
-  };
-  if (!("IntersectionObserver" in window)) { figs.forEach(run); return; }
-  const io = new IntersectionObserver(es => {
-    for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
-  }, { rootMargin: "300px" });
-  figs.forEach(f => io.observe(f));
+/** One horn as its pages use it: the Explorer's record, what its own run says of it, and its stored solve. The last two
+ *  can be missing (some folders are not addressable by the run pages); the model then carries which and why. */
+async function loadHorn(key, gen) {
+  const d = await api("/api/explorer/obs?" + new URLSearchParams({key, ...(gen ? {gen} : {})})), L = d.links || {};
+  let missing = "";
+  const [run, dp] = await Promise.all([
+    L.run_id ? api(`/api/run/${encodeURIComponent(L.run_id)}/horn/${encodeURIComponent(d.observation.design_hash)}?tier=${encodeURIComponent(L.tier || "screen")}`).catch(() => null) : null,
+    L.design_api ? api(L.design_api).catch(e => { missing = e.message; return null; }) : null]);
+  return hornModel(d, run, dp, missing);
 }
 
 async function viewHorn(root, q) {
-  const key = q.get("horn");
+  const key = q.get("horn"), tab = HORN_TABS.includes(q.get("tab")) ? q.get("tab") : "overview";
   const back = new URLSearchParams(q);
   for (const k of ["horn", ...DI_UI_FIELDS]) back.delete(k);
   const backHref = "#/explorer" + (back.toString() ? "?" + back.toString() : "");
   const withGen = obj => { const u = new URLSearchParams(obj); if (q.get("gen")) u.set("gen", q.get("gen")); return u; };
-  root.innerHTML = `<p><a class="btn" href="${esc(backHref)}">← Back to results</a></p><div id="hp" aria-live="polite"><p class="muted">Loading horn…</p></div>`;
-  const host = root.querySelector("#hp");
-  let d;
-  try { d = await api("/api/explorer/obs?" + withGen({key})); }
+  root.innerHTML = `<div class="stack run-page horn-page" id="hp"><p class="horn-back"><a href="${esc(backHref)}">← ${[...back.keys()].some(k => k !== "gen") ? "Back to these results" : "All horns"}</a></p><p class="muted" role="status">Loading horn…</p></div>`;
+  const host = root.querySelector("#hp"), backLine = host.querySelector(".horn-back").outerHTML;
+  const show = html => { host.innerHTML = backLine + html; };
+  let m;
+  try { [m] = await Promise.all([loadHorn(key, q.get("gen")), loadParamCatalog()]); }
   catch (e) {
     if (!host.isConnected) return;
     if (missingExplorerGeneration(e, q.get("gen"))) {
       const current = new URLSearchParams(q); current.delete("gen");
-      host.innerHTML = `<p class="di-banner" role="alert">This index generation is no longer available. <a href="#/explorer?${esc(current.toString())}">Open the current index</a></p>`;
-    } else host.innerHTML = `<div class="card" role="alert"><p><b>${e.status === 404 ? "Horn unavailable in this index." : "Could not load this horn."}</b> ${esc(e.message)}</p></div>`;
+      show(`<p class="di-banner" role="alert">This index generation is no longer available. <a href="#/explorer?${esc(current.toString())}">Open the current index</a></p>`);
+    } else show(`<div class="card" role="alert"><p><b>${e.status === 404 ? "Horn unavailable in this index." : "Could not load this horn."}</b> ${esc(e.message)}</p></div>`);
     return;
   }
   if (!host.isConnected) return;
+  const {d, o} = m, L = d.links || {}, hash = o.design_hash;
   if (!q.get("gen") && d.generation && !isLiveGeneration(d.generation)) q.set("gen", d.generation);
-  const o = d.observation, c = d.curves, L = d.links || {}, led = o.ledger || {}, sz = o.size || {};
-  const kv = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
-  const can = led.canonical || {};
-  const activeTab = ["improve", "history"].includes(q.get("tab")) ? q.get("tab") : "overview";
-  if (activeTab !== "overview") {
-    host.innerHTML = `<header><h2>${esc(o.family || "Horn")} horn</h2><p class="muted">${esc(o.design_hash)}</p></header>${diTabsHtml(activeTab)}<div id="di-panel-${activeTab}" role="tabpanel" aria-labelledby="di-tab-${activeTab}" aria-live="polite"><h3 tabindex="-1">${activeTab === "improve" ? "Improve" : "History"}</h3><div data-di-content>Loading…</div></div>`;
-    mountDI(host, q, d, auxSvg, showPairComparison);
-    return;
-  }
-  host.innerHTML = `
-    <header><h2 style="margin:.2em 0">${esc(o.family || "Horn")} horn ${o.dims_mm ? `· ${o.dims_mm.map(v => fmt(v, 0)).join(" × ")} mm` : ""}</h2>
-      <p class="muted" style="margin:0">${esc(o.design_hash)} · <span class="ex-pill">${o.tier === "verify" ? "verified" : "screened"}</span>
-        <span class="ex-pill">${esc(METHOD_WORDS(o.method))}</span>${o.exclusion ? ` <span class="ex-pill warn">${esc(o.exclusion)}</span>` : ""}</p></header>
-    ${diTabsHtml("overview")}<div id="di-panel-overview" role="tabpanel" aria-labelledby="di-tab-overview"><h3 class="di-sr-only" tabindex="-1">Overview</h3></div>
-    <div class="ex-hp-top">
-      <div><div class="ex-3d ex-3d-big" data-v3d aria-label="3D view of the stored solve mesh"><div class="view3d-fallback">Loading 3D…</div></div>
-        <p class="ex-help ex-3d-note">Drag to orbit, scroll to zoom.</p></div>
-      <section class="card"><h3 style="margin:.1em 0">At a glance</h3>${glanceHtml(o, c)}</section>
-    </div>
-    <section class="card" id="hp-maps-card">
-      <div class="fig-head"><h3 style="margin:.1em 0">Directivity (isobars)</h3>
-        <div class="seg-toggle" role="group" aria-label="Directivity view">
-          <button type="button" data-isoview="rect" aria-pressed="true">Rectangular</button>
-          <button type="button" data-isoview="globe" aria-pressed="false">Globe</button>
-          <button type="button" data-isoview="globe360" aria-pressed="false">Full globe</button>
-        </div></div>
-      <div id="hp-iso-legend"></div>
-      <div id="hp-iso" class="maps iso-maps"><p class="muted">Loading polar maps…</p></div>
-      <p class="ex-help" id="hp-iso-cap"></p>
-    </section>
-    <section class="card" id="hp-fallback" hidden></section>
-    <section class="card"><h3 style="margin:.1em 0">Coverage</h3>
-      ${curveSvg(c, q, c?.main_lobe_h_deg ? [{freqs_hz: c.freqs_hz, bw_h_deg: c.main_lobe_h_deg, bw_v_deg: c.main_lobe_v_deg}] : [], "main-lobe width")}
-    </section>
-    <section class="card"><h3 style="margin:.1em 0">Directivity and loading</h3>
-      <p class="ex-help" style="margin:.1em 0 .4em">On-axis response, directivity index and throat impedance from the same stored solve.</p>
-      <div class="ex-hp-charts">
-        <div class="ex-hp-fig" data-exchart="axis"><h4>On-axis response (mean removed)</h4>
-          <svg class="ex-svg" role="img" aria-label="On-axis response versus frequency"></svg>
-          <p class="ex-help">Stored response, mean removed; markers at solved frequencies.</p></div>
-        <div class="ex-hp-fig" data-exchart="di"><h4>Directivity index</h4>
-          <svg class="ex-svg" role="img" aria-label="Directivity index versus frequency"></svg>
-          <p class="ex-help" data-di-cap>Stored DI at each solved frequency.</p></div>
-        <div class="ex-hp-fig" data-exchart="z"><h4>Throat impedance (× ρc)</h4>
-          <svg class="ex-svg" role="img" aria-label="Throat impedance versus frequency"></svg>
-          <p class="ex-help">Resistance near 1 = good loading; dashed = reactance (−Im z).</p></div>
-      </div>
-    </section>
-    <section class="card" data-exchart="wall"><h3 style="margin:.1em 0">Wall cross-section</h3>
-      <svg class="ex-svg" role="img" aria-label="Wall cross-section, horizontal and vertical cuts"></svg>
-      <p class="ex-help">Horizontal and vertical cuts through the solved mesh, same mm scale, throat at the bottom. Interior = sound bore.</p>
-    </section>
-    <section class="card" data-exchart="terms"><h3 style="margin:.1em 0">Score terms</h3><div data-terms><p class="muted">Loading…</p></div>
-      <p class="ex-help">Exact stored term values for this horn (J units; lower is better). Weights and the weighted breakdown stay on the run page.</p>
-    </section>
-    <section class="card"><h3 style="margin:.1em 0">Shape parameters</h3><div id="hp-params"><p class="muted">Loading…</p></div></section>
-    <section class="card"><h3 style="margin:.1em 0">Where it came from</h3><dl class="ex-kv">
-      ${kv("Found by", esc(METHOD_WORDS(o.method)))}
-      ${kv("Stored at", esc(o.key))}
-      ${d.lineage ? kv("Descended from", `<a href="${esc(hornHref(q, d.lineage.parent_key))}">horn ${esc(d.lineage.design_hash || d.lineage.parent_key)}</a> <span class="muted">(a search started from its page; setup ${esc(d.lineage.setup)}${d.lineage.parent_in_snapshot ? "" : "; that horn is not in this index"}${d.lineage.setup_changed ? "; the setup file was edited after saving" : ""})</span>`) : ""}
-      ${L.studies?.length ? kv("Study", L.studies.map(s => `<a href="${esc(s.href)}">${esc(s.study_id.slice(0, 12))}…</a>`).join(", ")) : ""}
-      ${kv("Size basis", `${esc(o.dims_source || "unknown")} · scope ${esc(sz.scope || "unknown")}`)}
-      ${can.status === "exact_complete" ? kv("Home700 V11 score", `${fmt(can.j_acoustic, 3)} <span class="muted">(one common yardstick for the V11 cohort; lower is better)</span>`) : ""}
-      ${kv("Its own search score", `${fmt(o.native_j, 3)} <span class="muted">(each search had its own brief; not comparable between horns)</span>`)}
-      ${kv("Identity", `${esc(o.physical_id || "—")} · metrics ${esc((o.metrics_sha256 || "").slice(0, 12))}`)}
-    </dl></section>
-    ${nextHtml(o, L, isLiveGeneration(d.generation))}
-    <section class="card"><h3 style="margin:.1em 0">Open in the full analysis</h3>
-      ${L.run_id ? `<p><a class="btn" href="${esc(L.run)}" title="every horn of that search, its history and verification">The search it came from →</a>
-        ${L.balloon ? `<a class="btn" href="${esc(L.balloon)}" title="the stored full-sphere radiation of this horn in 3D">3D balloon of this horn →</a>` : ""}
-        ${L.studies?.length ? L.studies.map(s => `<a class="btn" href="${esc(s.href)}">Study horns →</a>`).join(" ") : ""}</p>
-        ${L.balloon ? `<p class="ex-help">The balloon opens on click; nothing 3D is loaded here.</p>` : `<p class="ex-help">A 3D balloon is stored for search-run horns; this is a verify-tier re-check, so the run page's balloon shows the run's best design instead.</p>`}
-        ${L.note ? `<p class="ex-help">${esc(L.note)}</p>` : ""}`
-        : `<p class="muted">${esc(L.note || "No run page can show this horn.")}</p>`}
-    </section>`;
-  load3d(host, "/api/explorer/mesh?" + withGen({key}));
-  wireNext(host, o, L, q);
-  mountPublishedSwitch(host.querySelector("#hp-next"), q);
-  mountDI(host, q, d, auxSvg);
-  const iso = host.querySelector("#hp-iso"), par = host.querySelector("#hp-params");
-  const showFallback = () => {
-    const fb = host.querySelector("#hp-fallback"), a = auxSvg(c);
-    if (fb && a) { fb.hidden = false; fb.innerHTML = `<h3 style="margin:.1em 0">Directivity and loading</h3>${a}`; }
+  const page = body => {
+    show(`${headHtml(m, {gen: q.get("gen") || ""})}
+      <div class="run-toolbar">${diTabsHtml(tab)}<div class="run-actions">${hornActionsHtml(o, L)}</div></div>
+      ${tab === "improve" ? "" : `<div id="hp-action" aria-live="polite"></div>`}<div class="stack" id="di-panel-${tab}" role="tabpanel" aria-labelledby="di-tab-${tab}">${body}</div>`);
+    if (L.run_id) wireFavoriteStar(host.querySelector("[data-fav]"), L.run_id, hash, {picked: m.run?.run?.best_hash !== hash});
+    wireNext(host, o, L, q);
+    wireBeamHover(host);
   };
-  if (!L.design_api) {
-    iso.innerHTML = `<p class="muted">Polar maps need the run pages, which cannot address this folder.</p>`;
-    par.innerHTML = `<p class="muted">Parameters need the run pages, which cannot address this folder.</p>`;
-    for (const fig of host.querySelectorAll("[data-exchart]"))
-      fig.insertAdjacentHTML("beforeend", `<p class="muted">Charts need the run pages, which cannot address this folder.</p>`);
-    showFallback();
-    return;
+  if (tab === "overview") {
+    page(overviewHtml(m));
+    drawOverview(host, m, "/api/explorer/mesh?" + withGen({key}));
+    exMark("horn-drawn");
+  } else if (tab === "improve") {
+    page(improveHtml(m, nextHtml(o)));
+    drawImprove(host, m);
+  } else {
+    const others = (d.same_geometry || []).slice(0, SIBLINGS_SHOWN);
+    const [siblings, follow] = await Promise.all([
+      Promise.all(others.map(s => api("/api/explorer/obs?" + withGen({key: s.key})).catch(() => null))),
+      api(`/api/horn/${encodeURIComponent(hash)}/follow-ups`).then(r => r.follow_ups, () => null)]);
+    if (!host.isConnected) return;
+    page(hornHistoryHtml(m, {siblings: siblings.filter(Boolean), follow, gen: q.get("gen") || ""}));
   }
-  try {
-    // One request feeds every chart on this page: the run page's own design payload.
-    const dp = await api(L.design_api);
-    if (!iso.isConnected) return;
-    mountHornMaps(host, dp, c);
-    exMark("hp-isobars");
-    const p = dp.params || {};
-    const keys = Object.keys(p).sort();
-    par.innerHTML = keys.length ? `<div class="ex-hp-params">${keys.map(k => {
-      const val = p[k];
-      const txt = typeof val === "number" ? fmt(val, Math.abs(val) >= 100 ? 1 : 3)
-        : typeof val === "string" ? esc(val)
-        : typeof val === "boolean" ? String(val)
-        : Array.isArray(val) ? `${val.length} values`
-        : val && typeof val === "object" ? `${Object.keys(val).length} keys`
-        : esc(JSON.stringify(val));
-      const tip = val && typeof val === "object" ? ` title="${esc(JSON.stringify(val).slice(0, 300))}"` : "";
-      return `<div${tip}><span class="muted">${esc(k)}</span> <b>${txt}</b></div>`;
-    }).join("")}</div>
-      <p class="ex-help">The generator's own parameter values for this exact horn (${esc(o.family || "")}${dp.profile?.kind ? ", " + esc(dp.profile.kind) + " profile" : ""}).</p>` : `<p class="muted">No parameters recorded.</p>`;
-    exMark("hp-params");
-    mountHornCharts(host, dp);
-  } catch (e) {
-    if (iso.isConnected) iso.innerHTML = `<p class="muted">Polar maps unavailable: ${esc(e.message)}</p>`;
-    if (par.isConnected) par.innerHTML = `<p class="muted">Parameters unavailable: ${esc(e.message)}</p>`;
-    showFallback();
-  }
+  mountDI(host, q, d, auxSvg, showPairComparison);
+}
+
+/** Several horns side by side. The address holds them, so the page can be bookmarked, sent and reloaded. */
+async function viewCompareHorns(root, q) {
+  const keys = [...new Set(q.getAll("cmp").filter(Boolean))].slice(0, TRAY_MAX), gen = q.get("gen") || "";
+  root.innerHTML = `<div class="stack run-page horn-page" id="hp"><p class="muted" role="status">Loading ${keys.length} horn${keys.length === 1 ? "" : "s"}…</p></div>`;
+  const host = root.querySelector("#hp");
+  const [loaded] = await Promise.all([Promise.allSettled(keys.map(k => loadHorn(k, gen))), loadParamCatalog()]);
+  if (!host.isConnected) return;
+  const models = loaded.filter(x => x.status === "fulfilled").map(x => x.value);
+  const lost = keys.flatMap((key, i) => loaded[i].status === "rejected" ? [{key, why: /^404\b/.test(loaded[i].reason?.message) ? "It is not in this index." : loaded[i].reason?.message || "It could not be read."}] : []);
+  host.innerHTML = compareHtml(models, {gen, lost});
+  if (models.length) drawCompare(host, models);
+  for (const b of host.querySelectorAll("[data-cmp-drop]")) b.addEventListener("click", () => {
+    trayRemove(b.dataset.cmpDrop);
+    const rest = keys.filter(k => k !== b.dataset.cmpDrop);
+    location.hash = rest.length ? compareHref(rest, gen) : "#/explorer";
+  });
+  host.querySelector("[data-cmp-more]")?.addEventListener("click", () => {       // carry these on while another is picked
+    for (const m of models) trayAdd(m.o.key, hornLabel(m.label.name || m.o.family, m.o.design_hash));
+    location.hash = "#/explorer";
+  });
+}
+
+/** What can be done with this horn from any tab. Launching stays behind its own checked, explicit button. */
+function hornActionsHtml(o, L) {
+  return `${o.tier !== "verify" && L.run_id ? `<button type="button" class="btn-sm" id="hp-verify" title="This horn was only screened: a quick, coarser solve. Verifying re-solves the same shape at higher fidelity">Verify…</button>` : ""}
+    <a class="btn btn-sm" href="#/hw/quick?${esc(new URLSearchParams({horn: o.key}))}" title="Beam match, crossover and bass with a real woofer">Try with a woofer →</a>
+    ${L.run_id ? `<a class="btn btn-sm" href="#/hw/new?design=${encodeURIComponent(o.design_hash)}&run=${encodeURIComponent(L.run_id)}" title="Use this exact horn in a system draft; its identity is checked again there">Use in system →</a>` : ""}`;
 }
 
 
@@ -1561,23 +1374,15 @@ function readOverrides(host, d) {
   return out;
 }
 
-function nextHtml(o, L, live) {
-  const screened = o.tier !== "verify";
-  return `<section class="card" id="hp-next"><h3 style="margin:.1em 0">What next?</h3>
-    <p>${screened
-      ? "This horn was only <b>screened</b> (a quick, coarser solve). Before investing in a new search, verifying it re-solves the same shape at higher fidelity."
-      : "This horn has a <b>higher-fidelity verification</b> solve. A new search can refine the shape around it."}</p>
-    <p>${screened && L.run_id ? `<button class="btn" id="hp-verify">Verify this horn…</button> ` : ""}
-       <a class="btn" href="#/hw/quick?${esc(new URLSearchParams({horn: o.key}))}" title="beam match, crossover and bass with a real woofer">Try with a woofer →</a></p>
-    ${live ? `<p class="ex-help">Refining this shape or starting a new search uses the published archive.</p>
-       <p>${publishedSwitchHtml("Check this horn in the published archive")}</p>`
-      : `<p><button class="btn" id="hp-refine" title="CMA search: small steps around this exact shape"><b>Refine it…</b></button>
-       <button class="btn" id="hp-explore" title="CMA-ME: deliberately varied shapes with different beam widths">Explore around it…</button>
-       <button class="btn" id="hp-bayes" title="Bayesian optimisation: a model trained on every compatible solved horn proposes new shapes">Let the model propose…</button></p>
-       <p class="ex-help"><b>Refine</b> fine-tunes this shape. <b>Explore</b> looks for different beam widths nearby. A <b>model study</b> uses compatible solved horns to propose shapes.</p>`}
+function nextHtml(o) {
+  const choice = (id, title, text) => `<button type="button" id="hp-${id}"><b>${title}…</b><span>${text}</span></button>`;
+  return `<div class="fig" id="hp-next"><h3>Prepare a follow-up search</h3>
+    ${o.tier !== "verify" ? `<p class="fig-lead">This horn was only screened. <b>Verify</b> (above) re-solves this same shape at higher fidelity, before a search spends GPU time around it.</p>` : ""}
+    <div class="horn-choices">${choice("refine", "Refine it", "Small steps around this exact shape")}${
+      choice("explore", "Explore around it", "Deliberately varied shapes nearby, kept by beam width")}${
+      choice("bayes", "Let the model propose", "A model of every compatible solved horn picks the next shapes")}</div>
     <div id="hp-action" aria-live="polite"></div>
-    <p class="ex-help">Nothing runs until you press a Launch button. The GPU solves one job at a time; a busy GPU is refused, not queued silently.</p>
-  </section>`;
+    <p class="cap">Each choice opens its settings and checks them on the CPU. Nothing runs until you press a Launch button, and a busy GPU is refused, not queued silently.</p></div>`;
 }
 
 export function briefOverrideDiffHtml(d) {
@@ -1719,7 +1524,7 @@ function wireNext(host, o, L, q) {
 // UI-only URL fields never reach the strict server query (it refuses unknown fields by design).
 export function serverQuery(q) {
   const p = new URLSearchParams(q);
-  for (const k of ["view", "horn", ...DI_UI_FIELDS]) p.delete(k);
+  for (const k of ["view", "horn", "cmp", ...DI_UI_FIELDS]) p.delete(k);
   return p.toString();
 }
 
@@ -1733,43 +1538,87 @@ const SHORT_METHOD = m => !m ? "origin unknown"
   : ({search_cma: "CMA search", search_cma_strict: "CMA search", cma_me: "diversity search", cma_mae: "diversity search",
       verification: "re-check"})[m] || m;
 
-function whyHtml(x) {
-  const bits = [];
-  const g = x.home;
-  if (g) bits.push(`<b>H ${fmt(g.h_deg, 0)}° ± ${fmt(g.h_wobble, 1)}, V ${fmt(g.v_deg, 0)}° ± ${fmt(g.v_wobble, 1)}</b>`, `V opens to ${g.v_900_deg >= 180 ? "180° or more" : fmt(g.v_900_deg, 0) + "°"} at 900 Hz`);
-  const d = x.dims_mm;
-  if (d) bits.push(`${fmt(d[0] / 10, 0)} × ${fmt(d[1] / 10, 0)} cm mouth, ${fmt(d[2] / 10, 0)} cm deep`);
+/** The facts a card adds to the angles: size, the vertical opening at the crossover, and anything the search asked about. */
+export function whyHtml(x) {
+  const bits = [], g = x.home, d = x.dims_mm;
+  if (d) bits.push(`<b>${fmt(d[0], 0)} × ${fmt(d[1], 0)} × ${fmt(d[2], 0)}</b> mm`);
+  if (g?.v_900_deg != null) bits.push(`V ${g.v_900_deg >= 180 ? "180° or more" : fmt(g.v_900_deg, 0) + "°"} at 900 Hz`);
+  if (x.load_swing_db != null) bits.push(`load swing ${fmt(x.load_swing_db, 1)} dB`);
   const c = x.corridor;
-  if (c && c.wfrac_band != null) bits.push(`inside your coverage range over ${fmt(c.wfrac_band * 100, 0)} % of the band` +
+  if (c && c.wfrac_band != null) bits.push(`inside your range over ${fmt(c.wfrac_band * 100, 0)} % of the band` +
                                            (c.worst_dev > 0.5 ? `, worst miss ${fmt(c.worst_dev, 0)}°` : ", never outside"));
   const f = x.features || {};
   if (f.loading_onset != null) bits.push(`driver well loaded from ${fmt(f.loading_onset, 0)} Hz`);
   if (f.di_band_slope != null) bits.push(`directivity ${f.di_band_slope > 1.5 ? "rises" : f.di_band_slope < -0.5 ? "falls" : "stays nearly constant"} across the band`);
-  if (x.n_multilobe_h || x.n_multilobe_v) bits.push("has side beams at some frequencies");
+  if (x.n_multilobe_h || x.n_multilobe_v) bits.push("side beams at some frequencies");
   return bits.join(" · ");
 }
 
-function cardsHtml(r, q, tray) {
-  if (!r.rows.length) return `<p class="muted">Nothing on this page.</p>`;
+/** Toggle for one listed horn. Its run's name replaces the typology on the compare bar once the curves have named it. */
+const pickHtml = x => `<input type="checkbox" data-tray-key="${esc(x.key)}" data-tray-run="${esc(x.run)}" data-tray-label="${esc(hornLabel(x.family, x.design_hash))}" aria-label="compare ${esc(x.design_hash)}"${trayHas(x.key) ? " checked" : ""}>`;
+
+function cardsHtml(r, q) {
+  if (!r.rows.length) return r.counts.ranked ? `<p class="muted">Nothing on this page.</p>` : "";
+  const target = goalWindow(r.query);
   return `<div class="ex-cards">${r.rows.map(x => `
-    <article class="ex-card" tabindex="0" data-href="${esc(hornHref(q, x.key))}" aria-label="${esc(x.family || "horn")} rank ${x.rank == null ? "" : x.rank + 1}">
-      <canvas class="ex-thumb" width="320" height="200" data-thumb="${esc(x.key)}" aria-hidden="true"></canvas>
+    <article class="ex-card${trayHas(x.key) ? " ex-picked" : ""}" data-tray-card tabindex="0" data-href="${esc(hornHref(q, x.key))}" aria-label="${esc(`${x.rank == null ? "" : `number ${x.rank + 1}, `}${x.family || "horn"} ${x.design_hash}. ${holdText(x.home)}`)}">
+      <div class="ex-card-media"><canvas class="ex-thumb" width="360" height="280" data-thumb="${esc(x.key)}" aria-hidden="true"></canvas>
+        <div class="ex-card-beam" data-beam-for="${esc(x.key)}"></div></div>
       <div class="ex-card-body">
-        <div class="ex-card-head"><b>${x.rank == null ? "" : "#" + (x.rank + 1) + " · "}${esc(x.family || "Horn")}</b>
-          <span class="ex-pill">${x.tier === "verify" ? "verified" : "screened"}</span> <span class="ex-pill">${esc(SHORT_METHOD(x.method))}</span></div>
-        <p class="ex-card-why">${whyHtml(x) || "<span class='muted'>no summary values recorded</span>"}</p>
-        <p class="ex-card-score">${scoreSummary(x.native_j, x.canonical_j)}</p>
-        <div class="ex-card-actions"><a class="btn" href="${esc(hornHref(q, x.key))}"><b>View horn</b></a>
-          <label class="ex-help" style="margin:0"><input type="checkbox" data-tray="${esc(x.key)}"${tray.has(x.key) ? " checked" : ""}> compare</label></div>
+        <div class="ex-card-head">${x.rank == null ? "" : `<span class="ex-rank">#${x.rank + 1}</span>`}<a href="${esc(hornHref(q, x.key))}" data-run-name="${esc(x.run)}">${esc(x.run.replace(/^runs\//, ""))}</a>
+          <span class="ex-pill" title="${x.tier === "verify" ? "re-solved at higher fidelity" : "a quick, coarser solve"}">${x.tier === "verify" ? "verified" : "screened"}</span></div>
+        <div>${holdHtml(x.home, {window: target === HOME_WINDOW ? target : null})}</div>
+        <p class="ex-card-line">${whyHtml(x) || "<span class='muted'>no summary values recorded</span>"}</p>
+        ${x.why ? `<p class="ex-card-line" style="color:var(--warn)">${esc(x.why)}</p>` : ""}
+        <div class="ex-card-foot"><span title="${esc(SHORT_METHOD(x.method))}">${esc(x.family || "typology unknown")} <span class="ex-hash">${esc(x.design_hash)}</span> · <span data-run-j="${esc(x.run)}">${Number.isFinite(x.native_j) ? `J ${fmt(x.native_j, 2)}` : "no J"}</span>${
+          x.canonical_j != null ? ` · Home700 V11 J ${fmt(x.canonical_j, 2)}` : ""}</span>
+          <label>${pickHtml(x)} compare</label></div>
       </div></article>`).join("")}</div>`;
+}
+
+/** Draw every horn's stored beamwidth on shared axes, and name the run each one came from. The list is
+ *  already usable before this arrives; a horn without samples says so in its own frame. */
+async function paintBeams(host, r, q) {
+  const slots = [...host.querySelectorAll("[data-beam-for]")];
+  if (!slots.length) return;
+  const p = new URLSearchParams();
+  for (const x of r.rows) p.append("key", x.key);
+  if (q.get("gen")) p.set("gen", q.get("gen"));
+  let d;
+  try { d = await api("/api/explorer/curves?" + p); }
+  catch (e) { for (const el of slots) if (el.isConnected) { el.textContent = "curve unavailable"; el.title = e.message; } return; }
+  const curve = key => d.curves[key] ? {...d.curves[key], freqs_hz: d.grids[d.curves[key].grid]} : null;
+  const home = Object.fromEntries(r.rows.map(x => [x.key, x.home]));
+  const target = goalWindow(r.query), domain = beamDomain(r.rows.map(x => curve(x.key)), {window: target});
+  for (const el of slots) {
+    if (!el.isConnected) return;
+    const key = el.dataset.beamFor, c = curve(key), spark = el.dataset.spark === "1";
+    if (c) el.innerHTML = beamSvg(c, {domain, hold: home[key], window: target, spark, ...(spark ? {W: 130, H: 34} : {})});
+    else { el.textContent = spark ? "–" : d.missing[key] || "no curve"; el.title = d.missing[key] || ""; }
+  }
+  for (const el of host.querySelectorAll("[data-run-name]")) {
+    const run = d.runs?.[el.dataset.runName];
+    if (run?.name) { el.textContent = run.name; el.title = `${el.dataset.runName.replace(/^runs\//, "")}${run.brief ? ` · brief ${run.brief}` : ""}${run.generator ? ` · generator ${run.generator}` : ""}`; }
+  }
+  for (const el of host.querySelectorAll("[data-tray-run]")) {
+    const name = d.runs?.[el.dataset.trayRun]?.name;
+    if (name) el.dataset.trayLabel = hornLabel(name, el.dataset.trayKey.split("/").pop());
+  }
+  for (const el of host.querySelectorAll("[data-run-j]")) {
+    const run = d.runs?.[el.dataset.runJ];
+    if (!run) continue;
+    const id = run.fitness ? `fitness ${run.fitness}` : `v${run.objective_version}`;
+    el.title = `Scored with ${id} for brief ${run.brief || "not recorded"}. Compare only with the same goal and version.`;
+    if (/\d/.test(el.textContent)) el.insertAdjacentHTML("beforeend", ` <small>${esc(id)}</small>`);
+  }
 }
 
 // ── Card pictures ────────────────────────────────────────────────────────────────────────────────
 // A small software rasteriser, no WebGL: z-buffer, smooth normals split at 40° creases, two-sided
-// shading and a depth cue that keeps the mouth bright and the throat dark. Rendered at 1.5× the CSS
-// box and cached, so each card costs one mesh request and one paint; wireCards() paints only cards
+// shading and a depth cue that keeps the mouth bright and the throat dark. Rendered at about 2× the
+// CSS box (so the browser's downscale smooths the edges) and cached, so each card costs one mesh request and one paint; wireCards() paints only cards
 // near the viewport and reuses the mesh payload if the same horn is shown again.
-const THUMB_W = 420, THUMB_H = 263;
+const THUMB_W = 360, THUMB_H = 280;
 const THUMB_CACHE_MAX = 300;
 const _thumbCache = new Map();      // "gen|key" -> offscreen canvas
 const _meshCache = new Map();       // "gen|key" -> /api/explorer/mesh payload
@@ -1969,7 +1818,9 @@ export function paintHorn(canvas, m, cacheKey) {
     const cx = (verts[a] + verts[b] + verts[c]) / 3, cy = (verts[a + 1] + verts[b + 1] + verts[c + 1]) / 3;
     const rr = Math.sqrt(cx * cx + cy * cy) || 1, rx = cx / rr, ry = cy / rr;
     const vrx = rX * rx, vry = uX * rx + uY * ry, vrz = fX * rx + fY * ry;
-    innerFace[t] = (fn[3 * t] * vrx + fn[3 * t + 1] * vry + fn[3 * t + 2] * vrz) < -0.12 ? 1 : 0;
+    // An outer face that points away from the camera cannot be seen; one that claims to is a bore face
+    // whose winding was lost in decimation, and painting it as shell put white speckles in the bore.
+    innerFace[t] = (fn[3 * t] * vrx + fn[3 * t + 1] * vry + fn[3 * t + 2] * vrz) < -0.12 || fn[3 * t + 2] < 0 ? 1 : 0;
   }
   const vdeg = G.vdeg;
   for (let i = 0; i < tris.length; i++) vdeg[tris[i] + 1] += 1;
@@ -2011,7 +1862,8 @@ export function paintHorn(canvas, m, cacheKey) {
   const out = img.data;
   const sx = [0, 0, 0], syv = [0, 0, 0], szv = [0, 0, 0], sd = [0, 0, 0];
   const nx3 = [0, 0, 0], ny3 = [0, 0, 0], nz3 = [0, 0, 0];
-  const A = [0, 0, 0, 0, 0], B = [0, 0, 0, 0, 0];   // z, nx, ny, nz, dz along the left/right edge
+  const A = [0, 0, 0, 0, 0, 0], B = [0, 0, 0, 0, 0, 0];   // z, nx, ny, nz, dz, tint along the left/right edge
+  const tint = [0, 0, 0];                                 // 0 = bore, 1 = outer shell
   const lerp = (v, ia, ib, t) => v[ia] + (v[ib] - v[ia]) * t;
   const attrs = (dst, ia, ib, t) => {
     dst[0] = lerp(szv, ia, ib, t);
@@ -2019,6 +1871,7 @@ export function paintHorn(canvas, m, cacheKey) {
     dst[2] = lerp(ny3, ia, ib, t);
     dst[3] = lerp(nz3, ia, ib, t);
     dst[4] = lerp(sd, ia, ib, t);
+    dst[5] = lerp(tint, ia, ib, t);
   };
   // view-space light: upper front-left key (toward the camera), thin rim on grazing normals
   const LX = -0.45, LY = 0.55, LZ = 0.70;
@@ -2031,7 +1884,14 @@ export function paintHorn(canvas, m, cacheKey) {
       szv[k] = P[3 * vi + 2];
       sd[k] = D[vi];
       nx3[k] = cn[o]; ny3[k] = cn[o + 1]; nz3[k] = cn[o + 2];
+      // Bore or shell, as a smooth amount rather than a per-face switch, so the lip rolls from one to
+      // the other. What the camera sees faces it, which settles any winding the mesh got wrong.
+      const vx = verts[3 * vi], vy = verts[3 * vi + 1], rr = Math.sqrt(vx * vx + vy * vy) || 1;
+      const out1 = (cn[o] * rX * vx + cn[o + 1] * (uX * vx + uY * vy) + cn[o + 2] * (fX * vx + fY * vy)) / rr;
+      tint[k] = Math.max(0, Math.min(1, ((cn[o + 2] < 0 ? -out1 : out1) + 0.35) / 0.45));
     }
+    // A sliver left by decimation has no usable normal; its neighbours already cover its pixels.
+    if (Math.abs((sx[1] - sx[0]) * (syv[2] - syv[0]) - (sx[2] - sx[0]) * (syv[1] - syv[0])) < 0.5) continue;
     let i0 = 0, i1 = 1, i2 = 2;
     if (syv[i0] > syv[i1]) { const q = i0; i0 = i1; i1 = q; }
     if (syv[i1] > syv[i2]) { const q = i1; i1 = i2; i2 = q; }
@@ -2059,7 +1919,7 @@ export function paintHorn(canvas, m, cacheKey) {
       }
       if (xl > xr) {
         let q = xl; xl = xr; xr = q;
-        for (let m = 0; m < 5; m++) { q = A[m]; A[m] = B[m]; B[m] = q; }
+        for (let m = 0; m < 6; m++) { q = A[m]; A[m] = B[m]; B[m] = q; }
       }
       const xA = Math.max(0, Math.ceil(xl - 0.5));
       const xB = Math.min(W - 1, Math.floor(xr - 0.5));
@@ -2093,19 +1953,24 @@ export function paintHorn(canvas, m, cacheKey) {
         const throat = 0.34 + 0.66 * dzc;
         let lit = (0.30 + 0.84 * diff + rim) * throat;
         if (lit > 1.30) lit = 1.30;
-        const o = idx * 4;
-        if (inner) {
-          out[o] = Math.min(255, 116 * lit + 12);
-          out[o + 1] = Math.min(255, 124 * lit + 13);
-          out[o + 2] = Math.min(255, 132 * lit + 14);
-        } else {
-          out[o] = Math.min(255, 214 * lit);
-          out[o + 1] = Math.min(255, 220 * lit);
-          out[o + 2] = Math.min(255, 227 * lit);
-        }
+        const o = idx * 4, w = A[5] + (B[5] - A[5]) * u;
+        out[o] = Math.min(255, (116 + 98 * w) * lit + 12 * (1 - w));
+        out[o + 1] = Math.min(255, (124 + 96 * w) * lit + 13 * (1 - w));
+        out[o + 2] = Math.min(255, (132 + 95 * w) * lit + 14 * (1 - w));
         out[o + 3] = 255;
       }
     }
+  }
+  // Close single-pixel gaps between triangles with the average of what surrounds them.
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const o = (y * W + x) * 4;
+    if (out[o + 3]) continue;
+    let k = 0, r = 0, g = 0, b = 0;
+    for (const d of [-W - 1, -W, -W + 1, -1, 1, W - 1, W, W + 1]) {
+      const j = o + 4 * d;
+      if (out[j + 3] === 255) { k++; r += out[j]; g += out[j + 1]; b += out[j + 2]; }
+    }
+    if (k >= 6) { out[o] = r / k; out[o + 1] = g / k; out[o + 2] = b / k; out[o + 3] = 254; }
   }
   ctx.clearRect(0, 0, W, H);
   ctx.putImageData(img, 0, 0);

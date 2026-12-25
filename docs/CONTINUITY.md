@@ -1,5 +1,28 @@
 # CONTINUITY
 
+## 2026-12-24 20:54 ET - Windows confirmation of the seed-shape check fix
+
+- **Windows run confirmed** on `main` after merging `878fb388` (`fix(gui): seed-shape check no longer hangs on Windows`;
+  the 19:30 check-in `0d562d36` stayed committed first; only `CONTINUITY.md` conflicted and both sides were kept, newest first).
+- `tests/test_gui_seed_check_async.py -v`: **5 passed** in 5.35 s, exit 0, none skipped.
+- GUI started from this checkout, opened Typologies: all **62/62** rows finished checking (`seed_check: known`, no
+  "checking" row), and no `seed_check` Python process was left; GUI then closed.
+- GUI/Explorer selection (`tests/test_gui*.py`, `tests/test_explorer*.py`, `tests/system/test_gui*.py`,
+  `-m "not slow and not gpu and not crosscheck and not native" -q`): **1264 passed**, exit 0.
+- No solver, scoring or launch change.
+
+## 2026-12-24 20:20 ET - Seed-shape check no longer hangs on Windows
+
+- **Was wrong, introduced on this branch by `313cbec7`:** the check's child process watched for the app closing with a read that waits on
+  its stdin. On Windows that read blocks every other use of the handle, numpy's import included, so the child never answered.
+  Found on the owner's PC by a local agent testing the merge: `test_finished_check_returns_the_synchronous_answer` fails there.
+- **Effect if merged as it was:** seed rows stay "checking" until the 900 s limit, then show an error; no answer is ever saved, so it repeats.
+- **Why it was missed:** the 9,053-test run and `ci.yml` are Linux only, where the same code works.
+- **Fix:** on Windows the child looks at the pipe twice a second (`PeekNamedPipe`) and never reads it. Same contract: app closed, exit 3.
+- **Tests:** `tests/test_gui_seed_check_async.py` 5 pass on Linux. The manual `install-check.yml` now runs that file on Windows and macOS;
+  its Windows result was not in when this was written.
+- No solver, mesher, scoring or launch change.
+
 ## 2026-12-24 19:30 ET (Lane A check-in) - still idle; no campaign artifact
 
 - Lane A 0 GPU-h in the 6 h window; GPU free (0 MiB, lock absent), no campaign night; disk
@@ -20,6 +43,49 @@
   only distance/far-field convergence is left (needs a solve).
 - Next 6 h check-in ~2026-12-24 19:30 ET.
 
+## 2026-12-24 12:50 ET - A picked horn now lands where the solved speaker stands
+
+- **Was wrong:** a speaker started from a run and a design read that run's own mesh, a quarter of the horn, as the whole horn. The
+  review refused `40a696512195` at 220/80 mm ("1727 horn vertices inside the cabinet") although that speaker is solved and
+  clears the box by 12.6 mm; the preview put the horn 5 mm low. Stored cases and their clones were never affected.
+- **Fix, in one place:** `system/speaker_solve.py::read_whole_horn` asks the mesh's own points which part it holds and mirrors the rest.
+  Review, preview, session, pose and spacing placement now share it; two private copies of the rule are gone.
+- **Now:** same height (314.0 mm), offset (-101.9 mm) and clearance as the solved case, the solve is found, and no rebuild is asked for.
+  Whole-horn files keep their identities; a pose taken from a quarter file says so in its identity.
+- **Tests:** `tests/system/test_quarter_mesh_placement.py`, 10 pass; 9 of them fail on the code before this fix. Closes the 2026-12-22 20:20 issue.
+- No solver, mesher, scoring or launch change.
+
+## 2026-12-24 12:20 ET - Resonances: throat-load swing shown, scoring only proposed
+
+- **Owner question:** are resonances scored, shown and considered enough? Answer: not in scoring, and not in the app until now.
+  [What the solves show, sources, three owner decisions](research/THROAT_RESONANCE_2026-12-24.md).
+- **New number:** "load swing", the largest fall of throat resistance after a peak, 700 Hz to 8 kHz (`metrics/throat_swing.py`). On the
+  horn, run, Runs and Compare pages, and sortable and filterable in the Explorer. Report only: no score term, no gate, no pass mark.
+- **Fixed:** the design check "ripple in throat loading: not seen" was given for solves whose points are too far apart to show one (all but
+  539 of 64,891). It now says which points it could check, or that it can't check.
+- **Archive numbers** (published data, 25,636 readable solves): median 1.0 dB, 18% at 3 dB or more; no relation to scores v7, v10, v11, and none
+  to the home fit. [Output](evidence/throat_resonance_2026-12-24/README.md), `tools/analysis/throat_swing_report.py`.
+- **Library:** five sources added to `docs/knowledge/sources.yaml` with reading level and file hash.
+- **Needs the owner:** (1) fine sweep of finalists, (2) A/B of a soft swing term under a new score name, (3) 2000 and 7053 Hz in new briefs. Nothing
+  was launched. No scoring, solver, brief or launch change. [Pictures and checks](evidence/gui_refresh_2026-12-24/README.md), section 5.
+- **Tests:** 9,053 passed, 111 skipped with the CI settings. One geometry test (`test_throat_sculpt_geometry.py`) lost its worker to a memory
+  limit in that run; its file passes alone (11 of 11) and neither it nor its code changed. Cause filed in ISSUES.
+
+## 2026-12-24 11:12 ET - GUI refresh 4: horn page, compare list, side-by-side page
+
+- **Horn page** (`#/explorer?horn=`): the same reading order as the run page. Header on every tab (angle held, size, score with its
+  place in the run, loading, V at 900 Hz), then Overview, Improve (where it strays, what costs points, numbers at a search limit,
+  follow-up search, design checks) and History (parent, other solves, searches started from it).
+- **Compare list:** one list for the whole app (`static/tray.js`). A `+` on Explorer cards, Runs rows, run pages and horn pages; a bar at
+  the foot of the page; up to 6 horns, kept over reloads, each with a fixed colour.
+- **Side by side** (`#/explorer?cmp=`): horns as columns, all curves on shared axes, maps, and the shape numbers that differ. Scores
+  of another brief, version or fitness are marked "not comparable" and get no difference.
+- **Server:** `GET /api/run/<id>/horn/<hash>` and `GET /api/horn/<hash>/follow-ups` (`gui/data_horn.py`), read-only. A horn solved
+  minutes ago can now be starred, verified and refined; before, only horns in the published archive could.
+- **Fixed on the way:** Runs score labels ran over the next column on current data; one unmeasured plane was reported as "no side beams".
+- **Limits, checks, pictures:** [GUI refresh evidence](evidence/gui_refresh_2026-12-24/README.md). No scoring, solver, brief or launch change.
+- `main` (`8f49d37c`, two documentation commits from the laptop) merged in the next commit; only this log conflicted, both sides kept.
+
 ## 2026-12-24 08:10 ET - HF refresh upload verified (publishing checkpoint)
 
 - **Upload COMPLETED and verified:** root + `labs/hunter-4060/` of
@@ -35,6 +101,26 @@
   mid-hash upload; `hf upload` is resumable (17+3 shards across attempts, hashes unchanged).
 - Stage cleanup left to the owner: `C:\Users\hunte\Hrns\.hf_stage_hunter_20261224` (37 GB) can be
   deleted once the hashes file is kept; `Hrns/hf_verify_20261224.json` holds the verification.
+
+## 2026-12-24 07:56 ET - GUI refresh 3: Runs list and run page
+
+- **Runs:** one line per run with the H and V angle its best horn holds, wobble, size, score with its version, and solves. Order by
+  steadiness, size, improvement or age; a score order is grouped so only comparable scores share a group. Filters live in the link.
+- **Run page:** rebuilt around the horn: held angle, size, shape and maps first, then the run's different horns
+  (`GET /api/run/<id>/designs`, `gui/data_run_designs.py`), then curves, then how the search went. Pure markup in `static/run_page.js`.
+- **One reading:** `run_summary` stores `hold` from `explorer/query.py::home_hold`; older cached summaries are re-read once.
+- **Explorer:** `run=<id>` narrows it to one run and folds only that run's copies.
+- **Wrong before, fixed:** a run without a stored brief drew a 90 x 90 directivity target and a 700 Hz-5.5 kHz band; a star on
+  another horn of the run looked like the best horn's star.
+- **Limits, checks, pictures:** [GUI refresh evidence](evidence/gui_refresh_2026-12-24/README.md). No scoring, solver, brief or launch change.
+
+## 2026-12-24 07:35 ET - `main` merged into the GUI branch; PR #91 now aims at `main`
+
+- PR #90 merged to `main` at 06:29 ET and the laptop pushed six more commits, so `main` (`7ad96aed`) is the newest combined
+  branch and carries the full local state. Merged into `claude/sweet-franklin-zp7v30`; the only conflicts were these two logs
+  (both sides kept, newest first). `gui/server.py` merged cleanly. PR #91 retargeted from the merged task branch to `main`.
+- No GUI behaviour changes in this commit. The stored speaker cases and runs that `main` added under
+  `tests/fixtures/runs_minimal/` are now what the speaker pages get checked against.
 
 ## 2026-12-24 07:30 ET (Lane A delta) - no change since the 06:15 check-in / audit commits
 
@@ -88,6 +174,19 @@
 - **Remaining gap:** distance/far-field convergence (`distance_m = 10.0`; needs a solve; NOT
   TESTED). The ideal-source bracket remains the measured +/-5 deg H at 12.7 kHz.
 
+## 2026-12-24 07:05 ET - GUI refresh 2: menu, search box, page density, slow Typologies page
+
+- **Menu:** all 24 pages fit one 1440 x 900 screen (was 25 at 43 px, cut off on both test screens); groups are Results, New
+  work, Speakers, Machine; no two items share a name (`#/hw` is "Systems", `#/home` is "Best per brief"); Overview and Explorer
+  now highlight; the menu folds to a 46 px rail and remembers it.
+- **Search box (Ctrl+K or "/"):** runs, design codes, favorites, speakers, campaigns, typologies and pages; pasted paths work.
+  `GET /api/jump` (`gui/data_jump.py`, `App._jump`), `static/jump.js`. A favorite opens the starred horn itself: FAV-004 and
+  FAV-009 opened runs whose best design is another horn.
+- **Speed:** `/api/typologies` 44.2 s to 2.3 s, same bytes. It parsed all 1,771 example files for about 60 cards and built full
+  curve payloads to read one cross-section. `_yaml_load` remembers parsed text by content (19 MB for every config on disk).
+- **Orphan process:** the GUI's seed-shape check outlived the app and grew past 2 GB; it now ends when the app closes.
+- **Limits and checks:** [GUI refresh evidence](evidence/gui_refresh_2026-12-24/README.md). No scoring, solver, brief or launch change.
+
 ## 2026-12-24 06:55 ET (owner decision) - size gate removed; reference-speaker data published
 
 - **Owner decision (this conversation): the pre-commit 10 MB/size limit is removed.** Evidence
@@ -100,6 +199,19 @@
   `land_pool.npz`, `pool.npz` (~50 MB) under `docs/evidence/reference_speaker_2026-12-14/data/`.
 - `tests/test_agent_tooling.py` 11/11 pass after the change; gate smoke `git_gate.py pre-commit`
   exits 0 with the >10 MB files staged.
+
+## 2026-12-24 06:45 ET - GUI refresh 1: Explorer shows directivity and finds different horns
+
+- **Branch:** `claude/sweet-franklin-zp7v30`, from `task/rev55-sci-2026-12-11` at `b5b54b7d`. Cloud session: no GPU, no solve,
+  no scoring, objective, brief, mesh or launch change. The owner's PC was not reachable, so uncommitted work there is unknown.
+- **Explorer:** every result card and table row draws the stored H and V beam width with the angle held and its wobble; search
+  bar on top, results full width; "Close copies" offers all / no near-copies / best per run / best per typology; compare tray
+  docks at the bottom and refuses a 7th horn out loud; run `J` always carries its version.
+- **Code:** `explorer/query.py` (`plane_hold`, `home_hold`: one held-angle definition; `_one_per_kind` with a tree search, same
+  rows as before, 27 s to 0.3 s at worst; `_one_per_group`; `curves`), route `/api/explorer/curves`, `gui/data.py::run_labels`,
+  new `gui/static/beam.js`. Query hashes of existing searches are unchanged.
+- **Checks and limits:** [GUI refresh evidence](evidence/gui_refresh_2026-12-24/README.md). `gui/**` is inside the execution
+  code list, so a preflight made before this commit must be repeated before launch (queue was empty on 2026-12-22).
 
 ## 2026-12-24 06:40 ET (parent integrator) - pre-push checkpoint for the cloud agent
 

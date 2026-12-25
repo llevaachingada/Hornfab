@@ -214,11 +214,11 @@ def test_wired_evolution_knob_rows():
 
 
 def test_wired_run_detail_sensitivity_table():
-    """Site 2 — sens table: columns untouched; the Parameter cell keeps the raw key visible and
-    gains the catalog tooltip for the run's config name."""
+    """Site 2 — sens table: the Parameter cell keeps the raw key visible and gains the catalog tooltip for the
+    run's config name. The table itself is run_page.js::paramTableHtml since 2026-12-24; tests/run_page.mjs checks
+    that it shows what this call gives it, between the low and the high limit."""
     src = APPJS.read_text(encoding="utf-8")
-    assert "${paramTipHtml(sum.name, p.key, p.key)}" in src
-    assert '<td class="r">${fmt(p.lo, 3)}</td><td class="r">${fmt(p.hi, 3)}</td>' in src  # lo/hi columns unchanged
+    assert "paramTableHtml(d.sens, key => paramTipHtml(sum.name, key, key))" in src
 
 
 def test_wired_seed_derivation_card():

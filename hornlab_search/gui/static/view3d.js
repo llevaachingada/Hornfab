@@ -1149,8 +1149,9 @@ export async function init3d(container, meshData, profile, seedProfile, shadows 
     container.appendChild(cap);
   }
 
-  // Render-settings chip (surface / ridges / light) — additive overlay, clickable.
-  applyRenderControls(container, p => applyRenderLook(lookCtx, p));
+  // Render-settings chip (surface / ridges / light) — additive overlay, clickable. A small inline box leaves it out
+  // (it would cover the horn); the saved look still applies there.
+  if (opts.controls !== false) applyRenderControls(container, p => applyRenderLook(lookCtx, p));
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(center);
@@ -1198,6 +1199,18 @@ export async function init3d(container, meshData, profile, seedProfile, shadows 
         dist *= bboxMax / FIT_NDC;
         bboxMax = maxNdcAt(dist);
       }
+    }
+    // `fill`: the horn itself, not its bounding box, fills the frame. For small boxes beside other content.
+    if (opts.fill) for (let i = 0; i < 6; i++) {
+      camera.position.copy(center).addScaledVector(camDir, dist);
+      camera.lookAt(center); camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+      let m = 0;
+      for (let k = 0; k < posAttr.count; k++) {
+        fitProbe.set(posAttr.getX(k), posAttr.getY(k), posAttr.getZ(k)).project(camera);
+        m = Math.max(m, Math.abs(fitProbe.x), Math.abs(fitProbe.y));
+      }
+      if (!(m > 0) || Math.abs(m - 0.92) < 0.01) break;
+      dist *= m / 0.92;
     }
     // >= 16:9 keeps the byte-identical desktop position; narrow canvases use the fitted distance.
     if (dist === baseDist) camera.position.copy(basePos);

@@ -119,13 +119,13 @@ def test_standings_only_detail_drops_best_but_keeps_the_standings(perf_repo):
 
 
 def test_campaign_detail_keeps_the_curves_by_default(perf_repo):
-    """``/api/campaign/<id>`` (and the typologies view) read the full payload: default True."""
+    """``/api/campaign/<id>`` reads the full payload: default True."""
     runs = perf_repo / "runs"
     d = D.campaign_detail(runs, AUTO_ID)
     entry = {e["name"]: e for e in d["entries"]}["cell_one"]
     assert entry["best"] is not None
     assert entry["best"]["hash"] == "bbbbbbbbbbbb"
-    assert entry["best"]["profile"]["h"], "the typologies view reads the wall profile from best"
+    assert entry["best"]["profile"]["h"], "the campaign page draws the wall profile from best"
     assert entry["median_j"] == pytest.approx(9.0)
 
 

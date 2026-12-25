@@ -6,7 +6,8 @@ hand-edited too, so it is never re-dumped: starring APPENDS a YAML block at the 
 ``favorites:`` list and retiring rewrites only the one ``status:`` line of one entry. Every write
 re-parses the result and refuses (file untouched) unless exactly the intended change happened.
 
-Starring builds the entry from the run's own files: ``best.json`` (hash, eval, J, family, knobs),
+Starring builds the entry from the run's own files: ``best.json`` (hash, eval, J, family, knobs) or, for another horn
+of the run, that design's row in ``search.ndjson``,
 ``run.json`` (config path, objective version, mode, verify parent) and the config's
 ``brief_file``. J is read from ``best.json``, never typed (README rule 1).
 """
@@ -20,6 +21,7 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import yaml
 
@@ -138,12 +140,29 @@ def _num(v):
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
+def _solved_design(run_dir: Path, run_id: str, design_hash: str) -> dict:
+    """A ``best.json``-shaped record of any solved design of the run, from its own best stored row."""
+    from .data import read_ndjson
+    rows = [r for r in read_ndjson(run_dir / "search.ndjson")
+            if r.get("ok") and r.get("design_hash") == design_hash and _num(r.get("objective")) is not None]
+    if not rows:
+        raise ValueError(f"run {run_id} has no solved design {design_hash} to star")
+    row = min(rows, key=lambda r: r["objective"])
+    return {**{k: row.get(k) for k in ("design_hash", "objective", "family", "mode", "params")}, "eval_no": row.get("n")}
+
+
 def build_entry(root: Path, runs: Path, run_id: str, *, owner_note: str, fav_id: str,
-                title: str | None = None) -> dict:
-    """A new registry entry from the run's ``best.json``/``run.json``/``config.yaml``."""
+                title: str | None = None, design_hash: str | None = None) -> dict:
+    """A new registry entry from the run's ``best.json``/``run.json``/``config.yaml``.
+
+    ``design_hash`` names another solved design of the run: the owner's pick is often not its best score.
+    """
     from .data import _config, _resolve_run, run_objective_version
     d = _resolve_run(Path(runs), run_id)
     best = _read_json(d / "best.json")
+    picked = design_hash is not None and design_hash != best.get("design_hash")
+    if picked:
+        best = _solved_design(d, run_id, design_hash)
     if not best.get("design_hash"):
         raise ValueError(f"run {run_id} has no best.json design_hash to star")
     rj = _read_json(d / "run.json")
@@ -192,7 +211,8 @@ def build_entry(root: Path, runs: Path, run_id: str, *, owner_note: str, fav_id:
         "brief": brief,
         "objective": f"v{version}",
         "runs": run_refs,
-        "gui": f"http://127.0.0.1:8765/#/run/{d.name}",
+        "gui": f"http://127.0.0.1:8765/#/explorer?horn={quote(f'{rel_run}/designs/{design_hash}', safe='')}" if picked
+        else f"http://127.0.0.1:8765/#/run/{d.name}",
         "knobs": {k: (round(float(v), 6) if isinstance(v, float) else v) for k, v in knobs.items()},
         "status": "active",
     }
@@ -218,8 +238,10 @@ def _write_checked(p: Path, new_text: str, check, what: str) -> None:
     os.replace(tmp, p)
 
 
-def star_run(root: Path, runs: Path, run_id: str, owner_note: str, title: str | None = None) -> dict:
-    """Star a run's best design: append a new entry, or re-activate a retired one for that hash.
+def star_run(root: Path, runs: Path, run_id: str, owner_note: str, title: str | None = None, *,
+             design_hash: str | None = None) -> dict:
+    """Star a run's best design, or the solved design named by ``design_hash``: append a new entry, or re-activate a
+    retired one for that hash.
 
     Raises ``ValueError`` when the hash already has an ACTIVE entry or the note is empty.
     """
@@ -233,7 +255,8 @@ def star_run(root: Path, runs: Path, run_id: str, owner_note: str, title: str | 
         text = p.read_text(encoding="utf-8") if p.is_file() else _HEADER
         doc = _parse(text)
         favs = [f for f in doc["favorites"] if isinstance(f, dict)]
-        probe = build_entry(root, runs, run_id, owner_note=note, fav_id=_next_id(favs), title=title)
+        probe = build_entry(root, runs, run_id, owner_note=note, fav_id=_next_id(favs), title=title,
+                            design_hash=design_hash)
         same = [f for f in favs if str(f.get("design_hash")) == probe["design_hash"]]
         if same:
             f = same[0]

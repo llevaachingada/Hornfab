@@ -177,6 +177,11 @@ export function measuredWidth(svg, fallback) {
   return w >= 120 ? w : fallback;
 }
 
+const tickName = t => t >= 1000 ? `${+(t / 1000).toPrecision(t < 10000 ? 2 : 3)}k` : String(+t.toPrecision(3));
+/** The end of a frequency axis is always named; an inner name that would run into it ("5k" beside "5.5k") is left out. */
+const hitsAxisEnd = (t, ticks, X) => { const end = ticks[ticks.length - 1];
+  return t !== end && Math.abs(X(end) - X(t)) < (tickName(t).length + tickName(end).length) * 3.4 + 2; };
+
 /** One shared observer: a chart whose own box changes width (grid reflow, late font load, a
  *  details panel opening, the nav collapsing) is redrawn 1:1 at the new width with the options it
  *  was last drawn with, instead of being stretched or squashed by CSS. */
@@ -195,7 +200,7 @@ export function chart(svg, opts) {
   let { W = 460, H = 240, xlog = false, ylog = false, xlim, ylim,
     xticks, yticks, xlabel, ylabel, band, hlines = [], vlines = [], series, fill, area = [],
     yMinor, refLines = [], markers = false, unscored = [], corridorBand = null,
-    ariaLabel, square = false } = opts;
+    ariaLabel, square = false, breakGaps = false } = opts;      // breakGaps: a missing sample ends the line instead of being drawn across
   svg.innerHTML = "";
   W = measuredWidth(svg, W);
   const m = { l: 44, r: 12, t: ylabel ? 20 : 10, b: 32 };   // unit label sits above the plot, clear of the top tick
@@ -308,8 +313,9 @@ export function chart(svg, opts) {
   }
   for (const t of (xticks || [])) {
     el("line", { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b }, g);
+    if (hitsAxisEnd(t, xticks, X)) continue;
     const tt = el("text", { x: X(t), y: H - m.b + 13, "text-anchor": "middle" }, svg);
-    tt.textContent = t >= 1000 ? (t / 1000) + "k" : t;
+    tt.textContent = tickName(t);
   }
   if (xlabel) { const t = el("text", { x: W - m.r, y: H - 3, "text-anchor": "end" }, svg); t.textContent = xlabel; }
   // Unit label sits above the y axis, left-aligned to the chart edge so long labels never clip.
@@ -324,14 +330,18 @@ export function chart(svg, opts) {
   }
   // C5: reference lines — dotted "1 3", --label colour, with right-edge text label
   const pw = W - m.l - m.r;
+  // 10 px, with a halo in the surface colour: these labels sit where the curves run.
+  const refText = `fill:${css("--label")};font-size:10px;paint-order:stroke;stroke:${css("--surface")};stroke-width:3px;stroke-linejoin:round`;
+  // A name sits on top of its line; where another name is already there it goes underneath instead.
+  const named = [], nameRow = y => { const at = named.some(o => Math.abs(o - y + 2) < 10) ? y + 10 : y - 2; named.push(at); return at; };
   for (const rl of refLines) {
     if (rl.y != null && isFinite(rl.y)) {
       const rly = Y(rl.y); if (rly == null) continue;
       el("line", { x1: m.l, x2: W - m.r, y1: rly, y2: rly,
         stroke: css("--label"), "stroke-width": 1, "stroke-dasharray": "1 3" }, svg);
       if (rl.label) {
-        const tt = el("text", { x: W - m.r - 2, y: rly - 2, "text-anchor": "end",
-          style: `fill:${css("--label")};font-size:9px` }, svg);
+        const tt = el("text", { x: W - m.r - 2, y: nameRow(rly), "text-anchor": "end",
+          style: refText }, svg);
         tt.textContent = rl.label;
       }
     } else if (rl.x != null && isFinite(rl.x)) {
@@ -342,7 +352,7 @@ export function chart(svg, opts) {
         const anchor = (lx - m.l) < 0.12 * pw ? "start" : (lx > W - m.r - 0.12 * pw) ? "end" : "middle";
         const dx = anchor === "start" ? 4 : anchor === "end" ? -4 : 0;
         const tt = el("text", { x: lx + dx, y: m.t + 9, "text-anchor": anchor,
-          style: `fill:${css("--label")};font-size:9px` }, svg);
+          style: refText }, svg);
         tt.textContent = rl.label;
       }
     } else if (Array.isArray(rl.pts) && rl.pts.length >= 2) {
@@ -371,8 +381,8 @@ export function chart(svg, opts) {
         const estW = String(rl.label).length * 5 + 6;         // rough text width, px
         const anchor = lastX + estW > W - m.r ? "end" : "start";
         const dx = anchor === "end" ? -4 : 4;
-        const tt = el("text", { x: lastX + dx, y: lastY - 2, "text-anchor": anchor,
-          style: `fill:${css("--label")};font-size:9px` }, svg);
+        const tt = el("text", { x: lastX + dx, y: nameRow(lastY), "text-anchor": anchor,
+          style: refText }, svg);
         tt.textContent = rl.label;
       }
     }
@@ -395,12 +405,13 @@ export function chart(svg, opts) {
         el("circle", { cx: X(p[0]), cy, r: s.r || 2.0, fill: s.color, opacity: s.opacity ?? 0.8 }, plot);
       }
     } else {
-      const ppath = pts.map((p, i) => { const cy = Y(clipY(p[1])); return cy == null ? null : (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + cy.toFixed(1); }).filter(Boolean);
+      const after = new Set(breakGaps ? s.pts.filter((p, i) => i && !pts.includes(s.pts[i - 1])) : []);
+      const ppath = pts.map((p, i) => { const cy = Y(clipY(p[1])); return cy == null ? null : (i && !after.has(p) ? "L" : "M") + X(p[0]).toFixed(1) + "," + cy.toFixed(1); }).filter(Boolean);
       if (ppath.length) el("path", { d: ppath.join(""),
         fill: "none", stroke: s.color, "stroke-width": s.w || 1.8,
         "stroke-dasharray": s.dash ? "5 4" : "none", "stroke-linejoin": "round" }, plot);
       // C7: markers at each solved frequency (r=2 circles above the line)
-      if (markers) {
+      if (markers && s.markers !== false) {
         for (const p of pts) {
           const cy = Y(clipY(p[1])); if (cy == null) continue;
           el("circle", { cx: X(p[0]), cy, r: 2, fill: s.color, opacity: 0.75 }, plot);
@@ -419,6 +430,60 @@ export function chart(svg, opts) {
       style: `fill:${col};paint-order:stroke;stroke:${css("--surface")};stroke-width:3px;stroke-linejoin:round` }, svg);
     tt.textContent = v.label;
   }
+  svg._hover = { X, Y: v => Y(clipY(v)), W, H, m, xlabel, ylabel, series: series.filter(s => !s.dots && s.hover !== false) };
+  wireChartHover(svg);
+}
+
+/** The drawn samples nearest a pointer x (in viewBox units): one x, and the value of every line that has a sample
+ *  there. Drawn samples only; nothing is read off between them. Null outside the plot. Exported for tests. */
+export function chartReadout(h, px) {
+  if (!h || px < h.m.l - 6 || px > h.W - h.m.r + 6) return null;
+  const real = p => p[1] != null && isFinite(p[1]);
+  let near = null;
+  for (const s of h.series) for (const p of s.pts) {
+    const d = real(p) ? Math.abs(h.X(p[0]) - px) : Infinity;
+    if (d < (near ? near.d : Infinity)) near = { d, x: p[0] };
+  }
+  if (!near) return null;
+  const at = h.X(near.x);
+  return { x: near.x, at, rows: h.series.map(s => ({ s, p: s.pts.find(p => real(p) && Math.abs(h.X(p[0]) - at) < 0.5) }))
+    .filter(r => r.p).map(({ s, p }) => ({ name: s.name || "", color: s.color, dash: !!s.dash, y: p[1] })) };
+}
+
+/** The readout under the pointer. Its listeners and its box belong to the chart, so they go when the view goes. */
+function wireChartHover(svg) {
+  if (svg._hoverClear) { svg._hoverClear(); return; }          // redrawn in place: already wired
+  if (typeof svg.addEventListener !== "function") return;
+  let box = null;
+  const nice = v => { const a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString("en-US") : String(+v.toFixed(a >= 100 ? 0 : a >= 10 ? 1 : 2)); };
+  svg._hoverClear = () => { if (box) box.hidden = true; svg.querySelectorAll(".chart-cursor").forEach(n => n.remove()); };
+  svg.addEventListener("pointermove", ev => {
+    const h = svg._hover, at = svg.getBoundingClientRect();
+    const r = h && at.width ? chartReadout(h, (ev.clientX - at.left) / at.width * h.W) : null;
+    svg._hoverClear();
+    if (!r) return;
+    const g = el("g", { class: "chart-cursor", "pointer-events": "none" }, svg);
+    el("line", { x1: r.at, x2: r.at, y1: h.m.t, y2: h.H - h.m.b, stroke: css("--ink"), "stroke-opacity": 0.45, "stroke-width": 1 }, g);
+    for (const row of r.rows) el("circle", { cx: r.at, cy: h.Y(row.y), r: 3.5, fill: row.color, stroke: css("--surface"), "stroke-width": 1.5 }, g);
+    if (!box || !box.isConnected) {
+      box = document.createElement("div"); box.className = "chart-tip"; box.setAttribute("aria-hidden", "true");
+      svg.parentNode.appendChild(box);
+    }
+    box.textContent = "";
+    const line = (text, cls) => { const d = document.createElement("div"); d.className = cls; d.append(text); box.appendChild(d); return d; };
+    line(h.xlabel === "Hz" ? (r.x >= 1000 ? `${+(r.x / 1000).toFixed(2)} kHz` : `${Math.round(r.x)} Hz`) : `${h.xlabel ? h.xlabel + " " : ""}${nice(r.x)}`, "chart-tip-x");
+    for (const row of r.rows) {
+      const d = line("", "chart-tip-row"), key = document.createElement("i"), b = document.createElement("b");
+      key.style.borderTop = `2px ${row.dash ? "dashed" : "solid"} ${row.color}`;
+      b.textContent = `${nice(row.y)}${h.ylabel === "deg" ? "°" : h.ylabel ? " " + h.ylabel : ""}`;
+      d.append(key, b, row.name ? ` ${row.name}` : "");
+    }
+    box.hidden = false;
+    const w = box.offsetWidth, right = ev.clientX + 16 + w < window.innerWidth;
+    box.style.left = `${Math.max(6, right ? ev.clientX + 16 : ev.clientX - 16 - w)}px`;
+    box.style.top = `${Math.max(6, Math.min(window.innerHeight - box.offsetHeight - 6, ev.clientY - box.offsetHeight / 2))}px`;
+  }, { passive: true });
+  for (const type of ["pointerleave", "wheel"]) svg.addEventListener(type, svg._hoverClear, { passive: true });
 }
 
 // ── Shared data-viz kit (2026-11-14) ────────────────────────────────
@@ -1071,7 +1136,7 @@ export function isobarMap(svg, rows, angles, freqs, { H = 300, title = "", angle
                    "stroke-opacity": 0.85, "stroke-width": 0.7, "stroke-dasharray": "2 2" }, clipped);
     }
     el("text", { x: (m.l + xOnset) / 2, y: m.t + 11, "text-anchor": "middle",
-      style: `fill:${muted};font-size:9px` }, svg).textContent = "wide free below f0";
+      style: "fill:#ffffff;font-size:9px;paint-order:stroke;stroke:rgba(0,0,0,0.72);stroke-width:2.6px;stroke-linejoin:round" }, svg).textContent = "wide free below f0";
   }
   // display-only hypothetical corridor (±deg/2), present in the legend only — NEVER a scored target
   if (Array.isArray(illustrativeCurve) && illustrativeCurve.length >= 2) {
@@ -1138,7 +1203,7 @@ export function isobarMap(svg, rows, angles, freqs, { H = 300, title = "", angle
   }
   for (const t of logTicks(dLo, dHi)) {
     el("line", { x1: X(t), x2: X(t), y1: m.t, y2: m.t + ph, stroke: "#808080", "stroke-opacity": 0.6, "stroke-width": 0.8 }, g);
-    el("text", { x: X(t), y: m.t + ph + 14, "text-anchor": "middle" }, svg).textContent = t >= 1000 ? t / 1000 + "k" : t;
+    if (!hitsAxisEnd(t, logTicks(dLo, dHi), X)) el("text", { x: X(t), y: m.t + ph + 14, "text-anchor": "middle" }, svg).textContent = tickName(t);
   }
   for (const a of (angleTicks || [-90, -60, -30, 0, 30, 60, 90])) {
     if (a < a0 || a > a1) continue;
