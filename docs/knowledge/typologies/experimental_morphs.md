@@ -10,4 +10,4 @@
 
 - Module `hornlab_search/design/generators/record_handles_family.py`. Knobs `g_h1..4`, `g_d1..4`, `g_v1..4`, mm along the wall normal, + = outward; 1 is nearest the driver. Limit +-8, search +-6.
 - Cubic B-splines in arc length on knots 0.045 0.07 0.12 0.21 0.34 0.52 0.74 0.93 (0 = driver, 1 = lip). Freestanding quarter hosts only. Use the host's own shell mode.
-- Two horns improved in about 30 solves each (2.62 -> 0.84, 1.80 -> 1.43 on `home_w1_12k7_v1`). Use the 45-degree and bulge costs. Simulation only: [ledger](../../evidence/spline_handles_2026-12-26/LEDGER.md).
+- Four horns improved in about 30 solves each (dense `home_w1_12k7_v1`: 2.61 -> 0.80, 1.80 -> 1.43, 5.40 -> 1.95, 2.92 -> 1.03). Use the 45-degree and bulge costs. They cannot move the lip or lengthen the throat. Simulation only: [ledger](../../evidence/spline_handles_2026-12-26/LEDGER.md).

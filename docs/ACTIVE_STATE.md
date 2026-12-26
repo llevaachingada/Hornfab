@@ -1,8 +1,8 @@
 # ACTIVE_STATE — current pointer
 
-## 2026-12-26 15:50 ET - Spline handles on finished horns: three horns done, FAV-013 running on the GPU (ledger L19)
+## 2026-12-26 15:50 ET - Spline handles on finished horns: four horns done, GPU free
 
-- Three horns improved; results and the recommended next step (handles on `wrap051`, waits for the owner) are in [ledger L15](evidence/spline_handles_2026-12-26/LEDGER.md). Beak result: ledger L18. [Plan](evidence/spline_handles_2026-12-26/PLAN.md).
+- Four horns improved; summary and the recommended next step (a lip handle on FAV-013, waits for the owner) are in [ledger L21](evidence/spline_handles_2026-12-26/LEDGER.md). [Plan](evidence/spline_handles_2026-12-26/PLAN.md).
 
 ## 2026-12-26 13:30 ET - Lane A check-in: no change; checkout back on main
 

@@ -1,5 +1,10 @@
 # CONTINUITY
 
+## 2026-12-26 17:30 ET - FAV-013: handles 2.92 -> 1.03, GPU free
+
+- 31 solves, dense check done. H 73 +-8.4 -> 75 +-2.9, V +-4.5 -> +-3.1, 45 degrees +-8.2 -> +-5.0. H at 12.7 kHz 47 -> 60 deg. Corners stay 73 mm ahead of the top.
+- Four horns done, summary in [ledger L21](evidence/spline_handles_2026-12-26/LEDGER.md). Next step waits for the owner. Simulation only.
+
 ## 2026-12-26 17:15 ET - Evolution front view: mouth silhouette and inner-wall depth lines
 
 - The search time-lapse front view drew the convex hull of a slab near z-max; a non-planar rim (beak, rolled lip) collapsed to a capsule. It now draws the true front silhouette over all depths plus 14 inner-wall slices from throat to mouth, strong at the mouth and faint at the throat, with a legend. `EVO_VERSION` 3; 184 focused GUI tests pass (10 GUI test files, exit 0), headless dark/light captures checked.
