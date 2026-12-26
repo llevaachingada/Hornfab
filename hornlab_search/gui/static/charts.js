@@ -719,6 +719,22 @@ export function polarMap(svg, rows, angles, freqs, { H = 230, isobars = [-3, -6,
 export const FAMILY_COLORS = CAT_LIGHT;
 export function familyColor(i) { return catColor(i); }
 
+/** Interpolate an ordered list of CSS colours (hex strings, e.g. the `--ramp-0..6` tokens) at
+ *  t = 0 (first stop) .. 1 (last stop): `"rgb(r,g,b)"`. Pure; used for dense ordered line sets
+ *  such as the evolution front view's depth lines. Unparseable input falls back to the first stop. */
+export function rampColor(stops, t) {
+  const rgb = (stops || []).map(h => {
+    const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(h ?? "").trim());
+    return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : null;
+  });
+  if (!rgb.length || rgb.some(c => !c)) return (stops && stops[0]) || "currentColor";
+  if (rgb.length === 1) return `rgb(${rgb[0].join(",")})`;
+  const u = Math.max(0, Math.min(1, isFinite(+t) ? +t : 0)) * (rgb.length - 1);
+  const i = Math.min(rgb.length - 2, Math.floor(u)), f = u - i;
+  const c = rgb[i].map((v, k) => Math.round(v + (rgb[i + 1][k] - v) * f));
+  return `rgb(${c.join(",")})`;
+}
+
 /** Wall cross-section, true aspect: H plane to the right (+r), V plane mirrored left (−r), depth z up.
  *  designs: [{profile: {h: [[z, r]...], v: [...], kind}, color, label, filled}]. Section outlines
  *  (kind 'section') are drawn as closed shapes; node clouds (kind 'nodes') as small dots. */

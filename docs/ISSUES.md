@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-26 17:15 ET - Evolution front view
+
+- CLOSED: the time-lapse front view collapsed to a capsule on a non-planar mouth rim (z-max slab). It now draws the silhouette over all depths and 14 inner-wall slices, with a colour ramp and legend.
+
 ## 2026-12-26 16:45 ET - Handle search guard
 
 - OPEN: `--diag` only stops the 45 degree direction from getting worse than the parent. A parent that is uneven there gets no push to improve (beak, [ledger L18](evidence/spline_handles_2026-12-26/LEDGER.md)). Needs an absolute target.

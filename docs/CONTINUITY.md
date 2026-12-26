@@ -1,5 +1,9 @@
 # CONTINUITY
 
+## 2026-12-26 17:15 ET - Evolution front view: mouth silhouette and inner-wall depth lines
+
+- The search time-lapse front view drew the convex hull of a slab near z-max; a non-planar rim (beak, rolled lip) collapsed to a capsule. It now draws the true front silhouette over all depths plus 14 inner-wall slices from throat to mouth, strong at the mouth and faint at the throat, with a legend. `EVO_VERSION` 3; 184 focused GUI tests pass (10 GUI test files, exit 0), headless dark/light captures checked.
+
 ## 2026-12-26 16:45 ET - Beak horn: handles 5.40 -> 1.95, still not a good horn
 
 - 32 solves, dense check done. H 69 +-9 -> 74 +-6, but the 45 degree beam is only 43-50 deg from 7 to 11 kHz. Parent not worth continuing ([ledger L18](evidence/spline_handles_2026-12-26/LEDGER.md)).

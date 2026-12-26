@@ -4,7 +4,7 @@
 // 3D mode (owner request): GET /api/evolution/<run>/frames3d plays the IMPROVEMENT frames as hot-swapped
 // meshes (view3d.js::init3dFrames) — improvements-only by contract, so the 3D toggle and the frame-mode
 // select enforce one rule both ways: 3D ⟺ improvements only ('every candidate' stays 2D).
-import { css, niceTicks, NS, el, familyColor, mirrorRing } from "./charts.js";
+import { css, niceTicks, NS, el, familyColor, mirrorRing, rampColor } from "./charts.js";
 import { init3dFrames } from "./view3d.js";
 import { loadParamCatalog, paramTitle } from "./paramtips.js";
 
@@ -29,7 +29,7 @@ export async function viewEvolution(root, runId) {
       <div class="eyebrow">Search time-lapse</div>
       <h2>${esc(E.name || runId)}</h2>
       <p class="muted" style="margin:2px 0 0">${F.length} evaluations, ${E.n_improvements} improvements.
-        Side view and mouth are drawn at true scale on fixed axes for the whole run; faded outlines are the previous best designs.
+        Side view and front view are drawn at true scale on fixed axes for the whole run; faded outlines are the previous best designs.
         <a href="#/run/${esc(runId)}">← back to the run</a></p>
     </div>
     <div class="evo-controls card" role="group" aria-label="Playback">
@@ -62,8 +62,9 @@ export async function viewEvolution(root, runId) {
         <div class="cap">Horizontal plane right, vertical plane mirrored left, throat at the bottom (mm).</div>
         <svg id="evo-side"></svg></div>
       <div class="fig"><h3>Front view: mouth outline</h3>
-        <div class="cap">Outer rim of the mouth, shell included (mm). Dashed: the brief's size envelope.</div>
-        <svg id="evo-front"></svg></div>
+        <div class="cap">Outer silhouette of the mouth from the front, shell included, with depth lines of the inner wall sliced from throat to mouth (mm). Colour runs strong at the mouth, faint at the throat. Dashed: the brief's size envelope.</div>
+        <svg id="evo-front"></svg>
+        <div class="legend" id="evo-front-key" aria-label="Front view legend"></div></div>
     </div>
     <div class="evo-grid">
       <div class="fig"><h3>Score over the search</h3>
@@ -77,6 +78,7 @@ export async function viewEvolution(root, runId) {
 
   const ext = E.extent, env = await envelopeFor(E);
   const side = document.getElementById("evo-side"), front = document.getElementById("evo-front");
+  const frontKey = document.getElementById("evo-front-key");
   const score = document.getElementById("evo-score"), knobsEl = document.getElementById("evo-knobs");
   const scrub = document.getElementById("evo-scrub"), pos = document.getElementById("evo-pos");
   const statusEl = document.getElementById("evo-status");
@@ -92,7 +94,7 @@ export async function viewEvolution(root, runId) {
   // ── static layers (drawn once per mode / resize) ──────────────────────────────────────────────
   let S = {}, Fr = {}, Sc = {};
   function layout() {
-    S = sideFrame(side, ext); Fr = frontFrame(front, ext, env); Sc = scoreFrame(score, F);
+    S = sideFrame(side, ext); Fr = frontFrame(front, ext, env, frontKey); Sc = scoreFrame(score, F);
     // knobs rows: the raw key stays the visible text; the title gains the catalog's label, unit,
     // meaning and search bounds (P9) — paramTitle falls back to null, `?? k` keeps today's title.
     knobsEl.innerHTML = Object.entries(E.bounds || {}).map(([k, b]) => `
@@ -321,7 +323,7 @@ function drawSide(S, f, ghosts, bestF) {
 }
 
 // ── front view ────────────────────────────────────────────────────────────────────────────────────
-function frontFrame(svg, ext, env) {
+function frontFrame(svg, ext, env, key) {
   svg.innerHTML = "";
   const W = Math.max(260, Math.round(svg.getBoundingClientRect().width || 400)), H = 330;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
@@ -339,11 +341,13 @@ function frontFrame(svg, ext, env) {
     stroke: css("--warn"), "stroke-dasharray": "6 4", "stroke-width": 1.2 }, svg);
   el("text", { x: X(R), y: H - 1, "text-anchor": "end" }, svg).textContent = "width mm";
   const layer = el("g", {}, svg);
-  return { svg, layer, X, Y };
+  // one-hue ordered ramp tokens for the depth lines (strongest = mouth end of the ramp)
+  const ramp = [0, 1, 2, 3, 4, 5, 6].map(i => css(`--ramp-${i}`));
+  return { svg, layer, X, Y, env, key, ramp };
 }
-/** Mouth ring path. The frames payload carries a QUARTER ring (quadrants "1"), so mirrorRing
- *  completes it before drawing — without that the front view showed a single quadrant fan
- *  anchored at the origin instead of the mouth outline. */
+/** Ring path from a symmetry-reduced ring (quarter / half / full): mirrorRing completes the
+ *  symmetry, so both the mouth silhouette and the inner-wall depth lines draw as closed rings.
+ *  Without it the front view showed a single quadrant fan anchored at the origin. */
 function mouthPath(m, X, Y) {
   const ring = mirrorRing(m);
   return ring.length ? ring.map(([x, y], i) => (i ? "L" : "M") + X(x).toFixed(1) + "," + Y(y).toFixed(1)).join("") + "Z" : "";
@@ -354,8 +358,39 @@ function drawFront(Fr, f, ghosts, bestF) {
     stroke: css("--muted"), "stroke-opacity": 0.15 + 0.12 * i }, Fr.layer));
   if (bestF && bestF !== f && bestF.geo)
     el("path", { d: mouthPath(bestF.geo.mouth, Fr.X, Fr.Y), fill: "none", stroke: css("--best"), "stroke-dasharray": "4 3" }, Fr.layer);
-  if (f.geo && f.geo.mouth) el("path", { d: mouthPath(f.geo.mouth, Fr.X, Fr.Y), fill: f.ok ? css("--best") : css("--bad"),
-    "fill-opacity": 0.25, stroke: f.ok ? css("--best") : css("--bad"), "stroke-width": 1.6 }, Fr.layer);
+  const geo = f && f.geo;
+  const ok = !!(f && f.ok);
+  const col = ok ? css("--best") : css("--bad");
+  const slices = geo && Array.isArray(geo.slices) ? geo.slices.filter(s => s && s.ring) : [];
+  // shell fill beneath the depth lines, then the lines from throat (faint) to mouth (strong),
+  // then the mouth silhouette stroke on top
+  if (geo && geo.mouth)
+    el("path", { d: mouthPath(geo.mouth, Fr.X, Fr.Y), fill: col, "fill-opacity": ok ? 0.16 : 0.25, stroke: "none" }, Fr.layer);
+  const n = slices.length;
+  slices.forEach((s, i) => {
+    const d = mouthPath(s.ring, Fr.X, Fr.Y);
+    if (!d) return;
+    const c = ok ? rampColor(Fr.ramp, 1 - i / Math.max(1, n - 1)) : css("--bad");
+    const path = el("path", { d, fill: "none", stroke: c, "stroke-width": 1.25, "stroke-linejoin": "round",
+      "stroke-opacity": ok ? 0.95 : 0.8 }, Fr.layer);
+    const tip = el("title", {}, path);
+    tip.textContent = `${fmt(s.z, 1)} mm deep` + (s.f != null ? ` (${Math.round(s.f * 100)} % of reach)` : "");
+  });
+  if (geo && geo.mouth)
+    el("path", { d: mouthPath(geo.mouth, Fr.X, Fr.Y), fill: "none", stroke: col, "stroke-width": 1.8,
+      "stroke-linejoin": "round" }, Fr.layer);
+  if (Fr.key) {                                // legend: silhouette, the depth gradient, the envelope
+    const w = css("--warn"), bits = [];
+    if (geo && geo.mouth)
+      bits.push(`<span><i style="border-top-color:${col};color:${col}"></i>${ok ? "mouth outline" : "failed design"}</span>`);
+    if (n && ok) {
+      const grad = Fr.ramp.slice().reverse().join(", ");     // left = throat (faint), right = mouth (strong)
+      bits.push(`<span><i class="bar" style="background:linear-gradient(90deg, ${grad})"></i>` +
+        `depth ${fmt(slices[0].z, 0)}–${fmt(slices[n - 1].z, 0)} mm: throat → mouth</span>`);
+    }
+    if (Fr.env) bits.push(`<span><i class="dash" style="border-top-color:${w};color:${w}"></i>brief envelope</span>`);
+    Fr.key.innerHTML = bits.join("");
+  }
 }
 
 // ── score chart with playhead ─────────────────────────────────────────────────────────────────────

@@ -52,7 +52,7 @@ globalThis.document = {{ getElementById: () => null, createElementNS: () => ({{
   setAttribute() {{}}, appendChild() {{}}, children: [], innerHTML: ""
 }}) }};
 
-const {{ logGrid, logTicks, AXES, fixedRange, angleTicks, polarPlot }} = await import("{charts_url}");
+const {{ logGrid, logTicks, AXES, fixedRange, angleTicks, polarPlot, rampColor, mirrorRing }} = await import("{charts_url}");
 
 // C4: angle ticks are 30-degree multiples, not niceTicks' ±50/0/50
 assert.deepEqual(angleTicks(-90, 90), [-90, -60, -30, 0, 30, 60, 90]);
@@ -106,6 +106,29 @@ assert.strictEqual(r4.hi, 15, "fixedRange: empty data hi");
 
 // polarPlot export exists
 assert.strictEqual(typeof polarPlot, "function", "polarPlot should be a function");
+
+// rampColor: interpolate an ordered hex ramp; endpoint, midpoint, single-stop and junk fallbacks
+assert.strictEqual(rampColor(["#000000", "#ffffff"], 0), "rgb(0,0,0)");
+assert.strictEqual(rampColor(["#000000", "#ffffff"], 1), "rgb(255,255,255)");
+assert.strictEqual(rampColor(["#000000", "#ffffff"], 0.5), "rgb(128,128,128)");
+assert.strictEqual(rampColor(["#000000", "#808080", "#ffffff"], 0.5), "rgb(128,128,128)");
+assert.strictEqual(rampColor(["#123456"], 0.7), "rgb(18,52,86)");
+assert.strictEqual(rampColor(["#000000", "not-a-colour"], 0.5), "#000000");
+
+// mirrorRing: a quarter arc ordered x-axis -> y-axis completes to a continuous CCW ring around
+// all four quadrants (the depth lines and mouth silhouette rely on this order)
+const ring = mirrorRing([[100, 0], [70, 70], [0, 80]]);
+assert.strictEqual(ring.length, 12, "quarter arc must complete to 12 points");
+assert.ok(Math.abs(ring[0][0] - 100) < 1e-9 && Math.abs(ring[0][1]) < 1e-9);
+assert.ok(Math.abs(ring[ring.length - 1][0] - 100) < 1e-9 && Math.abs(ring[ring.length - 1][1]) < 1e-9);
+const rx = ring.map(p => p[0]), ry = ring.map(p => p[1]);
+assert.strictEqual(Math.max(...rx), 100); assert.strictEqual(Math.min(...rx), -100);
+assert.strictEqual(Math.max(...ry), 80);  assert.strictEqual(Math.min(...ry), -80);
+for (let i = 0; i < ring.length; i++) {{
+  const a = ring[i], b = ring[(i + 1) % ring.length];
+  const step = Math.hypot(a[0] - b[0], a[1] - b[1]);
+  assert.ok(step < 90, `ring step ${{step}} at ${{i}} — a mirrored segment crossed the origin`);
+}}
 
 console.log("chart-standards: all assertions pass");
 """

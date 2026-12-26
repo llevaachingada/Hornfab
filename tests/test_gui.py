@@ -3,6 +3,7 @@ no real CLI jobs (the launcher is pointed at a harmless sleep script)."""
 from __future__ import annotations
 
 import json
+import math
 import os
 import shutil
 import socket
@@ -514,14 +515,110 @@ def test_typologies_compat_uses_the_cli_rule(repo):
     assert t["budget"] == {"screen": 40, "compare": 150}
 
 
-def test_mouth_outline_is_the_convex_rim_mirrored_from_a_quarter():
-    # quarter rim of a 200 x 100 mm (outer) rectangle-ish mouth at z = 0.1 m, plus deeper wall nodes
-    rim = [[0.1, 0.0, 0.1], [0.1, 0.03, 0.1], [0.08, 0.05, 0.1], [0.0, 0.05, 0.1], [0.095, 0.02, 0.1]]   # last: inside
-    deep = [[0.01, 0.0, 0.0], [0.0, 0.01, 0.0]]
-    out = D.mouth_outline(np.array(rim + deep, float), "1")
+def _quads_to_tris(quads):
+    tris = []
+    for a, b, c, d in quads:
+        tris.append([a, b, c])
+        tris.append([a, c, d])
+    return np.asarray(tris, int)
+
+
+def _add_box(pts, x0, x1, y0, y1, z0, z1):
+    """Six quad faces of an axis-aligned box (metres); returns the quad index tuples."""
+    base = len(pts)
+    for x in (x0, x1):
+        for y in (y0, y1):
+            for z in (z0, z1):
+                pts.append([x, y, z])
+    v = lambda ix, iy, iz: base + ix * 4 + iy * 2 + iz
+    return [(v(0, 0, 0), v(1, 0, 0), v(1, 1, 0), v(0, 1, 0)), (v(0, 0, 1), v(1, 0, 1), v(1, 1, 1), v(0, 1, 1)),
+            (v(0, 0, 0), v(1, 0, 0), v(1, 0, 1), v(0, 0, 1)), (v(0, 1, 0), v(1, 1, 0), v(1, 1, 1), v(0, 1, 1)),
+            (v(0, 0, 0), v(0, 1, 0), v(0, 1, 1), v(0, 0, 1)), (v(1, 0, 0), v(1, 1, 0), v(1, 1, 1), v(1, 0, 1))]
+
+
+def _beak_mesh():
+    """Quarter mesh (metres): a 100 x 80 mm base up to z = 50 mm, plus a 30 mm-wide beak block
+    over x 0..30 mm rising to z = 100 mm. The front silhouette is the 100 x 80 mm footprint,
+    although the highest nodes only cover the 30 x 80 mm beak strip."""
+    pts, quads = [], []
+    quads += _add_box(pts, 0.0, 0.100, 0.0, 0.080, 0.0, 0.050)
+    quads += _add_box(pts, 0.0, 0.030, 0.0, 0.080, 0.050, 0.100)
+    return np.asarray(pts, float), _quads_to_tris(quads)
+
+
+def test_mouth_outline_is_the_front_silhouette_over_all_depths():
+    # a non-planar (beak) rim: a z-max slab would see only the 30 mm beak; the front silhouette
+    # must be the whole 100 x 80 mm mouth footprint, returned as a quarter arc x-axis -> y-axis
+    pts, tris = _beak_mesh()
+    out = D.mouth_outline(pts, tris)
+    assert out
     xs, ys = [p[0] for p in out], [p[1] for p in out]
-    assert max(xs) == 100.0 and min(xs) == -100.0 and max(ys) == 50.0 and min(ys) == -50.0
-    assert [95.0, 20.0] not in out                              # interior rim node is not on the outline
+    assert max(xs) == pytest.approx(100.0, abs=0.2) and max(ys) == pytest.approx(80.0, abs=0.2)
+    assert min(xs) >= -0.01 and min(ys) >= -0.01            # quarter arc: the reader mirrors it
+    assert abs(out[0][1]) < 0.01 and out[0][0] > 0          # starts on the x axis (mirrorRing order)
+    assert abs(out[-1][0]) < 0.01 and out[-1][1] > 0        # ends on the y axis
+    assert len(out) >= 20
+
+
+def _frustum_shell_mesh():
+    """Quarter thin-walled frustum (metres): inner bore r = 20 + 0.8 z mm, 5 mm wall, 0..100 mm
+    deep, three azimuth bays (0, 30, 60, 90 deg), closed by throat and lip rings. No faces lie
+    on the symmetry planes (x = 0 / y = 0), matching a meshed quarter horn shell."""
+    phis = np.radians([0.0, 30.0, 60.0, 90.0])
+    zs = [0.0, 100.0]
+    pts, idx = [], {}
+
+    def vid(pi, wall, zi):
+        key = (pi, wall, zi)
+        if key not in idx:
+            r = (20.0 + 0.8 * zs[zi] + (5.0 if wall == "out" else 0.0)) / 1000.0
+            idx[key] = len(pts)
+            pts.append([r * math.cos(phis[pi]), r * math.sin(phis[pi]), zs[zi] / 1000.0])
+        return idx[key]
+
+    quads = []
+    for wall in ("in", "out"):
+        for i in range(3):
+            quads.append((vid(i, wall, 0), vid(i + 1, wall, 0), vid(i + 1, wall, 1), vid(i, wall, 1)))
+    for zi in (0, 1):                                       # throat ring at z = 0, lip ring at z = 100
+        for i in range(3):
+            quads.append((vid(i, "in", zi), vid(i + 1, "in", zi), vid(i + 1, "out", zi), vid(i, "out", zi)))
+    return np.asarray(pts, float), _quads_to_tris(quads)
+
+
+def _write_msh(path, pts, tris, phys=1):
+    lines = ["$MeshFormat", "2.2 0 8", "$EndMeshFormat", "$Nodes", str(len(pts))]
+    for i, p in enumerate(pts, 1):
+        lines.append(f"{i} {p[0]:.12g} {p[1]:.12g} {p[2]:.12g}")
+    lines += ["$EndNodes", "$Elements", str(len(tris))]
+    for i, t in enumerate(tris, 1):
+        lines.append(f"{i} 2 2 {phys} 1 {t[0] + 1} {t[1] + 1} {t[2] + 1}")
+    lines.append("$EndElements")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def test_depth_lines_slice_the_inner_wall_from_throat_to_mouth(tmp_path):
+    pts, tris = _frustum_shell_mesh()
+    _write_msh(tmp_path / "mesh.msh", pts, tris)
+    geo = D._frame_geometry(tmp_path)
+    assert geo is not None
+    sl = geo["slices"]
+    assert len(sl) == D.EVO_DEPTH_N
+    zs = [s["z"] for s in sl]
+    assert zs == sorted(zs) and zs[0] < zs[-1]
+    assert zs[0] == pytest.approx(D.EVO_DEPTH_FROM * 100.0, abs=0.2)
+    assert zs[-1] == pytest.approx(D.EVO_DEPTH_TO * 100.0, abs=0.2)
+    for s in sl:
+        ring = s["ring"]
+        xs, ys = [q[0] for q in ring], [q[1] for q in ring]
+        assert abs(ys[0]) < 0.05 and xs[0] > 0             # quarter arc x-axis -> y-axis (mirrorRing order)
+        assert abs(xs[-1]) < 0.05 and ys[-1] > 0
+        assert min(xs) >= -0.01 and min(ys) >= -0.01
+        r = max(math.hypot(x, y) for x, y in ring)
+        assert r == pytest.approx(20.0 + 0.8 * s["z"], abs=0.6)   # inner wall, never the outer (+5 mm)
+    out = geo["mouth"]
+    assert max(q[0] for q in out) == pytest.approx(105.0, abs=0.5)
+    assert max(q[1] for q in out) == pytest.approx(105.0, abs=0.5)
 
 
 def test_evolution_frames_cache_and_growth(repo):
@@ -530,6 +627,7 @@ def test_evolution_frames_cache_and_growth(repo):
     assert len(e["frames"]) == 9 and e["n_improvements"] == 8   # start + 7 strictly better rows
     f0, f7 = e["frames"][0], e["frames"][7]
     assert f0["improved"] and f0["geo"] is not None   # 1-triangle fixture: too small for a section or rim outline
+    assert f0["geo"]["mouth"] is None and f0["geo"]["slices"] == []
     assert f7["knobs"]["L_mm"] == pytest.approx((139.9 - 90) / 50, abs=1e-4)
     assert e["frames"][8]["ok"] is False and e["frames"][8]["kind"] == "invalid_geometry"
     assert (runs / ".gui_cache" / f"evolution_{RID}.json").exists()
