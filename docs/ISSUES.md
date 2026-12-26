@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-26 16:45 ET - Handle search guard
+
+- OPEN: `--diag` only stops the 45 degree direction from getting worse than the parent. A parent that is uneven there gets no push to improve (beak, [ledger L18](evidence/spline_handles_2026-12-26/LEDGER.md)). Needs an absolute target.
+
 ## 2026-12-26 16:20 ET - X08 loading
 
 - OPEN, set aside by the owner: X08 throat resistance is 0.12 at 841 Hz and passes 0.5 only from about 1.5 kHz. Idea not built: a throat-length handle ([ledger L16](evidence/spline_handles_2026-12-26/LEDGER.md)).

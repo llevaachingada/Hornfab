@@ -1,5 +1,10 @@
 # CONTINUITY
 
+## 2026-12-26 16:45 ET - Beak horn: handles 5.40 -> 1.95, still not a good horn
+
+- 32 solves, dense check done. H 69 +-9 -> 74 +-6, but the 45 degree beam is only 43-50 deg from 7 to 11 kHz. Parent not worth continuing ([ledger L18](evidence/spline_handles_2026-12-26/LEDGER.md)).
+- Next: FAV-013 `e914a2d42736`.
+
 ## 2026-12-26 16:20 ET - X08 closed for now, beak horn started
 
 - X08 keeps its guarded handle version (1.80 -> 1.43). Weak loading stays open; the owner chose to go on to the next horn. A throat-length handle was stopped before any code or solve; design notes are in [ledger L16](evidence/spline_handles_2026-12-26/LEDGER.md).

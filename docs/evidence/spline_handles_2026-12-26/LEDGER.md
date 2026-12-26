@@ -149,3 +149,26 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **The refusal on the beak card (D-03, `closeout_2026-12-10/beak_identity.md`)** covers taking old beak recipes into the training archive. Nothing is taken in here: the points are frozen under a new identity and the host is solved again as its own control.
 - **Weak spot of the test:** the host has 15 x 33 points, 8-15 mm apart along the wall, so the first handle rests on 11 points.
 - **Forecast:** 12.7 kHz score falls by 0.5 or more; H at 12.7 kHz stays under 75 deg, as on the other 36 mm horn.
+
+## L18 - 2026-12-26 16:45 - Beak: large score gain, still not a good horn
+- **Runs:** `h12_beak` 30 solves with +-6 mm (5.343 -> 2.188, 6 of 12 handles at the limit), then `h12_beak8`, a copy with +-8 mm: 1.988 at solve 31 `4b011b73782a`. 32 solves in total, none failed, stalled by itself.
+- **Dense check** (55 frequencies, 8 elements per wavelength), host `20261226T213310Z-screen-df2564`, best `20261226T213521Z-screen-7ddaf8`:
+
+| | score | H | V | H at 8 / 9 / 10 / 11.3 / 12.7 kHz | V at the same | 45 deg at the same |
+|---|---:|---|---|---|---|---|
+| beak | 5.395 | 69.4 +-9.20 | 50.7 +-5.70 | 64 58 50 46 50 | 53 49 44 37 45 | 54 50 44 37 42 |
+| 12 handles | **1.955** | 74.2 +-5.79 | 54.7 +-5.14 | 75 74 66 63 57 | 60 65 60 53 44 | 48 47 43 43 55 |
+
+- **Forecast** (L17) held: down by 3.4; H at 12.7 kHz stays under 75.
+- **What the shape did:** the top and bottom centre moved in by up to 28 % of the section height at 60-86 mm depth, 45 degrees moved out. The round sections became waisted. Inward is allowed by the throat rules; `horn_sections.py` gives no warning.
+- **Not good enough:** H wobble 5.8, V 5.1, H mean under 75. The 45 degree beam is 43-50 deg from 7 to 11 kHz while H is 63-78 and V 53-65: a cross-shaped pattern. The parent was as uneven at 45 degrees (8.3 against 8.5), so `--diag` saw nothing worse.
+- **Lessons:** (1) the method works on a third family. (2) It repairs a horn, it does not replace a good start: end scores 0.80 and 1.43 from good parents, 1.95 from this one. (3) Handles at the 8 mm hard limit mean the parent needs a different body. (4) `--diag` compares with the parent only, so a parent that is bad at 45 degrees gets no push to improve. It needs an absolute target as well.
+- **Verdict:** proof only. Do not continue with this parent.
+
+## L19 - 2026-12-26 16:55 - FAV-013 `e914a2d42736` staged; two guard changes
+- **Why this horn:** owner's star, 2026-12-14: "we gotta work on the high frequency directivity here". Same formula family as the first horn, 36 mm exit.
+- **Shape of the parent:** centre bulge 34 % top and bottom, 14 % side; corners 73 mm ahead of the top. Handles cannot move the lip, so the corners stay.
+- **Guard change 1:** `--bulge 8` now means 8 %, or the parent's own bulge at that place if larger. A flat 8 % would have forced a redesign of this horn. No effect on X08 or the beak, whose parents are under 8 %.
+- **Guard change 2:** new `--diag-max 5`: 45-degree wobble above min(parent, 5 deg) costs 1/3 per degree. Fixes lesson 4 of L18. Guarded totals of this run therefore do not compare with earlier ones; the plain score `F` does.
+- **Command:** `handle_search.py configs/h12_fav13.yaml --name h12_fav13 --solves 50 --bulge 8 --diag --diag-max 5`.
+- **Forecast:** the first horn of this family went 2.61 -> 0.80; expect about 1.0 here, H at 12.7 kHz under 70 deg.

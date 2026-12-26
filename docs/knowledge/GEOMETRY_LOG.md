@@ -18,6 +18,11 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-26 Spline handles on the rim beak (`record_handles_v1`) - PARTIAL, do not continue
+- Parent `867787ea0441`, 36 mm exit. Main moves: top, bottom and side centres in 7-8 mm in the first half, 45 degrees out 8 mm.
+- Dense check: score 5.40 -> 1.95, H 69 +-9 -> 74 +-6, V 51 +-6 -> 55 +-5. H at 12.7 kHz only 57 deg; 45 degrees 43-50 deg from 7 to 11 kHz.
+- Avoid: using handles to rescue a weak parent. Six handles hit the 8 mm hard limit. [Ledger L18](../evidence/spline_handles_2026-12-26/LEDGER.md).
+
 ### 2026-12-26 Spline handles on X08 (`record_handles_v1`) - WORKED with guards, provisional
 - Parent `570524569ede`, 25.4 mm exit. Main moves: top and bottom out 2-6 mm in the outer half, 45 degree walls out 4 mm and sides in 3 mm at about 55 % of the wall.
 - Dense check: score 1.80 -> 1.43, V wobble 4.2 -> 2.7, H 3.0 -> 2.4, 45 degrees unchanged, no shape warning. Loading unchanged.

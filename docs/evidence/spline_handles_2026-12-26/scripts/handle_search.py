@@ -75,7 +75,8 @@ def main():
     ap.add_argument("--solves", type=int, default=50); ap.add_argument("--probe", type=float, default=2.0)
     ap.add_argument("--radius", type=float, default=2.0)
     ap.add_argument("--diag", action="store_true", help="cost for 45-degree beam-width wobble above the host's own")
-    ap.add_argument("--bulge", type=float, help="handles only: centreline bulge limit in percent (tools/horn_sections.py); a cost, not a refusal")
+    ap.add_argument("--bulge", type=float, help="handles only: centreline bulge limit in percent, or the host's own bulge where that is larger (tools/horn_sections.py); a cost, not a refusal")
+    ap.add_argument("--diag-max", type=float, help="with --diag: 45-degree wobble target in degrees when the host is worse than this")
     a = ap.parse_args()
     from hornlab_search.dataset.store import DatasetStore
     from hornlab_search.search import cma as C
@@ -101,7 +102,7 @@ def main():
         P = np.asarray(cfg.generator["rows"]["points"], float); kn = cfg.generator["rows"]["knots"]
 
         def bulges(x): return np.nan_to_num(np.concatenate([np.ravel(check(R.deform(P, dict(zip(keys, np.asarray(x) * S)), kn))["bulge_pct"][w]) for w in ("top", "side")]))
-        memo = {}
+        memo, limit = {}, np.maximum(a.bulge, bulges(x_host))
 
         def shape_cost(x, near=None):
             if near is None: b = bulges(x)
@@ -109,7 +110,7 @@ def main():
                 t = tuple(np.round(near, 6))
                 if t not in memo: memo[t] = (bulges(near), np.array([(bulges(near + d) - bulges(near - d)) / 2 for d in np.eye(len(keys))]))
                 b = memo[t][0] + (np.asarray(x) - near) @ memo[t][1]
-            return 0.02 * float(np.sum(np.clip(b - a.bulge, 0, None) ** 2))
+            return 0.02 * float(np.sum(np.clip(b - limit, 0, None) ** 2))
     else:
         def shape_cost(x, near=None): return 0.0
 
@@ -137,6 +138,7 @@ def main():
         dg = diagonal(z) if a.diag else None; w0 = wobble45(features(z, dg), m, dg) if a.diag else 0.0
         def diag_cost(y): return max(0.0, wobble45(y, m, dg) - w0) / 3.0 if a.diag else 0.0
         if a.diag: print(f"host 45-degree wobble {w0:.2f}")
+        if a.diag and a.diag_max is not None: w0 = min(w0, a.diag_max)
         X, Y, J = {}, {}, np.zeros((len(keys), len(features(z, dg))), complex)
         st = {"best": 0, "radius": a.radius, "new": [], "again": False}
 

@@ -14,7 +14,7 @@ Read [LEDGER.md](LEDGER.md) first. Do the first step that has no result there.
 9. Do not edit `record_body.py`, `geometry/edits.py`, `grid.py` or any existing family. They carry recipe digests.
 10. Slice and look at a winner before praising it (`tools/horn_sections.py`). The score cannot see shape.
 11. Every step ends with a ledger entry: what, why, command, run path, numbers, verdict, next. Log failures too.
-12. Always search with `--bulge 8 --diag`, and run `field_check.py HOST_DIR BEST_DIR` on every winner. The score sees only H and V (ledger L13).
+12. Always search with `--bulge 8 --diag --diag-max 5`, and run `field_check.py HOST_DIR BEST_DIR` on every winner. The score sees only H and V (ledger L13).
 13. Every push also updates `docs/CONTINUITY.md` and `docs/ISSUES.md` (new entry on top).
 
 ## Design
@@ -56,7 +56,7 @@ Test-Path runs\.gpu.lock
 .venv\Scripts\python.exe tools\shape_check.py CONFIG
 .venv\Scripts\python.exe tools\horn_sections.py CONFIG --png OUT.png
 # 5 (resumes by itself: solved points are read back from ledger.jsonl)
-.venv\Scripts\python.exe docs\evidence\spline_handles_2026-12-26\scripts\handle_search.py CONFIG --name NAME --solves 50 --bulge 8 --diag
+.venv\Scripts\python.exe docs\evidence\spline_handles_2026-12-26\scripts\handle_search.py CONFIG --name NAME --solves 50 --bulge 8 --diag --diag-max 5
 # 6
 .venv\Scripts\python.exe docs\evidence\spline_handles_2026-12-26\scripts\read_search.py NAME
 .venv\Scripts\python.exe docs\evidence\spline_handles_2026-12-26\scripts\dense_config.py NAME   # writes runs/spline_handles_2026-12-26/dense/NAME_{host,best}.yaml
@@ -74,7 +74,7 @@ Test-Path runs\.gpu.lock
 - **No gain, and the predictions were bad:** use +1 mm steps, or fit the model below 10 kHz only. Try once, then log.
 
 ## Other horns (step 8), in this order
-State 2026-12-26 16:20: X08 done (ledger L14, L16). Beak running (L17). Then FAV-013, then the roll.
+State 2026-12-26 16:20: X08 done (ledger L14, L16). Beak done (L18), weak parent. FAV-013 running (L19), then the roll.
 1. **X08** `570524569ede`, `runs/20261216T020641Z-screen-3b8eca`: 25.4 mm exit, already holds H 75-79 to 12.7 kHz. Weak: V wobble 4.8, load. Shell mode `grid`. The speaker leader wrap051 is this horn wrapped round the woofer.
 2. **Beak** `867787ea0441`, `runs/20261209T224138Z-screen-b9bc90`: simple edits already helped, so the method must win here. Shell mode `grid`, host grid only 15 x 33.
 3. **FAV-013** `e914a2d42736`, `runs/20261211T144842Z-screen-f95f7c`: owner's star, wants better high-frequency directivity. Same family as the first host.
