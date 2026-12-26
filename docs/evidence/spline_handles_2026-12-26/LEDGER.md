@@ -69,3 +69,16 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Fix 2:** `configs/ctl2_04d3.yaml` starts at the best of the first half, with wider ranges (37 of 40 random shapes build), 35 solves. Control total: 50.
 - **Same chance for the handles:** `h12_04d3` resumes from 27 to 50 solves.
 - **Queue, in this order:** `h12_x08` (running), `ctl2_04d3` 35, `h12_04d3` to 50, `h12_x08` to 50. To resume any: `handle_search.py configs/NAME.yaml --name NAME --solves N`.
+
+## L10 - 2026-12-26 14:50 - Result so far: 12 handles on X08 WORKED (provisional, no dense check yet)
+- **Run:** `runs/spline_handles_2026-12-26/h12_x08`, 17 solves (old stop rule; it resumes to 50 after `ctl2_04d3` and `h12_04d3`).
+
+| `home_w1_12k7_v1` | score | H | V | H at 8 / 9 / 10 / 11.3 / 12.7 kHz | V at the same | lowest Re z 0.8-5.6 kHz |
+|---|---:|---|---|---|---|---:|
+| X08 `570524569ede`, 5 mm wall | 1.814 | 77.6 +-2.93 | 55.4 +-4.31 | 75 76 76 77 78 | 53 54 54 55 54 | 0.12 |
+| best, solve 16 | **1.408** | 76.5 +-2.11 | 55.9 +-2.72 | 74 74 75 77 78 | 55 55 55 55 55 | 0.11 |
+
+- **Forecast** was: gain from V wobble. Right: V 4.3 -> 2.7, H 2.9 -> 2.1.
+- **Not solved:** weak loading. It costs 0.48 of the 1.41 and did not move. These handles cannot lengthen the throat. V mean 55.9 is 0.9 over the 45-55 window.
+- **Handle order:** `keys.json` in each run folder gives the order of `x` in the ledger. Runs differ: `h12_04d3` is H, 45, V; the later ones are 45, H, V.
+- **Script change at 14:44:** the key order is now stored, because a resumed `h12_04d3` would have mixed its handles. All 12 of its probe rows rebuild their hashes. No result above is affected.

@@ -18,8 +18,8 @@ for n, r in (("host", host), ("best", best)):
     t8 = fitness(features(z), g, r["fit_size"] or 0, "home_w1_v1")[0]; hi = f >= 7900; k = (f > 800) & (f < 5700)
     w = lambda p: "/".join(f"{x:.0f}" for x in np.array(m[f"bw_{p}_deg"], float)[hi])
     print(f"| {n} #{r['n']} `{r['hash']}` | {r['F']:.3f} | {t8:.3f} | {r['w1_h_mean_deg']:.1f} +-{r['w1_h_rms_deg']:.2f} | {r['w1_v_mean_deg']:.1f} +-{r['w1_v_rms_deg']:.2f} | {w('h')} | {w('v')} | {np.array(m['z_throat_real'])[k].min():.2f} |")
-keys = [k for k in ("g_h1 g_h2 g_h3 g_h4 g_d1 g_d2 g_d3 g_d4 g_v1 g_v2 g_v3 g_v4").split()]
-if len(best["x"]) == 12: print("best handles mm:", {k: round(v, 2) for k, v in zip(keys, best["x"])})
+keys = json.loads((run / "keys.json").read_text())
+print("best knobs:", {k: round(v, 2) for k, v in sorted(zip(keys, best["x"]))})
 print("probes F-host:", {r["kind"][6:]: round(r["F"] - host["F"], 2) for r in ok if r["kind"].startswith("probe")})
 b = host["F"]
 for r in ok:

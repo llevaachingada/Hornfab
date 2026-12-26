@@ -55,13 +55,16 @@ def main():
     from hornlab_search.search.evaluate import evaluate
     from hornlab_search.search.gpulock import gpu_lock
     cfg = load_config(a.config); space = DesignSpace.from_config(cfg)
-    keys = list(space.keys()); lo = np.array([cfg.bounds_raw[k]["lo"] for k in keys], float)
-    hi = np.array([cfg.bounds_raw[k]["hi"] for k in keys], float); x_host = np.array([cfg.seed_params[k] for k in keys], float)
     run = ROOT / "runs/spline_handles_2026-12-26" / a.name; run.mkdir(parents=True, exist_ok=True)
+    names, kf = list(space.keys()), run / "keys.json"          # the order of "x" in the ledger, fixed by the first launch
+    if not kf.exists(): kf.write_text(json.dumps(names))
+    keys = json.loads(kf.read_text()); perm = [keys.index(k) for k in names]
+    lo = np.array([cfg.bounds_raw[k]["lo"] for k in keys], float)
+    hi = np.array([cfg.bounds_raw[k]["hi"] for k in keys], float); x_host = np.array([cfg.seed_params[k] for k in keys], float)
     led = run / "ledger.jsonl"; rows = [json.loads(l) for l in led.read_text().splitlines()] if led.exists() else []
     S, lo0 = (hi - lo) / 12.0, lo.copy(); lo, hi, x_host = lo / S, hi / S, x_host / S
 
-    def design(x): return space.denormalize((np.asarray(x) * S - lo0) / (12.0 * S))
+    def design(x): return space.denormalize(((np.asarray(x) * S - lo0) / (12.0 * S))[perm])
     assert design(x_host).hash() == space.seed.hash(), "host does not round-trip"
 
     store = DatasetStore(ROOT / "dataset")
