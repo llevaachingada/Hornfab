@@ -18,6 +18,11 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-26 Spline handles on 04d3 (`record_handles_v1`) - SOLVING
+- Local Claude session; parent `04d3561b8b20` (36 mm exit). 12 wall handles, 50 solves to 12.7 kHz. Driver ring, lip and size fixed.
+- Expected before the solve: H at 10-12.7 kHz rises from 48-55 degrees through the first two H and V handles; 80 degrees is not expected on a 36 mm exit.
+- Result: see the [ledger](../evidence/spline_handles_2026-12-26/LEDGER.md).
+
 ### 2026-12-17 00:30 P3 and wide-body searches (`hf21*`, `wide21*`, `load21*`, `delay21*`) - FAILED geometry, dropped by the owner
 - Corners 46 mm (P3) and 149 mm (wide) ahead of the top; top, bottom and side centrelines bulge outward (wide body: plus-shaped sections). Scores improved all the same, because no score term sees the shape.
 - Cause: free corner angle `a_d` down to -24 and a signed `open` knob that can push the side centreline out. Do not reuse either without a section check. [Review](../evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md).

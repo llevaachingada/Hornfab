@@ -64,6 +64,7 @@ Source of truth: `hornlab_search/design/generators/family_registry.py`. Almost a
 | `klangfilm_lame_hv_core` | [Klangfilm](typologies/klangfilm_lame.md) | monotone H/V slope core, phase B | [contract](contracts/klangfilm_lame_hv.md) |
 | `keele_sweep_v1` | [biradial](typologies/biradial.md) | Keele/JBL sweep construction. Not the same as `biradial` | [identity register](typologies/BIRADIAL_IDENTITY_2026-12-12.md) |
 | `canonical_record_v2` | [record route](typologies/experimental_morphs.md) | replays a stored point body; optional `row_span: "half"` (x >= 0, phi -90..+90, quadrants "14", span-bearing digest) was added 2026-12-14; quarter bytes/digest unchanged; not a shape law and has no knobs | module docstring |
+| `record_handles_v1` | [record route](typologies/experimental_morphs.md) | any finished quarter horn as a point grid plus 12 spline handles in mm (4 places along the wall x H / 45 / V, normal to the wall, driver ring and lip fixed); zero = host bit for bit | [plan and ledger](../evidence/spline_handles_2026-12-26/README.md) |
 
 `lecleach_swept_hv.py` is also in the registry lists, but its own docstring says it is an experimental kernel and not a solver-ready generator. See [Le Cleac'h / Iwata](typologies/lecleach_iwata.md).
 

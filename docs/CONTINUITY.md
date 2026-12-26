@@ -1,5 +1,10 @@
 # CONTINUITY
 
+## 2026-12-26 14:10 ET - Spline handles: family built, 50-solve run started
+
+- New type `record_handles_v1`: any finished quarter horn plus 12 wall handles; zero is the host bit for bit. 28 tests pass.
+- GPU: `h12_04d3`, 50 solves to 12.7 kHz. [Ledger](evidence/spline_handles_2026-12-26/LEDGER.md), entries L4 and L5.
+
 ## 2026-12-26 14:00 ET - Spline handles on finished horns: plan and ledger
 
 - Owner asked for a test: tune a finished horn with a few smooth wall handles instead of formula knobs, 50 solves to 12.7 kHz.

@@ -2,6 +2,8 @@
 
 ## Boundary Lab link (2026-12-25)
 
+Spline handles on a finished horn (2026-12-26): `design/generators/record_handles_family.py` (`record_handles_v1`), optimizer `docs/evidence/spline_handles_2026-12-26/scripts/handle_search.py`, tests `tests/test_record_handles_family.py`. [Plan and ledger](evidence/spline_handles_2026-12-26/README.md).
+
 [Contract and use](guides/BOUNDARY_LAB_LINK.md). `system/boundarylab/link.py` (horn out: `recipe`, `starter_project`, `build`; solve in: `file_solve`; commands `mesh`, `file`, `library`, `horn` and `night`),
 `system/boundarylab/dialect.py` (every unit and sign conversion, `sphere_fit`), `gui/boundary_lab.py` (`POST /api/boundary-lab/send`, `GET /api/boundary-lab`),
 `gui/static/boundary_lab.js` (button and result line, run and horn page), `integrations/boundary_lab/install.py` (puts the panel into Boundary Lab),

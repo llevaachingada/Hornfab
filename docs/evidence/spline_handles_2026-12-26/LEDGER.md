@@ -19,3 +19,14 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Result:** zero is bit-identical. The owner's +3 mm bump is matched to 0.11 mm rms, 0.46 mm at worst. 300 of 300 random settings to +-8 mm pass the fold checks. Not meshed yet.
 - **Verdict:** build it, with 12 handles moved closer to the driver, where high frequencies react most.
 - **Next:** PLAN step 2.
+
+## L4 - 2026-12-26 14:05 - Handle family built (CPU)
+- **What:** `record_handles_v1` in `hornlab_search/design/generators/record_handles_family.py`, registered; tests `tests/test_record_handles_family.py`.
+- **How:** `scripts/make_config.py` freezes the parent (inner and outer walls identical, difference 0.0). The mesh policy then sets a 5 mm wall and `rear_res_factor` 3. Config `configs/h12_04d3.yaml`.
+- **Result:** 28 family and registry tests and the family-map tests pass. Meshes at 5213 dofs, 479 x 317 x 277 mm, driver ring round.
+- **Note:** wall 5 mm differs from the stored 3 mm solves. Compare only with solve 0 of the new run.
+
+## L5 - 2026-12-26 14:10 - 50-solve run `h12_04d3` started
+- **Command:** `.venv\Scripts\python.exe docs\evidence\spline_handles_2026-12-26\scripts\handle_search.py docs\evidence\spline_handles_2026-12-26\configs\h12_04d3.yaml --name h12_04d3 --solves 50`
+- **Where:** `runs/spline_handles_2026-12-26/h12_04d3/ledger.jsonl` (one line per solve). The same command resumes it.
+- **Expected before the run:** H at 10-12.7 kHz rises from 48-55 deg; 80 deg is not expected on a 36 mm exit.

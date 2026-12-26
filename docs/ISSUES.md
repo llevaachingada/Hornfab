@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-26 14:10 ET - Spline handles
+
+- OPEN, unchanged: is the 36 mm exit the limit above 8 kHz? The run in progress tests it.
+
 ## 2026-12-26 14:00 ET - Spline handles
 
 - OPEN: `04d3561b8b20` narrows to 48 deg H at 12.7 kHz. Its 36 mm exit may be the limit; the 50-solve handle test will show how much the wall can do. [Plan](evidence/spline_handles_2026-12-26/PLAN.md).

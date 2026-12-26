@@ -5,3 +5,9 @@
 - **Limits / wrong assumptions:** Visual similarity is not proof of an original profile or acoustic equivalence. The documented Solana and SAWMOD phase-one models are single-source control reconstructions, not complete multiple-entry systems; some dimensions or mounting assumptions differ. Radial and axial relief are different mechanisms. No universal Keele/CD target applies.
 - **Sources:** [Rolled-family correction](../../research/typologies/ROLLED_FAMILY_MASTER_RESEARCH_2026-11-15.md), [Klangfilm handoff](../../research/typologies/KLANGFILM_ELLIPSE_HANDOFF_2026-11-16.md), [Solana reconstruction](../../research/typologies/SOLANA_WAVEGUIDE_2026-11-01.md), [SAWMOD control](../../research/typologies/SAWMOD_CONTROL_WAVEGUIDE_2026-11-01.md).
 - **Construction contracts (draft):** [Klangfilm–Lamé H/V](../contracts/klangfilm_lame_hv.md), [CROWE V2A and Crowe-X](../contracts/crowe_v2a_and_crowe_x_osse.md), [rolled section pucker](../contracts/rolled_section_pucker.md), [Le Cléac'h/Iwata H/V](../contracts/lecleach_iwata_hv.md).
+
+## Spline handles on a finished horn: `record_handles_v1` (2026-12-26, provisional)
+
+- Module `hornlab_search/design/generators/record_handles_family.py`. Knobs `g_h1..4`, `g_d1..4`, `g_v1..4`, mm along the wall normal, + = outward; 1 is nearest the driver. Limit +-8, search +-6.
+- Cubic B-splines in arc length on knots 0.045 0.07 0.12 0.21 0.34 0.52 0.74 0.93 (0 = driver, 1 = lip). Freestanding quarter hosts only. Use the host's own shell mode.
+- Acoustic value is being tested: [ledger](../../evidence/spline_handles_2026-12-26/LEDGER.md).
