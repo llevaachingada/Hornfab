@@ -1,5 +1,18 @@
 # Code map
 
+## Boundary Lab link (2026-12-25)
+
+[Contract and use](guides/BOUNDARY_LAB_LINK.md). `system/boundarylab/link.py` (horn out: `recipe`, `starter_project`, `build`; solve in: `file_solve`; commands `mesh`, `file`, `library`, `horn` and `night`),
+`system/boundarylab/dialect.py` (every unit and sign conversion, `sphere_fit`), `gui/boundary_lab.py` (`POST /api/boundary-lab/send`, `GET /api/boundary-lab`),
+`gui/static/boundary_lab.js` (button and result line, run and horn page), `integrations/boundary_lab/install.py` (puts the panel into Boundary Lab),
+`system/boundarylab/library.py` (what the panel picks from: horns, the 76 types with plain names, goals, small pictures), `speaker.py` (a solved speaker with its crossover as one
+Boundary Lab project), `nights.py` (last night's best horns as solved files), `runner_tabs.py` and `runner_results.py` (run by Boundary Lab's own Python, never import HornFab),
+`integrations/boundary_lab/hornfab/panel/` (`editor.py` the panel, `picker.py` its lists, `backend.py` the horn builder, `courier.py` carries solves, `shared.py`; runs in Boundary Lab's Python, never
+imports HornFab), `integrations/boundary_lab/gate.py` (the whole link tested in the real window, one command) with `robot.py` (presses Boundary Lab's buttons),
+`integrations/boundary_lab/speaker_gate.py` (a whole speaker against HornFab's own sum, box air off and on), `POST /api/boundary-lab/speaker` (the button on a speaker's page).
+Tests: `tests/system/test_boundarylab_link.py`, `tests/boundary_lab.mjs`.
+Plan and evidence: [architecture](handoffs/boundary_lab_integration_2026-12-25/03_ARCHITECTURE_AND_CONTRACTS.md), [test rigs, not product code](evidence/boundary_lab_integration_2026-12-25/probes).
+
 ## QD GUI integration handoff packet (2026-12-22; docs only, no code change)
 
 [Existing-GUI/CMA-ME/DI map](handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md): the four "archives" kept apart (CMA-ME runtime cells `archive.json`/`archive_heatmap.json` via `search/cma_me.py` → `GET /api/archive/<run>` `gui/data.py:1668-1692` → `#/run/<id>/archive`; Explorer snapshot/live `?gen=`; DI observed atlas/recipe cards; QD v2 portfolios), DI route/workflow map (`design_intelligence/http.py`, `contracts.py`, `service.py`, `atlas.py`, `neighborhoods.py`; GUI `explorer_di.js`), explore→select→improve exits (`explorer/launchpad.py` draft→save-draft→jobs, `explorer/experiment_setup.py` approval digest, verify via `/api/jobs`), and the QD seam gaps (no `/api/qd*`, no view/fixtures, no census→generation mapping; shared identity = `design_hash`/`key`/`run` only). Design/runbook/briefs: [packet folder](handoffs/qd_gui_integration_2026-12-17/00_RUNBOOK.md).

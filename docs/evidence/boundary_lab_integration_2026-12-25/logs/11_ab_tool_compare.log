@@ -1,0 +1,23 @@
+WARNING: the Boundary Lab run recorded a different mesh hash than the handoff mesh (the friend used another mesh?)
+A/B VERDICT: WARN   A = Hornfab   B = Boundary Lab
+Tolerances are starting points for a sanity check, not standards. Cells: verdict max|d|/rms (unit of the row).
+metric                                                                     tol               <1k              1-5k             5-10k              >10k  overall
+On-axis SPL, absolute                                                        1    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+On-axis SPL, shape (band-mean removed)                                       1    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+Off-axis SPL re on-axis, H plane (15, 30, 45, 60, 90 deg)                  1.5    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+H polar map difference (RMS over angle, points above -30 dB)                 2    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+H relative phase vs on-axis (RMS over angle, within 20 dB)                  20    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+Off-axis SPL re on-axis, V plane (15, 30, 45, 60, 90 deg)                  1.5    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+V polar map difference (RMS over angle, points above -30 dB)                 2    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+V relative phase vs on-axis (RMS over angle, within 20 dB)                  20    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+-6 dB beamwidth, H plane                                                     5    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+-6 dB beamwidth, V plane                                                     5    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+Directivity index                                                          0.5    PASS 0.04/0.03    PASS 0.04/0.03               n/a               n/a  PASS
+Balloon difference (RMS over 1500 equal-area directions, above -30 dB)       2    PASS 0.48/0.25    WARN 2.03/1.56               n/a               n/a  WARN
+On-axis phase (propagation delay removed)                                   20    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+Throat impedance, real part (Z/rho c)                                     0.15    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+Throat impedance, imaginary part (Z/rho c)                                0.15    PASS 0.00/0.00    PASS 0.00/0.00               n/a               n/a  PASS
+No known convention mistake explains the differences (see docs/ab/BOUNDARY_LAB_AB.md, section on failures).
+DI source: A balloon, B balloon. Alignment: identical frequency grids: no interpolation (21 common frequencies, 400-4000 Hz).
+report: /tmp/claude-0/s/239545266243/scratchpad/probe/out/ab_osse/compare/report.html
+summary: /tmp/claude-0/s/239545266243/scratchpad/probe/out/ab_osse/compare/summary.json

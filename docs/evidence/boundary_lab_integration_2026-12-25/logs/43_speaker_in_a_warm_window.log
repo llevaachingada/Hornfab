@@ -1,0 +1,25 @@
+small horn, seconds 60.2
+
+wrap051, a whole speaker with its real woofer and the air in the box
+      t    72 s, card and shared MB: 907,886
+    Boundary Lab: ['QMessageBox', 'Unsaved Changes', 'You have unsaved changes. Save before continuing?']
+  PASS  built and open with horn, box and the 882 Hz crossover, seconds: 15.0000 (limit 60.0)
+  PASS  both parts are tabs, each driver has its own channel: ['Box and woofer', 'HornFab horn'] ['horn', 'woofer']
+  PASS  in the window that was already open: panel
+      t    86 s, card and shared MB: 893,889
+      t   100 s, card and shared MB: 3320,889
+      t   113 s, card and shared MB: 7474,886
+      t   127 s, card and shared MB: 5651,886
+      t   141 s, card and shared MB: 6419,886
+      t   155 s, card and shared MB: 7219,886
+      t   169 s, card and shared MB: 512,886
+  PASS  speaker score 3.493 is what HornFab's own scorer gives the filed speaker: 0.0000 (limit 0.01)
+  PASS  nothing was changed on the way: True
+        HornFab's own solve, without the box air, scores 1.879. 106 s in all
+solve at 7.7
+scoring at 66.1
+solve at 85.9
+scoring at 165.4
+  PASS  nothing of Boundary Lab is left running: nothing
+exit 0
+

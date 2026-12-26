@@ -1,0 +1,5 @@
+upstream package: direct/beat_engine/__init__.py 0.15.0
+upstream solver script: bl_env/lib/python3.13/site-packages/beat_engine/julia_local/coupled_solver.jl
+our fork package: hf_env/lib/python3.13/site-packages/hornlab_beat_bem/__init__.py ?
+upstream worker says: {'protocol': {'name': 'beat-worker', 'version': 1}, 'engine': {'name': 'BEAT Engine', 'version': '0.15.0', 'repository_revision': None, 'source_file
+blab imported: False

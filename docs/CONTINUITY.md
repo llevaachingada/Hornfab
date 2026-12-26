@@ -1,5 +1,171 @@
 # CONTINUITY
 
+## 2026-12-26 02:25 ET - Boundary Lab local run finished: stages 0 to 6 passed
+
+- `gate.py` on the final code: **87 of 87 lines**, all parts in one run (E31). Link tests 67, app tests 1,193 passed. The full offline suite ran once on 25 December: 9,074 passed, 62 need the optional BoTorch package and pass (96 of 96) where it is installed.
+- **Owner's correction:** keep Boundary Lab open and warm instead of restarting it. The gate loads the next project into the open window, and a speaker sent from the app does the same. First frequency about 1 s after Solve instead of 50 to 95 s. A whole speaker took 80 s instead of 167 s.
+- The guide says that speakers and last night's files load into the open window. Everything this session started is closed.
+- PR #93 has its final text. Nothing was merged, no night was started, no scoring or goal changed.
+- Not from this session: the local branch `main` has one commit that was never pushed (`2afd5575`), and `PR_BODY.md` is an untracked file. Both were left alone.
+
+## 2026-12-26 01:36 ET - Boundary Lab local run: stages 3, 4 and 5 passed
+
+- Stage 3: `gate.py --only lists` from a fresh install, 38 of 38 lines. Five types picked in the panel under one goal, scores within 0.002 of HornFab's own engine (E28).
+- Stage 4: 14 of 15 speakers solved with box air in 56 minutes. Bare box: no crossover keeps December's rules. Damped box, tuned again: 41 of 41 keep them, `wrap051` first, rank correlation 0.95 (E29).
+- Stage 5: 24 of 24 lines on the night of 11 December, the newest night opens in about a second per file (E30).
+- Fixed: the sphere of a whole speaker was rebuilt as if left and right were the same, up to 21% off for the woofer above 2 kHz, now 0.26%. The panel says when a scored horn is over its goal's size. A filed speaker no longer carries the other solve's crossover loss.
+- Tests: link 67 passed, app 1,193 passed (`runs/junit/boundary_lab_gui_final_2026-12-26.xml`). The full gate on this code is running and gets its own entry.
+
+## 2026-12-26 01:30 ET (Lane A check-in) - no change; GPU on the Boundary Lab gate
+
+- Lane A 0 GPU-h in the window. GPU lock held by pid 22804 (`boundary lab link gate`, 13 %, no
+  campaign night); disk 122.1 GB. Branch `claude/happy-mccarthy-hhbfgp`; the Boundary Lab lane's
+  uncommitted edits are untouched. B's `g_k`/`spk12l` artifacts absent for a seventeenth cycle; no
+  bound invented; the 24 h section 7.1 test remains unmet. No Home segment, A.9 unchanged (g4 STOP
+  delta 0.11; e_v2_compact REFUSED).
+- HF audit (`84651989`) and balloon-cut falsifier (`26435474`) remain the last deliverables; only
+  distance/far-field convergence is left (needs a solve).
+- Next 6 h check-in ~2026-12-26 07:30 ET.
+
+## 2026-12-26 01:06 ET - Boundary Lab local run: a whole speaker solved with the window's own button (WIP)
+
+- `gate.py --only speaker`: 6 of 6 lines. `wrap051` opens with horn, box, real woofer and crossover in 16 s, solves in 167 s, comes back filed and scored (3.493, HornFab's own scorer gives the same).
+- The first try of that test, on 25 December at 11:26, stopped with a CUDA "illegal memory access" in Boundary Lab's engine and has not come back. The gate now stops at once on such a message.
+- Some wrapped horns can't be drawn at the coarse mesh. The speaker builder then tries two finer ones. `wrap058` only draws at the finest and then needs more than the card's 8 GB.
+- The panel now says that Boundary Lab's even frequency list alone moves a speaker's score by about 0.1.
+- Still running: the rest of the box-air comparison (R3) and the five-type test. Link tests 66 passed. Commit and push are this session's, parent integrator as before.
+
+## 2026-12-25 19:30 ET (Lane A check-in) - no change
+
+- Lane A 0 GPU-h; GPU free (lock absent; 276 MiB, no night); disk 125.8 GB. Branch
+  `claude/happy-mccarthy-hhbfgp` ahead 1; the Boundary Lab lane's uncommitted edits are untouched.
+  B's `g_k`/`spk12l` artifacts absent for a sixteenth cycle; no bound invented; the 24 h section
+  7.1 test remains unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11; e_v2_compact
+  REFUSED).
+- HF audit (`84651989`) and balloon-cut falsifier (`26435474`) remain the last deliverables; only
+  distance/far-field convergence is left (needs a solve).
+- Next 6 h check-in ~2026-12-26 01:30 ET.
+
+## 2026-12-25 13:30 ET (Lane A check-in) - no change; Boundary Lab lane active on its own files
+
+- Lane A 0 GPU-h in the window; GPU free (lock absent; 197 MiB, no night); disk 113.2 GB. B's
+  `g_k`/`spk12l` artifacts absent for a fifteenth cycle; no bound invented; the 24 h section 7.1
+  test remains unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- The checkout remains on `claude/happy-mccarthy-hhbfgp`; the Boundary Lab lane has uncommitted
+  edits in its own boundarylab/link/gate/test files. Lane A did not touch them, switch branches or
+  push.
+- HF audit (`84651989`) and balloon-cut falsifier (`26435474`) remain the last deliverables; only
+  distance/far-field convergence is left (needs a solve).
+- Next 6 h check-in ~2026-12-25 19:30 ET.
+
+## 2026-12-25 11:14 ET - Boundary Lab local run: a solved speaker comes back scored (WIP)
+
+- A whole speaker solved in Boundary Lab is filed as a solved speaker of its own (`system_runs/boundary_lab/`, one sound field per driver) and scored by `speaker_score.py` itself. The Speakers page
+  lists it, and the original speaker's page shows both numbers side by side without ranking them. 64 link tests pass; the window test is queued.
+- The newest night's five files passed every line of the window test: 1.0 to 1.25 s each, solved again with the same beams (0.0007 dB) and score. The one line that failed was graphics memory another
+  program of the owner had taken meanwhile. The gate now takes off what other running programs hold. The limit is unchanged.
+
+## 2026-12-25 11:03 ET - Boundary Lab local run: every usable horn type checked against an 8 kHz goal
+
+- 57 of the 60 usable types draw under the owner's 80 x 50 goal. The other three now say why in plain words (too big for 8 kHz, another throat, outside the goal's size limits).
+- Fixed: a goal picked in the panel was refused for types whose own file caps the mesh at 5,000 points. It now uses the production cap of 12,000. Stored runs keep theirs.
+- The newest night's five files open in 1.0 to 1.25 s from the list. First seven speakers of R3 are solved.
+
+## 2026-12-25 10:42 ET - Boundary Lab local run: panel, whole speakers and night files work in the real window (WIP)
+
+- **December's best speaker (`wrap051`) opens in Boundary Lab with its crossover.** With box air off the summed response is within 0.099 dB of HornFab's. With a bare box's air on, the port's own
+  resonance and the empty box's standing waves (650 to 760 Hz) change the woofer by up to 14 dB. R3 is solving 15 speakers.
+- **Last night's five best horns** open from the panel's list in 1.0 s each with plots drawn, in the same window.
+- Found and fixed: goals that end between two whole hertz (12,699.21 Hz) got no score, which hit all the newest horns.
+- Next: the gate for five horn types, the slider test on a night's file, R3's table. No scoring, solver, dataset or launch change.
+
+## 2026-12-25 10:29 ET - Boundary Lab local run: stage 2 passed, their engine is good enough for nights
+
+- **BEAT Engine 0.15.0 against our fork on the RTX 4060:** every pass line met. Beams within 0.0017 dB, three scores within 0.000004, same card memory, clean after a killed worker, whole candidates at
+  0.77 to 1.08 times our time. Above about 9,000 points it is roughly 15 to 35 percent slower. [E27](evidence/boundary_lab_integration_2026-12-25/README.md). Nothing was switched.
+- Built, being tested: the panel's horn list, types and goals (stage 3), whole speakers with their crossover (stage 4), last night's horns as solved files (stage 5).
+- No scoring, solver, dataset or launch change. Parent integrator: the local session.
+
+## 2026-12-25 09:52 ET - Boundary Lab local run: stage 1 passed on Windows and the graphics card
+
+- **The link works on the owner's PC.** The gate passed 29 of 29 lines on the RTX 4060: beams within 0.0005 dB, scores within 0.0001, same meshes, nothing lost.
+  The app's own button, a solve by hand and Boundary Lab's beam map were checked in the real window. [E26](evidence/boundary_lab_integration_2026-12-25/README.md).
+- Fixed on the way: angles are now each plane's held angle and wander where the goal judges it; menu names; the robot closes the window properly; the gate checks for leftovers.
+- Started for stage 3: `library.py` (horn list, horn types, goals, pictures) and the panel's lists. Offline link tests pass; not yet tried in the window.
+- No scoring, solver, dataset or launch change. Parent integrator: the local session.
+
+## 2026-12-25 07:30 ET (Lane A check-in) - no change; checkout on claude/happy-mccarthy-hhbfgp
+
+- Lane A 0 GPU-h in the 6 h window; GPU free (lock absent; 923 MiB, no night); disk 114.4 GB. B's
+  `g_k`/`spk12l` artifacts absent for a fourteenth cycle; no bound invented; the 24 h section 7.1
+  test remains unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- The checkout is now on `claude/happy-mccarthy-hhbfgp` (another session's Boundary Lab lane);
+  Lane A did not switch branches or push - this entry is appended for reconciliation to `main`.
+  HF audit (`84651989`) and balloon-cut falsifier (`26435474`) remain the last deliverables; only
+  distance/far-field convergence is left (needs a solve).
+- Next 6 h check-in ~2026-12-25 13:30 ET.
+
+## 2026-12-25 02:35 ET - Boundary Lab local run: stage 0 passed
+
+- The owner closed the way for it: the HornFab app and the Explorer live server were running from this folder and were stopped with their OK. No night or search was running.
+- A second copy of Boundary Lab at `5033c9d` with its own Python 3.12 environment, BEAT Engine 0.15.0 for the graphics card and the CPU (`doctor` exit 0), and the HornFab panel installed in it.
+  Offline link tests: 38 passed on Windows.
+- Boundary Lab's shared settings were written down first, in `runs/.boundary_lab/settings_before_2026-12-25.txt`.
+- **Next:** stage 1, the gate on the graphics card. Parent integrator: the local session.
+
+## 2026-12-25 02:00 ET - Boundary Lab: a local run that can finish on its own
+
+- Owner asked for the next step and a handoff that runs without stopping, on their own PC and with computer use. **New: [05 The local run](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md)**:
+  seven stages with commands, pass lines, what to do when one is stuck, and a Progress table any session can pick up from. It covers WP1's Windows gate, WP5 (GPU test), and
+  WP2 to WP4 without the search in the panel, which waits for JW Sound's answer.
+- **New: `integrations/boundary_lab/gate.py` and `robot.py`**, WP1's gate as one command. It drives the real Boundary Lab window: horns over and back, a changed horn, save and reopen,
+  scoring killed half way, and HornFab's own engine as the check. [E25](evidence/boundary_lab_integration_2026-12-25/README.md): first full run on Linux, CPU, 31 of 33 lines. Both misses are explained and fixed, second run in progress.
+- Link fixes found while preparing it: a horn whose run used a stiff-piston throat, a weighted throat or the close-surface correction is now refused by name (Boundary Lab would have left it out
+  silently); a stored horn whose mesh an older mesher made is scored and labelled "not the same test" instead of refused; a file Windows holds for a moment is waited for; the 700 that means "not measured" is shown as No score, with the range to solve.
+- No scoring, solver, dataset or launch change. **Still not tested: Windows, any GPU, a microphone.**
+- Parent integrator: the cloud session until the local one starts, then the local one.
+
+## 2026-12-25 01:32 ET - Boundary Lab link built (WP1), Windows test next
+
+- Owner gave the go-ahead ("Continue until implemented"). **New:** an **Open in Boundary Lab** button on the run and horn pages, a HornFab panel inside
+  Boundary Lab, and the score coming back by itself. [How to install and use it, and the contract](guides/BOUNDARY_LAB_LINK.md).
+- Simpler than planned: the two programs share one folder, `runs/.boundary_lab/`. No port, no HTTP between them, no import either way. A solve waits on
+  disk until it is filed, so nothing is lost if either program closes.
+- **No scoring, solver, dataset or launch change.** A delivered solve goes through the normal `evaluate`, with the solve in the solver's place, and is
+  refused unless its mesh has the same sha256 as the horn HornFab rebuilds.
+- The sphere question from E14 is solved without a scoring change: their sphere samples are rebuilt on our own 512 points, error measured each time.
+- **Tested in the real Boundary Lab window** (`5033c9d`, CPU, Linux; [E18 to E24](evidence/boundary_lab_integration_2026-12-25/README.md)): three horn types and one changed horn there and back,
+  save and reopen, HornFab closed, scoring killed half way, a stand-in night running, horn beside their ported box, release 0.5.1.
+- **Tests:** the full offline suite on this container gave 8,808 passed, 199 skipped, 96 failed, 29 errors. Every failing file was run again next to an untouched copy of the branch, after one
+  fix of mine (the new page script broke the tests that load `app.js`): the failures are now identical, so they belong to this container. 32 new link tests pass.
+- **Not tested:** Windows, any GPU, a microphone. WP1's gate is the Windows run. WP2 is not started and needs the owner's go-ahead.
+- Parent integrator: the cloud session on `claude/happy-mccarthy-hhbfgp`.
+
+## 2026-12-25 00:10 ET - Boundary Lab: one path, their window is the base (docs and evidence only)
+
+- Owner found the five options hard to follow and gave a direction: Boundary Lab stays the base software and main interface, HornFab extends it, our
+  browser app may stay, horns and solves must pass smoothly. **No product code changed.**
+- Packet rewritten around that: [the path](handoffs/boundary_lab_integration_2026-12-25/01_THE_PATH.md) replaces the options page, and the work packages are renumbered so
+  WP1 to WP4 are the four steps. Older notes that name WP numbers mean the old order.
+- **Tested the same day on Boundary Lab `5033c9d`, CPU only** ([evidence](evidence/boundary_lab_integration_2026-12-25/README.md)): a horn from our real browser app is drawn in their open window
+  2.9 s after the click, solves with their button and comes back scored, an edit made there too (E14). Our horn and their ported box in one project,
+  reopened with both live (E15). A solve we already had opens with plots drawn (E16). Our browser app inside their window crashed (E17).
+- **Not tested:** any GPU, Windows, a microphone, either project's test suite.
+- Not checked: that the horn the panel rebuilds has the same mesh hash as the archived one (the beams match to 0.0004 dB). WP1's gate covers it.
+- Waiting on the owner's go-ahead for WP1. Parent integrator for this packet: the cloud session on `claude/happy-mccarthy-hhbfgp`.
+
+## 2026-12-24 23:20 ET - Boundary Lab review: HornFab runs on it today, no fork needed (docs and evidence only)
+
+- Owner asked for a deep comparison with Boundary Lab, options for joining the two, and a packet agents can continue from.
+  **No product code changed.** Folder names carry the UTC date. [Packet](handoffs/boundary_lab_integration_2026-12-25/README.md), [evidence](evidence/boundary_lab_integration_2026-12-25/README.md).
+- **Tested against Boundary Lab `5033c9d` (0.5.1, BEAT Engine 0.15.0)** on a Linux container, CPU only:
+  11 horn types on their engine and ours, 0.0000 dB apart; our real `search()` on a Boundary Lab server, scores within 0.003; a test panel
+  searching inside their real window; our November export and bridge unchanged, up to a horn on a ported box with the air inside.
+- **Not tested:** any GPU, Windows, a microphone, either project's test suite.
+- **Recommended:** partner, don't fork. "Open in Boundary Lab" button first, one GPU test on the 4060 alongside, then a small panel on top and
+  their engine underneath. Five owner decisions are open. Nothing is authorised to start.
+- Parent integrator for this packet: the cloud session on `claude/happy-mccarthy-hhbfgp`.
+
 ## 2026-12-24 21:10 ET - GUI refresh merged to main; Windows confirmation of the speaker pages
 
 - **Merged to `main`:** `claude/sweet-franklin-zp7v30` (`d4cb14db`) merged with `--no-commit --no-ff`, then completed and pushed.

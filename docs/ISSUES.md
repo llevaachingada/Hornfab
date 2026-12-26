@@ -1,5 +1,99 @@
 # ISSUES
 
+## 2026-12-26 02:25 ET - Boundary Lab: one slow speaker solve
+
+- **Seen once, cause not proven:** in the long gate run a whole speaker took 315 s in a warm window while the owner was also using it. The next run took 80 s. Measured in E31.
+
+## 2026-12-26 01:36 ET - Boundary Lab: what stays open after stages 3 to 5
+
+- OPEN: December's crossover settings break December's own rules once the real woofer and box air are in. All need tuning again before a build. Report only, scoring is unchanged.
+- OPEN: the damping in that comparison (loss factor 0.2) is assumed. A lined box has to be measured.
+- LIMIT: whole speakers need about 7.8 of 8 GB on the graphics card. Other programs on the card have to be closed first.
+
+## 2026-12-26 01:06 ET - Boundary Lab: one CUDA crash, and whole speakers nearly fill the card
+
+- **Seen once, cause not proven:** Boundary Lab's engine stopped a whole-speaker solve with CUDA error 700 (illegal memory access) with 7.8 of 8 GB in use. The same solve passed the next time.
+- **Limit:** `wrap058` as a whole speaker with box air doesn't fit in 8 GB, because its horn only draws at the finest mesh.
+
+## 2026-12-25 11:14 ET - Boundary Lab local run, stage 4
+
+- OPEN: a speaker score from Boundary Lab includes box air and the real woofer, HornFab's own doesn't. The two are shown side by side and never ranked.
+
+## 2026-12-25 11:03 ET - Boundary Lab local run, horn types
+
+- OPEN, small: `cone_plughorn_2sh`, `cone_plughorn_7sh` and `throat_adapter` can be loaded with their own goal but not with the 80 x 50, 8 kHz one. The panel says so.
+
+## 2026-12-25 10:42 ET - Boundary Lab local run, stages 3 to 5 (WIP)
+
+- OPEN: a whole speaker with box air needs about 7.8 of the 8 GB of graphics memory. Close other programs that use the card before pressing Solve.
+- OPEN: the box in Boundary Lab is bare inside. Their plugin has no lining, so its standing waves show at full strength.
+- RESOLVED: horns judged to 12.7 kHz came back without a score, because Boundary Lab takes whole hertz only.
+
+## 2026-12-25 10:29 ET - Boundary Lab local run, stage 2
+
+- ANSWERED: may nights move to Boundary Lab's engine? Yes by measurement ([E27](evidence/boundary_lab_integration_2026-12-25/README.md)). OPEN, OWNER: whether to do it (WP6). It needs a contract amendment.
+- OPEN: their engine still lacks a source louder in the middle and the close-surface correction. An adapter must refuse those by name.
+
+## 2026-12-25 09:52 ET - Boundary Lab local run, stage 1
+
+- RESOLVED: WP1's Windows gate and "not tested on Windows or a GPU" ([E26](evidence/boundary_lab_integration_2026-12-25/README.md)).
+- OPEN, owner should know: both copies of Boundary Lab share one settings store. HornFab is now ticked and the solver is Nvidia CUDA in both.
+
+## 2026-12-25 02:35 ET - Boundary Lab local run, found on the way
+
+- RESOLVED: "start the local run". It is running; see the Progress table in [05](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md).
+- OPEN: horns whose run used a campaign-only score id (`home_nest_*`, `home_handoff_*`, set up by scripts, not by `config.py`) are refused by the link with a raw config message.
+- OPEN: 13 types in `param-catalog.v1.json` have the placeholder description "Config present in examples/typologies/ but not listed in examples/catalog.yaml", which the panel shows as the horn's type.
+
+## 2026-12-25 02:00 ET - Boundary Lab local run
+
+- OPEN, OWNER: start [the local run](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md). It replaces "run WP1's gate" below, and starting it answers the GPU test decision. Not blocking: the message to
+  JW Sound (before a search goes into the panel), GPL-3.0-or-later for the plugin (before it is shared), merging the pull request.
+- OPEN: the link refuses horns solved with `source_motion: axial`, `source_profile_alpha` or `near_correction`. Boundary Lab has its own stiff-piston drive (`rigid_translation`), so the first could be added later.
+- OPEN: both copies of Boundary Lab on one PC share one settings store, so a preference changed in one changes the other.
+
+## 2026-12-25 01:32 ET - Boundary Lab link built: what is left
+
+- OPEN, OWNER: run WP1's gate on the Windows PC. [Steps](guides/BOUNDARY_LAB_LINK.md). Also open, not blocking: message to JW Sound (before WP2), one GPU test on the 4060,
+  GPL-3.0-or-later for the plugin (before it is shared).
+- ANSWERED: go-ahead for WP1. RESOLVED: one sphere rule (rebuilt on our points, E18) and the mesh hash check (same sha256, E18).
+- OPEN: Boundary Lab only takes evenly spaced frequencies, and most campaign runs use extra ones. Their scores are labelled "not the same test"; a change
+  is compared with the stored horn solved there. Worth asking upstream: let a plugin set the exact list.
+- OPEN, upstream: a plugin's new mesh is checked against the project's old symmetry before the plugin's new one is applied. We go through Off (E22).
+- OPEN: the pinned Boundary Lab 0.5.0 checkout can't be used with the link, and must not be updated (`bl_results.BL_SOURCE_PINS`). A newer copy goes next to it.
+- OPEN: horns with several drivers or several meshes are refused by the link. `speaker_v1` runs get the horn's own score.
+- OPEN, cosmetic: some slider names in `param-catalog.v1.json` read oddly out of context ("Half-angle in this config", "Termination enabled here").
+- OPEN, older than this change: `test_gui_horn_page.py::test_a_horn_only_the_live_index_holds_can_be_prepared_and_a_pin_still_means_that_generation` can fail on a busy machine. The app's
+  `explorer-warm` thread (`gui/server.py`) sets `_live_view` after the test did. Seen once, 4 clean repeats, not changed.
+
+## 2026-12-25 00:10 ET - Boundary Lab link test findings
+
+- OPEN, OWNER: go-ahead for WP1, the link. Also open, not blocking: message to JW Sound, one GPU test on the 4060, GPL for the thin plugin.
+  [Packet](handoffs/boundary_lab_integration_2026-12-25/README.md). This replaces the five decisions below.
+- OPEN: our 512-point sphere grid reads DI 0.04 to 0.11 dB high against 8,192 points on one horn at three frequencies. Boundary Lab's 413 points
+  don't. The same horn scored 7.92 here and 7.81 from their solve. One shared sphere rule is needed before both share a ranking.
+  [E14](evidence/boundary_lab_integration_2026-12-25/README.md). No scoring change made.
+- OPEN: showing our browser app inside Boundary Lab's window crashed every time on Linux without a GPU, cause unknown (E17). The plan
+  doesn't depend on it. One retry on Windows.
+- OPEN: the rebuilt horn's mesh hash was not compared with the archived one in E14. Beams match to 0.0004 dB relative to on axis. In WP1's gate.
+- OPEN: a Boundary Lab plugin that answers with a single mesh is refused once the project has a box. Answer with an assembly instead (E15).
+
+## 2026-12-24 23:20 ET - Boundary Lab review findings
+
+- SUPERSEDED by the entry above, OWNER: five decisions in the [packet](handoffs/boundary_lab_integration_2026-12-25/README.md): partner and no fork, message JW Sound, one GPU test on the 4060, freeze our
+  engine fork if it passes, GPL for the thin connector. No work package starts before they are answered.
+- OPEN: `ab-bl compare` warns about a "different mesh hash" when the quarter-symmetry project was solved (`hornlab_search/compare/cli.py:230`
+  only knows the full mesh). False alarm, seen in [E2](evidence/boundary_lab_integration_2026-12-25/README.md).
+- OPEN: `ab-bl compare` balloon row warns (2.03 dB, limit 2) because it fills in between two different sphere grids. At matching points the
+  difference is 0.0034 dB. Ask Boundary Lab for our own points instead.
+- OPEN: the whole-speaker project our bridge writes puts horn and woofer on one channel, so Boundary Lab refuses its impedance and max SPL plots.
+- OPEN: our GUI and `blab server` both default to port 8765.
+- OPEN: `SolveSpec.hash()` holds the backend name but not the engine version. Before any new engine is added, put the version in, or an engine
+  upgrade will silently reuse old solves.
+- OPEN, upstream question: `burton_miller_assembly = direct_system` made Boundary Lab's outside-only CPU solves 2.4 to 2.9 times faster with
+  under 0.003 dB change. Their CPU default is the slower one on purpose, reason unknown. No effect on solves with box air.
+- OPEN: `docs/plan/01_CONTRACTS.md` lists three backend names, the code has four (`beat_metal`).
+
 ## 2026-12-24 20:20 ET - Child processes that watch stdin on Windows
 
 - CONFIRMED ON WINDOWS (2026-12-24 20:54 ET): the GUI seed-shape check hung on Windows (`gui/seed_check.py`, introduced by `313cbec7`); fixed in `878fb388` and verified on `main` - `tests/test_gui_seed_check_async.py` 5 passed, Typologies 62/62 rows known with no `seed_check` process left, GUI/Explorer suite 1264 passed. See CONTINUITY.

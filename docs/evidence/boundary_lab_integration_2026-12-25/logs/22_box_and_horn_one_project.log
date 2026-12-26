@@ -1,0 +1,23 @@
+--- browser
+1798175016.257 browser: page says Boundary Lab is open
+1798175016.841 browser: pressed "Open in Boundary Lab"
+1798175017.549 browser: page says Boundary Lab is open
+Horn sent. Press Solve in Boundary Lab.
+BROWSER FAILED page.waitForFunction: Timeout 1000ms exceeded.
+--- window
+   1.6s tabs: ['15 inch ported box', 'HornFab horn']
+   2.7s Boundary Lab built its box: True ['a930cafc82d7/driver']
+   8.0s horn from the HornFab app arrived: ['8f862f6e1223'] | parts now: ['a930cafc82d7/driver', '913e78873dad/source']
+  12.7s horn moved on top of the box: (0.0, 556.0, -268.0) mm
+  13.9s saved: True 18 KB
+  13.9s pressed Boundary Lab's own Solve
+ 114.2s    ... completed Solve finished
+ 117.2s solved in 103.3 s: True | sources: ['a930cafc82d7/voltage', '913e78873dad/velocity'] | ['acoustic:interface-average-normal-velocity', 'acoustic:interface-radiated-pressure', 'acoustic:pressure:horizontal-polar', 'acoustic:pressure:sphere', 'acoustic:pressure:vertical-polar', 'electrical:voice-coil-current', 'mechanical:d
+ 117.3s panel: ('solve ended', '00819d0f', '3 frequencies', ['a930cafc82d7/voltage', '913e78873dad/velocity'], ['a930cafc82d7/mesh/interior', 'a930cafc82d7/mesh/exterior', '913e78873dad/mesh/horn'], 'beat_cpu') ('source used', '913e78873dad/velocity') ('sending', 11344) ('scored', 10.887274808643449, '8f862f6e1223', False)
+ 117.4s saved with results: True 359 KB
+ 120.4s horn edited in its tab: g_a_h_deg 34.4 ° | rebuilt True | position kept (0.0, 556.0, -268.0) | parts ['a930cafc82d7/driver', '913e78873dad/source'] | channels {'a930cafc82d7/driver': 'woofer', '913e78873dad/source': 'horn'}
+ 120.4s dialogs seen: 0
+--- service
+ready 8790
+1798175016.742 sent 8f862f6e1223 Crowe ES-style X (bow-tie creases plus curled lip) on a CD OSSE throat 4287 bytes
+1798175125.849 back 8f862f6e1223 edited=False J=10.8873 n=3 saved to 8f862f6e1223

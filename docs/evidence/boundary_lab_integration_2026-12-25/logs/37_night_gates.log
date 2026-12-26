@@ -1,0 +1,65 @@
+# the newest night on disk (16 December). One line failed: another program of the owner had taken 2 GB of the card meanwhile
+== night newest 10:58:40
+
+The night of 2026-12-16, opened from the panel's own list
+  PASS  sloop_wrap057 opened with its plots drawn, seconds: 1.2500 (limit 5.0)
+  PASS  and it still knows its horn and run: 13e6f03c6bfe
+  PASS  sloop_wrap051 opened with its plots drawn, seconds: 1.0000 (limit 5.0)
+  PASS  and it still knows its horn and run: 20c6d4bc5aec
+  PASS  sloop_wrap055 opened with its plots drawn, seconds: 1.0000 (limit 5.0)
+  PASS  and it still knows its horn and run: 7b275973d78e
+  PASS  sloop_wrap049 opened with its plots drawn, seconds: 1.0000 (limit 5.0)
+  PASS  and it still knows its horn and run: a512edc0022c
+  PASS  sloop_wrap034 opened with its plots drawn, seconds: 1.0000 (limit 5.0)
+  PASS  and it still knows its horn and run: 572908822d30
+  PASS  solved again, it is the same horn from the same run: 572908822d30
+
+  PASS  572908822d30 against our engine now, horizontal dB: 0.0005 (limit 0.05)
+  PASS  572908822d30 against our engine now, vertical dB: 0.0007 (limit 0.05)
+  PASS  572908822d30 against our engine now, sphere dB: 0.0008 (limit 0.05)
+  PASS  572908822d30 score 1.5109 against our engine's 1.5109: 0.0000 (limit 0.01)
+        251.2 s from Solve to score. 77 x 55 degrees, DI 10.5 dB
+        this night's horns have no free dimensions, so there is no slider to move
+  PASS  nothing of Boundary Lab is left running: nothing
+  FAIL  graphics card memory still in use, in MB more than before: 2065 (limit 150)
+
+FAILED  16 of 17 lines. C:\Users\hunte\Hrns\hornlab-search\runs\.boundary_lab\gate\20261225T105841\report.md
+== night newest exit 1 11:07:06
+
+# the night of 11 December, whose horns have sliders
+== night 11 Dec 11:19:23
+
+The night of 2026-12-11, opened from the panel's own list
+  PASS  hyb_ba_fit opened with its plots drawn, seconds: 1.2600 (limit 5.0)
+  PASS  and it still knows its horn and run: 0e53d881a4a2
+  PASS  hyb_ba_fit opened with its plots drawn, seconds: 1.2600 (limit 5.0)
+  PASS  and it still knows its horn and run: 2ce83d8cfd0d
+  PASS  hyb_ba_fit opened with its plots drawn, seconds: 1.5100 (limit 5.0)
+  PASS  and it still knows its horn and run: ad0f100fd1c8
+  PASS  hyb_ba_fit opened with its plots drawn, seconds: 1.7800 (limit 5.0)
+  PASS  and it still knows its horn and run: 050f5eb095ac
+  PASS  hyb_ba_fit opened with its plots drawn, seconds: 1.5100 (limit 5.0)
+  PASS  and it still knows its horn and run: e914a2d42736
+  PASS  solved again, it is the same horn from the same run: e914a2d42736
+
+  PASS  e914a2d42736 against our engine now, horizontal dB: 0.0003 (limit 0.05)
+  PASS  e914a2d42736 against our engine now, vertical dB: 0.0003 (limit 0.05)
+  PASS  e914a2d42736 against our engine now, sphere dB: 0.0003 (limit 0.05)
+  PASS  e914a2d42736 score 0.6095 against our engine's 0.6095: 0.0000 (limit 0.01)
+        111.6 s from Solve to score. 76 x 50 degrees, DI 10.5 dB
+
+Changed in Boundary Lab
+  PASS  Angle diagonal moved, filed as a new horn: 78142c08186d
+  PASS  and compared fairly with the stored horn: Stored horn: 0.61. This one is 0.11 worse.
+
+  PASS  78142c08186d against our engine now, horizontal dB: 0.0003 (limit 0.05)
+  PASS  78142c08186d against our engine now, vertical dB: 0.0003 (limit 0.05)
+  PASS  78142c08186d against our engine now, sphere dB: 0.0003 (limit 0.05)
+  PASS  78142c08186d score 0.7209 against our engine's 0.7209: 0.0000 (limit 0.01)
+        28.6 s from Solve to score. 77 x 52 degrees, DI 10.4 dB
+  PASS  the change is compared with the right parent: e914a2d42736
+  PASS  nothing of Boundary Lab is left running: nothing
+  PASS  graphics card memory left behind, in MB: -8 (limit 150)
+
+PASSED  24 of 24 lines. C:\Users\hunte\Hrns\hornlab-search\runs\.boundary_lab\gate\20261225T111924\report.md
+== night 11 Dec exit 0 11:23:57

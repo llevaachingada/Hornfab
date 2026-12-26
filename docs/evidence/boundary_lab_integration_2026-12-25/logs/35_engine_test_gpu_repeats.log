@@ -1,0 +1,10 @@
+typical        ours   {"ok": true, "said": {"start_s": 13.9, "first_s": 3.7, "seconds": [2.11], "dof": 2688}, "wall_s": 26.5, "before_mib": 858, "after_mib": 833, "peak_mib": 202, "shared_mib": 80, "spilled": false}
+typical        theirs {"ok": true, "said": {"engine": "0.15.0", "start_s": 30.5, "first_s": 22.3, "seconds": [1.89], "mode": "direct_system", "dof": null, "timings": {"assembly_s": 0.3646224, "cache_setup_s": 0.0, "field_s": 0.0035309, "mesh_setup_s": 0.0, "solve_s": 0.0167159}}, "wall_s": 55.9, "before_mib": 833, "after_mib": 828, "peak_mib": 202, "shared_mib": 80, "spilled": false}
+typical        {"gap": {"horizontal_db": 0.0017084105739257893, "horizontal_loud_db": 0.0009079548203345666, "horizontal_width_deg": 5.08141572055365e-05, "vertical_db": 0.0010506572546944426, "vertical_loud_db": 0.0008322602841417392, "vertical_width_deg": 4.641037976682583e-05, "sphere_db": 0.003940620715212617, "sphere_loud_db": 0.0008472781383233041}, "time_ratio": 0.8957413305532371}
+ceiling 15878  ours   {"ok": true, "said": {"start_s": 13.6, "first_s": 42.6, "seconds": [41.25], "dof": 15878}, "wall_s": 102.9, "before_mib": 828, "after_mib": 828, "peak_mib": 2186, "shared_mib": 80, "spilled": false}
+ceiling 15878  theirs {"ok": true, "said": {"engine": "0.15.0", "start_s": 30.8, "first_s": 68.9, "seconds": [47.6], "mode": "direct_system", "dof": null, "timings": {"assembly_s": 13.5565119, "cache_setup_s": 0.0, "field_s": 0.018771700000000002, "mesh_setup_s": 0.0, "solve_s": 1.7881156}}, "wall_s": 149.0, "before_mib": 828, "after_mib": 820, "peak_mib": 2218, "shared_mib": 80, "spilled": false}
+ceiling 15878  {"gap": {"horizontal_db": 0.0011158279273502103, "horizontal_loud_db": 0.0009783145925581493, "horizontal_width_deg": 0.00038832553232737155, "vertical_db": 0.0010837101544893812, "vertical_loud_db": 0.0008275718199826088, "vertical_width_deg": 0.00019676875137975003, "sphere_db": 0.005036861143850047, "sphere_loud_db": 0.0009783145925581493}, "time_ratio": 1.1538236216863818}
+card time used 1767 s of 3600
+exit 0 10:22:37
+
+[exited with code 0]

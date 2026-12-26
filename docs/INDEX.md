@@ -6,6 +6,7 @@
 
 [QD archive elite selection — v2 corrective wave (2026-12-16)](evidence/qd_archive_elites_2026-12-16/V2_REPORT.md) - **CPU-ONLY IMPLEMENTATION, G4 OWNER REVIEW PENDING, NO GPU AUTHORIZATION**: expanded archive census (live.db rev 3491; historical 18-bin grid), production `qd_geometry.py` v2 with 17/17 fixtures and 1,586-pair consistency check, three 26-row portfolios (acoustic / diverse mechanisms / compact-loading), soft lineage attention 20/30/40/unrestricted, 27-variant sensitivity consensus, common-band validation, regenerated atlas and priced verification proposal (~9.36 GPU-min lower bound). v1 evidence preserved; see `V2_HANDOFF_CONTEXT_2026-12-16.md`, `DECISIONS.md`, `WORKPACKAGES.md`, `MANIFEST.json`.
 
+- [HornFab as an extension of Boundary Lab: the path, comparison, work packages (2026-12-25)](handoffs/boundary_lab_integration_2026-12-25/README.md) - **STEPS 1 TO 4 BUILT AND TESTED ON WINDOWS**; proof per stage in [the local run](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md); Boundary Lab is the main window, no fork; what each tool has, architecture, 12 packages; [tests on today's version](evidence/boundary_lab_integration_2026-12-25/README.md).
 - [GUI refresh: problems, changes, checks, limits (2026-12-24)](evidence/gui_refresh_2026-12-24/README.md) - Explorer directivity cards, best per run / typology, and the increments that follow.
 - [Horn resonances: what solves show, what scores count, owner decisions (2026-12-24)](research/THROAT_RESONANCE_2026-12-24.md) - throat-load swing, **DISPLAY BUILT, SCORING PROPOSED ONLY**; [archive numbers](evidence/throat_resonance_2026-12-24/README.md).
 
@@ -288,6 +289,7 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - [AGENT_BOOTSTRAP_CONTAINER.md](guides/AGENT_BOOTSTRAP_CONTAINER.md) â€” Agent bootstrap for the `Hrns` umbrella workspace. **CURRENT**
 - [BAYESIAN_STUDIES_RUNBOOK.md](guides/BAYESIAN_STUDIES_RUNBOOK.md) â€” Bayesian design studies. **CURRENT**
 - [BETA_QUICKSTART.md](guides/BETA_QUICKSTART.md) â€” Beta quickstart: from a target to a printable horn. **REFERENCE**
+- [BOUNDARY_LAB_LINK.md](guides/BOUNDARY_LAB_LINK.md) - Work in Boundary Lab with HornFab inside it: horns, types, goals, whole speakers, last night's best. Install, use, messages, contract (2026-12-25). **CURRENT**
 - [BRIEF_AND_SCORING_GUIDE_2026-10-25.md](guides/BRIEF_AND_SCORING_GUIDE_2026-10-25.md) â€” Brief and scoring guide â€” the S1a driver pass (2026-10-25). **REFERENCE**
 - [CLOUD_GPU_RUNBOOK.md](guides/CLOUD_GPU_RUNBOOK.md) â€” Cloud GPU runbook (RunPod-first). **CURRENT**
 - [COLLABORATOR_PULL_RUNBOOK_2026-11-02.md](guides/COLLABORATOR_PULL_RUNBOOK_2026-11-02.md) â€” Runbook: pull the campaign solves (agent-executable, 2026-11-02). **CURRENT**

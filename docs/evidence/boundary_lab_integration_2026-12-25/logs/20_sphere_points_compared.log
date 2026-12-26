@@ -1,0 +1,3 @@
+512 sphere points, grid [16, 32] DI [ 8.129 11.753 11.684] 6 s
+2048 sphere points, grid [32, 64] DI [ 8.096 11.667 11.602] 6 s
+8192 sphere points, grid [64, 128] DI [ 8.089 11.648 11.584] 7 s

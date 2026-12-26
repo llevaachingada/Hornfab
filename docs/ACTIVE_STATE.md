@@ -1,5 +1,63 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-26 02:25 ET - Boundary Lab local run finished
+
+- **Stages 0 to 6 passed.** [Progress table](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md), final gate 87 of 87 (E31). PR #93 waits for the owner's merge. No agent work is running on this branch.
+- Next, only on the owner's word: nights on Boundary Lab's engine (WP6), the night's last step that writes the five files, the message to JW Sound.
+
+## 2026-12-26 01:36 ET - Boundary Lab local run: stages 0 to 5 passed, wrapping up
+
+- Parent integrator: the local Claude Code session on `claude/happy-mccarthy-hhbfgp` (PR #93, draft). The merge is the owner's.
+- Works on the owner's PC: the link, the panel (lists, 60 types, 15 goals), whole speakers both ways, last night's five horns. [Progress table](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md), [evidence E26 to E30](evidence/boundary_lab_integration_2026-12-25/README.md).
+- **Box air (R3), report only:** in a damped box with the crossover tuned again, `wrap051` still wins and the order holds (rank correlation 0.95, 14 speakers). The damping is an assumption.
+- **Waiting for the owner:** the merge, nights on Boundary Lab's engine (WP6), the message to JW Sound, the plugin's licence, one command at the end of a night.
+
+## 2026-12-26 01:30 ET - Lane A check-in: no change; GPU on the Boundary Lab gate
+
+- GPU lock held by pid 22804 (`boundary lab link gate`, 1167 MiB / 13 %, no campaign night); disk
+  122.1 GB. Branch `claude/happy-mccarthy-hhbfgp` with the Boundary Lab lane's edits; not touched.
+  B's `g_k`/`spk12l` still absent (seventeenth cycle); Lane A **0 GPU-h**. HF audit + balloon
+  falsifier remain the last deliverables; only distance/far-field convergence is left. A.9
+  unchanged; 24 h §7.1 unmet. [check-in 01:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-26_0130.md).
+
+## 2026-12-25 19:30 ET - Lane A check-in: no change
+
+- GPU free (lock absent; 276 MiB / 0 %, no night), disk 125.8 GB. Branch
+  `claude/happy-mccarthy-hhbfgp` ahead 1; the Boundary Lab lane's edits are present and untouched.
+  B's `g_k`/`spk12l` still absent (sixteenth cycle); Lane A **0 GPU-h**. HF audit + balloon
+  falsifier remain the last deliverables; only distance/far-field convergence is left. A.9
+  unchanged; 24 h §7.1 unmet. [check-in 19:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-25_1930.md).
+
+## 2026-12-25 13:30 ET - Lane A check-in: no change
+
+- GPU free (lock absent; 197 MiB / 0 %, no night), disk 113.2 GB. Branch still
+  `claude/happy-mccarthy-hhbfgp`; the Boundary Lab lane's boundarylab edits are present and were
+  not touched. B's `g_k`/`spk12l` still absent (fifteenth cycle); Lane A **0 GPU-h**. HF audit +
+  balloon falsifier remain the last deliverables; only distance/far-field convergence is left.
+  A.9 unchanged; 24 h §7.1 unmet. [check-in 13:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-25_1330.md).
+
+## 2026-12-25 07:30 ET - Lane A check-in: no change; checkout on a feature branch
+
+- GPU free (lock absent; 923 MiB / 0 %, no night), disk 114.4 GB. B's `g_k`/`spk12l` still absent
+  (fourteenth cycle); Lane A **0 GPU-h**. HF audit + balloon falsifier remain the last deliverables;
+  only distance/far-field convergence is left. A.9 unchanged; 24 h §7.1 unmet.
+  [check-in 07:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-25_0730.md).
+- Lane A did not switch branches or push; this entry is appended on the current
+  `claude/happy-mccarthy-hhbfgp` checkout for reconciliation to `main`.
+
+## 2026-12-25 02:35 ET - Boundary Lab local run started on the owner's PC
+
+- **Parent integrator: this local Claude Code session** (Opus 5.6), on `claude/happy-mccarthy-hhbfgp`. It is the only one that commits and pushes this branch.
+- Progress: the table in [05 The local run](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md). Stage 0 passed.
+- Second Boundary Lab: `C:\Users\hunte\Github\boundary-lab-hornfab`, commit `5033c9d`. The 0.5.0 folder is untouched.
+
+## 2026-12-25 02:00 ET - Boundary Lab: next is one local session that finishes steps 1 to 4
+
+- **Owner direction, 2026-12-25:** Boundary Lab is the base software and main window. HornFab extends it. The browser app may stay.
+- WP1, the link, is built and ran end to end on Linux without a GPU. [Install, use, contract](guides/BOUNDARY_LAB_LINK.md).
+- **Next:** [05 The local run](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md), on the owner's PC. Its Progress table is the current state. The owner starts it by pasting its
+  message, and that is the go-ahead for its stages. **From then on that session is the parent integrator** and the cloud session stops pushing.
+
 ## 2026-12-24 06:45 ET - GUI refresh in progress
 
 - Branch `claude/sweet-franklin-zp7v30`. Done: Explorer; menu, search box, density; Runs and run page; horn page and compare; throat-load
