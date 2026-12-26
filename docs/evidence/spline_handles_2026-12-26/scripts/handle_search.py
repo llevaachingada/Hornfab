@@ -3,7 +3,8 @@
     handle_search.py CONFIG --name NAME [--solves 50] [--probe 2.0]
 
 Probe every knob once (one-sided), then repeat: minimise the real fitness on the model inside a box, solve that point,
-correct the Jacobian (Broyden), move only if the SOLVED fitness is lower. Works for any searched knobs: every knob is
+correct the Jacobian (Broyden), move only if the SOLVED fitness is lower. When it stalls, measure the Jacobian once
+more at the best point if the budget allows, then stop. Works for any searched knobs: every knob is
 measured in twelfths of its own range, so one unit is 1 mm for a +-6 mm handle. Probe and radius are in those units.
 """
 import argparse, json, os, sys, time, types
@@ -67,12 +68,12 @@ def main():
     with gpu_lock(f"handle_search {a.name}", runs_root=ROOT / "runs"):
         run, backend, ctx = C._prepare(cfg, run, "screen", None, store, ROOT / "cache", 0.0, " ".join(sys.argv), a.config, None)
 
-        def solve(x, kind, pred=None, radius=None):
+        def solve(x, kind, pred=None, radius=None, base=0):
             n = len(rows)
             if n >= a.solves: return None
             ev = evaluate(design(x), space, cfg, "screen", run, store, backend, ctx=ctx)
             r = {"n": n, "kind": kind, "x": [round(float(v), 6) for v in np.asarray(x) * S], "hash": ev.design_hash, "F": float(ev.objective),
-                 "pred": pred, "radius": radius, "ok": not ev.error, "error": (ev.error or "")[:200], "utc": time.strftime("%FT%TZ", time.gmtime())}
+                 "pred": pred, "radius": radius, "base": base, "ok": not ev.error, "error": (ev.error or "")[:200], "utc": time.strftime("%FT%TZ", time.gmtime())}
             r.update({k: (ev.terms or {}).get(k) for k in ("w1_h_mean_deg", "w1_h_rms_deg", "w1_v_mean_deg", "w1_v_rms_deg", "fit_load",
                                                          "fit_size", "hf_hold_h_rms_deg", "hf_hold_v_rms_deg", "J_v11")})
             rows.append(r); led.open("a").write(json.dumps(r) + "\n")
@@ -83,41 +84,59 @@ def main():
         host = next((r for r in rows if r["kind"] == "host"), None) or solve(x_host, "host")
         z = load(host); m = types.SimpleNamespace(f=z["freqs_hz"], h=z["h_angles_deg"], v=z["v_angles_deg"])
         chk, _ = fitness(features(z), m, host["fit_size"] or 0.0); print("rescore check", chk, host["F"]); assert abs(chk - host["F"]) < 1e-6
-        done = {r["kind"] for r in rows}
-        for i, k in enumerate(keys):
-            if f"probe:{k}" in done: continue
-            x = x_host.copy(); x[i] += a.probe if x[i] + a.probe <= hi[i] else -a.probe; solve(x, f"probe:{k}")
-        # rebuild the model from the ledger, so a resumed run continues from the same state
-        X = {r["n"]: np.array(r["x"]) / S for r in rows if r["ok"]}; Y = {r["n"]: features(load(r)) for r in rows if r["ok"]}
-        J = np.zeros((len(keys), len(Y[0])), complex)
-        for r in rows:
-            if r["kind"].startswith("probe:") and r["ok"]:
-                i = keys.index(r["kind"][6:]); J[i] = (Y[r["n"]] - Y[0]) / (X[r["n"]][i] - X[0][i])
-        best = 0; radius = a.radius
+        # one state machine for live solves and for replaying the ledger, so a resumed run continues where it stopped
+        X, Y, J = {}, {}, np.zeros((len(keys), len(features(z))), complex)
+        st = {"best": 0, "radius": a.radius, "new": [], "again": False}
 
-        def learn(n, base):
-            dx = X[n] - X[base]; q = float(dx @ dx)
-            if q > 1e-9: J[:] += np.outer(dx, Y[n] - Y[base] - dx @ J) / q
-        for r in rows:
-            if r["ok"] and r["kind"].startswith("probe:") and r["F"] < rows[best]["F"]: best = r["n"]
-        for r in rows:
-            if r["ok"] and r["kind"] == "step":
-                learn(r["n"], best); radius = r["next_radius"] if "next_radius" in r else r["radius"]
-                if r["F"] < rows[best]["F"]: best = r["n"]; radius = min(6.0, radius * 1.3)
-                else: radius *= 0.6
+        def absorb(r):
+            n, kind = r["n"], r["kind"]
+            if not r["ok"]:
+                if kind == "step": st["radius"] *= 0.6
+                return
+            X[n], Y[n] = np.array(r["x"]) / S, features(load(r))
+            if kind.startswith(("probe:", "reprobe:")):
+                i, b = keys.index(kind.split(":")[1]), r.get("base", 0)
+                J[i] = (Y[n] - Y[b]) / (X[n][i] - X[b][i]); st["new"].append(n)
+                if kind.startswith("re"): st["again"] = True
+            elif kind == "step":
+                settle(); b = st["best"]; dx = X[n] - X[b]; q = float(dx @ dx)
+                if q > 1e-9: J[:] += np.outer(dx, Y[n] - Y[b] - dx @ J) / q
+                if r["F"] < rows[b]["F"]: st.update(best=n, radius=min(6.0, r["radius"] * 1.3))
+                else: st["radius"] = r["radius"] * 0.6
+
+        def settle():
+            """after a block of probes: move to the best one; after a re-measured Jacobian also reset the radius"""
+            if any(rows[n]["kind"].startswith("re") for n in st["new"]): st["radius"] = a.radius
+            for n in st["new"]:
+                if rows[n]["F"] < rows[st["best"]]["F"]: st["best"] = n
+            st["new"] = []
+
+        def probes(prefix, base, size):
+            done = {r["kind"] for r in rows}
+            for i, k in enumerate(keys):
+                if f"{prefix}:{k}" in done: continue
+                x = X[base].copy(); x[i] += size if x[i] + size <= hi[i] else -size
+                r = solve(x, f"{prefix}:{k}", base=base)
+                if r is None: return
+                absorb(r)
+
+        for r in rows: absorb(r)
+        probes("probe", 0, a.probe)
+        half = [r for r in rows if r["kind"].startswith("reprobe:")]
+        if half and rows[-1]["kind"].startswith("re"): probes("reprobe", half[0]["base"], 1.0)
         while len(rows) < a.solves:
-            size = rows[best]["fit_size"] or 0.0
+            settle(); best, radius = st["best"], st["radius"]; size = rows[best]["fit_size"] or 0.0
             fun = lambda x: fitness(Y[best] + (np.asarray(x) - X[best]) @ J, m, size)[0]
             l, h = np.maximum(lo, X[best] - radius), np.minimum(hi, X[best] + radius)
             pred, x = minimise(fun, X[best], l, h, len(rows)); gain = rows[best]["F"] - pred
             if gain < 0.01 or radius < 0.25:
-                print(f"stop: best {best} F {rows[best]['F']:.3f}, predicted gain {gain:.3f}, radius {radius:.2f}"); break
+                print(f"stalled: best {best} F {rows[best]['F']:.3f}, predicted gain {gain:.3f}, radius {radius:.2f}", flush=True)
+                if st["again"] or a.solves - len(rows) < len(keys) + 3: break
+                probes("reprobe", best, 1.0); st["again"] = True; continue
             r = solve(x, "step", float(pred), float(radius))
             if r is None: break
-            if not r["ok"]: radius *= 0.6; continue
-            X[r["n"]], Y[r["n"]] = np.array(r["x"]) / S, features(load(r)); learn(r["n"], best)
-            if r["F"] < rows[best]["F"]: best = r["n"]; radius = min(6.0, radius * 1.3)
-            else: radius *= 0.6
+            absorb(r)
+        settle(); best = st["best"]
         C._detach(backend)
     print("BEST", json.dumps(rows[best]))
 

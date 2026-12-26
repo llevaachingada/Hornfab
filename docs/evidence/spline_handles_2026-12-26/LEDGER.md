@@ -61,3 +61,11 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **What:** `configs/h12_x08.yaml`, host `570524569ede`, 25.4 mm exit, 12 handles, 50-solve limit. Inner and outer walls exact, meshes at 4433 dofs, wall 5 mm.
 - **Expected before the run:** it already holds H to 12.7 kHz, so the gain should come from V wobble (4.8 deg).
 - **Resume:** `handle_search.py configs/h12_x08.yaml --name h12_x08 --solves 50`.
+
+## L9 - 2026-12-26 14:45 - Control, first half: formula knobs reach 1.81
+- **Run:** `runs/spline_handles_2026-12-26/ctl_04d3`, 15 solves. Host 2.627 -> best 1.813. H 74.1 +-8.34 -> 74.4 +-5.37, V 48.4 +-5.33 -> 51.9 +-5.32. H at 10 / 12.7 kHz 55 / 48 -> 64 / 52. 8 kHz score 0.685 -> 1.361 (worse).
+- **Why it is not a fair end:** 5 of 11 knobs stopped at a range limit (side and top lip radius, height, `k`, `q`), and `handle_search.py` stopped without measuring its model again, which PLAN asks for.
+- **Fix 1:** the script now re-measures the Jacobian once at the best horn when it stalls, if the budget allows. Old ledgers replay as before.
+- **Fix 2:** `configs/ctl2_04d3.yaml` starts at the best of the first half, with wider ranges (37 of 40 random shapes build), 35 solves. Control total: 50.
+- **Same chance for the handles:** `h12_04d3` resumes from 27 to 50 solves.
+- **Queue, in this order:** `h12_x08` (running), `ctl2_04d3` 35, `h12_04d3` to 50, `h12_x08` to 50. To resume any: `handle_search.py configs/NAME.yaml --name NAME --solves N`.
