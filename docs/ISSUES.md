@@ -2,7 +2,7 @@
 
 ## 2026-12-26 02:25 ET - Boundary Lab: one slow speaker solve
 
-- **Seen once, cause not proven:** in the long gate run a whole speaker took 315 s in a warm window while the owner was also using it. The next run took 80 s.
+- **Seen once, cause not proven:** in the long gate run a whole speaker took 315 s in a warm window while the owner was also using it. The next run took 80 s. Measured in E31.
 
 ## 2026-12-26 01:36 ET - Boundary Lab: what stays open after stages 3 to 5
 

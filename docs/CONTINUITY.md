@@ -4,6 +4,7 @@
 
 - `gate.py` on the final code: **87 of 87 lines**, all parts in one run (E31). Link tests 67, app tests 1,193 passed. The full offline suite ran once on 25 December: 9,074 passed, 62 need the optional BoTorch package and pass (96 of 96) where it is installed.
 - **Owner's correction:** keep Boundary Lab open and warm instead of restarting it. The gate loads the next project into the open window, and a speaker sent from the app does the same. First frequency about 1 s after Solve instead of 50 to 95 s. A whole speaker took 80 s instead of 167 s.
+- The guide says that speakers and last night's files load into the open window. Everything this session started is closed.
 - PR #93 has its final text. Nothing was merged, no night was started, no scoring or goal changed.
 - Not from this session: the local branch `main` has one commit that was never pushed (`2afd5575`), and `PR_BODY.md` is an untracked file. Both were left alone.
 

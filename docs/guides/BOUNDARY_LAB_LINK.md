@@ -42,10 +42,10 @@ out, delete `geometry_providers/hornfab` in the Boundary Lab folder.
 **Pick a goal** in the list above the score. The horn stays the same and is judged by the new goal from the next solve on. New types you load keep that goal, so you can try
 several for one goal. Scores for different goals are never set against each other. Only goals that ask for one steady angle per plane are offered.
 
-**A whole speaker:** on a speaker's page in the HornFab app, pick a crossover and press **Use in Boundary Lab**. A new window opens with the horn, the box with its real woofer, both in
+**A whole speaker:** on a speaker's page in the HornFab app, pick a crossover and press **Use in Boundary Lab**. Boundary Lab opens with it, or loads it into the window you have open: the horn, the box with its real woofer, both in
 place, and the crossover in two channels. Press **Solve** there. With the air in the box it takes a few minutes.
 
-**After a night:** run the command below, or let a night run it as its last step. The five best horns then wait under My horns, and open in a new window with their plots
+**After a night:** run the command below, or let a night run it as its last step. The five best horns then wait under My horns, and open in the same window with their plots
 drawn. Nothing is solved again.
 
 ```powershell
