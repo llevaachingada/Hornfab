@@ -14,7 +14,8 @@ Read [LEDGER.md](LEDGER.md) first. Do the first step that has no result there.
 9. Do not edit `record_body.py`, `geometry/edits.py`, `grid.py` or any existing family. They carry recipe digests.
 10. Slice and look at a winner before praising it (`tools/horn_sections.py`). The score cannot see shape.
 11. Every step ends with a ledger entry: what, why, command, run path, numbers, verdict, next. Log failures too.
-12. Every push also updates `docs/CONTINUITY.md` and `docs/ISSUES.md` (new entry on top).
+12. Always search with `--bulge 8 --diag`, and run `field_check.py HOST_DIR BEST_DIR` on every winner. The score sees only H and V (ledger L13).
+13. Every push also updates `docs/CONTINUITY.md` and `docs/ISSUES.md` (new entry on top).
 
 ## Design
 - **Host:** `04d3561b8b20`, run `runs/20261210T081511Z-screen-cb8e6f`, family `sculpted_rosse_dir_v2p`, 49 x 97 quarter grid, 36 mm exit, shell mode `normal`.
@@ -55,9 +56,12 @@ Test-Path runs\.gpu.lock
 .venv\Scripts\python.exe tools\shape_check.py CONFIG
 .venv\Scripts\python.exe tools\horn_sections.py CONFIG --png OUT.png
 # 5 (resumes by itself: solved points are read back from ledger.jsonl)
-.venv\Scripts\python.exe docs\evidence\spline_handles_2026-12-26\scripts\handle_search.py CONFIG --name NAME --solves 50
+.venv\Scripts\python.exe docs\evidence\spline_handles_2026-12-26\scripts\handle_search.py CONFIG --name NAME --solves 50 --bulge 8 --diag
 # 6
 .venv\Scripts\python.exe docs\evidence\spline_handles_2026-12-26\scripts\read_search.py NAME
+.venv\Scripts\python.exe docs\evidence\spline_handles_2026-12-26\scripts\dense_config.py NAME   # writes runs/spline_handles_2026-12-26/dense/NAME_{host,best}.yaml
+.venv\Scripts\hornlab-search.exe run --config runs\spline_handles_2026-12-26\dense\NAME_best.yaml --mode screen   # then NAME_host
+.venv\Scripts\python.exe docs\evidence\spline_handles_2026-12-26\scripts\field_check.py HOST_DESIGN_DIR BEST_DESIGN_DIR
 # after any solve session
 .venv\Scripts\hornlab-search.exe gpu-clean
 ```

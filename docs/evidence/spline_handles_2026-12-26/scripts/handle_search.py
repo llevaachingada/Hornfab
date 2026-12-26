@@ -19,17 +19,41 @@ from hornlab_search.search.home_fitness import home_w1_fitness
 FID = "home_w1_12k7_v1"
 
 
-def features(z):
-    """on-axis-normalised complex cuts + throat impedance"""
+def diagonal(z):
+    """(columns, weights): dB at 0-90 degrees off axis on the 45-degree line = weights @ dB(balloon[columns])"""
+    from scipy.spatial import Delaunay
+    d = z["balloon_dirs"]; th = np.degrees(np.arccos(np.clip(d[:, 2], -1, 1))); ph = np.arctan2(np.abs(d[:, 1]), np.abs(d[:, 0]))
+    keep = np.flatnonzero(th <= 100); xy = np.c_[th * np.cos(ph), th * np.sin(ph)][keep]
+    _, u = np.unique(np.round(xy, 6), axis=0, return_index=True); keep, xy = keep[u], xy[u]
+    q = np.arange(0, 91) * np.sqrt(0.5); q = np.c_[q, q]; tri = Delaunay(xy); i = tri.find_simplex(q); T = tri.transform[i]
+    b = np.einsum("kij,kj->ki", T[:, :2], q - T[:, 2]); b = np.c_[b, 1 - b.sum(1)]; v = tri.simplices[i]
+    cols = np.unique(v); W = np.zeros((len(q), len(cols)))
+    for k in range(len(q)): np.add.at(W[k], np.searchsorted(cols, v[k]), b[k])
+    return keep[cols], W
+
+
+def wobble45(y, m, dg, lo=1600.0):
+    """rms of the 45-degree beam width about its own mean, 1.6 kHz up"""
+    n = len(m.f); k0 = n * (len(m.h) + len(m.v)) + n
+    s = 20 * np.log10(np.abs(y[k0:].reshape(n, -1)) + 1e-12) @ dg[1].T; s = s - s[:, :1]; w = []
+    for row in s[m.f >= lo]:
+        i = np.flatnonzero(row < -6)
+        w.append(180.0 if not len(i) else 2 * (i[0] - 1 + (row[i[0] - 1] + 6) / (row[i[0] - 1] - row[i[0]])))
+    return float(np.std(w))
+
+
+def features(z, dg=None):
+    """on-axis-normalised complex cuts + throat impedance (+ the balloon points of the 45-degree line)"""
     ih, iv = int(np.argmin(abs(z["h_angles_deg"]))), int(np.argmin(abs(z["v_angles_deg"])))
-    return np.concatenate([(z["p_h"] / z["p_h"][:, ih:ih + 1]).ravel(), (z["p_v"] / z["p_v"][:, iv:iv + 1]).ravel(), z["z_throat"]])
+    return np.concatenate([(z["p_h"] / z["p_h"][:, ih:ih + 1]).ravel(), (z["p_v"] / z["p_v"][:, iv:iv + 1]).ravel(), z["z_throat"]]
+                          + ([] if dg is None else [(z["p_balloon"][:, dg[0]] / z["p_h"][:, ih:ih + 1]).ravel()]))
 
 
 def fitness(y, m, size=0.0, fid=FID):
     n, a, b = len(m.f), len(m.h), len(m.v)
     db = lambda p: 20 * np.log10(np.abs(p) + 1e-12)
     r = types.SimpleNamespace(freqs_hz=m.f, h_angles_deg=m.h, v_angles_deg=m.v, spl_h_db=db(y[:n * a].reshape(n, a)),
-                              spl_v_db=db(y[n * a:n * (a + b)].reshape(n, b)), z_throat=y[n * (a + b):])
+                              spl_v_db=db(y[n * a:n * (a + b)].reshape(n, b)), z_throat=y[n * (a + b):n * (a + b) + n])
     return home_w1_fitness(r, size, fitness_id=fid)
 
 
@@ -50,6 +74,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("config"); ap.add_argument("--name", required=True)
     ap.add_argument("--solves", type=int, default=50); ap.add_argument("--probe", type=float, default=2.0)
     ap.add_argument("--radius", type=float, default=2.0)
+    ap.add_argument("--diag", action="store_true", help="cost for 45-degree beam-width wobble above the host's own")
     ap.add_argument("--bulge", type=float, help="handles only: centreline bulge limit in percent (tools/horn_sections.py); a cost, not a refusal")
     a = ap.parse_args()
     from hornlab_search.dataset.store import DatasetStore
@@ -109,10 +134,13 @@ def main():
         z = load(host); m = types.SimpleNamespace(f=z["freqs_hz"], h=z["h_angles_deg"], v=z["v_angles_deg"])
         chk, _ = fitness(features(z), m, host["fit_size"] or 0.0); print("rescore check", chk, host["F"]); assert abs(chk - host["F"]) < 1e-6
         # one state machine for live solves and for replaying the ledger, so a resumed run continues where it stopped
-        X, Y, J = {}, {}, np.zeros((len(keys), len(features(z))), complex)
+        dg = diagonal(z) if a.diag else None; w0 = wobble45(features(z, dg), m, dg) if a.diag else 0.0
+        def diag_cost(y): return max(0.0, wobble45(y, m, dg) - w0) / 3.0 if a.diag else 0.0
+        if a.diag: print(f"host 45-degree wobble {w0:.2f}")
+        X, Y, J = {}, {}, np.zeros((len(keys), len(features(z, dg))), complex)
         st = {"best": 0, "radius": a.radius, "new": [], "again": False}
 
-        def score(n): return rows[n]["F"] + (sc.setdefault(n, shape_cost(X[n])) if n in X else 0.0)
+        def score(n): return rows[n]["F"] + (sc.setdefault(n, shape_cost(X[n]) + diag_cost(Y[n])) if n in X else 0.0)
         sc = {}
 
         def absorb(r):
@@ -120,7 +148,7 @@ def main():
             if not r["ok"]:
                 if kind == "step": st["radius"] *= 0.6
                 return
-            X[n], Y[n] = np.array(r["x"]) / S, features(load(r))
+            X[n], Y[n] = np.array(r["x"]) / S, features(load(r), dg)
             if kind.startswith(("probe:", "reprobe:")):
                 i, b = keys.index(kind.split(":")[1]), r.get("base", 0)
                 J[i] = (Y[n] - Y[b]) / (X[n][i] - X[b][i]); st["new"].append(n)
@@ -153,7 +181,9 @@ def main():
         if half and rows[-1]["kind"].startswith("re"): probes("reprobe", half[0]["base"], 1.0)
         while len(rows) < a.solves:
             settle(); best, radius = st["best"], st["radius"]; size = rows[best]["fit_size"] or 0.0
-            fun = lambda x: fitness(Y[best] + (np.asarray(x) - X[best]) @ J, m, size)[0] + shape_cost(x, X[best])
+            def fun(x):
+                y = Y[best] + (np.asarray(x) - X[best]) @ J
+                return fitness(y, m, size)[0] + shape_cost(x, X[best]) + diag_cost(y)
             l, h = np.maximum(lo, X[best] - radius), np.minimum(hi, X[best] + radius)
             pred, x = minimise(fun, X[best], l, h, len(rows)); gain = score(best) - pred
             if gain < 0.01 or radius < 0.25:
@@ -165,7 +195,7 @@ def main():
             absorb(r)
         settle(); best = st["best"]
         C._detach(backend)
-    print("BEST", json.dumps(rows[best]))
+    print("BEST", json.dumps({**rows[best], "guarded_score": round(score(best), 4), "wobble45": wobble45(Y[best], m, dg) if a.diag else None}))
 
 
 if __name__ == "__main__": main()

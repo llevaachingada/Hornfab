@@ -102,3 +102,12 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Shape:** X08 itself has no warning. Solve 16 bulges out 13 % at the top and bottom centre, 66 mm deep (limit 10 %). Solve 14 scores 1.432 and has 9.4 %. The rule costs little.
 - **Change:** `handle_search.py --bulge 8` adds the bulge above 8 % to the score as a cost, never as a refusal. Run `h12_x08_shape` is a copy of the 29 solves that goes on to 50 with it.
 - **Lesson:** put the shape rule in from the first solve next time.
+
+## L13 - 2026-12-26 15:40 - X08 dense check: the score win hides a worse 45-degree direction
+- **Dense check** (55 frequencies, 8 elements per wavelength): host 1.797 `runs/20261226T202752Z-screen-6807b1`, best 1.380 `runs/20261226T202508Z-screen-8e1ca6`. H 77.6 +-2.97 -> 76.4 +-2.16, V 55.4 +-4.24 -> 55.9 +-2.61. The gain in H and V is real.
+- **But:** 45 degree beam width 62-72 deg before, **57-76 deg** after (1.6-12.7 kHz). Directivity index dips to 10.9 dB at 6.3 kHz (host 12.4).
+- **Verdict:** L10's "worked" is too strong. Solve 16 is not a better horn. `home_w1_12k7_v1` sees only the H and V cuts, and 45-degree handles can pay for them.
+- **Not so on the first horn:** its 45-degree wobble fell from 8.0 to 6.7 deg (dense: 7.7 -> 6.5).
+- **Change:** `handle_search.py --diag` adds (45-degree wobble above the host's own) / 3 to the score as a cost. This is our guard, not part of the official score. Table of 45-degree wobble by solve: X08 0:2.5 13:4.2 14:4.5 15:6.8 16:6.1.
+- **Rule from now on:** run every handle search with `--bulge 8 --diag`, and run `field_check.py` on every winner.
+- **Running:** `handle_search.py configs/h12_x08.yaml --name h12_x08_guard --solves 50 --bulge 8 --diag`, a copy of the 29 solves plus 21 more.
