@@ -18,10 +18,10 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
-### 2026-12-26 Spline handles on 04d3 (`record_handles_v1`) - SOLVING
+### 2026-12-26 Spline handles on 04d3 (`record_handles_v1`) - WORKED on the 12.7 kHz score, provisional
 - Local Claude session; parent `04d3561b8b20` (36 mm exit). 12 wall handles, 50 solves to 12.7 kHz. Driver ring, lip and size fixed.
 - Expected before the solve: H at 10-12.7 kHz rises from 48-55 degrees through the first two H and V handles; 80 degrees is not expected on a 36 mm exit.
-- Result: see the [ledger](../evidence/spline_handles_2026-12-26/LEDGER.md).
+- Result, 27 solves and a dense check: score 2.61 -> 0.80, wobble H 8.3 -> 2.4 and V 5.3 -> 2.4, H at 12.7 kHz 48 -> 65. Top and bottom stay at driver height to 40 mm, then open; 45 degree walls open early; sides open later. Corners still 48 mm ahead, centre bulge 24 -> 30 %. [Ledger L6](../evidence/spline_handles_2026-12-26/LEDGER.md).
 
 ### 2026-12-17 00:30 P3 and wide-body searches (`hf21*`, `wide21*`, `load21*`, `delay21*`) - FAILED geometry, dropped by the owner
 - Corners 46 mm (P3) and 149 mm (wide) ahead of the top; top, bottom and side centrelines bulge outward (wide body: plus-shaped sections). Scores improved all the same, because no score term sees the shape.

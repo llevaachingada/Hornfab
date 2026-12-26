@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-26 14:30 ET - Spline handles
+
+- CLOSED: the 36 mm exit is not the whole limit. Wall shape alone moved H at 10 / 12.7 kHz from 55 / 48 to 75 / 65 deg.
+- OPEN: the new horn has not been checked against a real driver's wavefront; at 12.7 kHz that matters.
+- OPEN: its corners are 48 mm ahead of the top and the centre bulges 30 %. Handles that also move the lip are not built.
+
 ## 2026-12-26 14:10 ET - Spline handles
 
 - OPEN, unchanged: is the 36 mm exit the limit above 8 kHz? The run in progress tests it.

@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-26 14:30 ET - Spline handles: first horn improved a lot (provisional)
+
+- 12 wall handles on `04d3561b8b20`, 27 solves: 12.7 kHz score 2.61 -> 0.80 on a dense check. H 74.1 +-8.3 -> 76.8 +-2.4, V 48.4 +-5.3 -> 48.6 +-2.4. H at 12.7 kHz 48 -> 65.
+- Simulation with a flat 36 mm source; no print or measurement. The parent's shape-rule failures remain.
+- Running: the same optimizer on the parent's formula knobs (control), then X08. [Ledger L6 to L8](evidence/spline_handles_2026-12-26/LEDGER.md).
+
 ## 2026-12-26 14:10 ET - Spline handles: family built, 50-solve run started
 
 - New type `record_handles_v1`: any finished quarter horn plus 12 wall handles; zero is the host bit for bit. 28 tests pass.

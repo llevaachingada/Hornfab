@@ -30,3 +30,34 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Command:** `.venv\Scripts\python.exe docs\evidence\spline_handles_2026-12-26\scripts\handle_search.py docs\evidence\spline_handles_2026-12-26\configs\h12_04d3.yaml --name h12_04d3 --solves 50`
 - **Where:** `runs/spline_handles_2026-12-26/h12_04d3/ledger.jsonl` (one line per solve). The same command resumes it.
 - **Expected before the run:** H at 10-12.7 kHz rises from 48-55 deg; 80 deg is not expected on a 36 mm exit.
+
+## L6 - 2026-12-26 14:30 - Result: 12 handles on `04d3561b8b20` WORKED (provisional)
+- **Run:** `runs/spline_handles_2026-12-26/h12_04d3`, 27 solves (13 to build the model, 14 steps). It stopped by itself: predicted gain under 0.01. 23 of the 50 solves were not needed.
+- **Dense check:** 55 frequencies (1/12 octave), mesh 8 elements per wavelength instead of 6. Host `runs/20261226T192321Z-screen-8f1c17`, best `runs/20261226T191903Z-screen-96d9e5`.
+
+| `home_w1_12k7_v1` | search grid | dense check | H | V | H at 8 / 9 / 10 / 11.3 / 12.7 kHz | V at the same |
+|---|---:|---:|---|---|---|---|
+| host | 2.621 | 2.606 | 74.1 +-8.28 | 48.4 +-5.25 | 73 65 55 51 48 | 47 42 36 37 42 |
+| best | 0.842 | **0.804** | 76.8 +-2.35 | 48.6 +-2.43 | 79 82 75 74 65 | 48 47 45 51 52 |
+
+- For scale: the best 36 mm horn found by the audit on this score is 1.476 (`20261214T174608Z-screen-e27674`; 28 points, 3 mm wall).
+- **Handles, mm:** H -6.0 -1.0 +2.1 +4.0 | 45 deg +4.4 +6.0 +0.3 -3.1 | V -4.6 -5.3 +4.3 +5.6 (driver to mouth). `g_h1` and `g_d2` sit at the +-6 limit.
+- **What the shape did:** top and bottom stay at the driver height (radius 18.7-19.3 mm) from 20 to 40 mm, then open at about 32 deg. The sides open later, the 45 degree walls earlier. No place is narrower than the driver.
+- **Not a trick of the score:** no on-axis dip (loudest off-axis point 0.2 dB over axis); 45 degree width equal or better; directivity index 11.6-14.2 dB against 11.6-15.7.
+- **Costs:** 8 kHz score 0.685 -> 0.760. Lowest Re z 0.8-5.6 kHz 0.62 -> 0.53. On-axis level at 10-12.7 kHz about 2 dB lower for the same diaphragm speed (wider beam).
+- **Shape rules:** the host already fails them (corners 48 mm ahead of the top, 24 % centre bulge). Best: corners unchanged, bulge 30 % at the top and bottom, 10 % at the side. Not fixed here because the lip is locked.
+- **My forecast** was H above 55 deg at 10-12.7 kHz and not 80 at the top: right. The audit's forecast that local edits cannot help this horn was wrong; it came from single bumps judged to 8 kHz.
+- **Model quality:** first step predicted 1.53, solved 1.40; later steps within 0.18, most within 0.05. The linear pressure model works to 12.7 kHz with 2-6 mm steps.
+- **Not proven:** a real driver. The source is a flat 36 mm cap. At 12.7 kHz the result depends on the source model (FINDINGS). No print, no measurement.
+- **Figures:** `figures/h12_04d3_beamwidth.png`, `h12_04d3_field_dense.png`, `h12_04d3_sections.png`. Scripts: `read_search.py`, `dense_config.py`, `field_check.py`.
+- **Next:** L7 control, then L8 X08 (PLAN steps 7 and 8).
+
+## L7 - 2026-12-26 14:28 - Control started: formula knobs, same optimizer
+- **Why:** to learn whether the handles or only the better optimizer made the gain.
+- **What:** `configs/ctl_04d3.yaml`: the parent's 11 formula knobs and ranges from `20261211T002017Z-screen-ad8ae2`, same score, frequencies, 50-solve limit. One step unit = 1/12 of a knob's range, the same as 1 mm for a handle. Wall 3 mm (the family allows no other), rear factor 3.
+- **Read with:** `read_search.py ctl_04d3`. Compare each run with its own host.
+
+## L8 - 2026-12-26 14:30 - X08 queued behind the control
+- **What:** `configs/h12_x08.yaml`, host `570524569ede`, 25.4 mm exit, 12 handles, 50-solve limit. Inner and outer walls exact, meshes at 4433 dofs, wall 5 mm.
+- **Expected before the run:** it already holds H to 12.7 kHz, so the gain should come from V wobble (4.8 deg).
+- **Resume:** `handle_search.py configs/h12_x08.yaml --name h12_x08 --solves 50`.

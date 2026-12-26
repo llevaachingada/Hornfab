@@ -3,8 +3,8 @@
     handle_search.py CONFIG --name NAME [--solves 50] [--probe 2.0]
 
 Probe every knob once (one-sided), then repeat: minimise the real fitness on the model inside a box, solve that point,
-correct the Jacobian (Broyden), move only if the SOLVED fitness is lower. Works for any config whose knobs are the
-searched ones: ``--scale`` is the number of knob units that count as 1 (mm for handles).
+correct the Jacobian (Broyden), move only if the SOLVED fitness is lower. Works for any searched knobs: every knob is
+measured in twelfths of its own range, so one unit is 1 mm for a +-6 mm handle. Probe and radius are in those units.
 """
 import argparse, json, os, sys, time, types
 from pathlib import Path
@@ -54,16 +54,13 @@ def main():
     from hornlab_search.search.evaluate import evaluate
     from hornlab_search.search.gpulock import gpu_lock
     cfg = load_config(a.config); space = DesignSpace.from_config(cfg)
-    keys = list(cfg.bounds_raw); lo = np.array([cfg.bounds_raw[k]["lo"] for k in keys], float)
+    keys = list(space.keys()); lo = np.array([cfg.bounds_raw[k]["lo"] for k in keys], float)
     hi = np.array([cfg.bounds_raw[k]["hi"] for k in keys], float); x_host = np.array([cfg.seed_params[k] for k in keys], float)
     run = ROOT / "runs/spline_handles_2026-12-26" / a.name; run.mkdir(parents=True, exist_ok=True)
     led = run / "ledger.jsonl"; rows = [json.loads(l) for l in led.read_text().splitlines()] if led.exists() else []
-    order = list(space.keys())
-    assert sorted(order) == sorted(keys), (order, keys)
+    S, lo0 = (hi - lo) / 12.0, lo.copy(); lo, hi, x_host = lo / S, hi / S, x_host / S
 
-    def design(x):
-        u = (np.asarray(x) - lo) / (hi - lo); d = dict(zip(keys, u))
-        return space.denormalize(np.array([d[k] for k in order]))
+    def design(x): return space.denormalize((np.asarray(x) * S - lo0) / (12.0 * S))
     assert design(x_host).hash() == space.seed.hash(), "host does not round-trip"
 
     store = DatasetStore(ROOT / "dataset")
@@ -74,7 +71,7 @@ def main():
             n = len(rows)
             if n >= a.solves: return None
             ev = evaluate(design(x), space, cfg, "screen", run, store, backend, ctx=ctx)
-            r = {"n": n, "kind": kind, "x": [round(float(v), 6) for v in x], "hash": ev.design_hash, "F": float(ev.objective),
+            r = {"n": n, "kind": kind, "x": [round(float(v), 6) for v in np.asarray(x) * S], "hash": ev.design_hash, "F": float(ev.objective),
                  "pred": pred, "radius": radius, "ok": not ev.error, "error": (ev.error or "")[:200], "utc": time.strftime("%FT%TZ", time.gmtime())}
             r.update({k: (ev.terms or {}).get(k) for k in ("w1_h_mean_deg", "w1_h_rms_deg", "w1_v_mean_deg", "w1_v_rms_deg", "fit_load",
                                                          "fit_size", "hf_hold_h_rms_deg", "hf_hold_v_rms_deg", "J_v11")})
@@ -91,7 +88,7 @@ def main():
             if f"probe:{k}" in done: continue
             x = x_host.copy(); x[i] += a.probe if x[i] + a.probe <= hi[i] else -a.probe; solve(x, f"probe:{k}")
         # rebuild the model from the ledger, so a resumed run continues from the same state
-        X = {r["n"]: np.array(r["x"]) for r in rows if r["ok"]}; Y = {r["n"]: features(load(r)) for r in rows if r["ok"]}
+        X = {r["n"]: np.array(r["x"]) / S for r in rows if r["ok"]}; Y = {r["n"]: features(load(r)) for r in rows if r["ok"]}
         J = np.zeros((len(keys), len(Y[0])), complex)
         for r in rows:
             if r["kind"].startswith("probe:") and r["ok"]:
@@ -118,7 +115,7 @@ def main():
             r = solve(x, "step", float(pred), float(radius))
             if r is None: break
             if not r["ok"]: radius *= 0.6; continue
-            X[r["n"]], Y[r["n"]] = np.array(r["x"]), features(load(r)); learn(r["n"], best)
+            X[r["n"]], Y[r["n"]] = np.array(r["x"]) / S, features(load(r)); learn(r["n"], best)
             if r["F"] < rows[best]["F"]: best = r["n"]; radius = min(6.0, radius * 1.3)
             else: radius *= 0.6
         C._detach(backend)
