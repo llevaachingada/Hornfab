@@ -1,5 +1,10 @@
 # ISSUES
 
+## 2026-12-26 01:06 ET - Boundary Lab: one CUDA crash, and whole speakers nearly fill the card
+
+- **Seen once, cause not proven:** Boundary Lab's engine stopped a whole-speaker solve with CUDA error 700 (illegal memory access) with 7.8 of 8 GB in use. The same solve passed the next time.
+- **Limit:** `wrap058` as a whole speaker with box air doesn't fit in 8 GB, because its horn only draws at the finest mesh.
+
 ## 2026-12-25 11:14 ET - Boundary Lab local run, stage 4
 
 - OPEN: a speaker score from Boundary Lab includes box air and the real woofer, HornFab's own doesn't. The two are shown side by side and never ranked.

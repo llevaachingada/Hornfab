@@ -439,6 +439,18 @@ def test_a_starting_shape_is_filed_and_only_compared_with_itself(stored, tmp_pat
     assert second["fair"] and second["edited"] and second["parent"]["same_points"] == first["score"] and second["run"] == first["run"]
 
 
+def test_a_starting_shape_can_be_tried_at_any_distance(stored, tmp_path):
+    """A window keeps its own distance. A new type has no run to match, so its changes are still compared."""
+    runs, rec = _start(stored, tmp_path)
+    cfg = yaml.safe_load(rec["config"])
+    cfg["solve"]["distance_m"] = 10.0
+    rec["config"] = yaml.safe_dump(cfg)
+    first = link.file_solve(runs, _deliver(runs, rec, "d1"))
+    changed = json.loads(json.dumps(rec))
+    changed["knobs"]["a_deg"] += 2.0
+    assert not any("Measured at" in n for n in first["notes"]) and link.file_solve(runs, _deliver(runs, changed, "d2"))["fair"]
+
+
 def test_scores_for_different_goals_are_never_compared(stored):
     runs, run, h = stored
     rec = link.recipe(runs / run, run, h)
@@ -631,6 +643,30 @@ def test_positions_are_whole_millimetres_and_keep_the_gap():
     from hornlab_search.system.boundarylab import speaker as sp
     horn, box = sp.places({"frame_origin_m": [0, 0.39636, 0], "horn_translation_m": [0, 0.31074, -0.11404]})
     assert box == [0, -396, 0] and horn == [0, -85, -114]
+
+
+def test_a_speakers_horn_that_cannot_be_drawn_coarsely_is_drawn_finer(tmp_path, monkeypatch):
+    from hornlab_search.system.boundarylab import speaker as sp
+    _, s = _speaker()
+    s.case.update(box_parameters={"driver_diameter_m": 0.21, "width_m": 0.3, "height_m": 0.47, "depth_m": 0.32}, frame_origin_m=[0, 0.4, 0],
+                  horn_translation_m=[0, 0.3, -0.1], distance_m=10.0)
+    asked, says = [], "ValueError: HornFab can't draw this shape: the wall cuts through itself"
+    monkeypatch.setattr(sp, "find", lambda *_: s)
+    monkeypatch.setattr(sp, "horn_recipe", lambda _runs, _sp, epw: {"epw": epw})
+    build = lambda good: lambda _i, spec: asked.append(spec["tabs"][1]["source"]["epw"]) or ({"ok": asked[-1] >= good, "message": says, "project": "p"})  # noqa: E731
+    go = lambda: sp.project(tmp_path, tmp_path, "x", out=tmp_path / "x.blab.json", installed={"plugin": str(tmp_path / "p" / "hornfab")})  # noqa: E731
+    monkeypatch.setattr(sp, "_build", build(6.8))
+    assert go()["horn_epw"] == 6.8 and asked == [6.0, 6.8]
+    asked.clear()
+    monkeypatch.setattr(sp, "_build", build(99))
+    with pytest.raises(link.LinkRefusal, match="can't draw this shape"):
+        go()
+    assert asked == list(sp.HORN_EPW)
+    asked.clear()
+    says = "ValueError: something else"
+    with pytest.raises(link.LinkRefusal, match="something else"):
+        go()
+    assert asked == [6.0]                                  # another fault is not hidden behind a finer mesh
 
 
 def test_a_night_runs_from_noon_to_noon():

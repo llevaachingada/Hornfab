@@ -537,7 +537,7 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
         notes.append("Solved with other parts in the project, so this is how the horn plays in place, not on its own.")
     if any(abs(float(x)) > 1e-6 for x in meta.get("offset_m") or [0]):
         notes.append("The horn was moved off centre in Boundary Lab, so the angles are measured from another point.")
-    if abs(float(meta["distance_m"]) - float(cfg.solve.distance_m)) > 1e-6:
+    if known and abs(float(meta["distance_m"]) - float(cfg.solve.distance_m)) > 1e-6:      # without a run to match, any distance will do
         notes.append(f"Measured at {meta['distance_m']:g} m, the run used {cfg.solve.distance_m:g} m. "
                      "Set the observation distance to that in Boundary Lab, under Edit, Project Configuration.")
     if resp.z_throat is None:
@@ -615,7 +615,10 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
            "objective_version": sub.objective_version, "score": float(ev.objective) if scored else None,
            "fair": bool(fair and scored), "notes": notes, "filed_utc": rundir.utc_now()}
     if ev.error:
-        out["refused"] = "No score. " + str(ev.error).strip().splitlines()[0].split(": ", 1)[-1][:300]
+        why = str(ev.error).strip().splitlines()[0].split(": ", 1)[-1][:300]
+        if "outside the exploration envelope" in why:      # the goal's own size limits, with the numbers in brackets
+            why = "This horn is bigger than the goal allows " + re.sub(r"(\d+)\.\d+", r"\1", why[why.rindex("("):]) + "."
+        out["refused"] = "No score. " + why
     elif not scored:
         why, s = "HornFab could not judge this horn from this solve.", rec["solve"]
         if resp.z_throat is None:

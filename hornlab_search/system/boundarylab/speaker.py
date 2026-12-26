@@ -77,15 +77,19 @@ def find(root: Path, name: str, runs_root=None) -> Speaker:
     return Speaker(name, case_dir, case, crossover_settings(case_dir), row["horn_run"], freqs, on[:, tags.index(2)], on[:, tags.index(3)])
 
 
-def horn_recipe(runs: Path, sp: Speaker) -> dict:
+#: Horn mesh, elements per wavelength at the speaker's top frequency, coarsest first. The last one is what HornFab solved its speakers with.
+#: Some wrapped horns can't be drawn coarsely, their thin wall would cut through itself, and the finer ones need more of the graphics card.
+HORN_EPW = (6.0, 6.8, 8.0)
+
+
+def horn_recipe(runs: Path, sp: Speaker, epw: float = HORN_EPW[0]) -> dict:
     """The speaker's own horn, meshed for the speaker's top frequency: the project has to be solved whole, not as a quarter."""
     rec = link.recipe(link.run_folder(runs, sp.horn_run, sp.case["design_hash"]), sp.horn_run, sp.case["design_hash"])
-    from ..speaker_solve import EPW
     raw = yaml.safe_load(rec["config"])
     raw["solve"].pop("freq_grid", None)
     raw["solve"]["screen_grid"] = {"freqs_hz": [float(f) for f in sp.freqs]}
     raw["solve"]["distance_m"] = float(sp.case["distance_m"])
-    raw["mesh"]["epw"] = float(EPW)
+    raw["mesh"]["epw"] = float(epw)
     rec["config"] = yaml.safe_dump(raw, sort_keys=False)
     if link.horn_of(rec)[0].hash() != sp.case["design_hash"]:
         raise link.LinkRefusal("The horn can't be drawn again exactly as it was in this speaker.")
@@ -131,6 +135,17 @@ def places(case: dict) -> tuple[list[int], list[int]]:
     return [int(x) for x in np.round(box + np.asarray(case["horn_translation_m"], float) * 1000)], [int(x) for x in box]
 
 
+def _build(installed: dict, spec: dict) -> dict:
+    """Boundary Lab's own code draws the parts and writes the project. ``{"ok": False, "message": ...}`` when it can't."""
+    with tempfile.TemporaryDirectory(prefix="hornfab_link_") as tmp:
+        ask = Path(tmp) / "spec.json"
+        ask.write_text(json.dumps(spec), encoding="utf-8")
+        done = subprocess.run([installed["command"][0], str(Path(__file__).with_name("runner_tabs.py")), str(ask)], cwd=installed["cwd"],
+                              capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    line = next((x for x in done.stdout.splitlines() if x.startswith("ANSWER ")), None)
+    return json.loads(line[7:]) if line else {"ok": False, "message": (done.stderr or done.stdout).strip()[-400:]}
+
+
 def project(root: Path, runs: Path, name: str, setting: str = "", *, box_air: bool = True, damping: float = 0.0, out: Path | None = None,
             installed: dict | None = None) -> dict:
     """Write the project. ``{"project": path, "setting": name, "channels": {...}, ...}``.
@@ -149,36 +164,31 @@ def project(root: Path, runs: Path, name: str, setting: str = "", *, box_air: bo
     s, b = sp.settings[setting], sp.case["box_parameters"]
     real = acceleration(motor, np.pi * b["driver_diameter_m"] ** 2 / 4, s["ref_hz"]) if box_air else None
     horn_at, box_at = places(sp.case)
-    rec = horn_recipe(runs, sp)
     piston = {"motion_profile": "rigid_translation", "motion_axis": [0, 0, 1]}
     lo, hi = float(sp.freqs[0]), float(sp.freqs[-1])
-    rec["speaker"] = {"name": name, "setting": setting, "box": BOX, "box_air": box_air}
     corner = np.abs(np.asarray(box_at)) / 1000 + [b["width_m"] / 2, b["height_m"] / 2, b["depth_m"]]
     out = Path(out) if out else link.folder(runs) / "projects" / f"{name}{'' if box_air else '_no_box_air'}.blab.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     chan = channels(sp, setting, real)
-    spec = {
-        "out": str(out), "folder": str(out.with_suffix("").with_suffix("")) + "_parts", "plugins": str(Path(installed["plugin"]).parent), "box": BOX, "box_air": box_air,
-        "tabs": [{"id": BOX, "name": "Box and woofer", "provider_id": "blab.vented_enclosure", "translation_mm": box_at,
-                  "source": {**b, "mesh_size_m": BOX_MESH_M[0], "detail_size_m": BOX_MESH_M[1]}},
-                 {"id": HORN, "name": "HornFab horn", "provider_id": link.PROVIDER_ID, "translation_mm": horn_at, "source": rec}],
-        "channels": chan, "component_channels": {HORN + "/source": "horn", BOX + "/driver": "woofer"},
-        "component_parameters": {BOX + "/driver": motor}, "sources": {HORN + "/source": piston},
-        "region_loss": {BOX + "/interior": {"model": "air", "bulk_loss_factor": float(damping)}} if damping else {},
-        "preferences": {"freq_min_hz": int(round(lo)), "freq_max_hz": int(round(hi)), "freq_count": len(sp.freqs), "polar_angle_step_deg": 2.5,
-                        "polar_observation_distance_m": float(sp.case["distance_m"]), "normalized_channel_correction": False,
-                        "spherical_sampling_enabled": True, "balloon_angle_precision_deg": dialect.sphere_step_deg(float(np.linalg.norm(corner)), hi, "x"),
-                        "horizontal_normalization_angle": 0.0, "vertical_normalization_angle": 0.0}}
-    with tempfile.TemporaryDirectory(prefix="hornfab_link_") as tmp:
-        ask = Path(tmp) / "spec.json"
-        ask.write_text(json.dumps(spec), encoding="utf-8")
-        done = subprocess.run([installed["command"][0], str(Path(__file__).with_name("runner_tabs.py")), str(ask)], cwd=installed["cwd"],
-                              capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    line = next((x for x in done.stdout.splitlines() if x.startswith("ANSWER ")), None)
-    got = json.loads(line[7:]) if line else {"ok": False, "message": (done.stderr or done.stdout).strip()[-400:]}
+    for epw in HORN_EPW:
+        rec = horn_recipe(runs, sp, epw) | {"speaker": {"name": name, "setting": setting, "box": BOX, "box_air": box_air}}
+        got = _build(installed, {
+            "out": str(out), "folder": str(out.with_suffix("").with_suffix("")) + "_parts", "plugins": str(Path(installed["plugin"]).parent), "box": BOX, "box_air": box_air,
+            "tabs": [{"id": BOX, "name": "Box and woofer", "provider_id": "blab.vented_enclosure", "translation_mm": box_at,
+                      "source": {**b, "mesh_size_m": BOX_MESH_M[0], "detail_size_m": BOX_MESH_M[1]}},
+                     {"id": HORN, "name": "HornFab horn", "provider_id": link.PROVIDER_ID, "translation_mm": horn_at, "source": rec}],
+            "channels": chan, "component_channels": {HORN + "/source": "horn", BOX + "/driver": "woofer"},
+            "component_parameters": {BOX + "/driver": motor}, "sources": {HORN + "/source": piston},
+            "region_loss": {BOX + "/interior": {"model": "air", "bulk_loss_factor": float(damping)}} if damping else {},
+            "preferences": {"freq_min_hz": int(round(lo)), "freq_max_hz": int(round(hi)), "freq_count": len(sp.freqs), "polar_angle_step_deg": 2.5,
+                            "polar_observation_distance_m": float(sp.case["distance_m"]), "normalized_channel_correction": False,
+                            "spherical_sampling_enabled": True, "balloon_angle_precision_deg": dialect.sphere_step_deg(float(np.linalg.norm(corner)), hi, "x"),
+                            "horizontal_normalization_angle": 0.0, "vertical_normalization_angle": 0.0}})
+        if got["ok"] or "can't draw this shape" not in got["message"]:
+            break
     if not got["ok"]:
         raise link.LinkRefusal(f"Boundary Lab could not build this speaker: {got['message']}")
-    about = {**got, "speaker": name, "setting": setting, "channels": copy.deepcopy(chan), "woofer": WOOFERS[sp.case["box"]], "box_air": box_air, "damping": damping,
+    about = {**got, "speaker": name, "setting": setting, "channels": copy.deepcopy(chan), "woofer": WOOFERS[sp.case["box"]], "box_air": box_air, "damping": damping, "horn_epw": epw,
              "horn_mm": horn_at, "box_mm": box_at, "case": str(sp.case_dir)}
     rundir.write_json_atomic(out.with_name(out.name.replace(".blab.json", ".about.json")), about)
     return about
@@ -262,7 +272,9 @@ def file_solve(root: Path, runs: Path, solve_path: Path, meta: dict) -> dict:
     own_score = _score(sp.case_dir, horn_response)
     notes = ["Above 4 kHz the score uses the horn on its own, as HornFab's does."]
     if said["box_air"]:
-        notes.insert(0, "With the real woofer, the port and the air in a bare box. HornFab's own solve leaves those out, so the gap between the two is what they do.")
+        notes.insert(0, "With the real woofer, the port and the air in a bare box. HornFab's own solve leaves those out, so most of the gap between the two is what they do.")
+    if f.size != sp.freqs.size or not np.allclose(f, sp.freqs, rtol=link.FREQ_TOL):
+        notes.append("Boundary Lab spaces its frequencies evenly, HornFab packs them round the crossover. That alone moves this score by about 0.1, and more with a bare box.")
     if same is False:
         notes.append("The horn or the box was changed in Boundary Lab after it was sent.")
     if error > 10 * dialect.SPHERE_TOL:

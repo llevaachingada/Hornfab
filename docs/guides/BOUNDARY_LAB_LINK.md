@@ -97,7 +97,8 @@ of every run list. The plugin starts HornFab's Python for anything that needs Ho
 | `to_bl/<ns>.json` | app | panel | A recipe. The newest wins, all are removed |
 | `projects/<design>.blab.json` | app | Boundary Lab | A starter project, project schema 10 |
 | `from_bl/<run>.json` + `.npz` | panel | `link file` | A finished solve. Stays until it is filed. Refused ones move to `from_bl/refused/` |
-| `results.ndjson` | `link file` | app | One line for every solve that was filed |
+| `results.ndjson` | `link file` | app | One line for every horn solve that was filed |
+| `speakers.ndjson` | `link file` | app | One line for every whole speaker that was filed |
 | `ask/<id>/` | panel, `link library`, `link horn` | both | One question and its answer. Removed when read |
 | `library.json`, `pictures/` | panel, `link library` | panel | The last lists, so they show at once next time, and a picture per horn and type |
 | `nights/<date>/*.blab`, `nights/latest.json` | `link night` | panel | Last night's best horns, solved, with plots |
@@ -142,8 +143,10 @@ Rules that must hold:
 - Horns fed by several drivers, or solved on several meshes, are refused.
 - Sixteen of the 76 horn types: several drivers, CAD-only shapes, stiff-piston throats, or a drawing tool of their own. The list says which.
 - Horns from runs with a campaign-only score id (`home_nest_*`, `home_handoff_*`) can't be loaded: those scores live in campaign scripts.
-- A solved whole speaker is not scored or filed in HornFab yet. The comparison tool is `integrations/boundary_lab/speaker_gate.py`.
-- A file from the last night opens in a window of its own, because a plugin can't open a project in the window it is in.
+- A whole speaker solved in Boundary Lab is scored by HornFab's own speaker score, but at Boundary Lab's evenly spaced frequencies. HornFab's own list is packed round the crossover. The list alone
+  moves the score by about 0.1, more with a bare box ([E29](../evidence/boundary_lab_integration_2026-12-25/README.md)). `integrations/boundary_lab/speaker_gate.py` compares the two at the same frequencies.
+- A whole speaker nearly fills an 8 GB graphics card. Close other programs that use it first. A few wrapped horns can only be drawn with a very fine mesh and don't fit at all.
+- A file from the last night takes the place of the project that is open. Boundary Lab asks first when that one has unsaved changes.
 - A run scored as a whole speaker (`speaker_v1`) gets the horn's own score, with a note.
 - Boundary Lab older than 0.5.1 is refused by the installer: it can't be started with a horn in it. Leave the pinned 0.5.0
   checkout alone (`bl_results.BL_SOURCE_PINS`) and install a newer copy next to it.

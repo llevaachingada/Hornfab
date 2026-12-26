@@ -1,5 +1,13 @@
 # CONTINUITY
 
+## 2026-12-26 01:06 ET - Boundary Lab local run: a whole speaker solved with the window's own button (WIP)
+
+- `gate.py --only speaker`: 6 of 6 lines. `wrap051` opens with horn, box, real woofer and crossover in 16 s, solves in 167 s, comes back filed and scored (3.493, HornFab's own scorer gives the same).
+- The first try of that test, on 25 December at 11:26, stopped with a CUDA "illegal memory access" in Boundary Lab's engine and has not come back. The gate now stops at once on such a message.
+- Some wrapped horns can't be drawn at the coarse mesh. The speaker builder then tries two finer ones. `wrap058` only draws at the finest and then needs more than the card's 8 GB.
+- The panel now says that Boundary Lab's even frequency list alone moves a speaker's score by about 0.1.
+- Still running: the rest of the box-air comparison (R3) and the five-type test. Link tests 66 passed. Commit and push are this session's, parent integrator as before.
+
 ## 2026-12-25 19:30 ET (Lane A check-in) - no change
 
 - Lane A 0 GPU-h; GPU free (lock absent; 276 MiB, no night); disk 125.8 GB. Branch

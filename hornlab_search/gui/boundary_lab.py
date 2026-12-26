@@ -68,7 +68,8 @@ def speaker(root: Path, runs: Path, body: dict) -> dict:
         (link.folder(runs) / "install.json").read_text(encoding="utf-8")))
     _open(runs, install, Path(got["project"]))
     return {"sent": "opening", "setting": got["setting"], "note": f"Opening {got['speaker']} in Boundary Lab with its {got['setting']} crossover: horn, box, "
-                                                                   "real woofer and the air in the box. Press Solve there."}
+                                                                   "real woofer and the air in the box. Press Solve there." + (
+                                                                       " This horn needs a very fine mesh, so the solve may not fit on an 8 GB graphics card." if got.get("horn_epw", 0) > 7 else "")}
 
 
 def _open(runs: Path, install: dict, project: Path) -> None:

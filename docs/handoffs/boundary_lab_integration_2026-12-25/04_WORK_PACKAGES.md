@@ -4,7 +4,7 @@ For orchestrator agents. Written 2026-12-25, reordered the same day around one p
 ([01_THE_PATH.md](01_THE_PATH.md)). Package numbers changed with it.
 
 **The local run of 2026-12-25 finished WP1's Windows gate and WP5, and built WP2 to WP4 as cut down in [05 The local run](05_LOCAL_RUN.md).** Its Progress table says what passed. **Not built:** the search
-inside the panel (WP2, waits for JW Sound's answer), bringing a solved whole speaker back into HornFab with a score (WP3 step 4), the command-line pass for box air before breakfast (WP4 step 3).
+inside the panel (WP2, waits for JW Sound's answer), the command-line pass for box air before breakfast (WP4 step 3).
 Nothing after WP5 is authorised. Background:
 [architecture and contracts](03_ARCHITECTURE_AND_CONTRACTS.md). `E` numbers are tests in the
 [evidence folder](../../evidence/boundary_lab_integration_2026-12-25/README.md).
@@ -40,7 +40,7 @@ The top row is the path. The dotted row is engine work the owner never sees. It 
 |---|---|---|---|---|
 | **1 The link** | One horn goes over, gets solved there, comes back scored and filed | **Built, passed on Windows and the GPU** | No | Done |
 | **2 The panel** | Library, goals and every horn type inside their window. Short searches later | **Built without the search** | Interactive | The search part: JW Sound's answer |
-| **3 Whole speakers** | Horn, box, woofer and crossover in one file | **Built one way, out** | Yes | Scoring what comes back |
+| **3 Whole speakers** | Horn, box, woofer and crossover in one file | **Built, both ways** | Yes | A lined box, and Boundary Lab's own symmetry for boxes |
 | **4 Nights feed it** | The best horns of a night waiting in the panel, plots already drawn | **Built** | No extra | Calling it at the end of a night |
 | 5 GPU test | Nothing on screen | **Passed: yes** | **Yes** | Done |
 | 6 Their engine for nights | Nothing on screen | M | A few solves | WP5 passed, plus a contract amendment |

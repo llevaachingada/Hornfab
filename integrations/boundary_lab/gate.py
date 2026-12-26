@@ -44,7 +44,7 @@ LOUD_DB = 20.0
 #: Windows' own count per program is this coarse: the screen, the browser and the desktop move it by about as much on their own.
 CARD_MB = 150
 #: Five types that are built in different ways, all judged by one of the owner's own goals.
-TYPES = ("conical", "osse_baseline", "rosse_baseline", "hl__biradial_es_style_v7", "salmon_elliptical")
+TYPES = ("conical", "hl__osse_rrect_morph_v7", "rosse_baseline", "hl__biradial_es_style_v7", "salmon_elliptical")
 GOAL = "home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml"
 #: Stage 5's line: a solved file from the last night is on screen with its plots within this many seconds.
 OPEN_S = 5.0
@@ -84,6 +84,8 @@ class Window:
             for e in self.read():
                 if e["key"] in ("question", "robot_error"):
                     print(f"    Boundary Lab: {str(e['value'])[:300]}")
+                    if "Solve failed" in str(e["value"]) and not may_fail:
+                        raise Stop(f"while waiting for {what}, Boundary Lab said: {' '.join(e['value'][1:])[:300]}")
                 if e["key"] == "status" and any(x in str(e["value"]) for x in FAILED) and not may_fail:
                     raise Stop(f"while waiting for {what}: {e['value']}")
             got = test()
