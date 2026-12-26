@@ -1,5 +1,14 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-26 13:30 ET - Lane A check-in: no change; checkout back on main
+
+- GPU free (lock absent; 833 MiB / 33 % residual, no night), disk 118.5 GB; `main` clean vs origin
+  (untracked `PR_BODY.md` only). Branch collision resolved: the 01:30/07:30 Lane A notes are in
+  `main` (`a36cb8ac`, `ed051524`), PR 93 merged (`a9fd1f26`).
+- B's `g_k`/`spk12l` still absent (nineteenth cycle); Lane A **0 GPU-h**. HF audit + balloon
+  falsifier remain the last deliverables; only distance/far-field convergence is left. A.9
+  unchanged; 24 h §7.1 unmet. [check-in 13:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-26_1330.md).
+
 ## 2026-12-26 02:25 ET - Boundary Lab local run finished
 
 - **Stages 0 to 6 passed.** [Progress table](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md), final gate 87 of 87 (E31). PR #93 was merged into `main` on 2026-12-26 (`290c41de`), and this checkout is on `main` again.
