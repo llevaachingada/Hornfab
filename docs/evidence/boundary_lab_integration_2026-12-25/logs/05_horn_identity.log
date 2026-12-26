@@ -1,0 +1,3 @@
+identity survives save and load without the plugin installed: True | provider hornfab.horns
+kept on save: {'design_hash': '8443a5763be5', 'brief': 'osse_75x45'}
+reaches the compiled system: {'design_hash': '8443a5763be5', 'brief': 'osse_75x45'}

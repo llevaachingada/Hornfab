@@ -1,0 +1,34 @@
+server: ready ['beat_cpu'] | request schema 1
+seed      J= 14.162  {'mesh': 0.6502258450000227, 'solve': 3.1141645950001475, 'score': 0.051970853000057105, 'tri': 904}
+try   1   J= 40.018  best= 14.162  mesh 0.27 solve 4.91 score 0.07 tri 1200
+try   2   J= 27.458  best= 14.162  mesh 0.19 solve 2.08 score 0.10 tri 658
+try   3   J= 12.003  best= 12.003  mesh 0.24 solve 3.00 score 0.09 tri 854
+try   4   J= 10.521  best= 10.521  mesh 0.24 solve 2.00 score 0.09 tri 696
+try   5   J= 47.603  best= 10.521  mesh 0.24 solve 4.55 score 0.06 tri 1234
+try   6   J= 61.512  best= 10.521  mesh 0.23 solve 1.57 score 0.15 tri 602
+try   7   J=  8.279  best=  8.279  mesh 0.16 solve 1.69 score 0.06 tri 598
+try   8   J=  8.560  best=  8.279  mesh 0.16 solve 1.64 score 0.04 tri 588
+try   9   J= 25.627  best=  8.279  mesh 0.23 solve 3.41 score 0.08 tri 953
+try  10   J= 22.738  best=  8.279  mesh 0.19 solve 2.01 score 0.06 tri 710
+try  11   J= 13.223  best=  8.279  mesh 0.20 solve 2.14 score 0.11 tri 726
+try  12   J= 29.813  best=  8.279  mesh 0.17 solve 2.38 score 0.05 tri 776
+try  13   J= 11.429  best=  8.279  mesh 0.17 solve 1.62 score 0.06 tri 588
+try  14   J= 34.989  best=  8.279  mesh 0.19 solve 1.14 score 0.08 tri 454
+try  15   J= 13.332  best=  8.279  mesh 0.18 solve 1.89 score 0.09 tri 678
+try  16   J=  9.527  best=  8.279  mesh 0.22 solve 2.37 score 0.06 tri 812
+try  17   J= 40.538  best=  8.279  mesh 0.25 solve 3.35 score 0.05 tri 1024
+try  18   J= 14.281  best=  8.279  mesh 0.20 solve 2.07 score 0.05 tri 726
+try  19   J= 18.759  best=  8.279  mesh 0.20 solve 2.50 score 0.05 tri 849
+try  20   J=  6.358  best=  6.358  mesh 0.21 solve 1.64 score 0.06 tri 610
+try  21   J= 12.856  best=  6.358  mesh 0.19 solve 1.21 score 0.05 tri 479
+try  22   J=  5.942  best=  5.942  mesh 0.22 solve 2.07 score 0.10 tri 668
+try  23   J= 12.344  best=  5.942  mesh 0.18 solve 1.79 score 0.06 tri 619
+try  24   J= 10.117  best=  5.942  mesh 0.20 solve 2.72 score 0.12 tri 834
+try  25   J= 26.295  best=  5.942  mesh 0.19 solve 1.86 score 0.14 tri 650
+try  26   J=  8.926  best=  5.942  mesh 0.30 solve 2.33 score 0.05 tri 744
+try  27   J= 10.684  best=  5.942  mesh 0.20 solve 2.18 score 0.05 tri 692
+try  28   J=  8.713  best=  5.942  mesh 0.21 solve 1.78 score 0.14 tri 623
+try  29   J= 51.492  best=  5.942  mesh 0.18 solve 1.32 score 0.05 tri 517
+try  30   J= 26.907  best=  5.942  mesh 0.20 solve 1.52 score 0.07 tri 585
+31 horns in 75 s after the seed. seed J 14.162 -> best J 5.942
+best knobs {'a_deg': 25.38, 'a0_deg': 20.2, 'L_mm': 257.56, 's': 0.66, 'aspect_ratio': 1.2}

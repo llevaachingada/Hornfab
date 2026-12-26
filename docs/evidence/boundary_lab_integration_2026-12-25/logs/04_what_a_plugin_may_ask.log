@@ -1,0 +1,4 @@
+no request                     accepted | project symmetry now 'off' | mesh the solver gets: 6740 triangles
+asks for quarter symmetry      accepted | project symmetry now 'xy' | mesh the solver gets: 1685 triangles
+asks for its own frequencies   refused  | ValueError: Unknown configuration_patch fields: frequency
+asks for sphere samples        refused  | ValueError: Unknown configuration_patch fields: project_preferences

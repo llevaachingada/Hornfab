@@ -1,0 +1,2 @@
+found: True | version ['0.5.1'] | commit ['5033c9d'] | missing: ()
+cabinet from Boundary Lab's generator: ok=True in 1.0 s | meshes [('interior', 'fem_volume'), ('exterior', 'bem_surface')]

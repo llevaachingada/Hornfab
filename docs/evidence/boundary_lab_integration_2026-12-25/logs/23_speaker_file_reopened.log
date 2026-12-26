@@ -1,0 +1,5 @@
+   1.0s plot panes on offer: ['horizontal_isobar', 'vertical_isobar', 'acoustic_impedance', 'electrical_impedance', 'on_axis_frequency_response', 'group_delay', 'real_input_power', 'interface_radiation', 'interface_velocity', 'transducer_excursion', 'max_spl', 'spinorama']
+   1.8s opened in 0.8 s | tabs: [('15 inch ported box', 'blab.vented_enclosure', 'live'), ('HornFab horn', 'hornfab.link', 'live')]
+   1.8s stored solve: 3 frequencies, complete True, status completed, engine beat_cpu | solving now: False
+   1.8s horn tab: {'run': 'hybrid_75x60_night', 'design': '8f862f6e1223', 'type': 'Crowe ES-style X (bow-tie creases plus curled lip) on a CD OSSE throat', 'score': 7.924851440217994} | sliders 9 | position (0.0, 556.0, -268.0)
+   6.9s picture: speaker_small.png

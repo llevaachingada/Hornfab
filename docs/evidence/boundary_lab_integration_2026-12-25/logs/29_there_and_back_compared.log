@@ -1,0 +1,12 @@
+8443a5763be5 score 22.5466 HornFab 22.5462 | worst dB, top 20 dB of level: H 0.0004 V 0.0005 sphere 0.0008 | throat load rel 1e-05 | phase deg 0.01
+f4082489299b edited 14.279962031581018
+2a72b2c868bf score 37.1217 HornFab 37.1218 | worst dB, top 20 dB of level: H 0.0005 V 0.0005 sphere 0.0022 | throat load rel 2e-05 | phase deg 0.01
+2a72b2c868bf in place None
+ffef21b39989 1.684598512684793 parent 1.697734482039269 other points ['Solved at 24 evenly spaced frequencies, the run used 24 others, so the scores are close but not the same test. Changes you solve here from now on are compared with this solve.']
+eee865626139 edited 1.9174104287799985
+f4082489299b edited 13.617939658682808
+
+sha256 of the mesh in each stored run, and of the mesh in the run filed from Boundary Lab:
+8443a5763be5 stored ['f9bf09320e53e99172d0bf583689be43aeea9f98914b7514ffdd6e8a8557bc17'] back ['f9bf09320e53e99172d0bf583689be43aeea9f98914b7514ffdd6e8a8557bc17']
+2a72b2c868bf stored ['8f0f8978f2a6e25a1be0b5b8ead22386276dde3ae43afe51975feae1aa7b327f'] back ['8f0f8978f2a6e25a1be0b5b8ead22386276dde3ae43afe51975feae1aa7b327f']
+ffef21b39989 stored ['84bcb84c01d59667302318a56ac497d46240e49e335f41679bbbc4de00e33d23'] back ['84bcb84c01d59667302318a56ac497d46240e49e335f41679bbbc4de00e33d23']

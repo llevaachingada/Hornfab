@@ -732,6 +732,9 @@ class App:
                 return RU.annotate(D.list_runs(self.runs), self.runs, self._study_index(),
                                    study_limit=_q_int(q, "study_limit", 200))
             return D.list_runs(self.runs)
+        if head == "boundary-lab":
+            from . import boundary_lab as BL
+            return BL.state(self.runs)
         if head == "favorites":
             from . import favorites as FAV
             return FAV.load_favorites(self.root)
@@ -1172,6 +1175,12 @@ class App:
                 kw["draft_sha256"] = b["draft_sha256"]
             fn = LP.save_draft if parts[1] == "save-draft" else LP.build_draft
             return fn(self.root, snap, str(b.get("key") or ""), **kw)
+        if parts == ["boundary-lab", "send"]:
+            from . import boundary_lab as BL
+            return BL.send(self.runs, body or {})
+        if parts == ["boundary-lab", "speaker"]:
+            from . import boundary_lab as BL
+            return BL.speaker(self.root, self.runs, body or {})
         if head == "favorites":
             # Owner star toggle (docs/favorites/FAVORITES.yaml, append-only; un-star = retire).
             # ValueError (already starred, empty note, unknown id) maps to 400.
@@ -1607,6 +1616,8 @@ def serve(root: Path, port: int = DEFAULT_PORT, open_browser: bool = True, runs:
     httpd = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app, port))
     url = f"http://127.0.0.1:{port}/"
     print(f"hornlab-search gui: {url}  (Ctrl-C to stop; local only)")
+    from . import boundary_lab as BL
+    BL.announce(app.runs, port)
     warm = warm_in_background(app)
     if open_browser:
         def _open() -> None:

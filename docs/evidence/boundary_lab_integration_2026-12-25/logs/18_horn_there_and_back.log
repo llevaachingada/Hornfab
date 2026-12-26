@@ -1,0 +1,41 @@
+--- browser
+1798174792.550 browser: page says Boundary Lab is open
+1798174793.231 browser: pressed "Open in Boundary Lab"
+1798174793.932 browser: page says Boundary Lab is open
+Horn sent. Press Solve in Boundary Lab.
+1798174889.892 browser: page says Boundary Lab is open | Solved there: score 7.81, 71 x 65 degrees
+1798174981.351 browser: page says Boundary Lab is open | Solved there: score 7.81, 71 x 65 degrees | Your edit: score 9.40, 71 x 67 degrees, saved as 9c700cd621f3
+page errors: 0
+--- window
+1798174789.658    2.0s window open, panel says: linked to the HornFab app
+1798174796.091    8.5s horn arrived and is drawn 8f862f6e1223 arrived at 1798174793.301
+1798174799.236   11.6s pressing Boundary Lab's own button: Solve (F5) enabled True
+1798174807.435   19.8s    ... running Submitting solve request · 0:07 / ~0:10
+1798174889.594  102.0s    ... completed Solve finished
+1798174889.594  102.0s solve and score came back in 90.4 s: (7.8061951868488455, '8f862f6e1223', False)
+1798174891.427  103.8s saved with results: True
+1798174894.149  106.5s slider moved in Boundary Lab: g_a_v_deg -> 22 ° | rebuilt True
+1798174895.648  108.0s pressing Boundary Lab's own button: Solve (F5) enabled True
+1798174980.815  193.2s    ... completed Solve finished
+1798174980.815  193.2s solve and score came back in 85.2 s: (9.396821425778084, '9c700cd621f3', True)
+panel log:
+   ('arrived', '8f862f6e1223')
+   ('accepted',)
+   ('future', 'ProviderHostError', 'The host has no finalized result snapshot.')
+   ('solve ended', 'dc685396', '12 frequencies', ['52ec65f25ef0/velocity'], ['52ec65f25ef0/exterior:assembled'], 'beat_cpu')
+   ('source used', '52ec65f25ef0/velocity')
+   ('sending', 73136)
+   ('scored', 7.8061951868488455, '8f862f6e1223', False)
+   ('edited', 'g_a_v_deg', 22.0)
+   ('accepted',)
+   ('future', 'ProviderHostError', 'The host has no finalized result snapshot.')
+   ('solve ended', '3860a049', '12 frequencies', ['52ec65f25ef0/velocity'], ['52ec65f25ef0/mesh/horn'], 'beat_cpu')
+   ('source used', '52ec65f25ef0/velocity')
+   ('sending', 73136)
+   ('scored', 9.396821425778084, '9c700cd621f3', True)
+1798174982.555  194.9s dialogs seen: 0
+--- service
+ready 8790
+1798174793.140 sent 8f862f6e1223 Crowe ES-style X (bow-tie creases plus curled lip) on a CD OSSE throat 4287 bytes
+1798174889.588 back 8f862f6e1223 edited=False J=7.8062 n=12 saved to 8f862f6e1223
+1798174980.806 back 9c700cd621f3 edited=True J=9.3968 n=12 saved to 9c700cd621f3

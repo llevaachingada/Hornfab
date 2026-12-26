@@ -1,0 +1,8 @@
+name: toy_probe
+description: PROBE ONLY. narrow band, coarse mesh; proves plumbing, not a design.
+driver: {exit_radius_mm: 17.78, exit_angle_deg: 15.5}
+envelope: {max_mouth_w_mm: 900.0, max_mouth_h_mm: 800.0, max_depth_mm: 420.0}
+symmetry: hv
+source: {cap: auto}
+target: {coverage_h_deg: 75.0, coverage_v_deg: 60.0, band_lo_hz: 700.0, band_hi_hz: 1600.0, di_target_db: null, di_slope_target: 0.0, z_min: 0.0}
+weights: {cov: 1.0, rip: 1.0, di: 0.3, dislope: 0.5, flat: 0.5, load: 0.0}

@@ -1,0 +1,9 @@
+GPU hygiene: stale hosts cleared by warm(); VRAM baseline before the solve: unknown (desktop alone is ~300-500 MiB)
+03:08:21 INFO    hornlab_search.solve.worker: worker beat_cpu warmed in 2.93 s
+03:09:23 INFO    hornlab_search.solve.worker: beat_cpu first solve: 61.26 s (host pid 7930)
+solve OK: 21 frequencies, ~2103 dofs, 1.0 min; output /tmp/claude-0/s/239545266243/scratchpad/probe/out/ab_osse/hornfab_reference
+  next: send bl_handoff to your friend, then `hornlab-search ab-bl compare --workspace "/tmp/claude-0/s/239545266243/scratchpad/probe/out/ab_osse"`
+real	1m6.028s
+user	3m43.226s
+sys	0m1.184s
+solver exit: 0

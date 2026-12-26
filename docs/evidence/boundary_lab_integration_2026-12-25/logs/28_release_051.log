@@ -1,0 +1,27 @@
+   4.4s window created
+   4.8s    name: <b>OSSE baseline 75x45 deg</b><br>Horn 8443a5763be5 from osse_baseline, scored 22.55 there
+   4.8s    status: 
+   4.8s    score: –
+   4.8s    against: 
+   4.8s    detail: Press Solve. The score appears here and in the HornFab app.
+   4.8s    notes: 
+   4.8s    range: 
+   4.8s    gpu: 
+   4.8s    busy: False
+   4.8s    phase: idle
+   5.2s    status: Drawing the horn
+   5.2s    busy: True
+   6.8s    status: Ready to solve
+   7.5s    busy: False
+ 155.7s DO {'op': 'solve'}
+ 155.7s solve button enabled True
+ 156.0s    busy: True
+ 156.0s    phase: running
+ 474.6s    busy: False
+ 474.6s    phase: completed
+ 474.9s    status: Scoring in HornFab
+ 476.4s    status: Saved in HornFab as horn 8443a5763be5
+ 476.4s    score: 22.28
+ 476.4s    against: Stored horn: 22.55, but don't rank the two. See below.
+ 476.4s    detail: Width 92° (goal 75°), height 87° (goal 45°), DI 10.0 dB
+ 476.4s    notes: Solved at 3 evenly spaced frequencies, the run used 12 others, so the scores are close but not the same test. Changes you solve here from now on are compared with this solve.

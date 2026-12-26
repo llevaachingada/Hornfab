@@ -1,0 +1,41 @@
+== reopen a saved project with a changed horn, kill the scoring
+   4.6s window created
+   4.9s    name: <b>OSSE baseline 75x45 deg</b><br>Horn 8443a5763be5 from osse_baseline, scored 22.55 there
+   4.9s    status: 
+   4.9s    score: –
+   4.9s    against: 
+   4.9s    detail: Press Solve. The score appears here and in the HornFab app.
+   4.9s    notes: 
+   4.9s    range: 
+   4.9s    gpu: 
+   4.9s    busy: False
+   4.9s    phase: idle
+   9.2s DO {'op': 'freq', 'n': 3, 'lo': 700, 'hi': 1500}
+   9.5s    range: <b>Set the frequencies first:</b> 500 to 5500 Hz, 12 points, is what this horn's run used. With other ones the scores are not the same test.
+  10.7s DO {'op': 'solve'}
+  10.7s solve button enabled True
+  11.0s    busy: True
+  11.0s    phase: running
+  26.9s    busy: False
+  26.9s    phase: completed
+  27.2s    status: Scoring in HornFab
+  27.5s    status: HornFab stopped while scoring. The solve is safe. 
+  33.2s DO {'op': 'close'}
+== open Boundary Lab again
+   4.5s window created
+   4.8s    name: <b>OSSE baseline 75x45 deg</b><br>Horn 8443a5763be5 from osse_baseline, scored 22.55 there
+   4.8s    status: 
+   4.8s    score: –
+   4.8s    against: 
+   4.8s    detail: Press Solve. The score appears here and in the HornFab app.
+   4.8s    notes: 
+   4.8s    range: 
+   4.8s    gpu: 
+   4.8s    busy: False
+   4.8s    phase: idle
+   6.9s    status: Saved in HornFab as horn f4082489299b, your changed version
+   6.9s    score: 13.62
+   6.9s    against: Stored horn: 22.55, but don't rank the two. See below.
+   6.9s    detail: Width 80° (goal 75°), height 76° (goal 45°), DI 10.8 dB
+   6.9s    notes: Solved at 3 evenly spaced frequencies, the run used 12 others, so the scores are close but not the same test. Solve the stored horn here once, and your changes can be compared with it.
+  21.9s DO {'op': 'close'}

@@ -1,0 +1,13 @@
+
+wrap051, a whole speaker with its real woofer and the air in the box
+  PASS  built and open with horn, box and the 882 Hz crossover, seconds: 16.0000 (limit 60.0)
+  PASS  both parts are tabs, each driver has its own channel: ['Box and woofer', 'HornFab horn'] ['horn', 'woofer']
+  PASS  speaker score 3.493 is what HornFab's own scorer gives the filed speaker: 0.0000 (limit 0.01)
+  PASS  nothing was changed on the way: True
+        HornFab's own solve, without the box air, scores 1.879. 199 s in all
+  PASS  nothing of Boundary Lab is left running: nothing
+  PASS  graphics card memory left behind, in MB: 17 (limit 150)
+
+PASSED  6 of 6 lines. C:\Users\hunte\Hrns\hornlab-search\runs\.boundary_lab\gate\20261226T005650\report.md
+exit 0
+

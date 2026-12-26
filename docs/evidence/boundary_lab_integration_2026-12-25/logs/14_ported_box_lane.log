@@ -1,0 +1,5 @@
+probe status BL_CAPABILITY_OK
+stage ok=True valid=True returncode=0
+solve status=complete backend=beat_cpu returncode=0
+{"status": "complete", "metric": "electrical-impedance", "uncorrected": false, "requested_frequencies_hz": [250.0, 700.0, 1100.0], "frequencies_hz": [250.0, 700.0, 1100.0], "trace_names": ["main"], "axes": ["trace", "frequency"], "quantities": {"magnitude": {"unit": "ohm", "values": [[5.845424652099609, 6.107044219970703, 6.646957874298096]]}, "phase_deg": {"unit": "deg", "values": [[-2.403546094894409, 17.210742950439453, 28.873687744140625]]}}}
+{"status": "complete", "samples": [{"component_ids": ["vented/driver"], "unit": "mm", "response": "system", "uncorrected": false, "frequency_hz": 250.0, "values": [0.056191699260947046]}, {"component_ids": ["vented/driver"], "unit": "mm", "response": "system", "uncorrected": false, "frequency_hz": 700.0, "values": [0.007330066628504196]}, {"component_ids": ["vented/driver"], "unit": "mm", "response": "system", "uncorrected": false, "frequency_hz": 1100.0, "values": [0.0026890179399672153]}], "metric": "peak-excursi

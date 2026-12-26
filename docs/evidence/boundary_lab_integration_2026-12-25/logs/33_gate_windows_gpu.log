@@ -1,0 +1,55 @@
+baseline: 735 MiB, 0 %
+
+b3a__rosse_morph_round_v4 (c558c5e25df7 from b3a__rosse_morph_round_v4)
+  PASS  c558c5e25df7 came back as itself, on the same mesh: c558c5e25df7
+
+  PASS  c558c5e25df7 against our engine now, horizontal dB: 0.0000 (limit 0.05)
+  PASS  c558c5e25df7 against our engine now, vertical dB: 0.0001 (limit 0.05)
+  PASS  c558c5e25df7 against our engine now, sphere dB: 0.0001 (limit 0.05)
+  PASS  c558c5e25df7 score 1.0343 against our engine's 1.0343: 0.0000 (limit 0.01)
+        95.5 s from Solve to score. 87 x 89 degrees, DI 9.7 dB
+  PASS  c558c5e25df7 against the archived solve, horizontal dB: 0.0000 (limit 0.05)
+  PASS  c558c5e25df7 against the archived solve, vertical dB: 0.0001 (limit 0.05)
+  PASS  c558c5e25df7 against the archived solve, sphere dB: 0.0001 (limit 0.05)
+  PASS  c558c5e25df7 score against the archived one: 0.0000 (limit 0.01)
+
+hyb_ba_fit (e914a2d42736 from hyb_ba_fit)
+  PASS  e914a2d42736 came back as itself, on the same mesh: e914a2d42736
+
+  PASS  e914a2d42736 against our engine now, horizontal dB: 0.0003 (limit 0.05)
+  PASS  e914a2d42736 against our engine now, vertical dB: 0.0003 (limit 0.05)
+  PASS  e914a2d42736 against our engine now, sphere dB: 0.0003 (limit 0.05)
+  PASS  e914a2d42736 score 0.6095 against our engine's 0.6095: 0.0000 (limit 0.01)
+        82.8 s from Solve to score. 85 x 83 degrees, DI 10.5 dB
+        not compared with the archived score: Solved at 24 evenly spaced frequencies, the run used 24 others, so the scores are close but not the same test. Changes you solve here from now on are compared with this solve.
+
+reseed_fav007_osse (8ba7846b4d70 from reseed_fav007_osse)
+  PASS  8ba7846b4d70 came back as itself, on the same mesh: 8ba7846b4d70
+
+  PASS  8ba7846b4d70 against our engine now, horizontal dB: 0.0004 (limit 0.05)
+  PASS  8ba7846b4d70 against our engine now, vertical dB: 0.0004 (limit 0.05)
+  PASS  8ba7846b4d70 against our engine now, sphere dB: 0.0004 (limit 0.05)
+  PASS  8ba7846b4d70 score 10.5256 against our engine's 10.5255: 0.0001 (limit 0.01)
+        14.3 s from Solve to score. 79 x 77 degrees, DI 11.0 dB
+        not compared with the archived score: Solved at 24 evenly spaced frequencies, the run used 24 others, so the scores are close but not the same test. Changes you solve here from now on are compared with this solve.
+
+Changed in Boundary Lab
+  PASS  OSSE main-section length moved, filed as a new horn: fd99260a1ccf
+  PASS  and compared fairly with the stored horn: Stored horn: 10.53. This one is 2.08 worse.
+
+  PASS  fd99260a1ccf against our engine now, horizontal dB: 0.0004 (limit 0.05)
+  PASS  fd99260a1ccf against our engine now, vertical dB: 0.0004 (limit 0.05)
+  PASS  fd99260a1ccf against our engine now, sphere dB: 0.0005 (limit 0.05)
+  PASS  fd99260a1ccf score 12.6059 against our engine's 12.6060: 0.0000 (limit 0.01)
+        14.8 s from Solve to score. 78 x 76 degrees, DI 11.1 dB
+
+Saved, reopened, and the scoring killed half way
+  PASS  the reopened project still holds the changed horn: fd99260a1ccf
+  PASS  HornFab's scoring was killed: True
+  PASS  the panel says the solve is safe, and it is on disk: True
+  PASS  the next start filed it by itself, as the same horn: fd99260a1ccf
+
+PASSED  29 of 29 lines. C:\Users\hunte\Hrns\hornlab-search\runs\.boundary_lab\gate\20261225T022840\report.md
+gate exit 0
+
+[exited with code 0]

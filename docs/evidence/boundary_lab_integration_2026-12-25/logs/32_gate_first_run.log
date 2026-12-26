@@ -1,0 +1,54 @@
+
+salmon rows + even-lobe mouth ripple (2a72b2c868bf from salmon_ripple12)
+  PASS  2a72b2c868bf came back as itself, on the same mesh: 2a72b2c868bf
+
+  PASS  2a72b2c868bf against our engine now, horizontal dB: 0.0005 (limit 0.05)
+  PASS  2a72b2c868bf against our engine now, vertical dB: 0.0005 (limit 0.05)
+  PASS  2a72b2c868bf against our engine now, sphere dB: 0.0022 (limit 0.05)
+  PASS  2a72b2c868bf score 37.1217 against our engine's 37.1218: 0.0001 (limit 0.01)
+        41.1 s from Solve to score, [111.24431054942379, 104.13336948319882] degrees, DI 8.51868158651073
+  PASS  2a72b2c868bf against the archived solve, horizontal dB: 0.0005 (limit 0.05)
+  PASS  2a72b2c868bf against the archived solve, vertical dB: 0.0005 (limit 0.05)
+  PASS  2a72b2c868bf against the archived solve, sphere dB: 0.0022 (limit 0.05)
+  PASS  2a72b2c868bf score against the archived one: 0.0001 (limit 0.01)
+
+OSSE baseline 75x45 deg (8443a5763be5 from osse_baseline)
+  PASS  8443a5763be5 came back as itself, on the same mesh: 8443a5763be5
+
+  PASS  8443a5763be5 against our engine now, horizontal dB: 0.0004 (limit 0.05)
+  PASS  8443a5763be5 against our engine now, vertical dB: 0.0005 (limit 0.05)
+  PASS  8443a5763be5 against our engine now, sphere dB: 0.0008 (limit 0.05)
+  PASS  8443a5763be5 score 22.5466 against our engine's 22.5462: 0.0004 (limit 0.01)
+        83.0 s from Solve to score, [95.03648564557452, 83.45226545221529] degrees, DI 9.634826583599402
+  PASS  8443a5763be5 against the archived solve, horizontal dB: 0.0004 (limit 0.05)
+  PASS  8443a5763be5 against the archived solve, vertical dB: 0.0005 (limit 0.05)
+  PASS  8443a5763be5 against the archived solve, sphere dB: 0.0008 (limit 0.05)
+  PASS  8443a5763be5 score against the archived one: 0.0004 (limit 0.01)
+
+cl1_ffef (ffef21b39989 from cl1_ffef)
+  PASS  ffef21b39989 came back as itself, on the same mesh: ffef21b39989
+
+  PASS  ffef21b39989 against our engine now, horizontal dB: 0.0016 (limit 0.05)
+  PASS  ffef21b39989 against our engine now, vertical dB: 0.0016 (limit 0.05)
+  PASS  ffef21b39989 against our engine now, sphere dB: 0.0016 (limit 0.05)
+  PASS  ffef21b39989 score 1.6946 against our engine's 1.6946: 0.0000 (limit 0.01)
+        134.7 s from Solve to score, [88.03325221275688, 83.10747358358715] degrees, DI 10.329496418172374
+        not compared with the archived score: Solved at 24 evenly spaced frequencies, the run used 24 others, so the scores are close but not the same test. Measured at 2 m, the run used 10 m.
+
+Changed in Boundary Lab
+  PASS  Angle diagonal moved, filed as a new horn: 6808b63664b3
+  FAIL  and compared fairly with the stored horn: Stored horn: 1.70, but don't rank the two. See below.
+
+  PASS  6808b63664b3 against our engine now, horizontal dB: 0.0016 (limit 0.05)
+  PASS  6808b63664b3 against our engine now, vertical dB: 0.0016 (limit 0.05)
+  PASS  6808b63664b3 against our engine now, sphere dB: 0.0018 (limit 0.05)
+  PASS  6808b63664b3 score 2.1560 against our engine's 2.1558: 0.0002 (limit 0.01)
+        116.9 s from Solve to score, [89.68372039215366, 84.43132454645655] degrees, DI 10.150080315831865
+
+Saved, reopened, and the scoring killed half way
+  FAIL  the reopened project still holds the changed horn: 6808b63664b3
+  PASS  HornFab's scoring was killed: True
+  PASS  the panel says the solve is safe, and it is on disk: True
+  PASS  the next start filed it by itself, as the same horn: 6808b63664b3
+
+FAILED  31 of 33 lines. <rig>/e2e/runs/.boundary_lab/gate/20261225T065129/report.md

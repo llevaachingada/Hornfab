@@ -1,0 +1,4 @@
+{"manifest_version":1,"id":"hornfab.link","name":"HornFab","version":"0.0.1","provider_api":1,"source_schema_version":1,
+ "backend":"hornfab_link.backend:create_backend","editor":"hornfab_link.editor:create_editor",
+ "default_source":{"family":"","params":{},"knobs":[],"config":"","epw":6.0,"mesh_f_max_hz":1600.0,"hornfab":{}},
+ "mesh_scale_factor":1.0}

@@ -1,0 +1,20 @@
+HornFab horn: 2638 triangles, closed full body, 802 x 642 x 266 mm, 1.7 s
+staged by our bridge: ok=True valid=True in 3.0 s
+-- then Boundary Lab solved it --
+Coupled float32/cpu: assembling 500.0 Hz · 0:02 / ~0:05
+Coupled float32/cpu: assembling 800.0 Hz · 0:09 / longer than usual
+Solving 1/3 (500 Hz) · 0:09 elapsed
+Coupled float32/cpu: assembling 1200.0 Hz
+Solving 2/3 (800 Hz) · 0:16 elapsed
+Solving 3/3 (1200 Hz) · 0:22 elapsed
+{
+  "backend_id": "beat_cpu",
+  "event": "completed",
+  "frequency_count": 3,
+  "solved_count": 3
+}
+real	0m23.980s
+-- then our existing reader opened the result --
+reader accepted: BLHeadlessResult
+fields: ['assert_per_excitation_independence', 'assert_shared_sensitivity_reference', 'basis_for', 'conversion', 'conversion_record', 'data_quality', 'domain_ids', 'excitation_ids', 'fields', 'fields_for', 'frequencies_hz', 'observation_sets', 'output_dir', 'per_excitation_bases', 'provenance', 'require_phase']
+  excitation_ids: ('vented/voltage', 'excitation:horn')

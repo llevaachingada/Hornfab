@@ -1,0 +1,11 @@
+  500.0 Hz  donor over stored: level +0.0431 dB, spread 0.0003 dB, phase -0.001 deg
+ 1600.0 Hz  donor over stored: level +0.0431 dB, spread 0.0002 dB, phase -0.001 deg
+live record: {'freq_hz': 'float', 'horizontal_spl_norm_db': (145,), 'vertical_spl_norm_db': (145,), 'impedance': (1, 2), 'horizontal_spl_db': (145,), 'vertical_spl_db': (145,), 'sphere_spl_norm_db': 'NoneType', 'channel_names': (1,), 'horizontal_pressure': (1, 145), 'vertical_pressure': (1, 145), 'sphere_pressure': (1, 413), 'timings': 'FrequencySolveTimings', 'diagnostics': 'SolverDiagnostics'}
+plot record over raw record: [1.-0.j 1.-0.j 1.-0.j] conj? True
+throat load at 500.0 Hz: donor (0.028+0.1383j) stored (0.0279+0.1377j)
+wrote night.blab 250 KB, 12 frequencies, front half only: that is what HornFab stores
+   1.0s plot panes on offer: ['horizontal_isobar', 'vertical_isobar', 'acoustic_impedance', 'electrical_impedance', 'on_axis_frequency_response', 'group_delay', 'real_input_power', 'interface_radiation', 'interface_velocity', 'transducer_excursion', 'max_spl', 'spinorama']
+   1.7s opened in 0.7 s | tabs: [('waveguide', 'ath', 'live'), ('design', 'hornfab.link', 'live')]
+   1.7s stored solve: 12 frequencies, complete True, status completed, engine hornfab_archive | solving now: False
+   1.7s horn tab: {'run': 'hybrid_75x60_night', 'design': '8f862f6e1223', 'type': 'Crowe ES-style X (bow-tie creases plus curled lip) on a CD OSSE throat', 'score': 7.924851440217994} | sliders 9 | position (0.0, 0.0, 0.0)
+   6.9s picture: night_small.png

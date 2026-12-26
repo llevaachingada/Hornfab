@@ -1,0 +1,17 @@
+Initializing BEAT Engine · 0:00 / ~0:10
+BEAT Engine ready · 0:01 / ~0:10
+Submitting solve request · 0:01 / ~0:10
+Solving 1/4 (1264.91 Hz) · 0:05 elapsed
+Solving 2/4 (2004.75 Hz) · 0:08 elapsed
+Solving 3/4 (2831.78 Hz) · 0:11 elapsed
+Solving 4/4 (4000 Hz) · 0:14 elapsed
+{
+  "backend_id": "beat_cpu",
+  "event": "completed",
+  "frequency_count": 4,
+  "output": "/tmp/claude-0/s/239545266243/scratchpad/probe/out/ab_osse/speed_direct_system",
+  "solved_count": 4
+}
+real	0m15.717s
+user	0m1.676s
+sys	0m0.068s

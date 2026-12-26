@@ -36,6 +36,7 @@ or heuristic across typologies.
 | Find the code behind a concept | [CODE_MAP.md](CODE_MAP.md) |
 | Find a guide or a dated handoff | [INDEX.md](INDEX.md) sections “Guides” and “Handoffs” |
 | Integrate QD shortlists into the GUI / reuse GUI seams | [QD GUI map (2026-12-22)](handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md), then [runbook](handoffs/qd_gui_integration_2026-12-17/00_RUNBOOK.md) + [design](handoffs/qd_gui_integration_2026-12-17/01_DESIGN.md) |
+| Work with Boundary Lab, or decide which tool owns a job | [Boundary Lab packet (2026-12-25)](handoffs/boundary_lab_integration_2026-12-25/README.md), then [the path](handoffs/boundary_lab_integration_2026-12-25/01_THE_PATH.md) and [what each tool has](handoffs/boundary_lab_integration_2026-12-25/02_WHAT_EACH_TOOL_HAS.md) |
 | Check the current GPU/queue state | [ACTIVE_STATE.md](ACTIVE_STATE.md) + [night_status.py](../tools/night_status.py) |
 
 ## The traps that cost time (2026-11-25 lessons)

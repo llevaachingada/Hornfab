@@ -28,6 +28,7 @@ import { viewHwCompare } from "./hw_compare.js";
 import { viewHwDsp } from "./hw_dsp.js";
 import { viewExplorer } from "./explorer.js";
 import { mountJump } from "./jump.js";
+import { blButtonHtml, blLineHtml } from "./boundary_lab.js";
 import { mountTrayDock, trayButtonHtml } from "./tray.js";
 import { favoritesOfRun, wireFavoriteStar } from "./favorites.js";
 import { holdPlaneHtml, wireBeamHover } from "./beam.js";
@@ -6504,13 +6505,15 @@ async function viewRunDetail(id) {
         <div class="run-actions">
           ${best ? `<a class="btn btn-sm" href="${esc(hornLink(id, best, "improve"))}" title="Prepare a follow-up search that starts from this run's best horn">Improve this horn →</a>
           <a class="btn btn-sm" href="#/hw/new?design=${encodeURIComponent(best)}&run=${encodeURIComponent(id)}"
-            title="Use this run's exact best design in a system draft; identity is rechecked there">Use in system →</a>` : ""}
+            title="Use this run's exact best design in a system draft; identity is rechecked there">Use in system →</a>
+          ${blButtonHtml(id, best)}` : ""}
           <span id="report-slot">${sum.has_report
             ? `<a class="btn btn-sm" href="/runs/${esc(id)}/report.html" target="_blank" rel="noopener">Full report ↗</a>`
             : `<button id="btn-gen-report" class="btn-sm" title="Builds the detailed HTML report (about 30 s)">Make full report</button>`}</span>
           <button id="btn-step" class="primary btn-sm" title="Writes closed STEP solids (mm) of the 3 best designs for CAD or 3D printing">Export STEP (top 3)</button>
         </div>
       </div>
+      ${best ? blLineHtml(id, best) : ""}
       <div id="run-files" class="run-files"></div>
 
       <!-- The horn: its shape beside its isobars. A runs folder copied without its meshes has no shape to draw:

@@ -1,0 +1,6 @@
+catalog: [('hornfab.horns', 'Enabled')]
+  status: HornFab: building the horn
+generated + staged in 2.2 s; meshes ['HornFab_horn']; boundaries [('SD1D1001', 'moving'), ('SD1G0', 'rigid')]; components ['ideal_velocity_source']
+compiled: CompiledPhysicalSystem | solve kind None
+  status: HornFab: building the horn
+bad shape refused in-app with: ValueError - HornFab refused this shape: GeometryInvalidError: OSSE: key 'r0_mm': must be > 0, got -5.0

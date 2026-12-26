@@ -1,0 +1,4 @@
+{"manifest_version":1,"id":"hornfab.horns","name":"HornFab Horns (probe)","version":"0.0.1","provider_api":1,"source_schema_version":1,
+ "backend":"hornfab.backend:create_backend","editor":"hornfab.editor:create_editor",
+ "default_source":{"family":"OSSE","params":{"r0_mm":17.78,"a_deg":37.5,"a0_deg":15.5,"L_mm":260.0,"n":4.0,"s":0.7,"q":0.995,"k":1.0,"exponent":4.0,"aspect_ratio":1.25},"mesh_f_max_hz":2500.0,"epw":6.0},
+ "mesh_scale_factor":1.0}

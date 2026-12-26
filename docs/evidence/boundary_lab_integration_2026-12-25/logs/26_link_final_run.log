@@ -1,0 +1,143 @@
+== quarter horn, Boundary Lab closed
+   4.3s window created
+   4.8s    name: <b>OSSE baseline 75x45 deg</b><br>Horn 8443a5763be5 from osse_baseline, scored 22.55 there
+   4.8s    status: 
+   4.8s    score: –
+   4.8s    against: 
+   4.8s    detail: Press Solve. The score appears here and in the HornFab app.
+   4.8s    notes: 
+   4.8s    range: 
+   4.8s    gpu: 
+   4.8s    busy: False
+   4.8s    phase: idle
+   5.2s    status: Drawing the horn
+   5.2s    busy: True
+   8.1s    status: Ready to solve
+   8.1s    busy: False
+   8.4s DO {'op': 'solve'}
+   8.4s solve button enabled True
+   8.9s    busy: True
+   8.9s    phase: running
+ 233.8s    busy: False
+ 233.8s    phase: completed
+ 234.3s    status: Scoring in HornFab
+ 242.1s    status: Saved in HornFab as horn 8443a5763be5
+ 242.1s    score: 22.55
+ 242.1s    against: Stored horn: 22.55. Same score.
+ 242.1s    detail: Width 95° (goal 75°), height 83° (goal 45°), DI 9.6 dB
+== change it, HornFab app closed
+ 244.2s DO {'op': 'slide', 'key': 'a_deg', 'at': 0.45}
+ 244.8s    status: Drawing the horn
+ 244.8s    busy: True
+ 246.3s    status: Ready to solve
+ 247.2s    busy: False
+ 247.2s DO {'op': 'solve'}
+ 247.2s solve button enabled True
+ 247.5s    busy: True
+ 247.5s    phase: running
+ 383.6s    busy: False
+ 383.6s    phase: completed
+ 383.7s    status: Scoring in HornFab
+ 390.9s    status: Saved in HornFab as horn f4082489299b, your changed version
+ 390.9s    score: 14.28
+ 390.9s    against: Stored horn: 22.55. This one is 8.27 better.
+ 390.9s    detail: Width 74° (goal 75°), height 67° (goal 45°), DI 11.8 dB
+== half horn into the open window
+ 396.6s    name: <b>salmon rows + even-lobe mouth ripple</b><br>Horn 2a72b2c868bf from salmon_ripple12, sco
+ 396.6s    status: Drawing the horn
+ 396.6s    score: –
+ 396.6s    against: 
+ 396.6s    detail: Press Solve. The score appears here and in the HornFab app.
+ 396.6s    busy: True
+ 404.9s    status: Ready to solve
+ 404.9s    busy: False
+ 405.6s DO {'op': 'solve'}
+ 405.6s solve button enabled True
+ 405.9s    busy: True
+ 405.9s    phase: running
+ 449.7s    busy: False
+ 449.7s    phase: completed
+ 450.0s    status: Scoring in HornFab
+ 458.7s    status: Saved in HornFab as horn 2a72b2c868bf
+ 458.7s    score: 37.12
+ 458.7s    against: Stored horn: 37.12. Same score.
+ 458.7s    detail: Width 111° (goal 90°), height 104° (goal 60°), DI 8.5 dB
+== whole horn beside their box
+ 460.5s DO {'op': 'freq', 'n': 3, 'lo': 700, 'hi': 900}
+ 460.5s DO {'op': 'whole'}
+ 460.5s whole ticked True
+ 460.8s    status: Drawing the horn
+ 460.8s    busy: True
+ 462.0s    range: <b>Set the frequencies first:</b> 500 to 5500 Hz, 12 points, is what this horn's run used. With other ones the scores are not the same test.
+ 464.2s    busy: False
+ 464.4s    busy: True
+ 468.6s    status: Ready to solve
+ 468.6s    busy: False
+ 470.1s DO {'op': 'box'}
+ 479.1s DO {'op': 'front'}
+ 479.4s    status: 
+ 479.4s    score: –
+ 479.4s    against: 
+ 479.4s    detail: Press Solve. The score appears here and in the HornFab app.
+ 480.0s DO {'op': 'parts'}
+ 480.0s parts ['source', 'driver'] regions [('exterior', 'unbounded_air', 2), ('interior', 'bounded_air', 1)] channels {'efc6bb518678/source': 'horn', '65cc14ffeaaa/driver': 'main'} sym off drawn {'efc6bb518678': True, '65cc14ffeaaa': True}
+ 481.2s DO {'op': 'solve'}
+ 481.2s solve button enabled True
+ 481.5s    busy: True
+ 481.5s    phase: running
+ 529.3s    busy: False
+ 529.3s    phase: completed
+ 529.5s    status: Scoring in HornFab
+ 534.9s    status: Saved in HornFab as horn 2a72b2c868bf
+ 534.9s    score: No score
+ 534.9s    detail: No score. This run's score needs the throat load, and Boundary Lab doesn't give it when a box is solved with the horn.<br>Width 146° (goal 90°), height 102° (goal 60°), DI 7.6 dB
+ 534.9s    notes: Solved at 3 evenly spaced frequencies, the run used 12 others, so the scores are close but not the same test.<br>Solved with other parts in the project, so this is how the horn plays in place, not on its own.
+ 537.0s DO {'op': 'close'}
+== v11 campaign horn, then a change
+   4.8s window created
+   5.2s    name: <b>cl1_ffef</b><br>Horn ffef21b39989 from cl1_ffef, scored 1.70 there
+   5.2s    status: 
+   5.2s    score: –
+   5.2s    against: 
+   5.2s    detail: Press Solve. The score appears here and in the HornFab app.
+   5.2s    notes: 
+   5.2s    range: 
+   5.2s    gpu: 
+   5.2s    busy: False
+   5.2s    phase: idle
+   5.4s    status: Drawing the horn
+   5.4s    busy: True
+   8.4s    status: Ready to solve
+   8.4s    busy: False
+   8.7s DO {'op': 'solve'}
+   8.7s solve button enabled True
+   9.0s    busy: True
+   9.0s    phase: running
+ 216.4s    busy: False
+ 216.4s    phase: completed
+ 216.6s    status: Scoring in HornFab
+ 221.1s    status: Saved in HornFab as horn ffef21b39989
+ 221.1s    score: 1.68
+ 221.1s    against: Stored horn: 1.70, but don't rank the two. See below.
+ 221.1s    detail: Width 90° (goal 80°), height 88° (goal 50°), DI 10.0 dB
+ 221.1s    notes: Solved at 24 evenly spaced frequencies, the run used 24 others, so the scores are close but not the same test. Changes you solve here from now on are compared with this solve.
+ 221.7s DO {'op': 'slide', 'key': 'g_angle_h_deg', 'at': 0.55}
+ 222.3s    name: <b>cl1_ffef</b><br>Horn ffef21b39989 from cl1_ffef, scored 1.70 there<br><b>Changed here</
+ 222.3s    status: Drawing the horn
+ 222.3s    busy: True
+ 225.2s    status: Ready to solve
+ 225.2s    busy: False
+ 225.7s DO {'op': 'solve'}
+ 225.7s solve button enabled True
+ 226.0s    busy: True
+ 226.0s    phase: running
+ 414.1s    status: Scoring in HornFab
+ 414.1s    busy: False
+ 414.1s    phase: completed
+ 418.6s    name: <b>cl1_ffef</b><br>Horn ffef21b39989 from cl1_ffef, scored 1.70 there
+ 418.6s    status: Saved in HornFab as horn eee865626139, your changed version
+ 418.6s    score: 1.92
+ 418.6s    against: Stored horn: 1.68. This one is 0.23 worse.
+ 418.6s    detail: Width 93° (goal 80°), height 89° (goal 50°), DI 9.9 dB
+ 418.6s    notes: Both horns were solved here at the same 24 frequencies, so they can be compared.
+ALLDONE

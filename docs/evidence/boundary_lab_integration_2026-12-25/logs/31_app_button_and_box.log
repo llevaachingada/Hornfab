@@ -1,0 +1,59 @@
+== the app button: app closed, then running
+   3.8s window created
+   4.1s    name: <b>salmon rows + even-lobe mouth ripple (12 lobes</b><br>Horn 2a72b2c868bf from salmon_rip
+   4.1s    status: 
+   4.1s    score: –
+   4.1s    against: 
+   4.1s    detail: Press Solve. The score appears here and in the HornFab app.
+   4.1s    notes: 
+   4.1s    range: 
+   4.1s    gpu: 
+   4.1s    busy: False
+   4.1s    phase: idle
+   6.8s DO {'op': 'app'}
+   7.1s    status: Starting the HornFab app. It opens in your browser in a few seconds.
+   9.8s DO {'op': 'app'}
+  24.2s DO {'op': 'close'}
+# addresses handed to the browser, in order:
+http://127.0.0.1:8766/
+http://127.0.0.1:8766/#/run/20261225T053032Z-screen-0bd3f9
+== fresh: whole horn beside their box
+   4.1s window created
+   4.5s    name: <b>salmon rows + even-lobe mouth ripple</b><br>Horn 2a72b2c868bf from salmon_ripple12, sco
+   4.5s    status: 
+   4.5s    score: –
+   4.5s    against: 
+   4.5s    detail: Press Solve. The score appears here and in the HornFab app.
+   4.5s    notes: 
+   4.5s    range: 
+   4.5s    gpu: 
+   4.5s    busy: False
+   4.5s    phase: idle
+   4.8s    status: Drawing the horn
+   4.8s    busy: True
+   9.4s    status: Ready to solve
+   9.4s    busy: False
+   9.7s DO {'op': 'freq', 'n': 3, 'lo': 700, 'hi': 900}
+  10.9s    range: <b>Set the frequencies first:</b> 500 to 5500 Hz, 12 points, is what this horn's run used. With other ones the scores are not the same test.
+  10.9s DO {'op': 'whole'}
+  11.0s whole ticked True
+  11.2s    status: Drawing the horn
+  11.2s    busy: True
+  18.6s    status: Ready to solve
+  18.6s    busy: False
+  19.9s DO {'op': 'box'}
+  32.0s DO {'op': 'front'}
+  32.3s    status: 
+  32.9s DO {'op': 'parts'}
+  32.9s parts ['source', 'driver'] regions [('exterior', 'unbounded_air', 2), ('interior', 'bounded_air', 1)] channels {'b42f3fd75db3/source': 'horn', '7466b985a490/driver': 'main'} sym off drawn {'b42f3fd75db3': True, '7466b985a490': True}
+  34.1s DO {'op': 'solve'}
+  34.1s solve button enabled True
+  34.7s    busy: True
+  34.7s    phase: running
+  79.4s    busy: False
+  79.4s    phase: completed
+  79.7s    status: Scoring in HornFab
+  84.8s    status: Saved in HornFab as horn 2a72b2c868bf
+  84.8s    score: No score
+  84.8s    detail: This run's score needs the throat load, and Boundary Lab doesn't give it when a box is solved with the horn.<br>Width 146° (goal 90°), height 102° (goal 60°), DI 7.6 dB
+  84.8s    notes: Solved with other parts in the project, so this is how the horn plays in place, not on its own.

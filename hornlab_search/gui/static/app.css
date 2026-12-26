@@ -1353,7 +1353,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]), select { min-hei
 .run-tab-link:hover { color:var(--accent); border-bottom-color:var(--rule); }
 .run-tab-link[aria-current="page"] { color:var(--ink); font-weight:600; border-bottom-color:var(--accent); }
 .run-tab-link:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; border-radius:4px; }
-.run-actions { display:flex; gap:8px; align-items:center; padding-bottom:6px; }
+.run-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding-bottom:6px; }
 .run-setup > summary { cursor:pointer; }
 
 /* Run page: the horn first (shape, isobars, the other horns), then its curves, then how the search went. */
@@ -2080,3 +2080,11 @@ button.tray-btn.tray-sm { width:24px; min-height:24px; padding:0; font-size:0.84
 .spk-kpis .kpi b { font-size:0.98rem; }
 .hwi-empty :is(.hwi-pairbar, .hwi-matched, #hwi-railhost, [aria-label="Acoustic comparison"], #hwi-directivity) { display:none; }
 .hwi-empty:not(:has(#hwi-build:not([hidden]))) #hwi-preview-host { display:none; }   /* a new combination needs its preview */
+
+/* What came back from Boundary Lab, under the button that sent the horn there. */
+.bl-line { margin:8px 0; padding:8px 12px; border:1px solid var(--rule); border-radius:8px; font-size:0.86rem; }
+.bl-line[hidden] { display:none; }
+.bl-line .ok { color:var(--good); }
+.bl-line ul { list-style:none; margin:4px 0 0; padding:0; }
+.bl-line li + li { margin-top:4px; }
+.bl-line small { display:block; color:var(--muted); }
