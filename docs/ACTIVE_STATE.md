@@ -1,5 +1,13 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-26 01:30 ET - Lane A check-in: no change; GPU on the Boundary Lab gate
+
+- GPU lock held by pid 22804 (`boundary lab link gate`, 1167 MiB / 13 %, no campaign night); disk
+  122.1 GB. Branch `claude/happy-mccarthy-hhbfgp` with the Boundary Lab lane's edits; not touched.
+  B's `g_k`/`spk12l` still absent (seventeenth cycle); Lane A **0 GPU-h**. HF audit + balloon
+  falsifier remain the last deliverables; only distance/far-field convergence is left. A.9
+  unchanged; 24 h §7.1 unmet. [check-in 01:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-26_0130.md).
+
 ## 2026-12-25 19:30 ET - Lane A check-in: no change
 
 - GPU free (lock absent; 276 MiB / 0 %, no night), disk 125.8 GB. Branch
