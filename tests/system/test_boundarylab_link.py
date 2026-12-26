@@ -721,6 +721,10 @@ def test_the_app_hands_over_a_speaker_with_the_picked_crossover(tmp_path, monkey
     monkeypatch.setattr(page.subprocess, "Popen", lambda argv, **kw: started.append(argv))
     got = app.post("/api/boundary-lab/speaker", {"name": "wrap051", "setting": "980 Hz"})
     assert asked == [("wrap051", "980 Hz")] and started == [[str(fake), str(tmp_path / "s.blab.json")]] and "980 Hz crossover" in got["note"]
+    monkeypatch.setattr(link, "panel_open", lambda _runs: True)              # an open window loads it itself, and its solver stays warm
+    got = app.post("/api/boundary-lab/speaker", {"name": "wrap051"})
+    sent = [json.loads(p.read_text()) for p in (link.folder(runs) / "to_bl").glob("*.json")]
+    assert got["sent"] == "panel" and len(started) == 1 and sent == [{"protocol": link.PROTOCOL, "open": str(tmp_path / "s.blab.json")}]
 
 
 @pytest.mark.parametrize("box_air", [False, True])

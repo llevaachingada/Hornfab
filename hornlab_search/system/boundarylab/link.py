@@ -668,6 +668,11 @@ def hand_over(runs, rec: dict) -> Path:
     return p
 
 
+def hand_over_project(runs, path) -> Path:
+    """Ask the open panel to load a whole project in its own window. A new window would start the solver cold, about 90 seconds."""
+    return hand_over(runs, {"protocol": PROTOCOL, "open": str(path)})
+
+
 def save_starter(runs, rec: dict) -> Path:
     p = folder(runs) / "projects" / f"{rec['horn']['design']}.blab.json"
     p.parent.mkdir(parents=True, exist_ok=True)

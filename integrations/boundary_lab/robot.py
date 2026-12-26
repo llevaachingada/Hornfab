@@ -84,6 +84,8 @@ def act(step, w, ed):
             raise RuntimeError(f"the goal {step['id']!r} is not in the list")
         ed.goal.setCurrentIndex(at)
         ed.goal.activated.emit(at)
+    elif op == "discard":                                  # the next project may replace this one: its unsaved changes are the test's own
+        held["discard"] = True
     elif op == "close":                                    # the real way, so its settings are saved and its engine is stopped
         held["discard"] = True
         QTimer.singleShot(0, w.close)

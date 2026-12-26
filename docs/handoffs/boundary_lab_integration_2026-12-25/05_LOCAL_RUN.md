@@ -20,7 +20,7 @@ Update this table in every commit. States: `not started`, `working`, `passed`, `
 | 3 The panel | Horn list, every horn type, goals, inside Boundary Lab | 1 | passed | [E28](../../evidence/boundary_lab_integration_2026-12-25/README.md): 38 of 38 lines from a fresh install. Five types, each score within 0.002 of HornFab's own. 60 of 76 types usable |
 | 4 Whole speakers | Horn, box, woofer and crossover in one Boundary Lab file | 1 | passed | [E29](../../evidence/boundary_lab_integration_2026-12-25/README.md): sum within 0.099 dB with box air off, and back with a score. R3, 14 of 15 speakers: in a damped box `wrap051` still wins |
 | 5 Nights feed it | Last night's best horns waiting in the panel, plots drawn | 1 | passed | [E30](../../evidence/boundary_lab_integration_2026-12-25/README.md): five files open in 1.0 to 1.8 s with plots, and a moved slider is compared with the right parent, 24 of 24 |
-| 6 Wrap up | One pull request, ready for the owner to merge | the rest | working | Full suite, link and app tests done. The last full gate is running |
+| 6 Wrap up | One pull request, ready for the owner to merge | the rest | passed | [E31](../../evidence/boundary_lab_integration_2026-12-25/README.md): `gate.py` 87 of 87 lines on the final code, app tests 1,193 passed, link tests 67 passed. PR #93 is up to date, the merge is the owner's |
 
 ## Read first, nothing more
 

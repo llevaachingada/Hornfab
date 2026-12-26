@@ -59,15 +59,18 @@ def send(runs: Path, body: dict) -> dict:
 
 
 def speaker(root: Path, runs: Path, body: dict) -> dict:
-    """A solved speaker as one Boundary Lab project, in a window of its own: a plugin can't swap the project of an open window."""
+    """A solved speaker as one Boundary Lab project. An open window loads it itself and keeps its solver warm."""
     from ..system.boundarylab import speaker as sp
     install = _installed(runs)
     if install is None:
         raise ValueError(NOT_SET_UP)
     got = sp.project(Path(root), runs, str(body.get("name") or ""), str(body.get("setting") or ""), installed=json.loads(
         (link.folder(runs) / "install.json").read_text(encoding="utf-8")))
-    _open(runs, install, Path(got["project"]))
-    return {"sent": "opening", "setting": got["setting"], "note": f"Opening {got['speaker']} in Boundary Lab with its {got['setting']} crossover: horn, box, "
+    if here := link.panel_open(runs):
+        link.hand_over_project(runs, got["project"])
+    else:
+        _open(runs, install, Path(got["project"]))
+    return {"sent": "panel" if here else "opening", "setting": got["setting"], "note": f"Opening {got['speaker']} in Boundary Lab with its {got['setting']} crossover: horn, box, "
                                                                    "real woofer and the air in the box. Press Solve there." + (
                                                                        " This horn needs a very fine mesh, so the solve may not fit on an 8 GB graphics card." if got.get("horn_epw", 0) > 7 else "")}
 

@@ -245,9 +245,12 @@ class Gate:
 
     def send(self, run, design, distance):
         """HornFab's own button, except that the window it opens has the robot in it."""
-        if self.window and self.distance != distance:      # an open window keeps its own distance, and then nothing is the same test
-            self.window.close()
-            self.window.wait_closed(self.runs)
+        if self.window and link.panel_open(self.runs) and self.distance != distance:
+            # An open project keeps its own distance, and then nothing is the same test. So a new project, in the same warm window.
+            self.distance = distance
+            self.window.state.pop("status", None)
+            self.load_here(link.save_starter(self.runs, link.recipe(data._resolve_run(self.runs, run), run, design)))
+            return self.window.ready(design, 5)
         fresh = not link.panel_open(self.runs)
         self.distance = distance if fresh else self.distance
         app._started.clear()
@@ -256,6 +259,12 @@ class Gate:
         if not fresh:
             self.window.state.pop("status", None)
         self.window.ready(design, 5)
+
+    def load_here(self, project):
+        """Another project in the open window. Boundary Lab asks about unsaved changes, and the robot may drop its own."""
+        self.window.do("discard")
+        time.sleep(1)
+        link.hand_over_project(self.runs, project)
 
     def reopen(self, project):
         with open(self.shared / "boundary_lab.log", "ab") as log:
@@ -383,7 +392,12 @@ class Gate:
         print(f"\nThe night of {got['night']}, opened from the panel's own list", flush=True)
         state = lambda k, what: (self.window.state.get(k) or {}).get(what)  # noqa: E731
         first = got["horns"][0]
-        self.reopen(first["file"])                         # a window to start from; the clock runs for the list
+        if self.window and link.panel_open(self.runs):     # keep a warm window
+            self.window.state.pop("horn", None)
+            self.load_here(first["file"])
+            self.window.wait("the first file", lambda: state("horn", "design") == first["design"], 2, may_fail=True)
+        else:
+            self.reopen(first["file"])                     # a window to start from; the clock runs for the list
         self.window.wait("this night in the list", lambda: self.window.state.get("lists") and self.window.state.get("night") == got["night"], 2, may_fail=True)
         self.window.do("tab", at=1)
         time.sleep(1)
@@ -411,14 +425,19 @@ class Gate:
     def speaker(self, name):
         """The button on a speaker's page: one project, solved with its own Solve button, the score back in HornFab."""
         print(f"\n{name}, a whole speaker with its real woofer and the air in the box", flush=True)
-        app._installed = lambda _runs, r=self.robot(): r
+        warm = bool(self.window) and link.panel_open(self.runs)
+        app._installed = lambda _runs, r=self.installed if warm else self.robot(): r
+        worker.shutdown(verify=True)                       # our own engine, here for the comparison. A speaker needs the whole card
+        self.window.do("discard") if warm else None
         log = lambda: app._speakers(self.runs)  # noqa: E731
         had, began = len(log()), time.time()
         got = app.speaker(ROOT, self.runs, {"name": name})
-        self.window.wait("the speaker", lambda: self.window.state.get("project") and self.window.state.get("busy") is False, 3, may_fail=True)
+        self.window.wait("the speaker", lambda: "woofer" in (self.window.state.get("project") or {}).get("channels", []) and self.window.state.get("busy") is False, 3, may_fail=True)
         shown = self.window.state["project"]
         self.line(f"built and open with horn, box and the {got['setting']} crossover, seconds", round(time.time() - began, 1), 60.0)
         self.line("both parts are tabs, each driver has its own channel", f"{shown['tabs']} {shown['channels']}", ok=len(shown["tabs"]) == 2 and {"horn", "woofer"} <= set(shown["channels"]))
+        if warm:
+            self.line("in the window that was already open", got["sent"], ok=got["sent"] == "panel")
         time.sleep(2)
         self.window.do("solve")
         row = self.window.wait("the speaker's score", lambda: next(iter(log()[had:]), None))
@@ -486,6 +505,9 @@ class Gate:
                 self.save_reopen_kill(rec, self.change_it(rec))
             if only in (None, "lists"):
                 self.lists(horns[0][1])
+            if only is None:                               # all in the window that is open, so the solver starts cold only where a restart is the test
+                self.speaker("wrap051")
+                self.night()
         except Exception as exc:  # noqa: BLE001 - a crash still closes the window and still leaves a report
             stopped = str(exc) or type(exc).__name__
             if not isinstance(exc, Stop):

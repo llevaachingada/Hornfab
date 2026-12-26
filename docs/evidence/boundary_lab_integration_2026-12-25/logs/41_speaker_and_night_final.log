@@ -1,0 +1,40 @@
+== speaker 01:31:55
+
+wrap051, a whole speaker with its real woofer and the air in the box
+  PASS  built and open with horn, box and the 882 Hz crossover, seconds: 17.8000 (limit 60.0)
+  PASS  both parts are tabs, each driver has its own channel: ['Box and woofer', 'HornFab horn'] ['horn', 'woofer']
+  PASS  speaker score 3.493 is what HornFab's own scorer gives the filed speaker: 0.0000 (limit 0.01)
+  PASS  nothing was changed on the way: True
+        HornFab's own solve, without the box air, scores 1.879. 216 s in all
+  PASS  nothing of Boundary Lab is left running: nothing
+  PASS  graphics card memory left behind, in MB: -21 (limit 150)
+
+PASSED  6 of 6 lines. C:\Users\hunte\Hrns\hornlab-search\runs\.boundary_lab\gate\20261226T013156\report.md
+== speaker exit 0 01:35:41
+== night 01:35:44
+
+The night of 2026-12-16, opened from the panel's own list
+  PASS  sloop_wrap057 opened with its plots drawn, seconds: 0.7500 (limit 5.0)
+  PASS  and it still knows its horn and run: 13e6f03c6bfe
+  PASS  sloop_wrap051 opened with its plots drawn, seconds: 0.7500 (limit 5.0)
+  PASS  and it still knows its horn and run: 20c6d4bc5aec
+  PASS  sloop_wrap055 opened with its plots drawn, seconds: 0.7500 (limit 5.0)
+  PASS  and it still knows its horn and run: 7b275973d78e
+  PASS  sloop_wrap049 opened with its plots drawn, seconds: 0.7500 (limit 5.0)
+  PASS  and it still knows its horn and run: a512edc0022c
+  PASS  sloop_wrap034 opened with its plots drawn, seconds: 0.7500 (limit 5.0)
+  PASS  and it still knows its horn and run: 572908822d30
+  PASS  solved again, it is the same horn from the same run: 572908822d30
+
+  PASS  572908822d30 against our engine now, horizontal dB: 0.0005 (limit 0.05)
+  PASS  572908822d30 against our engine now, vertical dB: 0.0007 (limit 0.05)
+  PASS  572908822d30 against our engine now, sphere dB: 0.0008 (limit 0.05)
+  PASS  572908822d30 score 1.5109 against our engine's 1.5109: 0.0000 (limit 0.01)
+        221.2 s from Solve to score. 77 x 55 degrees, DI 10.5 dB
+        this night's horns have no free dimensions, so there is no slider to move
+  PASS  nothing of Boundary Lab is left running: nothing
+  PASS  graphics card memory left behind, in MB: -2 (limit 150)
+
+PASSED  17 of 17 lines. C:\Users\hunte\Hrns\hornlab-search\runs\.boundary_lab\gate\20261226T013544\report.md
+== night exit 0 01:42:03
+

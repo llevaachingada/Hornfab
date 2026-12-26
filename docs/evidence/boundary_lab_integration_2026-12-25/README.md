@@ -603,7 +603,7 @@ HornFab then files it as a solved speaker of its own and its own speaker score g
 - [measured] The two frequency lists differ: Boundary Lab spaces its own evenly, HornFab packs them round the crossover. Reading HornFab's own field at an even list moves its score by 0.03 to 0.09 (two speakers,
   28, 46 and 60 frequencies). With a bare box the resonances are sharp, and the same speaker scores 3.96 at HornFab's list and 3.49 at the even one. The panel says so. The two are never ranked together.
 - [measured] The first filed solve warned of a 12% error in the rebuilt sphere. The rebuild assumed that left and right are mirror images. The mesh of the air in the box isn't even, and above 2 kHz the woofer's own
-  field differs by 24 to 34% between the two sides, at a level where the crossover has long taken it out. Without that assumption the error is 0.26% at most, against HornFab's own 2,048 directions at 1, 2.5, 3.2 and 4 kHz.
+  field differs by 24 to 34% between the two sides, at a level where the crossover has long taken it out. Without that assumption the error is 0.26% at most, against HornFab's own 2,048 directions at 1, 2.5, 3.2 and 4 kHz. Solved again with that fix, the warning is gone and the score is the same 3.493 ([log](logs/41_speaker_and_night_final.log)).
 - **One crash, not repeated.** The first try, on 25 December at 11:26, ended after about 80 s with CUDA error 700, an illegal memory access, inside Boundary Lab's engine, with 7.8 of 8 GB in use. The same solve
   passed the next time. The cause is not proven. The gate now stops at once when Boundary Lab reports a failed solve.
 - Some wrapped horns can't be drawn with the coarse mesh, because their thin wall would cut through itself. The builder then tries two finer ones. `wrap039` needs the second. `wrap058` needs the third, and that
@@ -632,13 +632,26 @@ Report only, no scoring change. [Script](probes/r3/box_air_ranking.py), [log](lo
 (line: 5 s), and each still knew its horn and its run. One of them solved again gave the same horn, beams within 0.0008 dB and the same score, 1.5109. The horns of that night have no
 free dimensions, so the slider test used the night of 11 December: five files in 1.26 to 1.78 s, the best one solved again (0.6095, as stored), one slider moved, and the change was compared with the right parent.
 **24 of 24 lines** ([log](logs/37_night_gates.log)). The first run on the newest night missed one line, the memory left on the card: another program of the owner had taken 2 GB meanwhile.
-The gate now leaves other programs' memory out. The 150 MB limit is the same.
+The gate now leaves other programs' memory out. The 150 MB limit is the same. On 26 December the newest night passed **17 of 17**, 0.75 s per file ([log](logs/41_speaker_and_night_final.log)).
 
 ![From the night of 16 December, in the panel](images/panel_last_night.png)
 
 - The newest *recorded* night (18 December) solved one horn, so a night is counted by the clock, noon to noon, and the newest one with five horns that can be ranked together is used.
 - The map stops at 90 degrees because HornFab stores the front half of its arcs. Nothing is made up behind the horn.
 - A cold start of Boundary Lab itself takes about 5 to 6 s on this PC. The files open in the window that is already there.
+
+## E31. The whole gate on the final code, in one warm window (stage 6)
+
+**87 of 87 lines** ([log](logs/42_final_gate.log)), 26 December 01:54 to 02:19: three stored horns, a changed one, save and reopen, five types, a whole speaker and last night's files. The window is closed only where
+closing it is the test. Before, the gate restarted Boundary Lab when a horn was measured at another distance, and the app opened a new window for every speaker. The owner saw it and objected.
+
+| | Solver cold | Same window, solver warm |
+|---|---|---|
+| Solve to first frequency, a horn | 50 to 95 s | **0.7 to 5 s** |
+| Whole speaker, 28 frequencies | 167 s | **80 s** ([log](logs/43_speaker_in_a_warm_window.log)) |
+
+- A speaker sent from the app now loads into the open window. Boundary Lab asks first when there are unsaved changes.
+- In the long gate run the same speaker took 315 s in the warm window. The next run, with nobody at the PC, took 80 s. The owner was using the window during the first. The cause is not proven.
 
 ## Run it again (reconstructed command lines)
 

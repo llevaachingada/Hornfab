@@ -232,13 +232,16 @@ class Editor:
         self.fetch({**row["ask"], **({"goal": goal} if goal else {})}, f"Getting {row['title'].removeprefix('★ ')}")
 
     def open_file(self, row):
-        """Open a file with its results in this window, with Qt's own "open this document" event. Boundary Lab takes it the way it
-        takes a file opened from the desktop, and asks about unsaved work itself. If it doesn't, a new window opens."""
         if self.busy or not os.path.isfile(row["open"]):
             return self.horns.note.setText("Boundary Lab is busy. Try again when it is done." if self.busy else "That file is no longer there. Press Refresh.")
         self.horns.note.setText(f"Opening {row['title']}")
-        if not QCoreApplication.sendEvent(QCoreApplication.instance(), QFileOpenEvent(row["open"])):
-            shared.open_window(shared.read(self.folder / "install.json", {}) or {}, row["open"])
+        self._open_here(row["open"])
+
+    def _open_here(self, path):
+        """Open a project in this window, so the solver stays warm, with Qt's own "open this document" event. Boundary Lab takes it
+        the way it takes a file opened from the desktop, and asks about unsaved work itself. If it doesn't, a new window opens."""
+        if not QCoreApplication.sendEvent(QCoreApplication.instance(), QFileOpenEvent(path)):
+            shared.open_window(shared.read(self.folder / "install.json", {}) or {}, path)
 
     def change_goal(self, _index):
         if self.source.get("family") and self.goal.currentData() != ((self.source.get("goal") or {}).get("id") or ""):
@@ -335,6 +338,10 @@ class Editor:
         if self.host.document_id in shared.draw_again:
             shared.draw_again.discard(self.host.document_id)
             self.put(self.source)
+        elif self.pending is not None and self.pending.get("open"):
+            path, self.pending = self.pending["open"], None
+            if os.path.isfile(path):                       # a whole speaker from the app. This panel may be gone afterwards
+                return self._open_here(path)
         elif self.pending is not None:
             rec, self.pending = self.pending, None
             self.score.setText("–")

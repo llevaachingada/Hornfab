@@ -146,7 +146,7 @@ Rules that must hold:
 - A whole speaker solved in Boundary Lab is scored by HornFab's own speaker score, but at Boundary Lab's evenly spaced frequencies. HornFab's own list is packed round the crossover. The list alone
   moves the score by about 0.1, more with a bare box ([E29](../evidence/boundary_lab_integration_2026-12-25/README.md)). `integrations/boundary_lab/speaker_gate.py` compares the two at the same frequencies.
 - A whole speaker nearly fills an 8 GB graphics card. Close other programs that use it first. A few wrapped horns can only be drawn with a very fine mesh and don't fit at all.
-- A file from the last night takes the place of the project that is open. Boundary Lab asks first when that one has unsaved changes.
+- A file from the last night, or a whole speaker sent from the app, takes the place of the project that is open, so the solver stays warm. Boundary Lab asks first when that one has unsaved changes.
 - A run scored as a whole speaker (`speaker_v1`) gets the horn's own score, with a note.
 - Boundary Lab older than 0.5.1 is refused by the installer: it can't be started with a horn in it. Leave the pinned 0.5.0
   checkout alone (`bl_results.BL_SOURCE_PINS`) and install a newer copy next to it.
