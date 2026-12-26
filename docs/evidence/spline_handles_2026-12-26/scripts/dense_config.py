@@ -11,7 +11,7 @@ ok = [r for r in rows if r["ok"]]; best = min(ok, key=lambda r: r["F"])
 f = 12699.21 * 2 ** (-np.arange(0, 51) / 12); f = sorted({round(float(x), 2) for x in f if x > 700} | {250., 400., 560., 900.})
 raw["solve"]["screen_grid"] = {"freqs_hz": f}; raw["mesh"]["epw"] = 8.0
 out = ROOT / "runs/spline_handles_2026-12-26/dense"; out.mkdir(exist_ok=True)
-brief = (E / raw["brief_file"]).resolve()
+brief = next(p for p in (E / raw["brief_file"], ROOT / raw["brief_file"]) if p.exists()).resolve()
 for tag, r in (("host", ok[0]), ("best", best)):
     c = dict(raw, name=f"{name}_dense_{tag}", seed_params={**raw["seed_params"], **dict(zip(keys, r["x"]))}, brief_file=str(brief))
     (out / f"{name}_{tag}.yaml").write_text(json.dumps(c), encoding="utf8"); print(tag, r["hash"], len(f), "freqs")

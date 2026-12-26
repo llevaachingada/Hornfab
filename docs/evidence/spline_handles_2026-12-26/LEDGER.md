@@ -82,3 +82,23 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Not solved:** weak loading. It costs 0.48 of the 1.41 and did not move. These handles cannot lengthen the throat. V mean 55.9 is 0.9 over the 45-55 window.
 - **Handle order:** `keys.json` in each run folder gives the order of `x` in the ledger. Runs differ: `h12_04d3` is H, 45, V; the later ones are 45, H, V.
 - **Script change at 14:44:** the key order is now stored, because a resumed `h12_04d3` would have mixed its handles. All 12 of its probe rows rebuild their hashes. No result above is affected.
+
+## L11 - 2026-12-26 15:30 - Control finished: the handles did the work, not only the optimizer
+- **Same start (`04d3561b8b20`), same optimizer, same score and frequencies:**
+
+| | solves | score | H | V | H at 8 / 9 / 10 / 11.3 / 12.7 kHz | 8 kHz score | lowest Re z |
+|---|---:|---:|---|---|---|---:|---:|
+| parent | - | 2.62 | 74.1 +-8.33 | 48.3 +-5.32 | 73 65 55 52 48 | 0.685 | 0.62 |
+| 11 formula knobs (`ctl_04d3` 15 + `ctl2_04d3` 27) | 42 | 1.276 | 74.7 +-3.81 | 53.4 +-3.80 | 75 74 71 70 57 | 1.018 | 0.35 |
+| 12 handles (`h12_04d3`) | 39 | **0.842** | 76.9 +-2.54 | 48.6 +-2.50 | 80 82 75 74 66 | 0.760 | 0.53 |
+
+- **Both converged:** each stalled with predicted gain under 0.01. The handles also stalled after the model was measured again (solves 27-38 brought nothing better).
+- **Two lessons:** (1) the handles win by 0.43. (2) The optimizer matters too: with it the old formula knobs halved the parent's score in 42 solves.
+- **Limits of this comparison:** one horn, one start. The formula run ended with `k`, `q` and the top lip radius on their widened limits, so a wider box may still help it. It has a 3 mm wall, the handles 5 mm; the two parents differ by 0.006.
+- **Where predictions failed:** formula knobs missed by up to 0.39 at 4.4 units (solve 15). Handles never missed by more than 0.18.
+
+## L12 - 2026-12-26 15:32 - X08: no more gain, but the winner breaks a shape rule
+- `h12_x08` went on to 29 solves with a new model: still 1.408 (solve 16).
+- **Shape:** X08 itself has no warning. Solve 16 bulges out 13 % at the top and bottom centre, 66 mm deep (limit 10 %). Solve 14 scores 1.432 and has 9.4 %. The rule costs little.
+- **Change:** `handle_search.py --bulge 8` adds the bulge above 8 % to the score as a cost, never as a refusal. Run `h12_x08_shape` is a copy of the 29 solves that goes on to 50 with it.
+- **Lesson:** put the shape rule in from the first solve next time.

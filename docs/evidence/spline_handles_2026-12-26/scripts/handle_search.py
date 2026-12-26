@@ -49,7 +49,9 @@ def minimise(fun, x0, lo, hi, seed, seconds=25.0):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("config"); ap.add_argument("--name", required=True)
     ap.add_argument("--solves", type=int, default=50); ap.add_argument("--probe", type=float, default=2.0)
-    ap.add_argument("--radius", type=float, default=2.0); a = ap.parse_args()
+    ap.add_argument("--radius", type=float, default=2.0)
+    ap.add_argument("--bulge", type=float, help="handles only: centreline bulge limit in percent (tools/horn_sections.py); a cost, not a refusal")
+    a = ap.parse_args()
     from hornlab_search.dataset.store import DatasetStore
     from hornlab_search.search import cma as C
     from hornlab_search.search.evaluate import evaluate
@@ -66,6 +68,25 @@ def main():
 
     def design(x): return space.denormalize(((np.asarray(x) * S - lo0) / (12.0 * S))[perm])
     assert design(x_host).hash() == space.seed.hash(), "host does not round-trip"
+
+    # shape cost: the walls are linear in the handles, so the bulge is read from a first-order model of the sections
+    if a.bulge is not None:
+        from hornlab_search.design.generators import record_handles_family as R
+        from tools.horn_sections import check
+        P = np.asarray(cfg.generator["rows"]["points"], float); kn = cfg.generator["rows"]["knots"]
+
+        def bulges(x): return np.nan_to_num(np.concatenate([np.ravel(check(R.deform(P, dict(zip(keys, np.asarray(x) * S)), kn))["bulge_pct"][w]) for w in ("top", "side")]))
+        memo = {}
+
+        def shape_cost(x, near=None):
+            if near is None: b = bulges(x)
+            else:
+                t = tuple(np.round(near, 6))
+                if t not in memo: memo[t] = (bulges(near), np.array([(bulges(near + d) - bulges(near - d)) / 2 for d in np.eye(len(keys))]))
+                b = memo[t][0] + (np.asarray(x) - near) @ memo[t][1]
+            return 0.02 * float(np.sum(np.clip(b - a.bulge, 0, None) ** 2))
+    else:
+        def shape_cost(x, near=None): return 0.0
 
     store = DatasetStore(ROOT / "dataset")
     with gpu_lock(f"handle_search {a.name}", runs_root=ROOT / "runs"):
@@ -91,6 +112,9 @@ def main():
         X, Y, J = {}, {}, np.zeros((len(keys), len(features(z))), complex)
         st = {"best": 0, "radius": a.radius, "new": [], "again": False}
 
+        def score(n): return rows[n]["F"] + (sc.setdefault(n, shape_cost(X[n])) if n in X else 0.0)
+        sc = {}
+
         def absorb(r):
             n, kind = r["n"], r["kind"]
             if not r["ok"]:
@@ -104,14 +128,14 @@ def main():
             elif kind == "step":
                 settle(); b = st["best"]; dx = X[n] - X[b]; q = float(dx @ dx)
                 if q > 1e-9: J[:] += np.outer(dx, Y[n] - Y[b] - dx @ J) / q
-                if r["F"] < rows[b]["F"]: st.update(best=n, radius=min(6.0, r["radius"] * 1.3))
+                if score(n) < score(b): st.update(best=n, radius=min(6.0, r["radius"] * 1.3))
                 else: st["radius"] = r["radius"] * 0.6
 
         def settle():
             """after a block of probes: move to the best one; after a re-measured Jacobian also reset the radius"""
             if any(rows[n]["kind"].startswith("re") for n in st["new"]): st["radius"] = a.radius
             for n in st["new"]:
-                if rows[n]["F"] < rows[st["best"]]["F"]: st["best"] = n
+                if score(n) < score(st["best"]): st["best"] = n
             st["new"] = []
 
         def probes(prefix, base, size):
@@ -129,9 +153,9 @@ def main():
         if half and rows[-1]["kind"].startswith("re"): probes("reprobe", half[0]["base"], 1.0)
         while len(rows) < a.solves:
             settle(); best, radius = st["best"], st["radius"]; size = rows[best]["fit_size"] or 0.0
-            fun = lambda x: fitness(Y[best] + (np.asarray(x) - X[best]) @ J, m, size)[0]
+            fun = lambda x: fitness(Y[best] + (np.asarray(x) - X[best]) @ J, m, size)[0] + shape_cost(x, X[best])
             l, h = np.maximum(lo, X[best] - radius), np.minimum(hi, X[best] + radius)
-            pred, x = minimise(fun, X[best], l, h, len(rows)); gain = rows[best]["F"] - pred
+            pred, x = minimise(fun, X[best], l, h, len(rows)); gain = score(best) - pred
             if gain < 0.01 or radius < 0.25:
                 print(f"stalled: best {best} F {rows[best]['F']:.3f}, predicted gain {gain:.3f}, radius {radius:.2f}", flush=True)
                 if st["again"] or a.solves - len(rows) < len(keys) + 3: break
