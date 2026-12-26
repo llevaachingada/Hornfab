@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-26 16:20 ET - X08 loading
+
+- OPEN, set aside by the owner: X08 throat resistance is 0.12 at 841 Hz and passes 0.5 only from about 1.5 kHz. Idea not built: a throat-length handle ([ledger L16](evidence/spline_handles_2026-12-26/LEDGER.md)).
+
 ## 2026-12-26 15:50 ET - Spline handles
 
 - OPEN: `home_w1_12k7_v1` sees only the H and V cuts. An optimizer can worsen 45 degrees to win (ledger L13). Handle searches now carry a guard; other searches do not.

@@ -134,3 +134,18 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Raw data:** `data/*.jsonl` (every solve) and `data/*.keys.json` (order of `x`). The `runs/` folders are not in git.
 - **Next, recommended, needs the owner's word:** put handles on `wrap051`, the leading complete speaker (X08 wrapped round the woofer). It needs a half-model version of `record_handles_v1` (top and bottom handles separate) and the speaker score. First cheap test: carry the X08 handles above onto the wrapped horn and solve it once.
 - **Other choices:** the beak horn (PLAN step 8); a lip handle and a throat-length handle, which are what loading and the corner rule need.
+
+## L16 - 2026-12-26 16:12 - X08 closed for now; loading left open
+- **X08 result stands as in L14:** score 1.797 -> 1.433 on the dense check, solve 32 `89f4dcb394fb`, design folder `runs/20261226T203709Z-screen-76872f/designs/6edf790504c8`. 45 degrees and the shape check are as good as the parent's.
+- **Still open:** weak loading. Throat resistance of that horn: 0.12 at 841 Hz, 0.21 at 1 kHz, 0.36 at 1.26 kHz; it passes 0.5 only from about 1.5 kHz.
+- **Owner, 16:10:** log X08 and go on to the next horn. A throat-length handle was started and stopped before any file was written or solve run.
+- **Design notes, if it is taken up again (not built, not tested):** new type `record_handles_v2`, because `record_handles_v1` is tied to its digest. One knob `g_len` in mm that stretches z near the driver: full rate to 20 mm depth, faded out by 80 mm, everything beyond moves forward as a whole. Each cross-section keeps its shape. Scan the length first (0, 15, 25, 35 mm), because loading is not linear in length.
+- **Known from earlier horns** (`docs/knowledge/typologies/throat_constriction.md`): 25 mm more length raised throat resistance at 830 Hz from 0.22 to 0.60-0.92; 45 mm was resonant. Stretch the curve from the driver face; never put a tube in front.
+
+## L17 - 2026-12-26 16:20 - Beak horn `867787ea0441` staged, 12 handles, both guards from the first solve
+- **Why this horn:** third family (rim beak, 36 mm exit). Simple 6 mm edits already took its 8 kHz score from 2.05 to 1.75, so handles that find nothing here would mean the method is broken.
+- **Command:** `handle_search.py configs/h12_beak.yaml --name h12_beak --solves 50 --bulge 8 --diag`. Wall 5 mm, rear mesh 3x, shell mode `grid`, the 12.7 kHz brief.
+- **Checked first:** the rebuilt surface has the same outer size as the mesh solved on 2026-12-09, to 0.1 mm. No shape warning (bulge 6 %).
+- **The refusal on the beak card (D-03, `closeout_2026-12-10/beak_identity.md`)** covers taking old beak recipes into the training archive. Nothing is taken in here: the points are frozen under a new identity and the host is solved again as its own control.
+- **Weak spot of the test:** the host has 15 x 33 points, 8-15 mm apart along the wall, so the first handle rests on 11 points.
+- **Forecast:** 12.7 kHz score falls by 0.5 or more; H at 12.7 kHz stays under 75 deg, as on the other 36 mm horn.

@@ -1,5 +1,10 @@
 # CONTINUITY
 
+## 2026-12-26 16:20 ET - X08 closed for now, beak horn started
+
+- X08 keeps its guarded handle version (1.80 -> 1.43). Weak loading stays open; the owner chose to go on to the next horn. A throat-length handle was stopped before any code or solve; design notes are in [ledger L16](evidence/spline_handles_2026-12-26/LEDGER.md).
+- Beak `867787ea0441`: 12 handles, up to 50 solves, both guards on (ledger L17). Running.
+
 ## 2026-12-26 15:50 ET - Spline handles: two horns improved, control done
 
 - `04d3561b8b20`: parent 2.62, formula knobs 1.28 (42 solves), 12 handles 0.84 (39 solves), same optimizer.
