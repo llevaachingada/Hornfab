@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-26 15:50 ET - Spline handles
+
+- OPEN: `home_w1_12k7_v1` sees only the H and V cuts. An optimizer can worsen 45 degrees to win (ledger L13). Handle searches now carry a guard; other searches do not.
+- OPEN: X08 loading (Re z about 0.1) is unchanged by wall handles. It needs throat length.
+- OPEN, owner: put handles on the wrapped speaker horn `wrap051`? Needs a half-model version.
+
 ## 2026-12-26 14:30 ET - Spline handles
 
 - CLOSED: the 36 mm exit is not the whole limit. Wall shape alone moved H at 10 / 12.7 kHz from 55 / 48 to 75 / 65 deg.

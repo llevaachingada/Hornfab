@@ -111,3 +111,26 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Change:** `handle_search.py --diag` adds (45-degree wobble above the host's own) / 3 to the score as a cost. This is our guard, not part of the official score. Table of 45-degree wobble by solve: X08 0:2.5 13:4.2 14:4.5 15:6.8 16:6.1.
 - **Rule from now on:** run every handle search with `--bulge 8 --diag`, and run `field_check.py` on every winner.
 - **Running:** `handle_search.py configs/h12_x08.yaml --name h12_x08_guard --solves 50 --bulge 8 --diag`, a copy of the 29 solves plus 21 more.
+
+## L14 - 2026-12-26 15:45 - X08 with both guards: a real, smaller gain
+- **Run:** `h12_x08_guard`, solve 32, `89f4dcb394fb`. 33 solves in total, stalled by itself, 17 of 50 unused.
+- **Dense check** (55 frequencies, 8 elements per wavelength), host `20261226T202752Z-screen-6807b1`, best `20261226T203709Z-screen-76872f`:
+
+| | score | H | V | 45 deg width 1.6-12.7 kHz | directivity index | shape check |
+|---|---:|---|---|---|---|---|
+| X08 | 1.797 | 77.6 +-2.97 | 55.4 +-4.24 | 62-72 | 11.3-12.5 above 1.7 kHz | OK |
+| without guards, solve 16 | 1.380 | 76.4 +-2.16 | 55.9 +-2.61 | 57-76 | 10.9-12.5 | 13 % bulge |
+| **with guards, solve 32** | **1.433** | 77.1 +-2.41 | 56.0 +-2.72 | 61-71 | 11.5-12.3 | **OK** |
+
+- **Handles, mm (driver to mouth):** H +1.1 -0.3 +1.8 -3.3 | 45 deg -0.1 -0.3 -0.8 +4.0 | V +1.1 +0.6 +2.4 +6.0 (limit).
+- **Verdict:** the guards cost 0.05 and removed both faults. This is the X08 version to use.
+- **Not solved:** loading (Re z 0.08 at the low end, load cost 0.48 of 1.43) and V mean 56.0, 1 deg over the window.
+- **Predictions** were within 0.01 in all four guarded steps.
+
+## L15 - 2026-12-26 15:50 - State and next step
+- **Answer to the owner's question so far:** yes. On two horns of different types, 12 handles improved a converged horn in about 30 solves, with the same mesh and frequencies for host and result. On the first horn they beat the formula knobs 0.84 to 1.28 with the same optimizer.
+- **Open for both:** simulation with a flat source; no print, no measurement, no speaker solve.
+- **Open for the first horn:** it ran before the guards existed. 45 degrees improved anyway, but its centre bulge grew from 24 to 30 % and its corners are 48 mm ahead of the top, as in its parent. It is proof of the method, not a horn to build.
+- **Raw data:** `data/*.jsonl` (every solve) and `data/*.keys.json` (order of `x`). The `runs/` folders are not in git.
+- **Next, recommended, needs the owner's word:** put handles on `wrap051`, the leading complete speaker (X08 wrapped round the woofer). It needs a half-model version of `record_handles_v1` (top and bottom handles separate) and the speaker score. First cheap test: carry the X08 handles above onto the wrapped horn and solve it once.
+- **Other choices:** the beak horn (PLAN step 8); a lip handle and a throat-length handle, which are what loading and the corner rule need.

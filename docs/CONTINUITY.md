@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-26 15:50 ET - Spline handles: two horns improved, control done
+
+- `04d3561b8b20`: parent 2.62, formula knobs 1.28 (42 solves), 12 handles 0.84 (39 solves), same optimizer.
+- X08: 1.80 -> 1.43 on a dense check, 45 degree direction and shape check kept. A first version (1.38) was withdrawn: it made the 45 degree direction worse and bulged.
+- New rule for handle searches: `--bulge 8 --diag` and a field check on every winner. [Ledger L9 to L15](evidence/spline_handles_2026-12-26/LEDGER.md).
+- Simulation only. GPU free.
+
 ## 2026-12-26 14:30 ET - Spline handles: first horn improved a lot (provisional)
 
 - 12 wall handles on `04d3561b8b20`, 27 solves: 12.7 kHz score 2.61 -> 0.80 on a dense check. H 74.1 +-8.3 -> 76.8 +-2.4, V 48.4 +-5.3 -> 48.6 +-2.4. H at 12.7 kHz 48 -> 65.

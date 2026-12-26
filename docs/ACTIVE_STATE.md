@@ -1,9 +1,8 @@
 # ACTIVE_STATE — current pointer
 
-## 2026-12-26 14:30 ET - Spline handles on finished horns: running
+## 2026-12-26 15:50 ET - Spline handles on finished horns: first round done, GPU free
 
-- Parent integrator: local Claude Code session on `main`. GPU: control `ctl_04d3`, then `h12_x08`. Do not start another GPU job.
-- [Ledger](evidence/spline_handles_2026-12-26/LEDGER.md) (last entry = next step), [plan](evidence/spline_handles_2026-12-26/PLAN.md).
+- Two horns improved; results and the recommended next step (handles on `wrap051`, waits for the owner) are in [ledger L15](evidence/spline_handles_2026-12-26/LEDGER.md). [Plan](evidence/spline_handles_2026-12-26/PLAN.md).
 
 ## 2026-12-26 13:30 ET - Lane A check-in: no change; checkout back on main
 

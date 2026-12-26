@@ -5,10 +5,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[4]; sys.path[:0] = [str(ROOT), str(Path(__file__).parent)]
 from handle_search import features, fitness
 from hornlab_search.explorer.query import plane_hold
-ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--png"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--png"); ap.add_argument("--pick", type=int, help="solve number to show instead of the lowest score"); a = ap.parse_args()
 run = ROOT / "runs/spline_handles_2026-12-26" / a.name
 rows = [json.loads(l) for l in (run / "ledger.jsonl").read_text().splitlines()]
-ok = [r for r in rows if r["ok"]]; host, best = ok[0], min(ok, key=lambda r: r["F"])
+ok = [r for r in rows if r["ok"]]; host, best = ok[0], min(ok, key=lambda r: r["F"]) if a.pick is None else rows[a.pick]
 M = lambda r: json.loads((run / "designs" / r["hash"] / "metrics.json").read_text())
 Z = lambda r: np.load(run / "designs" / r["hash"] / "response.npz", allow_pickle=True)
 print(f"{len(rows)} solves, {len(rows)-len(ok)} failed")

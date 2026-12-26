@@ -18,6 +18,11 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-26 Spline handles on X08 (`record_handles_v1`) - WORKED with guards, provisional
+- Parent `570524569ede`, 25.4 mm exit. Main moves: top and bottom out 2-6 mm in the outer half, 45 degree walls out 4 mm and sides in 3 mm at about 55 % of the wall.
+- Dense check: score 1.80 -> 1.43, V wobble 4.2 -> 2.7, H 3.0 -> 2.4, 45 degrees unchanged, no shape warning. Loading unchanged.
+- Avoid: without a 45-degree and bulge cost the same search gave 1.38 with 45 degrees at 57-76 and a 13 % centre bulge. [Ledger L13, L14](../evidence/spline_handles_2026-12-26/LEDGER.md).
+
 ### 2026-12-26 Spline handles on 04d3 (`record_handles_v1`) - WORKED on the 12.7 kHz score, provisional
 - Local Claude session; parent `04d3561b8b20` (36 mm exit). 12 wall handles, 50 solves to 12.7 kHz. Driver ring, lip and size fixed.
 - Expected before the solve: H at 10-12.7 kHz rises from 48-55 degrees through the first two H and V handles; 80 degrees is not expected on a 36 mm exit.
