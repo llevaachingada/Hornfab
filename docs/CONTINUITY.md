@@ -1,5 +1,16 @@
 # CONTINUITY
 
+## 2026-12-25 19:30 ET (Lane A check-in) - no change
+
+- Lane A 0 GPU-h; GPU free (lock absent; 276 MiB, no night); disk 125.8 GB. Branch
+  `claude/happy-mccarthy-hhbfgp` ahead 1; the Boundary Lab lane's uncommitted edits are untouched.
+  B's `g_k`/`spk12l` artifacts absent for a sixteenth cycle; no bound invented; the 24 h section
+  7.1 test remains unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11; e_v2_compact
+  REFUSED).
+- HF audit (`84651989`) and balloon-cut falsifier (`26435474`) remain the last deliverables; only
+  distance/far-field convergence is left (needs a solve).
+- Next 6 h check-in ~2026-12-26 01:30 ET.
+
 ## 2026-12-25 13:30 ET (Lane A check-in) - no change; Boundary Lab lane active on its own files
 
 - Lane A 0 GPU-h in the window; GPU free (lock absent; 197 MiB, no night); disk 113.2 GB. B's
