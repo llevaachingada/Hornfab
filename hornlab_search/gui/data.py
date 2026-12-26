@@ -3493,7 +3493,7 @@ def typologies(root: Path, runs: Path, snap: _Snapshot | None = None, *,
 
 # ---------------------------------------------------------------------------- evolution (time-lapse)
 
-EVO_VERSION = 2
+EVO_VERSION = 3
 M3D_VERSION = 2
 M3D_DEFAULT_CAP = 30000
 
@@ -3600,39 +3600,227 @@ def _cluster_decimate(pts: np.ndarray, tris: np.ndarray, cap: int,
     return rp, rt, True
 
 
-def _hull(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
-    """Convex hull (Andrew's monotone chain), counter-clockwise."""
-    pts = sorted(set(points))
-    if len(pts) < 3:
-        return pts
-    def cross(o, a, b):
-        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-    lower, upper = [], []
-    for p in pts:
-        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
-            lower.pop()
-        lower.append(p)
-    for p in reversed(pts):
-        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
-            upper.pop()
-        upper.append(p)
-    return lower[:-1] + upper[:-1]
+#: Depth-line stations of the evolution front view: fractions of the throat-to-mouth reach
+#: (the shortest principal wall reach, the same convention as ``tools/horn_sections.py``), throat
+#: first. Dense on purpose: a small step reads as topographic relief of the horn's inner wall.
+EVO_DEPTH_FROM = 0.08
+EVO_DEPTH_TO = 0.94
+EVO_DEPTH_N = 14
+#: Points kept per symmetry arc of a depth ring (the reader's mirrorRing completes the ring).
+EVO_RING_PTS = 16
+#: Azimuth rays per symmetry wedge of the mouth silhouette (quarter x-axis -> y-axis).
+EVO_MOUTH_RAYS = 45
 
 
-def mouth_outline(pts: np.ndarray, quadrants: str) -> list[list[float]] | None:
-    """Front view of the mouth (mm): the convex outline of the mesh nodes within 1.5 % of the depth of the
-    mouth plane, mirrored to the full mouth when the mesh is a quarter. Outer rim, shell included.
-    (Mouths in these families are convex: round, elliptical or rounded-rectangular.)"""
+def _mesh_sym(P: np.ndarray) -> str:
+    """Symmetry reduction of a mesh in mm, decided from its own XY extent (not metadata):
+    'quarter' (one quadrant), 'half_x' / 'half_y' (one side mirrored across the x / y axis) or
+    'full'. The same rule as ``charts.js::mirrorRing``, so backend arcs and the reader agree."""
+    eps = 1e-6 * max(1.0, float(np.abs(P[:, :2]).max()))
+    sx = float(P[:, 0].min()) < -eps and float(P[:, 0].max()) > eps
+    sy = float(P[:, 1].min()) < -eps and float(P[:, 1].max()) > eps
+    return "full" if sx and sy else "half_x" if sx else "half_y" if sy else "quarter"
+
+
+def _silhouette_ring(P: np.ndarray, tris: np.ndarray, sym: str,
+                     n: int = EVO_MOUTH_RAYS) -> list[list[float]] | None:
+    """Front-view mouth outline (mm): the outer silhouette of the whole mesh, i.e. the farthest
+    surface point along every azimuth ray from the axis over ALL depths. A mouth rim is not
+    always planar -- a beak leads at the top or a rolled lip reaches its widest point behind the
+    front edge -- so a slab sliced near z-max only sees a sliver of the rim. The ring is returned
+    symmetry-reduced (the reader's mirrorRing completes it) and ordered x-axis -> y-axis for a
+    quarter model; None when any ray misses (not a closed horn outline)."""
+    if tris is None or len(tris) < 4:              # < 4 triangles cannot bound a closed surface
+        return None
+    E = np.unique(np.sort(np.vstack([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]]), axis=1), axis=0)
+    A = P[E[:, 0], :2]
+    e = P[E[:, 1], :2] - A
+    if sym == "quarter":
+        th = np.linspace(0.0, 0.5 * np.pi, n + 1)
+    elif sym == "half_x":
+        th = np.linspace(0.0, np.pi, 2 * n + 1)
+    elif sym == "half_y":
+        th = np.linspace(-0.5 * np.pi, 0.5 * np.pi, 2 * n + 1)
+    else:
+        th = np.linspace(0.0, 2.0 * np.pi, 4 * n, endpoint=False)
+    num = A[:, 0] * e[:, 1] - A[:, 1] * e[:, 0]
+    out = np.zeros(len(th))
+    for s in range(0, len(th), 16):                # rays in batches; ray O + t d meets edge A + u e
+        a = th[s:s + 16]
+        dx, dy = np.cos(a)[:, None], np.sin(a)[:, None]
+        den = dx * e[None, :, 1] - dy * e[None, :, 0]
+        with np.errstate(divide="ignore", invalid="ignore"):
+            t = num[None, :] / den
+            u = (A[None, :, 0] * dy - A[None, :, 1] * dx) / den
+        ok = np.isfinite(t) & (np.abs(den) > 1e-12) & (t > 0.0) & (u >= -1e-9) & (u <= 1.0 + 1e-9)
+        out[s:s + 16] = np.where(ok, t, -1.0).max(axis=1)
+    rmax = float(out.max())
+    if rmax <= 0.0 or float(out.min()) <= 1e-6 * rmax:
+        return None                                    # some ray misses: not a closed outline
+    return [[round(float(r * math.cos(a)), 1), round(float(r * math.sin(a)), 1)] for r, a in zip(out, th)]
+
+
+def _plane_slice_chains(P: np.ndarray, tris: np.ndarray, z: float) -> list[np.ndarray]:
+    """Chains of (x, y) mm where the triangulated surface crosses the plane Z = z (segments
+    chained through shared endpoints, quantised to 1e-4 mm so the two triangles on an edge meet)."""
+    if tris is None or not len(tris):
+        return []
+    zt = P[tris, 2] - z
+    npos = (zt >= 0.0).sum(axis=1)
+    sel = (npos == 1) | (npos == 2)                # triangles with a vertex strictly on each side
+    if not sel.any():
+        return []
+    T = tris[sel]
+    zz = zt[sel]
+    Q = P[T, :2]
+    m = len(T)
+    hits = np.zeros((m, 2, 2))
+    cnt = np.zeros(m, dtype=int)
+    for i, j in ((0, 1), (1, 2), (2, 0)):
+        di, dj = zz[:, i], zz[:, j]
+        cross = (di > 0.0) != (dj > 0.0)
+        if not cross.any():
+            continue
+        idx = np.nonzero(cross)[0]
+        u = di[idx] / (di[idx] - dj[idx])
+        q = Q[idx, i] + u[:, None] * (Q[idx, j] - Q[idx, i])
+        k = cnt[idx]
+        ok = k < 2
+        hits[idx[ok], k[ok]] = q[ok]
+        cnt[idx] += 1
+    seg_a = hits[cnt == 2, 0]
+    seg_b = hits[cnt == 2, 1]
+    keep = np.hypot(seg_a[:, 0] - seg_b[:, 0], seg_a[:, 1] - seg_b[:, 1]) > 1e-7
+    seg_a, seg_b = seg_a[keep], seg_b[keep]
+    if not len(seg_a):
+        return []
+    key = lambda q: (round(float(q[0]), 4), round(float(q[1]), 4))
+    ka = [key(q) for q in seg_a]
+    kb = [key(q) for q in seg_b]
+    adj: dict[tuple, list[int]] = {}
+    for i, (a, b) in enumerate(zip(ka, kb)):
+        if a == b:
+            continue
+        adj.setdefault(a, []).append(i)
+        adj.setdefault(b, []).append(i)
+    node: dict[tuple, np.ndarray] = {}
+    for i in range(len(ka)):
+        node.setdefault(ka[i], seg_a[i])
+        node.setdefault(kb[i], seg_b[i])
+    seen: set[int] = set()
+    chains: list[np.ndarray] = []
+    for i in range(len(ka)):
+        if i in seen or ka[i] == kb[i]:
+            continue
+        seen.add(i)
+        chain = [ka[i], kb[i]]
+        for end in (0, 1):
+            cur = chain[-1] if end == 1 else chain[0]
+            while True:
+                nxt = None
+                for jx in adj.get(cur, ()):
+                    if jx in seen:
+                        continue
+                    a, b = ka[jx], kb[jx]
+                    other = b if a == cur else a
+                    if other == cur:
+                        continue
+                    seen.add(jx)
+                    nxt = other
+                    break
+                if nxt is None:
+                    break
+                if end == 1:
+                    chain.append(nxt)
+                else:
+                    chain.insert(0, nxt)
+                cur = nxt
+        if len(chain) >= 3:
+            chains.append(np.array([node[k] for k in chain], float))
+    return chains
+
+
+def _orient_arc(chain: np.ndarray, sym: str, tol: float) -> np.ndarray | None:
+    """Order a symmetry-cut chain so the reader's mirrorRing closes it without a crossing:
+    quarter arcs run x-axis -> y-axis; half arcs end on their mirror plane; snap those endpoints
+    to exactly zero. A fragment that does not touch the symmetry planes is refused (None)."""
+    p = chain.copy()
+    if sym == "quarter":
+        onx = abs(p[0, 1]) <= tol and p[0, 0] >= -tol
+        ony = abs(p[-1, 0]) <= tol and p[-1, 1] >= -tol
+        if not (onx and ony):
+            if abs(p[0, 0]) <= tol and p[0, 1] >= -tol and abs(p[-1, 1]) <= tol and p[-1, 0] >= -tol:
+                p = p[::-1].copy()                 # was y-axis -> x-axis: reverse to x-axis -> y-axis
+            else:
+                return None
+        if abs(p[0, 1]) <= tol:
+            p[0, 1] = 0.0
+        if abs(p[-1, 0]) <= tol:
+            p[-1, 0] = 0.0
+    elif sym == "half_x":
+        if abs(p[0, 1]) > tol or abs(p[-1, 1]) > tol:
+            return None
+        p[0, 1] = 0.0
+        p[-1, 1] = 0.0
+    elif sym == "half_y":
+        if abs(p[0, 0]) > tol or abs(p[-1, 0]) > tol:
+            return None
+        p[0, 0] = 0.0
+        p[-1, 0] = 0.0
+    return p
+
+
+def _depth_span(P: np.ndarray, raw: dict[str, np.ndarray]) -> tuple[float, float]:
+    """(throat z, safe reach z) in mm for the depth lines. The throat is the forward apex of the
+    axis in the H/V wall sections (the horn's base plane, z ~ 0; the rear cap sits behind it);
+    the reach is the shortest principal wall reach so every station is a whole section around
+    the bore, never a partial lip fragment. Falls back to the axis nodes / mesh z-extent when a
+    mesh has no symmetry-plane wall chain."""
+    chains = [raw[k] for k in ("h", "v") if raw.get(k) is not None]
+    if chains:
+        reach = min(float(a[:, 0].max()) for a in chains)
+        axis = np.vstack([a[np.abs(a[:, 1]) <= 0.5] for a in chains])
+        z0 = float(axis[:, 0].max()) if len(axis) else float(P[:, 2].min())
+    else:
+        r = np.hypot(P[:, 0], P[:, 1])
+        axis = P[r <= max(0.5, 0.02 * float(r.max()))]
+        z0 = float(axis[:, 2].max()) if len(axis) else float(P[:, 2].min())
+        reach = float(P[:, 2].max())
+    if not reach > z0:
+        reach = float(P[:, 2].max())
+    return z0, reach
+
+
+def _depth_lines(P: np.ndarray, tris: np.ndarray, sym: str, z0: float, reach: float) -> list[dict]:
+    """Inner-wall cross-section rings from throat to mouth (mm), for the front view. At each
+    station the plane Z = z is cut through the mesh and the chain nearest the axis is kept --
+    the inner wall facing the throat (the bore); the outer shell and rolled-lip fragments sit
+    farther out. Rings are symmetry-reduced (the reader's mirrorRing completes them)."""
+    if tris is None or not len(tris) or not reach > z0:
+        return []
+    tol = max(0.05, 1e-4 * float(np.abs(P[:, :2]).max()))
+    out: list[dict] = []
+    for f in np.linspace(EVO_DEPTH_FROM, EVO_DEPTH_TO, EVO_DEPTH_N):
+        z = float(z0 + f * (reach - z0))
+        chains = _plane_slice_chains(P, tris, z)
+        if not chains:
+            continue
+        chain = min(chains, key=lambda c: float(np.hypot(c[:, 0], c[:, 1]).max()))
+        arc = _orient_arc(chain, sym, tol)
+        if arc is None or len(arc) < 3:
+            continue
+        ring = [[round(float(x), 1), round(float(y), 1)] for x, y in _decimate(arc.tolist(), EVO_RING_PTS)]
+        out.append({"z": round(z, 1), "f": round(float(f), 3), "ring": ring})
+    return out
+
+
+def mouth_outline(pts: np.ndarray, tris: np.ndarray) -> list[list[float]] | None:
+    """Front-view mouth outline (mm): the outer silhouette of the meshed horn, shell included,
+    symmetry-reduced (see ``_silhouette_ring``)."""
     if pts is None or not len(pts):
         return None
-    z0, z1 = float(pts[:, 2].min()), float(pts[:, 2].max())
-    rim = pts[pts[:, 2] >= z1 - 0.015 * max(z1 - z0, 1e-9)]
-    if len(rim) < 3:
-        return None
-    xy = [(float(x), float(y)) for x, y in rim[:, :2]]
-    if str(quadrants) == "1":
-        xy = xy + [(-x, y) for x, y in xy] + [(-x, -y) for x, y in xy] + [(x, -y) for x, y in xy]
-    return [[round(x * 1000, 1), round(y * 1000, 1)] for x, y in _hull([(round(a, 6), round(b, 6)) for a, b in xy])]
+    P = pts * 1000.0
+    return _silhouette_ring(P, tris, _mesh_sym(P))
 
 
 def _frame_geometry(design_dir: Path) -> dict | None:
@@ -3640,23 +3828,28 @@ def _frame_geometry(design_dir: Path) -> dict | None:
     if nt is None:
         return None
     pts, tris = nt
-    meta = _read_json(design_dir / "mesh_meta.json") or {}
-    q = ((meta.get("result") or {}).get("quadrants")) or "1234"
+    P = pts * 1000.0
+    sym = _mesh_sym(P)
+    raw: dict[str, np.ndarray] = {}
     sec: dict = {}
     for key, ax in (("h", 0), ("v", 1)):
         chains = _plane_chains(pts, tris, ax) if len(tris) else []
         if chains:
             ch = max(chains, key=len)
-            sec[key] = _decimate([[round(float(pts[i, 2]) * 1000, 1), round(float(pts[i, ax]) * 1000, 1)] for i in ch], 90)
+            raw[key] = np.asarray([[pts[i, 2] * 1000.0, pts[i, ax] * 1000.0] for i in ch], float)
+            sec[key] = _decimate([[round(float(z), 1), round(float(r), 1)] for z, r in raw[key]], 90)
             sec["kind"] = "section"
-    return {"section": sec or None, "mouth": mouth_outline(pts, q)}
+    z0, reach = _depth_span(P, raw)
+    return {"section": sec or None, "mouth": _silhouette_ring(P, tris, sym),
+            "slices": _depth_lines(P, tris, sym, z0, reach)}
 
 
 def evolution(runs: Path, run_id: str) -> dict:
     """Every evaluation of a run in order, for the time-lapse player: score, failure kind, normalised shape
-    parameters, and (when the design was meshed) its wall cross-section and mouth outline. Geometry comes
-    only from the meshes the search saved. Cached in runs/.gui_cache (GUI-owned), keyed on the run's
-    search.ndjson size + mtime, so a running search is re-read as it grows."""
+    parameters, and (when the design was meshed) its wall cross-section, front-view mouth silhouette and
+    inner-wall depth lines (``slices`` from throat to mouth). Geometry comes only from the meshes the search
+    saved. Cached in runs/.gui_cache (GUI-owned), keyed on the run's search.ndjson size + mtime, so a running
+    search is re-read as it grows."""
     d = _resolve_run(runs, run_id)
     nd = d / "search.ndjson"
     st = nd.stat()
@@ -3704,6 +3897,9 @@ def evolution(runs: Path, run_id: str) -> dict:
                 ext["rmax"] = max(ext["rmax"], abs(r_)); ext["z0"] = min(ext["z0"], z); ext["z1"] = max(ext["z1"], z)
         for x, y in (g.get("mouth") or []):
             ext["mmax"] = max(ext["mmax"], abs(x), abs(y))
+        for s in (g.get("slices") or []):
+            for x, y in (s.get("ring") or []):
+                ext["mmax"] = max(ext["mmax"], abs(x), abs(y))
     data = clean({"run_id": run_id, "name": cfg.get("name"), "bounds": {k: [b["lo"], b["hi"]] for k, b in bounds.items()},
                   "extent": ext, "frames": frames,
                   "n_improvements": sum(1 for f in frames if f["improved"])})

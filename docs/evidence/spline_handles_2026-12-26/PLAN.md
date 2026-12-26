@@ -74,7 +74,7 @@ Test-Path runs\.gpu.lock
 - **No gain, and the predictions were bad:** use +1 mm steps, or fit the model below 10 kHz only. Try once, then log.
 
 ## Other horns (step 8), in this order
-State 2026-12-26 16:20: X08 done (ledger L14, L16). Beak done (L18), weak parent. FAV-013 running (L19), then the roll.
+State 2026-12-26 16:20: X08 done (ledger L14, L16). Beak done (L18), weak parent. FAV-013 done (L20). The roll is left; see L21 for the next step.
 1. **X08** `570524569ede`, `runs/20261216T020641Z-screen-3b8eca`: 25.4 mm exit, already holds H 75-79 to 12.7 kHz. Weak: V wobble 4.8, load. Shell mode `grid`. The speaker leader wrap051 is this horn wrapped round the woofer.
 2. **Beak** `867787ea0441`, `runs/20261209T224138Z-screen-b9bc90`: simple edits already helped, so the method must win here. Shell mode `grid`, host grid only 15 x 33.
 3. **FAV-013** `e914a2d42736`, `runs/20261211T144842Z-screen-f95f7c`: owner's star, wants better high-frequency directivity. Same family as the first host.

@@ -2,6 +2,15 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-26 17:30 ET - FAV-013: handles 2.92 -> 1.03, GPU free
+
+- 31 solves, dense check done. H 73 +-8.4 -> 75 +-2.9, V +-4.5 -> +-3.1, 45 degrees +-8.2 -> +-5.0. H at 12.7 kHz 47 -> 60 deg. Corners stay 73 mm ahead of the top.
+- Four horns done, summary in [ledger L21](evidence/spline_handles_2026-12-26/LEDGER.md). Next step waits for the owner. Simulation only.
+
+## 2026-12-26 17:15 ET - Evolution front view: mouth silhouette and inner-wall depth lines
+
+- The search time-lapse front view drew the convex hull of a slab near z-max; a non-planar rim (beak, rolled lip) collapsed to a capsule. It now draws the true front silhouette over all depths plus 14 inner-wall slices from throat to mouth, strong at the mouth and faint at the throat, with a legend. `EVO_VERSION` 3; 184 focused GUI tests pass (10 GUI test files, exit 0), headless dark/light captures checked.
+
 ## 2026-12-26 16:49 ET - Start pages, plans and logs cleaned up
 
 - Owner asked for it: new [README](../README.md) (Boundary Lab, refreshed app), one-page [ACTIVE_STATE](ACTIVE_STATE.md), short [backlog](NEXT_DEV_PRIORITIES.md), [INDEX](INDEX.md) sorted by topic, [CODE_MAP](CODE_MAP.md) starting with "what do you want to change".

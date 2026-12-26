@@ -172,3 +172,31 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Guard change 2:** new `--diag-max 5`: 45-degree wobble above min(parent, 5 deg) costs 1/3 per degree. Fixes lesson 4 of L18. Guarded totals of this run therefore do not compare with earlier ones; the plain score `F` does.
 - **Command:** `handle_search.py configs/h12_fav13.yaml --name h12_fav13 --solves 50 --bulge 8 --diag --diag-max 5`.
 - **Forecast:** the first horn of this family went 2.61 -> 0.80; expect about 1.0 here, H at 12.7 kHz under 70 deg.
+
+## L20 - 2026-12-26 17:25 - FAV-013: WORKED in H, V and 45 degrees
+- **Run:** `h12_fav13`, 31 solves, none failed, stalled by itself. Best is solve 30 `422a395ea8d7` (solve 21 has 1.049 against 1.052 but loses on the guards).
+- **Dense check** (55 frequencies, 8 elements per wavelength), host `20261226T221254Z-screen-d1586c`, best `20261226T221732Z-screen-e5b395/designs/45a24bd0599a`:
+
+| | score | H | V | H at 8 / 9 / 10 / 11.3 / 12.7 kHz | V at the same | 45 deg, 1.6-12.7 kHz |
+|---|---:|---|---|---|---|---|
+| FAV-013 | 2.924 | 72.8 +-8.39 | 48.1 +-4.54 | 70 62 53 50 47 | 46 41 36 39 44 | 58.8 +-8.2 |
+| 12 handles | **1.030** | 74.6 +-2.95 | 48.1 +-3.09 | 79 79 70 71 60 | 48 49 49 55 54 | 58.7 +-5.0 |
+
+- **Handles, mm (driver to mouth):** H -1.6 +2.6 +3.4 +1.8 | 45 deg +3.6 +6.0 +1.4 +6.0 | V -3.6 +0.7 +6.0 +2.9. Three at the 6 mm limit.
+- **Forecast** (L19: about 1.0, H at 12.7 kHz under 70): right.
+- **Costs:** 8 kHz score 0.585 -> 0.786 (search grid). Lowest throat resistance 0.8-5.6 kHz 0.63 -> 0.48. V narrows to 43-45 deg at 2.2-3.6 kHz (parent 48-51).
+- **Still wrong:** H mean 74.6 is 0.4 under the window, H at 12.7 kHz is 60. Corners 73 mm ahead of the top (handles leave the lip alone), centre bulge 34 -> 32 %.
+- **Guards:** `--diag-max 5` was reached exactly (5.0) and the score still ended where the first horn's family suggested. Keep it.
+
+## L21 - 2026-12-26 17:30 - State after four horns
+
+| horn | family | exit | dense score before -> after | keep? |
+|---|---|---:|---|---|
+| `04d3561b8b20` | sculpted R-OSSE | 36 mm | 2.61 -> 0.80 | proof; corners and bulge break the shape rules; ran without guards |
+| X08 `570524569ede` | OS-SE rollback | 25.4 mm | 1.80 -> 1.43 | yes, shape check OK; loading weak |
+| beak `867787ea0441` | rim beak | 36 mm | 5.40 -> 1.95 | no |
+| FAV-013 `e914a2d42736` | sculpted R-OSSE | 36 mm | 2.92 -> 1.03 | acoustically yes; corners and bulge break the shape rules |
+
+- **Pattern:** every horn improved in 27-33 solves. What is left is what wall handles cannot reach: the lip (corners) and the throat length (loading).
+- **All 36 mm horns** still narrow in H at 12.7 kHz (57-65 deg). X08 with its 25.4 mm exit holds 78.
+- **Next, needs the owner's word:** a lip handle that brings the corners back, tried on FAV-013. The roll `b2d354d3d0f6` is the last horn on the PLAN list and can run at any time.

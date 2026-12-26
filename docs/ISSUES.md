@@ -2,6 +2,15 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-26 17:30 ET - Spline handles: what they cannot reach
+
+- OPEN, owner: a handle that moves the lip, to bring the corners back on FAV-013 (73 mm ahead of the top) and on `04d3561b8b20` (48 mm).
+- The 45-degree target `--diag-max 5` answers the 16:45 guard issue for new handle searches.
+
+## 2026-12-26 17:15 ET - Evolution front view
+
+- CLOSED: the time-lapse front view collapsed to a capsule on a non-planar mouth rim (z-max slab). It now draws the silhouette over all depths and 14 inner-wall slices, with a colour ramp and legend.
+
 ## 2026-12-26 16:49 ET - Documentation cleanup
 
 - CLOSED: superseded Boundary Lab and GUI refresh entries of 2026-12-24 to 12-26 are marked below.

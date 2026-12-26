@@ -14,7 +14,7 @@ One page. **Written 2026-12-26.** A pointer, not proof: check with the commands 
 
 | Work | State | Open first |
 |---|---|---|
-| **Spline handles**: tune a finished horn with 12 smooth wall handles | Three horns done (2.62 to 0.84, 1.80 to 1.43, beak 5.40 to 1.95 but uneven at 45 degrees). FAV-013 `e914a2d42736` was on the GPU on 2026-12-26 | [Ledger, last entry](evidence/spline_handles_2026-12-26/LEDGER.md) |
+| **Spline handles**: tune a finished horn with 12 smooth wall handles | Four horns improved: 2.61 to 0.80, 1.80 to 1.43, 5.40 to 1.95 (beak, not worth keeping), FAV-013 2.92 to 1.03. GPU free on 2026-12-26 17:30 ET | [Ledger L21](evidence/spline_handles_2026-12-26/LEDGER.md) |
 | **Boundary Lab link** | Built and merged. Final gate 87 of 87 | [Guide](guides/BOUNDARY_LAB_LINK.md) |
 | **Browser app refresh** | Built and merged | [What changed](evidence/gui_refresh_2026-12-24/README.md) |
 | **Rev 6.2 campaign, Lane A** | Idle, no GPU time. Waits for Lane B: a wider `g_k` range for `spk12h`, and a decision on `spk12l` | [Plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |
@@ -23,7 +23,7 @@ One page. **Written 2026-12-26.** A pointer, not proof: check with the commands 
 
 ## Waiting for the owner
 
-1. Put spline handles on `wrap051`? It needs a half-model version of the handles.
+1. Next step for spline handles: a handle that moves the lip, tried on FAV-013 (recommended in ledger L21), or handles on `wrap051`, which need a half-model version.
 2. Run nights on Boundary Lab's engine (WP6)? Measured equal ([E27](evidence/boundary_lab_integration_2026-12-25/README.md)). It needs a change to the frozen contracts.
 3. Let a night write its five Boundary Lab files as its last step?
 4. Contact JW Sound, and GPL-3.0-or-later for the plugin, before the plugin is shared.
@@ -36,7 +36,7 @@ One page. **Written 2026-12-26.** A pointer, not proof: check with the commands 
 - A horn holds **one** constant angle. "Within 5 degrees" is where that angle may sit.
 - Never compare `J` between goals or score versions. A Boundary Lab speaker score includes box air, HornFab's does not. Never rank one against the other.
 - New v11+ searches need the [size policy](knowledge/SIZE_POLICY.md). Mesh: `rear_res_factor` 3 and a 5, 4 or 3 mm wall, whichever does not fold.
-- Handle searches run with `--bulge 8 --diag`. The score alone does not see 45 degrees.
+- Handle searches run with `--bulge 8`, `--diag` and `--diag-max 5`. The score alone does not see 45 degrees.
 - One GPU job at a time. Never delete `runs/.gpu.lock`.
 
 ## Check it yourself

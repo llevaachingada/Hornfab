@@ -283,6 +283,7 @@ button[disabled],.btn[disabled] { opacity:0.45; cursor:not-allowed; pointer-even
 .legend i { display:inline-block; width:18px; height:0; border-top:2px solid;
   vertical-align:middle; margin-right:5px; }
 .legend i.dash { border-top-style:dashed; }
+.legend i.bar { width:46px; height:6px; border-top:none; border-radius:2px; vertical-align:middle; }
 
 /* ── SVG/chart defaults ─────────────────────────────────────────── */
 svg text { fill:var(--label); font-family:var(--f-mono); font-size:11px; }

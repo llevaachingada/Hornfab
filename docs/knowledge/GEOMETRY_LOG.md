@@ -18,6 +18,11 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-26 Spline handles on FAV-013 (`record_handles_v1`) - WORKED, provisional
+- Parent `e914a2d42736`, 36 mm exit. Main moves: 45 degrees out 4-6 mm near the driver and near the mouth, V out 6 mm at mid depth and in 4 mm at the driver.
+- Dense check: score 2.92 -> 1.03, H 73 +-8.4 -> 75 +-2.9, 45 degrees +-8.2 -> +-5.0. H at 12.7 kHz 47 -> 60 deg.
+- Not fixed: corners 73 mm ahead of the top, 32 % centre bulge. [Ledger L20](../evidence/spline_handles_2026-12-26/LEDGER.md).
+
 ### 2026-12-26 Spline handles on the rim beak (`record_handles_v1`) - PARTIAL, do not continue
 - Parent `867787ea0441`, 36 mm exit. Main moves: top, bottom and side centres in 7-8 mm in the first half, 45 degrees out 8 mm.
 - Dense check: score 5.40 -> 1.95, H 69 +-9 -> 74 +-6, V 51 +-6 -> 55 +-5. H at 12.7 kHz only 57 deg; 45 degrees 43-50 deg from 7 to 11 kHz.
