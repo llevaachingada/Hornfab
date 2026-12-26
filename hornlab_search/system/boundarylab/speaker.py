@@ -240,7 +240,8 @@ def file_solve(root: Path, runs: Path, solve_path: Path, meta: dict) -> dict:
             turn = (lambda p: dialect.pressure_from_bl(p[order], f, rho)) if meta["ports"][port]["kind"] == "normal_velocity" else (
                 lambda p: np.conj(p[order]).astype(complex) * (RHO_AIR / rho))
             h, v, s = (turn(z[k][:, port]) for k in ("h", "v", "sphere"))
-            fit = dialect.sphere_fit(unit(z["sphere_points"]), s, "x", unit(np.vstack([z["h_points"], z["v_points"]])), np.hstack([h, v]))
+            # No mirror is assumed: the mesh of the air in the box isn't even left to right, and above 2 kHz the woofer's field shows it (E29).
+            fit = dialect.sphere_fit(unit(z["sphere_points"]), s, "off", unit(np.vstack([z["h_points"], z["v_points"]])), np.hstack([h, v]))
             arcs.append(np.stack([h[:, at], v[:, at]], 1))
             balloon.append(fit.at(dirs))
             error = max(error, float(fit.error.max()))
@@ -261,7 +262,8 @@ def file_solve(root: Path, runs: Path, solve_path: Path, meta: dict) -> dict:
                          "ports": meta["ports"], "meshes": meta["meshes"], "engine": meta.get("engine"), "app": meta.get("app"), "bl_run": meta["bl_run"], "woofer": WOOFERS[sp.case["box"]]}}
     rundir.write_json_atomic(case_dir / "case.json", record)
     crossed = link._read(sp.case_dir.parent / "crossovers.json") or {}
-    crossed.pop("summary", None)                           # that score belongs to the other solve
+    crossed.pop("summary", None)                           # that score belongs to the other solve, and so do the losses
+    crossed["settings"] = [{**x, "loss": None} for x in crossed.get("settings") or []]
     rundir.write_json_atomic(case_dir.parent / "crossovers.json", crossed)
     horn_response = link.run_folder(runs, sp.horn_run, sp.case["design_hash"]) / "designs" / sp.case["design_hash"]
     try:

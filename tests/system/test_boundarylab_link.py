@@ -473,6 +473,14 @@ def test_whole_hertz_still_reach_the_end_of_a_goals_band():
     assert got.tolist() == [250.0, 1234.57, 12699.21]
 
 
+def test_a_scored_horn_over_the_goals_size_says_so():
+    brief = {"envelope": {"max_mouth_w_mm": 500, "max_mouth_h_mm": 390, "max_depth_mm": 300, "enforce": False, "max_utilization": 1.3}}
+    quarter = np.array([[0, 0, -0.003], [0.28, 0.175, 0.255]])
+    whole = np.array([[-0.28, -0.175, -0.003], [0.28, 0.175, 0.255]])
+    assert link._over_size(quarter, brief) == link._over_size(whole, brief) == "This horn is over the goal's size: 560 mm wide, the goal says 500."
+    assert link._over_size(quarter * [0.89, 1, 1.2], brief) == "" == link._over_size(quarter, {})
+
+
 def test_an_angle_is_judged_only_where_the_goal_judges_it():
     from types import SimpleNamespace
     f = np.array([800.0, 1000.0, 1600.0, 4000.0, 8000.0])
@@ -728,7 +736,7 @@ def test_a_solved_speaker_comes_back_as_one_field_per_driver(tmp_path, monkeypat
     np.savez(parent / "fields.npz", angles_deg=ang, balloon_dirs=dirs, meta="{}")
     (parent / "mesh.msh").write_text("m")
     (parent / "mesh_meta.json").write_text("{}")
-    (parent.parent / "crossovers.json").write_text(json.dumps({"schema": "s", "settings": [], "summary": {"score": 2.0}}))
+    (parent.parent / "crossovers.json").write_text(json.dumps({"schema": "s", "settings": [{"name": "882 Hz", "loss": 1.6}], "summary": {"score": 2.0}}))
     one = sp.Speaker("wrap9", parent, {"box": "10in_28L", "design_hash": "0" * 12, "status": "solved", "seconds": 9}, {}, "20260101T000000Z-screen-000000", f, f, f)
     monkeypatch.setattr(sp, "find", lambda _root, _name: one)
     monkeypatch.setattr(sp, "_score", lambda case, _horn: {"score": 1.5 if case == parent else 2.5, "crossover_hz": 900.0, "slope": "LR4", "id": "speaker_l_spk_v2"})
@@ -757,7 +765,7 @@ def test_a_solved_speaker_comes_back_as_one_field_per_driver(tmp_path, monkeypat
         assert z["channel_tags"].tolist() == [2, 3]
     kept = json.loads((case / "case.json").read_text())
     assert kept["status"] == "solved" and kept["boundary_lab"]["box_air"] is box_air
-    assert "summary" not in json.loads((case.parent / "crossovers.json").read_text())
+    assert json.loads((case.parent / "crossovers.json").read_text()) == {"schema": "s", "settings": [{"name": "882 Hz", "loss": None}]}
     assert link.file_solve(runs, box / "s1.json") == out                     # the same solve again is not filed twice
     meta["bl_run"], meta["ports"] = "s2", meta["ports"][:1]
     (box / "s2.json").write_text(json.dumps(meta))

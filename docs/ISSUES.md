@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-26 01:36 ET - Boundary Lab: what stays open after stages 3 to 5
+
+- OPEN: December's crossover settings break December's own rules once the real woofer and box air are in. All need tuning again before a build. Report only, scoring is unchanged.
+- OPEN: the damping in that comparison (loss factor 0.2) is assumed. A lined box has to be measured.
+- LIMIT: whole speakers need about 7.8 of 8 GB on the graphics card. Other programs on the card have to be closed first.
+
 ## 2026-12-26 01:06 ET - Boundary Lab: one CUDA crash, and whole speakers nearly fill the card
 
 - **Seen once, cause not proven:** Boundary Lab's engine stopped a whole-speaker solve with CUDA error 700 (illegal memory access) with 7.8 of 8 GB in use. The same solve passed the next time.

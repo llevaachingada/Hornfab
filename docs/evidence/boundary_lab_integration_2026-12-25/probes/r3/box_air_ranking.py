@@ -148,7 +148,8 @@ def score():
                 got = SL.total(evals[n], rows[(n, case, again)])
                 raw = {r["fx_target"]: r for r in rows[(n, case, again)] if "error" not in r}
                 # December counts 5 where a rule is broken. The raw loss still tells one speaker from another there.
-                uncapped = sum(w * raw[t]["L_mean"] for w, t in ((.4, 850.), (.4, 900.), (.2, 1000.))) + got["pen"] if len(raw) == 3 else float("nan")
+                # A crossover that was never solved, or can't be, still counts 5 (wrap042 has two of the three).
+                uncapped = sum(w * (raw[t]["L_mean"] if t in raw else 5.0) for w, t in ((.4, 850.), (.4, 900.), (.2, 1000.))) + got["pen"]
                 line[f"{air}_{'again' if again else 'as_solved'}"] = {k: got[k] for k in ("J", "L833", "L882", "L980")} | {"raw": uncapped, "rows": [
                     {k: r.get(k) for k in ("fx_target", "fx", "L_mean", "loss_w", "sym_tol", "delay", "gain", "error")} for r in rows[(n, case, again)]]}
         out.append(line)

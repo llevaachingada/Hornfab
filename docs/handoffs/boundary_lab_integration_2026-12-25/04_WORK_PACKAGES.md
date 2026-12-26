@@ -198,7 +198,7 @@ Once a month: fetch Boundary Lab, run the E1, E7 and E11 to E16 checks on the ne
 |---|---|---|---|---|
 | **R1** | Same answers, speed and memory on the 4060? | WP5 | WP6 | Yes |
 | **R2** | How long does a whole speaker with box air take on the 4060? | WP5, last row | Whether box air can be in a search or only a final check | Yes |
-| **R3** | **Does the air inside the box change which speaker wins?** | WP3 step 5 | How much of WP8 is worth building | Yes |
+| **R3** | **Does the air inside the box change which speaker wins?** **Answered 2026-12-26 (E29):** not in a damped box, once the crossover is tuned again. The damping is assumed | WP3 step 5 | How much of WP8 is worth building | Yes |
 | R4 | Do our coarse woofer meshes hold up? | Same speaker, 3 mesh sizes | How far to trust R3 | Yes |
 | R5 | Are the foam presets realistic? | Preset against a published measurement | WP8 | No |
 | R6 | How sensitive is the phase plug report to mesh size? | Their `compression_driver` example, 3 mesh sizes | WP9 | No |

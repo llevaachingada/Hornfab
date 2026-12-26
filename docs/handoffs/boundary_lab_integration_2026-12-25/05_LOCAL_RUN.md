@@ -17,10 +17,10 @@ Update this table in every commit. States: `not started`, `working`, `passed`, `
 | 0 Get ready | Nothing on screen | - | passed | Panel installed in `boundary-lab-hornfab` (`5033c9d`), engine doctor exit 0, link tests 38 passed |
 | 1 The link on Windows | Send a horn, press Solve, get the score, on the real PC and the real graphics card | 0 | passed | [E26](../../evidence/boundary_lab_integration_2026-12-25/README.md): 29 of 29 lines on the RTX 4060, beams within 0.0005 dB, four boxes ticked |
 | 2 GPU test of their engine | A yes or no: may nights move to their engine later | 0 | passed | [E27](../../evidence/boundary_lab_integration_2026-12-25/README.md): yes, nights may move. Same answers and memory, 0.77 to 1.08 times our time |
-| 3 The panel | Horn list, every horn type, goals, inside Boundary Lab | 1 | working | Panel tried in the window: lists, goal and types load in 4 to 8 s. The gate for five types is next |
-| 4 Whole speakers | Horn, box, woofer and crossover in one Boundary Lab file | 1 | working | Box air off: sum within 0.099 dB of HornFab's. R3 is solving |
-| 5 Nights feed it | Last night's best horns waiting in the panel, plots drawn | 1 | working | Five files of the last night open in 1.0 s each with plots. Slider test is next |
-| 6 Wrap up | One pull request, ready for the owner to merge | the rest | not started | |
+| 3 The panel | Horn list, every horn type, goals, inside Boundary Lab | 1 | passed | [E28](../../evidence/boundary_lab_integration_2026-12-25/README.md): 38 of 38 lines from a fresh install. Five types, each score within 0.002 of HornFab's own. 60 of 76 types usable |
+| 4 Whole speakers | Horn, box, woofer and crossover in one Boundary Lab file | 1 | passed | [E29](../../evidence/boundary_lab_integration_2026-12-25/README.md): sum within 0.099 dB with box air off, and back with a score. R3, 14 of 15 speakers: in a damped box `wrap051` still wins |
+| 5 Nights feed it | Last night's best horns waiting in the panel, plots drawn | 1 | passed | [E30](../../evidence/boundary_lab_integration_2026-12-25/README.md): five files open in 1.0 to 1.8 s with plots, and a moved slider is compared with the right parent, 24 of 24 |
+| 6 Wrap up | One pull request, ready for the owner to merge | the rest | working | Full suite, link and app tests done. The last full gate is running |
 
 ## Read first, nothing more
 

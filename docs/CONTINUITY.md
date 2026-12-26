@@ -1,5 +1,13 @@
 # CONTINUITY
 
+## 2026-12-26 01:36 ET - Boundary Lab local run: stages 3, 4 and 5 passed
+
+- Stage 3: `gate.py --only lists` from a fresh install, 38 of 38 lines. Five types picked in the panel under one goal, scores within 0.002 of HornFab's own engine (E28).
+- Stage 4: 14 of 15 speakers solved with box air in 56 minutes. Bare box: no crossover keeps December's rules. Damped box, tuned again: 41 of 41 keep them, `wrap051` first, rank correlation 0.95 (E29).
+- Stage 5: 24 of 24 lines on the night of 11 December, the newest night opens in about a second per file (E30).
+- Fixed: the sphere of a whole speaker was rebuilt as if left and right were the same, up to 21% off for the woofer above 2 kHz, now 0.26%. The panel says when a scored horn is over its goal's size. A filed speaker no longer carries the other solve's crossover loss.
+- Tests: link 67 passed, app 1,193 passed (`runs/junit/boundary_lab_gui_final_2026-12-26.xml`). The full gate on this code is running and gets its own entry.
+
 ## 2026-12-26 01:30 ET (Lane A check-in) - no change; GPU on the Boundary Lab gate
 
 - Lane A 0 GPU-h in the window. GPU lock held by pid 22804 (`boundary lab link gate`, 13 %, no

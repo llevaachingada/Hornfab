@@ -1,7 +1,7 @@
 # HornFab on today's Boundary Lab: what ran and what came out (2026-12-25)
 
 Evidence for the [integration packet](../../handoffs/boundary_lab_integration_2026-12-25/README.md).
-E1 to E17 used test rigs and changed nothing in `hornlab_search/`. **E18 to E24 test the finished link.** Every run used throwaway copies in a cloud container.
+E1 to E17 used test rigs and changed nothing in `hornlab_search/`. **E18 to E24 test the finished link.** E1 to E25 used throwaway copies in a cloud container. **E26 to E30 ran on the owner's Windows PC with its RTX 4060.**
 
 **What it shows**
 
@@ -13,7 +13,7 @@ E1 to E17 used test rigs and changed nothing in `hornlab_search/`. **E18 to E24 
 
 **What it does not show**
 
-- Nothing ran on a GPU or on Windows. Your RTX 4060 is untested with their engine. That is the biggest open question.
+- E1 to E25 did not run on a GPU or on Windows. E26 and E27 did, and closed that question.
 - **Same family:** our engine is a patched copy of theirs. Matching numbers prove the two are interchangeable. They do not prove either one
   matches a microphone.
 - Coarse meshes, low frequencies (4 kHz and below), a toy goal. The scores here say nothing about which horn is good.
@@ -538,6 +538,107 @@ Three frequencies (1, 4, 8 kHz), each case in a fresh process, the first run thr
   35.37 against 44.05 s (1.25). Our own engine differed by 17 percent between the two, so read these ratios as plus or minus that much.
 - **What it can't do that ours can** is unchanged: a source louder in the middle, and the close-surface correction. An adapter has to refuse those by name.
 - Matching is not validation: ours is a patched copy of theirs.
+
+## E28. The panel: horn list, every type, goals (stage 3)
+
+Same PC and versions as E26. The panel has three tabs: **This horn**, **My horns**, **New horn**. Lists come from HornFab through the shared folder in about 3 s, then small pictures are drawn at low priority.
+
+- **Types:** 60 of the 76 in the catalogue draw here. Sixteen can't be used yet and say why in the list: several drivers (6), CAD-only (4), stiff-piston throat (3), a drawing tool of their own (3).
+  57 of the 60 also draw under the owner's 80 x 50 goal up to 8 kHz.
+- **Goals:** 15 are offered, all with one steady angle per plane. One newer brief is left out because HornFab's own settings check turns it down today.
+- **The robot's test**, from a fresh plugin install: **38 of 38 lines** ([log](logs/40_five_types_gate.log)). One goal, 80 x 50 degrees from 900 Hz to 8 kHz, picked in the panel, then five types picked and solved. Every score is within
+  0.002 of HornFab's own engine and every solve is in HornFab's list of runs.
+
+| Type | Score here | HornFab's own engine | Beams, worst | Solve to score |
+|---|---|---|---|---|
+| Conical | 85.9934 | 85.9934 | 0.0004 dB | 102 s |
+| OSSE with a rounded-rectangle mouth | 33.4674 | 33.4676 | 0.0005 dB | 26 s |
+| R-OSSE | 392.8534 | 392.8518 | 0.0003 dB | 11 s |
+| Bi-Radial with an ES-450 style mouth | 18.4059 | 18.4062 | 0.0003 dB | 30 s |
+| Salmon, elliptical | 151.4305 | 151.4306 | 0.0018 dB | 17 s |
+
+These are plain starting shapes, not tuned for that goal, so the scores say nothing about the types.
+Plain "OSSE" was in the list first. Its starting shape is bigger than this goal allows, HornFab refuses to score it, and so does the panel. Another type took its place.
+
+![Every horn type with a picture](images/panel_new_horn.png)
+
+![A type picked, judged by the goal picked before it, solved](images/panel_type_solved.png)
+
+| Found by looking or by the gate | Now |
+|---|---|
+| The panel cut text off beside an open beam map | Everything wraps |
+| Blank pictures showed noise | Blank |
+| Plain OSSE was refused under an 8 kHz goal: its own file allows 5,000 mesh points | A goal picked here uses the production cap of 12,000. Only the refusal changes, never the mesh |
+| Horns with goals to 12.7 kHz came back without a score: Boundary Lab takes whole hertz, the goal ends at 12,699.21 Hz | Frequencies within 0.2 percent carry HornFab's own number |
+| A horn 60 mm wider than its goal got a score without a word: HornFab refuses only 30 percent past the limit | The panel says how much it is over |
+| Horns without free dimensions were labelled "Conical" | No type is named when nothing tells it |
+
+## E29. Whole speakers (stage 4)
+
+System mode: freestanding horn over a ported 28-litre box, December's `wrap051`, crossover 882 Hz (horn LR2, woofer LR8). HornFab's side is the stored installed solve: two ideal stiff pistons, port shut,
+28 frequencies from 300 Hz to 4 kHz at 10 m. In this table Boundary Lab's side is its own command line, at HornFab's frequencies, and its own channel code. Raw sums, nothing masked, levels set equal over 300 to 3,000 Hz.
+[Tool](../../../integrations/boundary_lab/speaker_gate.py), [log](logs/36_whole_speaker_gate.log).
+
+| Box air | Summed response against HornFab's | Horn alone | Woofer alone | Time |
+|---|---|---|---|---|
+| **Off** (HornFab's way) | **within 0.099 dB** (line: 0.2) | 0.027 dB | 0.032 dB | 108 s |
+| On, bare box, real 10PR320 | up to 12.2 dB apart, at 673 Hz | 0.73 dB | 14.0 dB | 141 s |
+
+[measured] The project is one file with two tabs, horn and box, both in place, the real woofer's datasheet values, and the crossover in two channels. It is built in about 10 s.
+
+[inferred] Why box air changes it: the dip at 673 Hz and the peak at 714 Hz sit on the port's own pipe resonance (718 Hz for its length and end correction) and the box's standing waves (650, 722 and
+760 Hz for its 434 x 264 x 284 mm inside). Their plugin draws a bare box, without lining, so these show at full strength. HornFab's model has no inside at all.
+
+- A finer box mesh (14.3 and 6 mm) agreed to 0.111 dB with air off but ran out of the 8 GB with air on (13,570 surface points). At 18 and 12 mm the solve peaks at 7.8 GB.
+- A horn is an ideal *velocity* source in Boundary Lab, a woofer on a voltage is close to constant *acceleration*. The horn's channel therefore carries a 1 Hz first-order low-pass.
+- Not covered: cone breakup, a lined box, the horn's real driver. Cone depth, surround and cap are the box library's assumed values.
+
+### And back: solved with the window's own button
+
+`gate.py --only speaker` ([log](logs/38_speaker_window_gate.log)): `wrap051` opens in 16 s with the 882 Hz crossover, horn and box as two tabs. Boundary Lab's Solve button takes 167 s for 28 frequencies.
+HornFab then files it as a solved speaker of its own and its own speaker score gives **3.49**, against 1.88 for HornFab's own solve without the box air. Six of six lines.
+
+![A whole speaker solved in Boundary Lab, scored by HornFab](images/panel_whole_speaker.png)
+
+- [measured] The two frequency lists differ: Boundary Lab spaces its own evenly, HornFab packs them round the crossover. Reading HornFab's own field at an even list moves its score by 0.03 to 0.09 (two speakers,
+  28, 46 and 60 frequencies). With a bare box the resonances are sharp, and the same speaker scores 3.96 at HornFab's list and 3.49 at the even one. The panel says so. The two are never ranked together.
+- [measured] The first filed solve warned of a 12% error in the rebuilt sphere. The rebuild assumed that left and right are mirror images. The mesh of the air in the box isn't even, and above 2 kHz the woofer's own
+  field differs by 24 to 34% between the two sides, at a level where the crossover has long taken it out. Without that assumption the error is 0.26% at most, against HornFab's own 2,048 directions at 1, 2.5, 3.2 and 4 kHz.
+- **One crash, not repeated.** The first try, on 25 December at 11:26, ended after about 80 s with CUDA error 700, an illegal memory access, inside Boundary Lab's engine, with 7.8 of 8 GB in use. The same solve
+  passed the next time. The cause is not proven. The gate now stops at once when Boundary Lab reports a failed solve.
+- Some wrapped horns can't be drawn with the coarse mesh, because their thin wall would cut through itself. The builder then tries two finer ones. `wrap039` needs the second. `wrap058` needs the third, and that
+  speaker then runs out of the card's 8 GB.
+
+### R3. Does the air inside the box change which speaker wins?
+
+Report only, no scoring change. [Script](probes/r3/box_air_ranking.py), [log](logs/39_box_air_ranking.log). December's ten best speakers and five drawn at random (seed 1217). Fourteen of the 15 were solved, `wrap058` doesn't fit on the card.
+**56 minutes** of the three hours were used. Only the two sound fields are swapped. The rules, weights and penalties are December's own, and with HornFab's fields they give December's scores back.
+
+| Box | Crossover | Crossovers that keep December's rules | Order against December's | First |
+|---|---|---|---|---|
+| **Air with a loss factor of 0.2**, a stand-in for lining | tuned again, same slopes | **41 of 41** | **0.95** | **`wrap051`, as in December** (2.21, was 2.03) |
+| The same | December's | 0 of 41 | 0.91, on an uncapped score | `wrap051` |
+| Bare, as Boundary Lab draws it | tuned again, same slopes | 0 of 41 | 0.04, on an uncapped score | no usable ranking |
+| The same | December's | 0 of 41 | 0.37, on an uncapped score | no usable ranking |
+
+- **In a damped box the same speaker wins, and the order hardly moves.** Every score rises, most by 0.1 to 0.3, `wrap048` by 0.6 and the 12-inch `wrap042` by 0.9.
+- **December's crossover settings can't be used as they are.** With the real woofer and the box air, all of them need tuning again.
+- In a bare box no crossover keeps the rules, so every speaker gets the capped 5. The uncapped column was added here to see an order at all, and it is only a hint.
+- [assumption] The loss factor of 0.2 is not measured. It leaves the box's standing waves a Q of about 5. The answer hangs on it, so it needs a real lined box.
+
+## E30. Last night's horns, already solved (stage 5)
+
+[measured] `link night runs` wrote the five best horns of the night of 16 December (60 horns, one goal) in 44 s. From the panel's list each opened in the same window **in 1.0 to 1.25 s** with its beam map drawn
+(line: 5 s), and each still knew its horn and its run. One of them solved again gave the same horn, beams within 0.0008 dB and the same score, 1.5109. The horns of that night have no
+free dimensions, so the slider test used the night of 11 December: five files in 1.26 to 1.78 s, the best one solved again (0.6095, as stored), one slider moved, and the change was compared with the right parent.
+**24 of 24 lines** ([log](logs/37_night_gates.log)). The first run on the newest night missed one line, the memory left on the card: another program of the owner had taken 2 GB meanwhile.
+The gate now leaves other programs' memory out. The 150 MB limit is the same.
+
+![From the night of 16 December, in the panel](images/panel_last_night.png)
+
+- The newest *recorded* night (18 December) solved one horn, so a night is counted by the clock, noon to noon, and the newest one with five horns that can be ranked together is used.
+- The map stops at 90 degrees because HornFab stores the front half of its arcs. Nothing is made up behind the horn.
+- A cold start of Boundary Lab itself takes about 5 to 6 s on this PC. The files open in the window that is already there.
 
 ## Run it again (reconstructed command lines)
 

@@ -1,5 +1,12 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-26 01:36 ET - Boundary Lab local run: stages 0 to 5 passed, wrapping up
+
+- Parent integrator: the local Claude Code session on `claude/happy-mccarthy-hhbfgp` (PR #93, draft). The merge is the owner's.
+- Works on the owner's PC: the link, the panel (lists, 60 types, 15 goals), whole speakers both ways, last night's five horns. [Progress table](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md), [evidence E26 to E30](evidence/boundary_lab_integration_2026-12-25/README.md).
+- **Box air (R3), report only:** in a damped box with the crossover tuned again, `wrap051` still wins and the order holds (rank correlation 0.95, 14 speakers). The damping is an assumption.
+- **Waiting for the owner:** the merge, nights on Boundary Lab's engine (WP6), the message to JW Sound, the plugin's licence, one command at the end of a night.
+
 ## 2026-12-26 01:30 ET - Lane A check-in: no change; GPU on the Boundary Lab gate
 
 - GPU lock held by pid 22804 (`boundary lab link gate`, 1167 MiB / 13 %, no campaign night); disk

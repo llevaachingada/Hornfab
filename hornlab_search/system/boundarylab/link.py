@@ -439,6 +439,16 @@ def _score(design, cfg, resp, run_dir, sha256, symmetry, seconds):
                           "drawn. Press Generate, then Solve.") from exc
 
 
+def _over_size(points, brief) -> str:
+    """A plain line when a horn HornFab did score is over its goal's size. HornFab refuses only well past that, so the panel has to say it."""
+    limit = [round(x) for x in config_mod.envelope_policy(brief).product_limits_mm]
+    lo, hi = 1000 * np.asarray(points).min(0), 1000 * np.asarray(points).max(0)
+    size = [round(float(hi[i] - lo[i] if lo[i] < -0.01 else 2 * hi[i])) for i in (0, 1)] + [round(float(hi[2] - lo[2]))]     # a mirrored mesh holds half
+    slack = (1, 1, 15)                                     # the shell and the driver's face count in the depth, as in HornFab's own check
+    over = [f"{s} mm {word}, the goal says {m}" for s, m, x, word in zip(size, limit, slack, ("wide", "high", "deep")) if s > m + x]
+    return f"This horn is over the goal's size: {'; '.join(over)}." if over else ""
+
+
 def _parent_score(run_dir: Path, design_hash: str, freqs) -> float | None:
     """The stored horn's score counting only ``freqs``, so both sides are judged on the same points."""
     cfg = config_mod.load_config(run_dir / "config.yaml")
@@ -614,6 +624,9 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
            "design": ev.design_hash, "edited": ev.design_hash != horn["design"], "alone": alone, "parent": parent, "goal": goal["name"],
            "objective_version": sub.objective_version, "score": float(ev.objective) if scored else None,
            "fair": bool(fair and scored), "notes": notes, "filed_utc": rundir.utc_now()}
+    mesh = run_dir / "designs" / ev.design_hash / "mesh.msh"
+    if scored and mesh.is_file() and (big := _over_size(mshio.read_msh(mesh).xyz, cfg.brief)):
+        notes.append(big)
     if ev.error:
         why = str(ev.error).strip().splitlines()[0].split(": ", 1)[-1][:300]
         if "outside the exploration envelope" in why:      # the goal's own size limits, with the numbers in brackets
