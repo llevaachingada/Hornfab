@@ -1,5 +1,7 @@
 # Docs index â€” topic catalog
 
+[Spline handles on finished horns (2026-12-26)](evidence/spline_handles_2026-12-26/README.md) - plan, evidence ledger and findings for tuning a solved horn with 12 smooth wall handles.
+
 [Rev 6.2 Lane A 13:30 check-in (2026-12-17)](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-17_1330.md) - owner verify-tier night launched at the free GPU boundary; campaign queue still gated. Historical timestamped receipt, not a new authorization.
 
 [HF archive discovery senior re-audit](handoffs/HF_ARCHIVE_DISCOVERY_SENIOR_REAUDIT_2026-12-16.md) and [parameter-bound empirical addendum](handoffs/HORN_PARAMETER_BOUNDS_EMPIRICAL_ADDENDUM_2026-12-16.md) - advisory research, with [published census/scripts](evidence/parameter_bounds_census_2026-12-16/README.md); no new campaign authority. [FAV-016 archived config](evidence/reference_speaker_2026-12-14/configs/fav016/README.md).

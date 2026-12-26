@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-26 14:00 ET - Spline handles on finished horns: plan and ledger
+
+- Owner asked for a test: tune a finished horn with a few smooth wall handles instead of formula knobs, 50 solves to 12.7 kHz.
+- Audit and research are filed. [Start here](evidence/spline_handles_2026-12-26/README.md); the [ledger](evidence/spline_handles_2026-12-26/LEDGER.md) names the next step.
+- Measured on stored solves: 3 mm edits add up within 5-7 %, so a pressure model needs about one solve per handle. No GPU used yet.
+
 ## 2026-12-26 13:30 ET (Lane A check-in) - no change; checkout back on main
 
 - GPU free (lock absent; 833 MiB residual, no night); disk 118.5 GB. The checkout is on `main`,

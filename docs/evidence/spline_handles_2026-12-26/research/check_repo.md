@@ -1,0 +1,181 @@
+# check_repo (agent report, 2026-12-26, read-only)
+
+Agent output, saved as received. Corrections are in check_repo.md and check_sources.md; they win.
+
+- **corrected** [families] canonical_record_v2 is the only registered family that starts exactly on an arbitrary solved horn
+  - canonical_record_v2 is the only one found with a continuous zero-edit AND the host's own outer shell. V5gd also deforms this host, but only as a throat waist: its control is a no-knob mode, the outer shell differs by up to 2.31 mm, and the smallest move in my grid was 9.4 mm (depth fractions below 0.02 not tried).
+  - Evidence: Measured on CPU. Zero-edit on 633722def7dc is identical in points and digest. V5g refused all 24 knob sets tried. But the registered sibling directional_throat_v5gd_family accepted the same host with knobs in 216 of 216 combinations, and its empty-knob control is inner-identical.
+- **corrected** [families] The existing record knobs move only the vertical plane, late in the wall; there is no H, diagonal
+  - No H-only, diagonal-only or multi-station knob is exposed: true. 'Late in the wall' is wrong for g_vt_hold, which pulls the early and middle V wall in (0.05 moved the host up to 4.5 mm). sin^2 also moves the 45-degree wall at half strength. edits.py already holds unexposed H, diagonal and section edits (termination_split, diagonal_pull, section_steering).
+  - Evidence: record_body.py VT_KNOBS/BEAK_KNOBS; edits.py vertical_timing and vertical_beak. Both use a sin^2 azimuth weight. vertical_timing applies -strength*growth*(1-s) from the throat onward, with s = 0 up to u = 0.6.
+- **confirmed** [families] The 11 commonly searched v2p formula knobs cannot reproduce 69% (rms) of the +3 mm bump
+  - 
+  - Evidence: Re-ran the linearised fit at 04d3561b8b20: unexplained rms 0.74 / 0.69 / 0.69 with 9 / 11 / 13 knobs. The 15 generic local bumps leave 0.30-0.89 with 11 knobs. It is a linear geometric result and says nothing about acoustic benefit.
+- **confirmed** [families] A close version of the proposal was already run on this exact parent: G4 (4 C2 stations
+  - 
+  - Evidence: runs/20261212T170210Z-screen-b615db/search.ndjson: 27 rows, seed n=0 F 0.68485, next best 0.77399 (n=9). 21 knobs = 13 body + 8 wall. G4_WALL_SEGMENT.md says it was stopped with the night and is not a verdict. I found no resumed run.
+- **confirmed** [families] 633722def7dc is not an improvement on the owner's angle-hold measure: J fell 1.989 to 1.953
+  - 
+  - Evidence: audit.json: J 1.989 to 1.953, worst-plane rms 2.1435 to 2.3111 deg. The best of the 18 edited arms on parent a is h_in3 at 2.3090, still above native. README section 3 says no promotion. H wobble alone did improve, 1.77 to 1.57. Starting from the parent is a recommendation, not a measurement.
+- **confirmed** [families] Three earlier searches with the record knobs gained only 0.029, 0.227 and 0.015 J
+  - 
+  - Evidence: PRIORITY10_QUEUE_2026-11-19.md lines 201-202, 405-410 and term split. The third run's config searches g_vt_mm and g_vt_hold, so it is a record-knob search. Caveats: 30, 30 and 42 rows, all on the old v10 score and other hosts. The third had only 2 new solves (40 cache hits), and its cost was attributed to throat loading.
+- **confirmed** [families] record_body.py hashes only the host points, not the edit code, so changing geometry/edits.py would silently
+  - 
+  - Evidence: points_digest hashes sampler version, shape and points. resolve_grid checks only the host digest, then applies the knobs. The edited record_digest goes into meta but is not compared on rebuild. tools/search_preflight.py _family_implementation_digest names record_body as lacking an implementation digest.
+- **confirmed** [families] Native FREEFORM spline profiles cannot represent the example horn, because anchor z must strictly increase
+  - 
+  - Evidence: freeform.py rejects non-increasing anchor z (around line 590) and builds the meridian with CubicHermiteSpline, which is C1. Host apex is at station 76-82 of 96, with the lip returning up to 23.1 mm in z.
+- **confirmed** [families] Smooth normal-displacement handles are geometrically safe on this host: 18 fields
+  - 
+  - Evidence: Re-ran: all 18 fields pass at +/-3 and +/-6 mm, minimum clearance 11.1 mm against 11.87 native. I added the missing combination test: 40 random mixes of all 18 within +/-3 mm all passed (minimum 11.0 mm). Within +/-6 mm, 33 of 40 passed; 5 failed on an inverted offset cell and 2 on a secondary turn. So 6 mm on many handles at once is not safe. No mesh built.
+- **corrected** [families] New handles should use arc length and normal displacement. The current edits use station index
+  - The numbers hold, but only vertical_timing is radial; vertical_beak moves points axially (z). 0.06 is local to about 85% of the H arc: it is 0.44 at 70% and 0.90 at the lip end. The V wall never fell below 0.62 at the sampled points. The design advice is inferred.
+  - Evidence: Re-ran probe: index 0.6 is 68.8% of H arc and 75.2% of V arc. |n.r| on the H wall at 85% arc is 0.06.
+- **confirmed** [families] Existing record knobs act lopsidedly on half-span records: a 10 mm beak moved the lower lip 0
+  - 
+  - Evidence: Re-ran: axial lip move 0.0 / 5.0 / 10.0 mm at lower / side / upper. The existing half test checks host_mouth_height_mm, which reads only the last (upper) row, plus the x = 0 edges.
+- **confirmed** [families] Registering a new family means a new module appended to _added(), which covers all four dispatch routes
+  - 
+  - Evidence: family_registry.py: grid, mesh_build, generated_space and generated_knobs all append _added(). The registry test asserts exact lists for all four. test_family_map.py requires a map row per kind. The only test file mentioning FAMILY_LAWS is test_di_evidence.py. A fifth list, bo_surface_families, is hard-coded separately and matters only for BO.
+- **confirmed** [local-evidence] No body edit beat leader A (04d3561b8b20) or B on worst-plane wobble.
+  - 
+  - Evidence: audit.json: best edited arm on A is 2.309 vs 2.1435 native; on B 2.5188 vs 2.4865. 633722def7dc is 2.311 with J 0.036 better. Scope is the 18 fixed fold-study arms per parent, not every possible edit.
+- **corrected** [local-evidence] The H throat wall at z 14-50 mm is the strongest and most frequency-local place to move metal
+  - 5-8 kHz band average is about 1.9-2.1 deg/mm; single bins run from about 0.3 (5 kHz) to 3.2 (6.7 kHz). Below 2.3 kHz the two pairs with data show at most about 0.05 deg/mm; the v04 pair starts at 4 kHz. The cut spans about z 17-44 mm at 10% of peak. 'Strongest' holds only among the edits tested.
+  - Evidence: Recomputed three pairs from geometry and response.npz. Peak cuts are 4.13, 4.51 and 4.81 mm at z 30-31. H widening at 5-8 kHz is about 0.3-3.2 deg/mm by bin.
+- **corrected** [local-evidence] V-wall edits near the throat move H strongly although the H wall is unchanged: about 1.6-2.1
+  - The 1.6-2.1 deg/mm band average is right, but single bins run 0.6-3.1. In four of the five arms the V edit peaks at z about 85 mm, not near the throat; only cdf8fe peaks at z 47 mm. Sign: opening V narrows H. In cdf8fe the sign reverses below about 7.5 kHz. Judging handles on all planes is supported.
+  - Evidence: Recomputed five runs against 227625. The H row is unchanged (0.0 mm). Mean |dH| per peak V mm over 8-10.1 kHz is 1.86, 1.75, 1.78, 1.64 and 2.08.
+- **confirmed** [local-evidence] Mid-body response is nearly linear and additive at 3 mm. On leader A the 6 mm odd
+  - 
+  - Evidence: Recomputed. H edit on H width: odd6 3.00 deg rms, odd6 minus twice odd3 0.15 deg. One-sided H+V superposition error at 3 mm is 0.05-0.13 deg on most hosts (beak V 0.22 inward); the odd part is only 0.02-0.11. A curvature term exists: even part 0.63 deg at 6 mm, so a central difference is preferable.
+- **corrected** [local-evidence] Mid-body H/V/diagonal handles have almost no headroom left on leader A: modelled best mix is under
+  - On the official measure leader A goes from 2.14 to 2.11 deg worst rms (about 1 mm H in, 1 mm diagonal out), or F 0.685 to 0.658 at about 1.5 mm each. The finish parent goes 3.39 to 2.58 deg at about V out 5.3 mm (F 1.026 to 0.857). The quoted 1.97/1.95 and 3.1/2.3 are not on the official scale. The conclusion stands.
+  - Evidence: Own quadratic model on the official log-frequency Home measure, fitted to the fold arms. Not solved at any optimum.
+- **confirmed** [local-evidence] Leader A does not hold its angle to 12.7 kHz: H 73.4 / 54.6 / 47.6 deg
+  - 
+  - Evidence: Recomputed from the laneA band A response.npz: H 73.5 / 54.7 / 47.7 deg at 8 / 10.1 / 12.7 kHz; V 46.9 / 35.6 / 42.2. A7_STATUS.md line 32 records the M1 H+V collapse. The gap is 27-30 deg to 75-77.5 deg. That it cannot be closed locally is inferred; my per-mm readouts at 10-12.7 kHz ranged about 0.2-2.4 deg/mm by arm and bin.
+- **confirmed** [local-evidence] Exit size is a stronger 12.7 kHz lever than wall edits: on one Crowe-X body
+  - 
+  - Evidence: ADJUDICATION.md section 9: 25.4 mm exit H 75/76/75 vs 36 mm 73/69/63 at 8/10/12.7 kHz; Re z at 900 Hz 0.16 vs 0.36. My readout of the stored responses gives 75.0 and 62.8 deg at 12.7 kHz. One body, ideal source. 'Stronger than wall edits' is an inference across different bodies, not a matched test.
+- **confirmed** [local-evidence] Leader A's limiting plane is V, and about 39% of its V wobble variance lies at 1.6-1.8 kHz
+  - 
+  - Evidence: Recomputed: 40% log-weighted share in the 1600 and 1763 Hz bins (V 58.1 and 52.8 deg). Largest slope there on leader A is 0.08 deg/mm. On other parents a diagonal edit reaches 0.29 deg/mm. Mouth height as the lever is inferred; KH-050 is an unreviewed association.
+- **confirmed** [local-evidence] The noise floor is set by frequency sampling, not mesh or re-solve. Re-solve is 0.000 deg
+  - 
+  - Evidence: Fold parity beamwidth differences are about 1e-5 deg. P2 results A: at most 0.12 deg from EPW8 to EPW12. E_V2_COMPACT_DELTA.md: Home SD 0.055 deg (n = 4), delta 0.11. The numbers are measured; frequency sampling as the cause is inferred. The compact lineage also shows a systematic verify-minus-screen shift of -0.097 deg.
+- **confirmed** [local-evidence] The nearest prior version of the proposed idea (G4: four H and four V smooth
+  - 
+  - Evidence: search.ndjson has 27 rows, seed 0.68485, best edited 0.77399, budget 260.
+- **confirmed** [local-evidence] The searchable record knobs that exist today (V timing, V-lip beak) gained only 0.029 and 0.227 J
+  - 
+  - Evidence: PRIORITY10_QUEUE_2026-11-19.md lines 201-202, 236-242, 405-407. Bar 0.4677. Whole-family reshape 15.549 to 9.305 (6.24 J). Old v10 score, and that result was still far behind the v10 leader.
+- **confirmed** [local-evidence] Local edits did win where the host lacked that freedom: X08 top/bottom centreline pinch of 15%
+  - 
+  - Evidence: QUEUE_REVIEW_2026-12-17.md: J 2.56 to 2.22, H wobble 5.3 to 3.0 deg, best speakers use 12-16% pinch. KH-051 is marked unreviewed. One solve per case. The side pinch made it worse (2.95).
+- **confirmed** [best-horns] The example horn 633722def7dc is the wrong starting host: it is worse than its own parent
+  - 
+  - Evidence: Recomputed F 0.7143 vs 0.6849; V wobble 2.31 vs 2.14, H wobble 1.57 vs 1.77. Explorer home_hold: parent 1.77/1.73, child 1.57/1.85 (H/V), so its worst plane also gets slightly worse; only the two-plane combination mildly favours the child. 'Wrong host' is a judgement.
+- **confirmed** [best-horns] e914a2d42736 (FAV-013) is the best horn of the family and the best POC host: F8 0.586
+  - 
+  - Evidence: Verify F 0.5856, H 76.28/1.60, V 50.30/1.81, solved to 16 kHz, H 70.7/52.8/47.6/42.6 deg at 8/10/12.7/16 kHz. Lowest home_w1_v1 value among December search rows in runs/. FAV-013 note confirmed. 'Best POC host' is a judgement: scored to 12.7 kHz it is poor (F 2.93 before size penalty, HF hold 21.5/10.2 deg).
+- **confirmed** [best-horns] The family has practically plateaued below 8 kHz: the best run fell 0.764 to 0.608
+  - 
+  - Evidence: f95f7c search.ndjson: 0.7638 at n 0, 0.6078 at n 200, 0.5997 at n 240, 0.5896 at n 243 of 250. e914 re-solves give 0.5856, 0.5896 and 0.6095. New bests were still arriving in the last 10 evaluations, so 'plateaued' stays an inference.
+- **confirmed** [best-horns] Broad wall edits have almost no headroom on converged hosts: +-3 mm arms predict at most 0.018
+  - 
+  - Evidence: Recomputed parabolas from the stored arms: parent a V-edit gain 0.018 at +1.1 mm; b at most about 0.001; roll V-edit 0.027 at +1.5 mm. These are single-axis. A joint H/V/diagonal model predicts slightly more: a 0.027, b 0.037, roll 0.146 (roll needs moves up to 3.8 mm). None solved.
+- **confirmed** [best-horns] Unconverged hosts respond strongly to the same edits: beak 867787ea0441 F8 2.05 to 1.75
+  - 
+  - Evidence: Recomputed: beak neutral 2.051, H+V in 6 mm 1.751. Finish neutral 1.026, V out 3 mm 0.896.
+- **confirmed** [best-horns] A wall-handle search from this exact parent already exists and is unfinished: 8 smooth wall amplitudes
+  - 
+  - Evidence: runs/20261212T170210Z-screen-b615db/search.ndjson: 27 rows including the seed; best edited 0.774 vs 0.685.
+- **corrected** [best-horns] No valid 36 mm-exit solve found keeps H at 75 deg or more to 12.7 kHz
+  - No valid 36 mm solve holds 75 deg: true. But 63 deg is not the best. runs/20261215T050015Z-screen-a68e0a (same body 2e92fec2ee09, uncached, 14.5 deg start with cap 516) reads 71.7 deg at 12.7 kHz and at least 68.3 from 8 kHz up. That is a synthetic source arm, not a named driver. A second cached run, 6d66af, shows the same false 75 and should also be excluded.
+  - Evidence: Scanned 978 December rows under runs/ reaching 12.7 kHz (top-level designs only; worktrees and verify subfolders not scanned). bccf9f is cached with the same key and solve hash as the 12.7 mm run 12ddf7, so it is invalid.
+- **confirmed** [best-horns] On a 36 mm exit the 12.7 kHz angle depends heavily on the source model
+  - 
+  - Evidence: Recomputed: e27674 62.8 deg, 2a73f0 48.4 deg at 12.7 kHz; the curves agree up to 9 kHz. The config description states cap radius 71.891 mm. A third arm, a68e0a, reads 71.7, so the spread is about 23 deg. HF_METRIC_AUDIT line 26 gives the 11.62 kHz validity boundary.
+- **confirmed** [best-horns] All four recommended hosts load, reproduce their hash and freeze with zero inner-wall error
+  - 
+  - Evidence: Re-ran the rebuild: inner error 0 for v2p, roll, X08 and beak hosts. Grid shell differs by 2.0-2.2 mm (v2p) and 1.7 mm (roll); normal shell is exact. X08/Crowe-X and beak are exact with grid and off by 1.0-1.8 mm with normal. Hash checked on e914, 04d3, 6337 and 2e92 only.
+- **confirmed** [best-horns] For rolled-lip hosts the record route's fold check is inert, because the unedited host already fails
+  - 
+  - Evidence: edits.validity fails no_fold_before_lip on e914, 04d3, 6337, 2e92, 5705 and b2d3. apply_knobs rejects only checks the host itself passes. The width/height, positive-radius and lip-clearance checks, and the shell offset check, remain active.
+- **confirmed** [best-horns] The owner's current investment is the X08 horn wrapped round the woofer: wrap051 (20c6d4bc5aec) leads
+  - 
+  - Evidence: wrap_speakers STATUS.md: 60 scored, wrap051 J 2.03. ACTIVE_STATE.md 2026-12-26 01:36 says wrap051 still wins. Pinch 2.56 to 2.22 confirmed. 'Current investment' is an interpretation.
+- **confirmed** [search-stack] The 633722/04d3 host does not hold its angle to 12.7 kHz: F(12k7) is about 2.61
+  - 
+  - Evidence: Repeated the join with the 19-point cache entry: F 2.611, H 74.05/8.29, V 48.39/5.25, HF hold 21.1/11.6 deg. Four 3-point entries that completed the join give 2.68-2.73. The join mixes two solves and has no size penalty. Not found for 633722: its own response stops at 8 kHz.
+- **confirmed** [search-stack] 633722def7dc is slightly worse than its parent on the sanctioned Home fitness (0.714 vs 0.685)
+  - 
+  - Evidence: Recomputed 0.7143 vs 0.6849. H wobble also improved (1.77 to 1.57), so J is not the only number that moved the right way.
+- **confirmed** [search-stack] An already solved 36 mm Crowe-X horn is a much better 12.7 kHz starting host: F 1.476
+  - 
+  - Evidence: e27674 row: F 1.4762, H 73.55/3.11, V 55.44/1.81, HF hold 5.64/1.85 pass, 6513 DOF, 66.9 s solve. F includes size 0.179 and load; without size it is 1.297, the fair comparison with 2.61. With another source cap (2a73f0) the same wall gives 1.785 before size and fails the HF hold at 9.5 deg.
+- **confirmed** [search-stack] Beamwidth response to smooth radial body edits is close to linear up to about 6 mm
+  - 
+  - Evidence: Re-ran on 5 parents: single-plane +/-6 mm R2 0.91-0.98, joint H+V +/-6 mm 0.89-0.94, joint +/-12 mm 0.55-0.81. Covers broad mid-body edits below 8 kHz only; not narrow handles or the throat.
+- **confirmed** [search-stack] A linear model of the full beamwidth vector is far more sample-efficient than a scalar model
+  - 
+  - Evidence: Re-ran on the six CMA runs with 20 training solves: vector model 0.89-0.97, scalar GP -0.10 to 0.38. Caveats: retrospective, on CMA samples that were contracting, with 9-11 global knobs. At 12 solves the vector model gives 0.70-0.94.
+- **confirmed** [search-stack] No acoustic Jacobian, Gauss-Newton or least-squares search path exists in the repo
+  - 
+  - Evidence: Grep of hornlab_search and tools: matches are surface Jacobians (sensitivity.py, translate.py, design_intelligence), beam-shape or balloon fits, box EQ and crossover tools. None drives a horn search from beamwidth derivatives. docs/evidence scripts do contain linear response fits (throat_archive_learning expand_fit.py), used offline.
+- **confirmed** [search-stack] Use search.fitness home_w1_12k7_v1 with the hf12k7_2026-12-14 brief; the throat-loading policy has not
+  - 
+  - Evidence: home_fitness.py defines the id. config.py allows only home_w1_v1, home_w1_12k7_v1 and speaker_v1. The brief exists at examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_hf12k7_2026-12-14.yaml. The loading score doc says 'experiment, not adopted'; SCORING_REFERENCE says planned, not promoted.
+- **confirmed** [search-stack] A 12.7 kHz quarter-horn screen costs about 55-70 s and well under 1 GB of solver VRAM
+  - 
+  - Evidence: My wider sample: 84 uncached 28-frequency solves at 4.5-7.5k DOF, median 54 s, 10-90% 45-76 s, median VRAM 305 MB, maximum 841 MB. 60 solves is then about 0.9-1.2 GPU-h. Not checked: the 5,244 and 6,282 DOF meshes for 633722; its stored 8 kHz solve used 4,492 DOF.
+- **corrected** [search-stack] At 60 solves, scalar CMA is comfortable only up to about 7-8 knobs: median 96%
+  - 7-8 knobs: median 91% of final gain at 60 solves, worst 78%. 9-12 knobs: median 68%, worst 14%. The direction holds; the 96% figure depends on which runs are included, since short runs inflate it.
+  - Evidence: My recount used December runs with at least 100 rows and readable bounds: 6 runs with 7-8 knobs, 15 with 9-12. The original selection rule (11 and 18 runs) was not reproduced.
+- **confirmed** [search-stack] The closest precedent, 8 smooth wall amplitudes searched with 13 body knobs on the same parent
+  - 
+  - Evidence: Same run b615db: 27 of 260 solves, seed still best at 0.68485, stopped by the night's STOP file.
+- **confirmed** [search-stack] Broad mid-body bumps alone offer little below 8 kHz on this host: the three-mode linear model
+  - 
+  - Evidence: Re-ran: 0.685 to 0.655 at H -1.73, V -0.30, diagonal +1.63 mm. My quadratic version gives 0.658. In-sample model, not solved.
+- **confirmed** [search-stack] A 36 mm exit itself limits H near 12.7 kHz: a flat 36 mm source is about 64
+  - 
+  - Evidence: Piston formula recomputed at c = 343 m/s: 63.9 deg and 97.1 deg at 12.7 kHz. Exit control 62.8 vs 75.0 deg. 'Limits' is too strong as a hard ceiling: the same 36 mm body read 71.7 deg with another source arm (a68e0a).
+- **confirmed** [boundary-lab] Boundary Lab's published code has no optimizer, loft/spline/NURBS geometry, shape handles or shape gradients.
+  - 
+  - Evidence: Own git grep over src, docs, scripts and geometry_providers on the 6 origin branches in the local clone: 0 files. The only optimizer call is minimize_scalar at src/blab/ui/balloon.py:1286, fitting a superellipse exponent. Not fetched afresh, so it reflects the clone's last fetch.
+- **confirmed** [boundary-lab] The author probably has a private Ath optimizer plugin that is not shipped.
+  - 
+  - Evidence: .gitignore contains geometry_providers/ath_optimizer/. Commit ce4ce18 (John White, 2026-12-23) is titled 'Add generator plugin to .gitignore'; 05b797a tidies it. No such folder in either local clone. The ignore line is measured; the plugin's existence and function stay inferred.
+- **confirmed** [boundary-lab] The author publicly says his recent work uses topology optimization and evolutionary algorithms on GPU
+  - 
+  - Evidence: Salford webinar page, read through a fetch summary: the wording is in the biography, not a feature list. The abstract separately says Boundary Lab enables numerical optimization of acoustic structures. Published, not measured.
+- **confirmed** [boundary-lab] The mesher's FREEFORM family is already a spline-handle horn: H/V profile anchors with tangents
+  - 
+  - Evidence: freeform.py docstring and code: anchors [z, r] or [z, r, angleDeg], Hermite meridians, blended crossSections stations. examples/freeform_sculpt.yaml has 11 bounds. No independent diagonal profile; the diagonal is set only by section shape.
+- **confirmed** [boundary-lab] FREEFORM cannot represent the example horn: it rolls back up to 23.1 mm in z
+  - 
+  - Evidence: Re-ran the fit: rollback up to 23.09 mm; 14 anchors with tangents still give 8.00 mm rms and 25.4 mm max. At z = 155 mm the 45-degree radius is 75.10 mm vs 99.00 for an ellipse. Best-fit exponent falls to 1.29, below the allowed 2-16. Misfit excludes the rolled lip.
+- **confirmed** [boundary-lab] The reusable surface entry is PointGridHornGeometry plus build_mesh_with_info: it accepts any smooth grid
+  - 
+  - Evidence: geometry.py: surface_fit 'auto' means interpolate, or approximate for FREEFORM, and explicit interpolate on FREEFORM is refused. grid_build.py uses it. export_solid.py uses the mesher's same pole helpers. Example horn: 8,730 triangles, 1.57 s mesh time. That time comes from search.ndjson, not mesh_meta.json.
+- **confirmed** [boundary-lab] In our own earlier searches, freeing wall anchors beat moving only mouth angles and exponent: -45.7%
+  - 
+  - Evidence: HANDOFF_6b.md: 30.945 to 16.789 (-45.7%), 11 knobs, 400 new solves plus 60 cached; freeform_hv 3 knobs, 722 evaluations, -8.3%. Three anchor bounds were pinned in the best run. Old objective, 90x90 target, generic start.
+- **confirmed** [boundary-lab] Spline-anchor search from a generic start depends strongly on the seed (spread 25.7% of median
+  - 
+  - Evidence: DAY_2026-11-12_ANALYSIS_PARTIAL.md lines 621-626: 25 seeds, 151 rows each, median 18.589, spread 4.780 (25.7%). The warm-start benefit is inferred and was not tested there.
+- **confirmed** [boundary-lab] About 8 anchors with tangents describe each principal profile of the example horn to 0.23 mm
+  - 
+  - Evidence: Re-ran: 8 anchors with tangents give H 0.229 mm rms (max 0.87) and V 0.041 mm rms (max 0.17) up to z = 159 mm, lip excluded. The best superellipse section alone leaves 5.8 mm rms, which supports the inferred need for a diagonal mode.
+- **unverified** [boundary-lab] New handle knobs on a frozen host should appear as sliders in the Boundary Lab window
+  - 
+  - Evidence: Code supports it: link.py recipe_of makes one slider per searched bound present in the knobs, and editor.py draws them. But link.py clears all sliders if rebuilding from them does not return the exact design hash. Nobody ran a canonical_record_v2 horn through the bridge, and I did not either.
+- **confirmed** [boundary-lab] Boundary Lab's plugin API can drive generate-solve-read loops but is GUI-hosted, with one active
+  - 
+  - Evidence: docs/advanced/geometry-provider-api.md, 'Host services' and 'Requests and scheduling': a desktop-injected ProviderHost, one provider request waiting beside active work, no frequency, backend or physics override. Keeping batch search in our own pipeline is inferred.
+- **confirmed** [boundary-lab] CAD can feed Boundary Lab only as a tagged mesh; built-in STEP import was proposed
+  - 
+  - Evidence: GitHub API: PR 56 'feat: CAD import (STEP to mesh assembly)', closed 2026-11-24, merged_at null. The plugin API takes MeshData or mesh files. The fusiontomsh README states CC BY-NC 4.0. I did not search for another CAD route beyond the plugin doc, so 'only' rests on that doc.

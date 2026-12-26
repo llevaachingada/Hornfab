@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-26 14:00 ET - Spline handles
+
+- OPEN: `04d3561b8b20` narrows to 48 deg H at 12.7 kHz. Its 36 mm exit may be the limit; the 50-solve handle test will show how much the wall can do. [Plan](evidence/spline_handles_2026-12-26/PLAN.md).
+
 ## 2026-12-26 12:05 ET - Closed: two Lane A notes outside `main`
 
 - CLOSED: the check-ins `2afd5575` (local `main`) and `a36cb8ac` (merged branch) were never pushed. Both are in `main` now.
