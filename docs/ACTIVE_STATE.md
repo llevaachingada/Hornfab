@@ -12,6 +12,14 @@
 - **Box air (R3), report only:** in a damped box with the crossover tuned again, `wrap051` still wins and the order holds (rank correlation 0.95, 14 speakers). The damping is an assumption.
 - **Waiting for the owner:** the merge, nights on Boundary Lab's engine (WP6), the message to JW Sound, the plugin's licence, one command at the end of a night.
 
+## 2026-12-26 07:30 ET - Lane A check-in: no change; branch clean
+
+- GPU free (lock absent; 0 MiB / 0 %, no night), disk 120.9 GB. Branch
+  `claude/happy-mccarthy-hhbfgp` clean vs origin (untracked `PR_BODY.md`); reconcile to `main` later.
+  B's `g_k`/`spk12l` still absent (eighteenth cycle); Lane A **0 GPU-h**. HF audit + balloon
+  falsifier remain the last deliverables; only distance/far-field convergence is left. A.9
+  unchanged; 24 h §7.1 unmet. [check-in 07:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-26_0730.md).
+
 ## 2026-12-26 01:30 ET - Lane A check-in: no change; GPU on the Boundary Lab gate
 
 - GPU lock held by pid 22804 (`boundary lab link gate`, 1167 MiB / 13 %, no campaign night); disk

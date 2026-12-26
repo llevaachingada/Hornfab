@@ -1,5 +1,16 @@
 # CONTINUITY
 
+## 2026-12-26 07:30 ET (Lane A check-in) - no change; branch clean
+
+- Lane A 0 GPU-h; GPU free (lock absent; 0 MiB, no night); disk 120.9 GB. Branch
+  `claude/happy-mccarthy-hhbfgp` clean vs origin (untracked `PR_BODY.md`); the Boundary Lab lane's
+  edits are committed. B's `g_k`/`spk12l` artifacts absent for an eighteenth cycle; no bound
+  invented; the 24 h section 7.1 test remains unmet. No Home segment, A.9 unchanged (g4 STOP delta
+  0.11; e_v2_compact REFUSED).
+- HF audit (`84651989`) and balloon-cut falsifier (`26435474`) remain the last deliverables; only
+  distance/far-field convergence is left (needs a solve).
+- Next 6 h check-in ~2026-12-26 13:30 ET.
+
 ## 2026-12-26 02:25 ET - Boundary Lab local run finished: stages 0 to 6 passed
 
 - `gate.py` on the final code: **87 of 87 lines**, all parts in one run (E31). Link tests 67, app tests 1,193 passed. The full offline suite ran once on 25 December: 9,074 passed, 62 need the optional BoTorch package and pass (96 of 96) where it is installed.
