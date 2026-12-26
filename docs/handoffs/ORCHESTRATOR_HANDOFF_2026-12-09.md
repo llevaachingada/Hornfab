@@ -1,5 +1,7 @@
 # Orchestrator handoff — 2026-12-09 (successor)
 
+> **Replaced, do not follow.** By the close-out package. Status checked 2026-12-26: [register](README.md).
+
 For the agent that takes HornFab from here. The 2026-12-08 handoff
 ([ORCHESTRATOR_HANDOFF_2026-12-08](ORCHESTRATOR_HANDOFF_2026-12-08.md)) and its two plans remain the
 source of the work packages; this document records **what actually shipped, what is verified, what

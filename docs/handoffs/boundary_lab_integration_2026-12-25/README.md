@@ -1,7 +1,7 @@
 # HornFab and Boundary Lab: review and plan (2026-12-25)
 
-**Status: STEPS 1 TO 4 ARE BUILT AND TESTED ON THE OWNER'S PC (2026-12-25).** The link, the panel, whole speakers and last night's horns. The Progress table in
-**[05 The local run](05_LOCAL_RUN.md)** has the proof for each. Waiting for the owner: merging the pull request, and the decisions below.
+**Status: DONE. Built, tested on the owner's PC and merged into `main` on 2026-12-26.** The link, the panel, whole speakers and last night's horns. The Progress table in
+**[05 The local run](05_LOCAL_RUN.md)** has the proof for each. Still the owner's: the decisions below.
 [How to install and use it](../../guides/BOUNDARY_LAB_LINK.md).
 
 **Owner direction, 2026-12-25:** Boundary Lab is the base software and the main window. HornFab extends it. The browser app may stay.

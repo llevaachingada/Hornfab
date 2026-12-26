@@ -1,5 +1,7 @@
 # Interface freeze — horn + woofer next-day sprint, 2026-11-30
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 Parent-owned. Frozen before parallel implementation. Source handoff:
 `docs/handoffs/HORN_WOOFER_NEXT_DAY_2026-11-30.md`. This file records the interface agreement
 only; it grants no solve authorization and changes no frozen contract.

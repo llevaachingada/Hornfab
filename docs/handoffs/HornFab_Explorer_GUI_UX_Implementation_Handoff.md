@@ -1,5 +1,7 @@
 # HornFab Horn Explorer — GUI product and usability implementation handoff
 
+> **Finished, kept as history.** The Explorer exists. Status checked 2026-12-26: [register](README.md).
+
 **Assignment:** local frontend implementation lead, coordinating with the senior Opus Explorer backend owner. **Baseline:** inspected December 1, 2026 ET, HEAD `511fa22f3d7601437f00941af976beeaf77eca74`. **Status:** implement, not another architecture proposal. This is a focused companion to `HornFab_Horn_Explorer_Opus_Implementation_Handoff_v4.md` (especially §6, WP2–WP3 and Gates A–C); it does not supersede scientific constraints or authorize new solves.
 
 ## 0. Mission and operating rules

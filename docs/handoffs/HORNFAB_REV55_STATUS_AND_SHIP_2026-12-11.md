@@ -1,5 +1,7 @@
 # Rev 5.5 status vs plan, verification evidence, and ship checklist
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-11. This handoff answers "where are we, is it working, what ships". The full
 technical report is `scratch/scientific_ai_rev5_5_2026-12-11/REV55_REPORT.md` (gitignored;
 ship-relevant artifacts are mirrored under `docs/` and `examples/` as listed below).

@@ -1,5 +1,7 @@
 # Collaborator publication register (2026-12-16)
 
+> **Finished, kept as history.** Everything is on `main` now. Status checked 2026-12-26: [register](README.md).
+
 Development snapshot on `task/rev55-sci-2026-12-11`, PR #90. Not a release validation.
 Initial preflight: main e8869c4f; canonical c8598eed (191 ahead of main, six ahead of remote branch).
 Remaining unique branches: claude/hungry-sinoussi-4bc609 (4), research/hf-speed-2026-12-11 (11), docs/readme-refresh (2), fix/targeted-bo-preflight-2026-11-30 (1), task/08-home-reseed-2026-12-08 (1).

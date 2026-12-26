@@ -1,5 +1,7 @@
 # HornFab 18 kHz broadband acceleration — controlling implementation plan
 
+> **Replaced, do not follow.** Order of work replaced by the two-lane plan. The science stands. Status checked 2026-12-26: [register](../handoffs/README.md).
+
 > **Execution note (2026-12-11 PM):** this plan's science, thresholds, gates and identities stand.
 > Its sequencing and staffing are superseded by
 > [`HORNFAB_HF_SPEED_TWO_LANE_PLAN_2026-12-11.md`](HORNFAB_HF_SPEED_TWO_LANE_PLAN_2026-12-11.md),

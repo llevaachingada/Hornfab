@@ -1,5 +1,7 @@
 # HornFab HF speed — two-lane architecture and implementation plan
 
+> **Finished, kept as history.** Results in the two HF speed lanes. Status checked 2026-12-26: [register](../handoffs/README.md).
+
 2026-12-11 ET · **Controlling plan for the research worktree**
 `C:/Users/hunte/Hrns/hornlab-search/.claude/worktrees/hf-research`, branch
 `research/hf-speed-2026-12-11` (from `c5160e14`). Lane handoffs:

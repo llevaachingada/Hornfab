@@ -1,4 +1,7 @@
 # HornFab | Asymmetric horn and woofer integration — senior research addendum
+
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-15 ET | Decision support, not a new master plan or authorization
 Inspected canonical HAL checkout at d7f0927e, task/rev55-sci-2026-12-11; concurrent dirty files. This note is the only intended write. No solver, mesher, test suite, deployment, Git mutation, new dependency, purchase or queue action.
 

@@ -1,5 +1,7 @@
 # Installed speakers in HornFab · architecture and implementation handoff
 
+> **Finished, kept as history.** Now the Crossover tuner and Solved speakers pages. Status checked 2026-12-26: [register](README.md).
+
 15 December 2026 · canonical checkout `C:/Users/hunte/Hrns/hornlab-search` · reviewed at `f69a3b8c` with live uncommitted spacing work. This is the implementation brief for the existing Horn + woofer GUI. It extends the [session contract](INSTALLED_SESSION_INTERFACE_2026-12-14.md), [readiness plan](../plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md) and [owner placement rules](../../AGENTS.md). No new product shell, master plan, acoustic objective or scheduler.
 
 **Owner outcome.** Choose two real speakers by name, inspect what was simulated, move a delay control and immediately see how the response changes, then change the physical assembly and deliberately request a new solve. Return the next morning to the result, settings and comparison. No terminal, pasted folders, YAML editing or need to remember hashes.

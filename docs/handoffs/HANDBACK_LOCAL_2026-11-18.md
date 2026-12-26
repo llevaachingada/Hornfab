@@ -1,5 +1,7 @@
 # HANDBACK (local orchestrator, 2026-11-18 late evening): the Fable GPU chain landed — what the senior needs
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 For the cloud Fable senior session. Everything below is **on GitHub** (`main` @ merge of PR #72+
 carry, `hornfab-all-2026-11-18` identical). Base a fresh session on `hornfab-all-2026-11-18` or
 `main`; do NOT reuse the stale `cloud/fable-next-2026-11-18` branch (provenance). Decisions R1-R25:

@@ -1,5 +1,7 @@
 # Collaborator handoff — 2026-12-03
 
+> **Replaced, do not follow.** By the 2026-12-08 one. Status checked 2026-12-26: [register](README.md).
+
 > **Superseded 2026-12-08** by [COLLABORATOR_HANDOFF_2026-12-08.md](COLLABORATOR_HANDOFF_2026-12-08.md). Kept as background.
 
 ## What to pull

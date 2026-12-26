@@ -1,5 +1,7 @@
 # EXECUTE FIRST — owner correction, including woofer overlap (2026-12-14)
 
+> **Finished, kept as history.** The rule is in the owner correction above. Status checked 2026-12-26: [register](README.md).
+
 This is the short implementation assignment. It takes precedence over conflicting D-06 flush constraints and over wording in FREESTANDING_HORN_PLACEMENT_OWNER_CORRECTION_2026-12-14.md that could be read as forbidding acoustic shadowing. Parent integrator registers dated owner amendment and approves new versioned policy/schema; preserve old policy/fixtures/identities, do not alter frozen contracts or other lanes' files. CPU only. No GPU, new meshes, live staging, or git mutations by subagents.
 
 ## Exactly what owner wants

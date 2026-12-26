@@ -1,5 +1,7 @@
 # Orchestrator handoff, 2026-12-08
 
+> **Replaced, do not follow.** By the 2026-12-09 one, then the close-out package. Status checked 2026-12-26: [register](README.md).
+
 For the agent that takes HornFab from here in a separate session. It covers two plans:
 
 1. **Explorer:** [alignment plan](../plan/EXPLORER_ALIGNMENT_PLAN_2026-12-08.md). Make it live over every solve and rank on what the owner wants.

@@ -1,5 +1,7 @@
 # Local checkout handoff readiness — 2026-12-05
 
+> **Finished, kept as history.** The whole folder is session history. Status checked 2026-12-26: [register](../README.md).
+
 > **Superseded 2026-12-08** by [COLLABORATOR_HANDOFF_2026-12-08.md](../COLLABORATOR_HANDOFF_2026-12-08.md). Kept as background.
 
 This is a handoff of **unfinished local work**, not a release certification. Canonical checkout:

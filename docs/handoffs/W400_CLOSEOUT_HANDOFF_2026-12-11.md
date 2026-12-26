@@ -1,5 +1,7 @@
 # W400 close-out handoff — 2026-12-11
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 Canonical checkout `C:/Users/hunte/Hrns/hornlab-search`, branch
 `task/closeout-scorer-queue-2026-12-10` (tracks `origin`). This document is the next-agent entry
 point; it assumes no prior conversation. Full evidence is in

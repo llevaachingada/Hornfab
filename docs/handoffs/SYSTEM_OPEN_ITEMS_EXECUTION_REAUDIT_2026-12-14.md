@@ -1,4 +1,7 @@
 # System open items — senior execution re-audit, 2026-12-14
+
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](README.md).
+
 Read-only audit HAL HEAD b5bdeea5 branch task/rev55-sci-2026-12-11, dirty concurrent tree. No tests/solves executed by reviewer; earlier reported test results are not independently reproduced. This is a bounded execution addendum to docs/plan/HORNFAB_UNIFIED_SYSTEM_DISCOVERY_AND_COOPTIMIZATION_IMPLEMENTATION_PLAN_2026-12-13.md (§§4–6,10). Parent owns integration, reserve CPU slots, no GPU/new native/stage jobs without separate approval, no edits to other lanes, no main merge. Current owner freestanding placement correction supersedes D-06 for freestanding only. Do not reopen entire plan.
 ## P0: B2 dry join vs production integration
 Verified latest tools/analysis/rev6_b2_join.py:122–146 now calls inspect_stage_plan, probes capability, checks case dir/status and adds blockers. docs/evidence/b2_installed_join_2026-12-14/README.md reports three valid old packets, all missing cases, no grant; no acoustic validation. Claim "no callers" stale for inspector, true for production and verified_installed_key. _case_state:103–119 only checks existence/status; a solved label is not verified reuse. _refusal:149–158 treats ANY exception as PASS, including a coding bug, and selftest:161–200 reseals selected controls; exact failure reasons not asserted. No need to stage old packets merely to prove gate.

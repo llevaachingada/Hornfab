@@ -1,4 +1,7 @@
 # Implementation handoff: HornFab GUI, three independently shippable stages
+
+> **Finished, kept as history.** Stages 1 and 2 built. The 2026-12-24 refresh came after. Status checked 2026-12-26: [register](README.md).
+
 Status: PROPOSED / awaiting owner authorization and parent lane release. Audit baseline be6b5eb4, task/closeout-scorer-queue-2026-12-10. This handoff does not authorize runtime changes or queue dispatch.
 Canonical plan: [HORNFAB_GUI_UNIFICATION_2026-12-10.md](../plan/HORNFAB_GUI_UNIFICATION_2026-12-10.md). Read in full. The plan supersedes the informal chat proposal only, not frozen contracts, the current closeout or earlier scientific gates.
 

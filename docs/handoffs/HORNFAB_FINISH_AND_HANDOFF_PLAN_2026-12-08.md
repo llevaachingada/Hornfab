@@ -1,5 +1,7 @@
 # HornFab: finish Design Intelligence, clean up, push, hand off
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-08. Branch `hornfab-all-2026-11-18`, HEAD `6a2d449d`.
 For: one orchestrator agent and up to three cheap workers.
 

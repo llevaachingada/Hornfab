@@ -130,7 +130,7 @@ Companion catalogs: [research by topic](../research/README.md) ·
 - [docs/evidence/HOME_OSSE_HIFI_RERANK_2026-11-16.md](HOME_OSSE_HIFI_RERANK_2026-11-16.md) — 2026-11-16 — Spearman +0.87/+0.89 vs J_v7; top-N overlap 18; dsp and passive rankings reported.
 - [docs/evidence/RESCORE_V6_V7_2026-11-12.md](RESCORE_V6_V7_2026-11-12.md) — 2026-11-12 — 22,928 rows rescored; top-20 overlap 2/20, Kendall tau 0.32 (class A): rankings diverge.
 - [docs/evidence/OBJECTIVE_V4_TOLERANCES.md](OBJECTIVE_V4_TOLERANCES.md) — 2026-10-27 — Recommends Option A physical tolerances with per-class blocks and floors.
-- [docs/evidence/objective_v2_rescore/](objective_v2_rescore) — 2026-10-24 — 18,059 records: Spearman rho 0.989; both compare-tier claims survive; v1 drift 0.
+- `docs/evidence/objective_v2_rescore/` (folder not in git) — 2026-10-24 — 18,059 records: Spearman rho 0.989; both compare-tier claims survive; v1 drift 0.
 - [docs/evidence/OBJECTIVE_V2_RESCORE.md](OBJECTIVE_V2_RESCORE.md) — 2026-10-24 — Verdicts recomputed: v1 medians reproduce; v2 claim tables printed, several survive.
 
 ## Search, cohorts and verification
@@ -362,3 +362,90 @@ Sixteen folders present in the checkout but absent from this catalog; recorded h
 
 - [crowex_1in_system_2026-12-14/](crowex_1in_system_2026-12-14/README.md) - 1-inch Crowe-X in the box: Stage A packet, X04 preferred over the near-equivalent `e_cx25_hv3`, horn position outweighing horn choice for the vertical null, and the crossover-spacing cost. Stage A held; no solve and no queue entry.
 - [reference_speaker_2026-12-14/](reference_speaker_2026-12-14/DECISION_RECORD.md) - compact two-way reference speaker: the v1-v7 acoustic decision record (driver adjudication, directivity returns, robust-v2 selection grid, HF16K selection tranches, the 220 mm spacing study) with its configs, data and scripts. No folder README; `DECISION_RECORD.md` is the entry point.
+
+## Folders that had no line until 2026-12-26
+
+Titles as written in each folder, newest first. Open the folder for the outcome.
+
+- [spline_handles_2026-12-26](spline_handles_2026-12-26/README.md) - Spline handles on finished horns (started 2026-12-26)
+- [gui_refresh_2026-12-24](gui_refresh_2026-12-24/README.md) - GUI refresh, 2026-12-24
+- [throat_resonance_2026-12-24](throat_resonance_2026-12-24/README.md) - Throat-load swing: archive numbers, 2026-12-24
+- [fav008_roll_v4_wrap220_verify_2026-12-18](fav008_roll_v4_wrap220_verify_2026-12-18/EVIDENCE.md) - v4 `wrap220` - verify and 8-16 kHz evidence (2026-12-18/22)
+- [component_assembly_2026-12-16](component_assembly_2026-12-16/README.md) - Reusable acoustic components — senior reconciliation and CPU evidence (2026-12-16)
+- [metric_bo_restore_2026-12-16](metric_bo_restore_2026-12-16/README.md) - Metric-aware BO restoration — evidence ledger (2026-12-16)
+- [parameter_bounds_census_2026-12-16](parameter_bounds_census_2026-12-16/README.md) - Parameter-bound census preservation
+- [qd_archive_elites_2026-12-16](qd_archive_elites_2026-12-16/ACOUSTIC_EVIDENCE_POLICY.md) - QD1 acoustic evidence policy — archive elite selection (2026-12-16)
+- [throat_archive_learning_2026-12-16](throat_archive_learning_2026-12-16/README.md) - Directional throat expansion: archive study and 1-inch check, 2026-12-16
+- [acoustic_audit_senior_review_2026-12-14](acoustic_audit_senior_review_2026-12-14/ADJUDICATION.md) - Senior adjudication: acoustic progress audit 2026-12-14
+- [acoustic_progress_audit_2026-12-14](acoustic_progress_audit_2026-12-14/00_EXECUTIVE_REPORT.md) - 00 — Executive report: one month of HornFab, audited
+- [archive_discovery_ui_2026-12-14](archive_discovery_ui_2026-12-14/README.md) - Archive discovery - isolated read-only UI receipt (2026-12-14)
+- [b2_installed_join_2026-12-14](b2_installed_join_2026-12-14/README.md) - B2 installed dry join - ledger and blockers (2026-12-14)
+- [cohort_closure_2026-12-14](cohort_closure_2026-12-14/README.md) - Four-case cohort closure (R3.1) — 2026-12-14
+- [component_library_2026-12-14](component_library_2026-12-14/README.md) - Component library and compact enclosure evidence Ãƒ‚· 14 December 2026
+- [crowex_1in_loading_2026-12-14](crowex_1in_loading_2026-12-14/README.md) - 1-inch exit: can it regain loading without losing coverage?
+- [discovery_integration_2026-12-14](discovery_integration_2026-12-14/README.md) - Discovery integration - clean-checkout verification (2026-12-14)
+- [fixed_preview_ui_2026-12-14](fixed_preview_ui_2026-12-14/README.md) - Fixed-horn preview - isolated UI receipt (2026-12-14)
+- [hf_narrowing_candidate_designs_2026-12-14](hf_narrowing_candidate_designs_2026-12-14/README.md) - HF narrowing design review — candidate designs and CPU mesh proof (2026-12-14)
+- [hf_narrowing_designs_install_2026-12-14](hf_narrowing_designs_install_2026-12-14/) - data files, no write-up (data, scripts)
+- [hf_narrowing_review_2026-12-14](hf_narrowing_review_2026-12-14/) - data files, no write-up (archive_hf_widths.txt, compare.py, compare.txt)
+- [identity_audit_2026-12-14](identity_audit_2026-12-14/README.md) - Installed-identity audit and repair — 2026-12-14
+- [identity_exposure_2026-12-14](identity_exposure_2026-12-14/README.md) - Historical installed-identity exposure — bounded read-only inventory (2026-12-14)
+- [installed_integration_2026-12-14](installed_integration_2026-12-14/README.md) - Installed two-way session: pose, evaluation, crossover comparison — 2026-12-14
+- [system_integration_verification_2026-12-14](system_integration_verification_2026-12-14/README.md) - Independent CPU integration and regression verification — 2026-12-14
+- [geom_review_2026-12-12](geom_review_2026-12-12/GEOMETRY_EVIDENCE.md) - Geometry review evidence — 2026-12-12
+- [design_intelligence_r2_2026-12-11](design_intelligence_r2_2026-12-11/READOUT_design_intelligence_r2_2026-12-11.md) - Design Intelligence r2 read-out (2026-12-11)
+- [gui_unification_s2_2026-12-11](gui_unification_s2_2026-12-11/README.md) - HornFab GUI unification — Stage 2 receipt (Unified Runs and familiar detail)
+- [hf_speed_2026-12-11](hf_speed_2026-12-11/) - data files, no write-up (laneA, laneB)
+- [home_system_synthesis_2026-12-11](home_system_synthesis_2026-12-11/README.md) - 60-horn crossover archive screening: retained derived evidence
+- [refill_home_2026-12-11](refill_home_2026-12-11/README.md) - Home refill night (2026-12-11) - staged proposal, NOT launched
+- [rev55_append_2026-12-11](rev55_append_2026-12-11/RESULTS_2026-12-11.md) - Rev 5.5 append-night results — measured outcomes and predeclared contrasts
+- [sys_block_2026-12-11](sys_block_2026-12-11/CONTRADICTIONS.md) - Contradictions found while preparing the 2026-12-11 system block
+- [v12_diag_2026-12-11](v12_diag_2026-12-11/PREREGISTRATION.md) - V12-A diagnostic replay - pre-registration (frozen before results)
+- [closeout_2026-12-10](closeout_2026-12-10/D15_AND_PREFLIGHT_LEDGER_2026-12-10.md) - D-15 brief identity + preflight hardening — close-out ledger (2026-12-10)
+- [closeout_scorer_2026-12-10](closeout_scorer_2026-12-10/) - data files, no write-up (phase_s_cpu_gates.txt)
+- [gui_unification_s1_2026-12-10](gui_unification_s1_2026-12-10/README.md) - HornFab GUI unification — Stage 1 receipt (Trustworthy Studies)
+- [home_integrated_2026-12-10](home_integrated_2026-12-10/README.md) - Integrated Home continuation — 2026-12-10 ET
+- [placement_frontier_2026-12-10](placement_frontier_2026-12-10/README.md) - Placement geometry frontier — dedea434 and Home A/B (2026-12-10)
+- [rows_bb_replay_2026-12-10](rows_bb_replay_2026-12-10/README.md) - rows_bb_v1 nested parity inventory — 2026-12-10
+- [audiohorn_followon_2026-12-09](audiohorn_followon_2026-12-09/README.md) - AudioHorn-inspired continuous throat / return follow-on (2026-12-09 ET)
+- [bayes_admission_2026-12-09](bayes_admission_2026-12-09/README.md) - Bayesian admission for v11 — 2026-12-09 (build-lane work package C)
+- [home_extension_2026-12-09](home_extension_2026-12-09/) - data files, no write-up (curves.log, curves.png, curves.py)
+- [home_next_2026-12-09](home_next_2026-12-09/SNAPSHOT.md) - Home measurements
+- [archive_rescore_audit_2026-12-08](archive_rescore_audit_2026-12-08/SCORING_REVIEW.md) - Senior scoring review before the archive backfill
+- [di7_first_pairs_2026-12-08](di7_first_pairs_2026-12-08/PREREGISTRATION.md) - First controlled knob pairs (DI7a), written before any solve
+- [di7b_larger_steps_2026-12-08](di7b_larger_steps_2026-12-08/README.md) - DI knob effects: result of both rounds
+- [driver_crossover_2026-12-08](driver_crossover_2026-12-08/README.md) - 1.4-inch drivers for a 700-900 Hz crossover (favourite horns, 2026-12-08)
+- [explorer_alignment_2026-12-08](explorer_alignment_2026-12-08/) - data files, no write-up (01_reproduce.py, 01_summary.json, 01_top20.txt)
+- [explorer_live_2026-12-08](explorer_live_2026-12-08/README.md) - Explorer live index (WP2), 2026-12-08
+- [explorer_visuals_2026-12-08](explorer_visuals_2026-12-08/README.md) - Explorer visuals — 2026-12-08
+- [gui_freeze_2026-12-08](gui_freeze_2026-12-08/README.md) - GUI freeze fix — seed-shape check in one child process (2026-12-08)
+- [home_goal_2026-12-08](home_goal_2026-12-08/README.md) - Home two-way goal (owner, 2026-12-08)
+- [install_check_2026-12-08](install_check_2026-12-08/README.md) - Clean-machine install check — 2026-12-08
+- [math_audit_2026-12-08](math_audit_2026-12-08/README.md) - Optimizer and applied-math audit, 2026-12-08
+- [printable_horns_2026-12-08](printable_horns_2026-12-08/README.md) - Printable favourite horns — 2026-12-08 (build lane A)
+- [repo_cleanup_2026-12-08](repo_cleanup_2026-12-08/SUMMARY.md) - Repository cleanup inventory — 2026-12-08
+- [reseed_2026-12-08](reseed_2026-12-08/README.md) - Home 80 × 50° reseed campaign
+- [small_defects_2026-12-08](small_defects_2026-12-08/README.md) - Small defects (plan §G) — worker G, 2026-12-08
+- [fav008_v3_2026-12-03](fav008_v3_2026-12-03/README.md) - FAV008 roll v3 low-side arm — predeclaration | 2026-12-03
+- [design_intelligence_2026-12-02](design_intelligence_2026-12-02/README.md) - Design Intelligence DI0-DI3 evidence (2026-12-03)
+- [horn_explorer_wp2_2026-12-02](horn_explorer_wp2_2026-12-02/README.md) - Horn Explorer v2 — full archive, Bayesian coverage, preference ranking (2026-12-02)
+- [hw_native_gui_redesign_2026-12-02](hw_native_gui_redesign_2026-12-02/README.md) - HornFab systems GUI redesign — implementation evidence, 2026-12-02
+- [sixh_night_2026-12-02](sixh_night_2026-12-02/README.md) - Six-hour horn discovery night — campaign record | 2026-12-02
+- [woofer_matched_directivity_2026-12-02](woofer_matched_directivity_2026-12-02/README.md) - Woofer-matched directivity and installed-system optimization — CPU evidence bundle
+- [directional_sculpt_bld_landscape_2026-11-29](directional_sculpt_bld_landscape_2026-11-29/README.md) - Native BLD → landscape parents (WP3 / plan ticket T1), 2026-11-29
+- [directional_sculpt_throat_bank_2026-11-29_cmaA1](directional_sculpt_throat_bank_2026-11-29_cmaA1/README.md) - Throat wave cmaA1 (2026-11-29) — screening evidence only
+- [directional_sculpt_throat_bank_2026-11-29_wave1](directional_sculpt_throat_bank_2026-11-29_wave1/README.md) - Throat wave 1 (2026-11-29) — screening evidence only
+- [directional_sculpt_vocab_pilot_2026-11-29](directional_sculpt_vocab_pilot_2026-11-29/README.md) - Vocab-pilot CANDIDATEs — owner review packet (2026-11-29)
+- [directional_throat_bo_readiness_2026-11-29](directional_throat_bo_readiness_2026-11-29/README.md) - Directional-throat metric-BO readiness (WP6) — 2026-11-29
+- [rows_bb_replay_2026-11-29](rows_bb_replay_2026-11-29/README.md) - rows_bb_v1 replay parity: family-registry move (2026-11-29)
+- [cd_backbone_geometry_check_2026-11-28](cd_backbone_geometry_check_2026-11-28/README.md) - CD backbone: are the constructions built correctly? Built-mesh geometry check (2026-11-28)
+- [cd_backbone_hardening_2026-11-28](cd_backbone_hardening_2026-11-28/README.md) - CD backbone — hardening against the sculpted-throat review (2026-11-28)
+- [directional_sculpt_relief_2026-11-28](directional_sculpt_relief_2026-11-28/README.md) - E6 throat relief correction
+- [directional_sculpt_v2_2026-11-28](directional_sculpt_v2_2026-11-28/) - data files, no write-up (atlas, fidelity.json, field_validation.json)
+- [directional_sculpt_v3_2026-11-28](directional_sculpt_v3_2026-11-28/README.md) - RX directional sculpt CPU checkpoint
+- [directional_sculpt_vneck_2026-11-28](directional_sculpt_vneck_2026-11-28/README.md) - E6 vertical throat transition
+- [throat_sculpt_anatomy_2026-11-28](throat_sculpt_anatomy_2026-11-28/README.md) - What the throat-sculpt operators actually do to the throat (2026-11-28)
+- [throat_sculpting_2026-11-25](throat_sculpting_2026-11-25/README.md) - Sculpted-throat evidence — FAV-001, 2026-11-25
+- [directional_sculpt_ledger](directional_sculpt_ledger/summary.md) - Directional-sculpt ledger summary (generated; do not hand-edit)
+
+Loose file: [HF_UPLOAD_2026-12-24.md](HF_UPLOAD_2026-12-24.md) - the dataset refresh on Hugging Face, checked.

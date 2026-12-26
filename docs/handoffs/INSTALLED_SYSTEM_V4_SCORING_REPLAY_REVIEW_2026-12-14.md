@@ -1,4 +1,7 @@
 # Independent v4 review and research prioritization handoff — 2026-12-14
+
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](README.md).
+
 Scope: advisory review of DECISION_RECORD.md v4, directivity_returns.py, directivity_ab.py, robust_v2_gated.py, sub_handoff.py and scalar_v11.py, followed by cross-check of recent governing plans and Engineering status. No code, Git, runtime or queue changes. No new authorization implied.
 
 ## REVISED executive decision — supersedes the original scoring-replay recommendation

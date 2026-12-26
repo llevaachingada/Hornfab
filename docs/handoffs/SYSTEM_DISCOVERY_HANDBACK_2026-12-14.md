@@ -1,5 +1,7 @@
 # System discovery / CPU workflow - handback to parent, installed science and campaign
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-14. Author: CPU discovery lane (G1/G2/G7 -> A1/A2 in
 `docs/plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md` §7). Final bounded
 release pass completed. **Integration addendum (parent, later on 2026-12-14):** the discovery

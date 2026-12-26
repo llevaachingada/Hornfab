@@ -1,5 +1,7 @@
 # Senior handoff: make existing tools, research and evidence findable (2026-11-25)
 
+> **Finished, kept as history.** Made TOOLS, CATALOG and START_HERE. Status checked 2026-12-26: [register](README.md).
+
 **For:** cheap parallel sub-agents, run in waves by one integrator. **Owner request (2026-11-25 17:43):**
 "a lot of information that is not found in terms of tools that we already have, research we've already done …
 allow our existing tools and research and documents to be found and actually utilized by other agents, as well as

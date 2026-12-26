@@ -1,5 +1,7 @@
 # HornFab Integrated Research & Product Development Master Plan — Rev 6
 
+> **Replaced, do not follow.** By Rev 6.2. Status checked 2026-12-26: [register](../handoffs/README.md).
+
 Date: 2026-12-11 (evening ET). Author role: senior architect / applied-mathematics reviewer / acoustic R&D planner.
 Assignment: `docs/handoffs/HORNFAB_REV6_OPUS_INTEGRATION_HANDOFF_2026-12-11.md`.
 Status: **PLAN ONLY.** No code, queue, lock, config, Git or GPU action was taken while writing it. R4 stays held.

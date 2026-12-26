@@ -1,5 +1,7 @@
 # Parallel build lane plan (2026-12-08)
 
+> **Finished, kept as history.** Its cleanup step was picked up again on 2026-12-26. Status checked 2026-12-26: [register](../handoffs/README.md).
+
 For an orchestrator in a separate session. **Start from the [orchestrator handoff](../handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md):** it adds the
 Explorer plan, and its file ownership, wave order and start prompt replace the ones here.
 

@@ -1,4 +1,7 @@
 # HornFab: reusable acoustic components and live system assembly
+
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 ## Senior thinking-agent implementation amendment | 2026-12-16
 
 > **Status (2026-12-16 closeout):** implemented and superseded in detail by the closeout evidence

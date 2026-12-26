@@ -1,5 +1,7 @@
 # Senior decision packet - HornFab integration close-out (2026-12-10)
 
+> **Finished, kept as history.** Decided in the close-out package. Status checked 2026-12-26: [register](README.md).
+
 > **Decided 2026-12-10.** The owner asked for these decisions to be made and hardened; they are in
 > [`docs/plan/closeout_2026-12-10/`](../plan/closeout_2026-12-10/00_README.md) (D-01..D-20, runbook,
 > rulebook, agent briefs). This packet remains the facts record. Errata: the packet commit is

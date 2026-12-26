@@ -1,4 +1,7 @@
 # Metric-aware BO restoration — implementation work order
+
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 Date: 2026-12-16 | Senior review baseline: local HEAD 8314dca1 | Status: READY for bounded CPU implementation, NOT GPU release
 Audience: inexpensive implementation agent + parent integrator. This document supersedes the old metric-BO launch instructions for NEW work; historical evidence remains authoritative for its own identities. It is not an owner amendment, new objective, or permission to change production defaults.
 

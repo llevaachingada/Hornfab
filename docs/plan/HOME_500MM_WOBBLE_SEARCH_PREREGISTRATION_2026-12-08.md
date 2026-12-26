@@ -1,5 +1,7 @@
 # Pre-registration — 500 mm home horn under 3 degrees of wobble (proposal, NOT authorized)
 
+> **Proposal, never approved.** Status checked 2026-12-26: [register](../handoffs/README.md).
+
 Status: **proposal only.** This document grants nothing: no solve, search, verify, mesh or GPU
 lane was run, queued or touched for it. It is the pre-registration that a later GO can point at,
 written 2026-12-08 in the `explorer-live-2026-12-08` worktree. The governing goal is

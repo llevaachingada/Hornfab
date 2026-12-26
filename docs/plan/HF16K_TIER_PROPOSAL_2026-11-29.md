@@ -1,5 +1,7 @@
 # Proposal: a 16 kHz tier for the directional-sculpt (RX throat) lane
 
+> **Proposal, never approved.** Status checked 2026-12-26: [register](../handoffs/README.md).
+
 **Status: PROPOSAL for the owner's decision, 2026-11-29 (WP5). Nothing here changes a cap, a brief, a scorer, a
 mesher guard or a solver path.** CPU-only work: the meshes in §2 were built, no solve was run.
 

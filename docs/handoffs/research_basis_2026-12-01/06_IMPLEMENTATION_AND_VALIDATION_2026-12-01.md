@@ -1,5 +1,7 @@
 # Research basis Phase 3 — implementation and validation (2026-12-01)
 
+> **Finished, kept as history.** Search over the research notes. Advice only, it failed its own test. Status checked 2026-12-26: [register](../README.md).
+
 Parent-integrator report. This is an execution record, not another plan. Supersedes the
 planning-only `05_SENIOR_COMPLETION_HANDOFF_2026-12-01.md` for what was actually done.
 

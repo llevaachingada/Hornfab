@@ -129,9 +129,10 @@ AGPL-3.0-or-later; horn numbers are YAML defaults in `examples/`; always `.venv\
 
 ## Start here (bounded reading)
 
-1. **`docs/START_HERE.md`** — task → first file. **`docs/ACTIVE_STATE.md`** — current pointer;
+1. **`docs/START_HERE.md`** — task → first file. **`docs/ACTIVE_STATE.md`** — current pointer, one page;
    verify with `tools/night_status.py` and `git`, and keep it current in the same commit as any
-   queue or priority change.
+   queue or priority change: replace lines, never stack entries. **`docs/handoffs/README.md`** — the
+   status of every plan and handoff; add or move the line when you write, finish or replace one.
 2. **`docs/CONTINUITY.md`** — first 60–80 lines only (newest first). **`docs/ISSUES.md`** — first
    60–80 lines, then search by ID. **`NOTES_FOR_SENIOR.md`** — last 60 lines, then search.
 3. **`docs/plan/01_CONTRACTS.md`** (frozen) and only your own `docs/plan/02`–`08` task file.

@@ -1,5 +1,7 @@
 # Acoustic intelligence, V12 and system placement | Opus review handoff
 
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](../README.md).
+
 Status: REVIEW DRAFT, 2026-12-09 ET. Owner asks for senior review and a deeper implementation/architecture plan, not execution. Read AGENTS.md and the live routing/authority documents first. This is not a queue dispatch or production objective approval.
 
 - [Revision 2 integrated dossier](HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md): full V12 source proposal, Astra continuation, external research, risks, placement audit, §9.1–9.2 (WP7a), and §12 Opus deliverables. For this assigned dossier, review the full document in bounded sections, including appendices; distinguish historical snapshots from current state.

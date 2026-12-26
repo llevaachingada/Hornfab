@@ -1,5 +1,7 @@
 # Horn Explorer: discovery → analysis → new search pipeline, and plain-language UX (plan)
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](../handoffs/README.md).
+
 **Status (2026-12-02, later):** P0-P5 implemented and verified (P5: child -> parent lineage; parent -> descendants list still open). See section 6.
 Original status: plan, 2026-12-02. Builds on the Explorer v2 + features-v1 + 3D preview
 ([ADR](HORN_EXPLORER_ADR_2026-12-01.md) sections 10–11). Nothing here is implemented yet.
