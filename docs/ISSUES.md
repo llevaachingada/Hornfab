@@ -2,6 +2,11 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-27 03:05 ET - FAV-013 handles, wider limits
+
+- CLOSED: two handles at their search limits (L24). More room gave 0.76 -> 0.71 and no handle ends near a limit ([ledger L26](evidence/spline_handles_2026-12-26/LEDGER.md)).
+- OPEN: H at 12.7 kHz stays at 65-66 deg. The driver ring, exit size and entry angle are fixed in this family and untested.
+
 ## 2026-12-27 02:15 ET - Loading score, one-surface speaker
 
 - OPEN, owner: the horn score sees no loading on most horns, and the planned formula charges reactance and high resistance that drivers hardly notice ([evidence](handoffs/one_surface_speaker_2026-12-27/01_THROAT_LOADING.md)). Needs an exchange rate: degrees of wobble per dB of crossover output.

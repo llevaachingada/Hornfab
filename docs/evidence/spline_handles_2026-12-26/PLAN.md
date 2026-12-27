@@ -4,9 +4,10 @@ Read [LEDGER.md](LEDGER.md) first. Do the first step that has no result there.
 
 
 ## Handover note for anyone joining (2026-12-26 20:20)
-- **Nothing is running** (2026-12-26 21:10). `h15_fav13` is finished: best horn of the lane, LEDGER L24.
+- **Nothing is running** (2026-12-27 03:05). Working horn: `h15_fav13` n 40, LEDGER L24. A second search with more room (`h15_fav13_wide`, L26) gained only 0.76 -> 0.71: do not widen the limits again.
+- **To go on from a finished handle horn** whose handles sit at their limits: `scripts/rebase_config.py` freezes it as the new host. Pass `grid` as the last argument if the outside skin folds (L25).
 - **Read in this order:** LEDGER L21 (four horns, one table), L22 (front-edge handles and why), the newest entry, then the rules below.
-- **Rebuild any horn without the `runs/` folder** (it is not in git): take `configs/NAME.yaml`, put the `x` of the wanted line of `data/NAME.jsonl` into `seed_params` in the order of `data/NAME.keys.json`. Best lines: `h12_04d3` lowest `F`, `h12_x08_guard` n 32 (config `h12_x08`), `h12_fav13` n 30, `h15_fav13` n 40.
+- **Rebuild any horn without the `runs/` folder** (it is not in git): take `configs/NAME.yaml`, put the `x` of the wanted line of `data/NAME.jsonl` into `seed_params` in the order of `data/NAME.keys.json`. Best lines: `h12_04d3` lowest `F`, `h12_x08_guard` n 32 (config `h12_x08`), `h12_fav13` n 30, `h15_fav13` n 40, `h15_fav13_wide` n 17.
 - **Free to take without colliding:** the roll `b2d354d3d0f6` (needs its run from the owner's PC to freeze it), the throat-length handle (design notes in L16, not built; the owner set it aside, so ask first), a half-model version for `wrap051` (ask first).
 - **Do not edit** `record_handles_family.py`, `record_handles_lip_family.py` or `lame_shell.py`: saved recipes are bound to their exact bytes. Add a new module instead.
 

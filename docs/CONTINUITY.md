@@ -2,6 +2,10 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-27 03:05 ET - FAV-013 with wider handle limits: 0.76 -> 0.71, a tie in practice, GPU free
+
+- 33 solves, dense check done. H 74.8 +-2.1, V 53.7 +-2.1, H at 12.7 kHz still 65, loading unchanged (0.44 at 841 Hz), throat pinch stronger. The old limits were not what held it back; the 15 handles are used up on this horn ([ledger L25, L26](evidence/spline_handles_2026-12-26/LEDGER.md)). Simulation only.
+
 ## 2026-12-27 02:15 ET - Kickoff for a one-surface speaker, and a check of the loading score
 
 - Owner's new direction: horn, cabinet and woofer as one continuous, zoned surface, optimized as a whole speaker. [Kickoff](handoffs/one_surface_speaker_2026-12-27/README.md) for a new thread. It asks for a plan only. No code, no solve, no scoring change.

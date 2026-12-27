@@ -231,3 +231,27 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Costs and open points:** throat resistance at 841 Hz keeps falling, 0.69 -> 0.52 -> 0.43. The 8 kHz score is 0.700 against 0.549 for FAV-013. H at 12.7 kHz is 66, still under 75. The 45-degree beam is 53-54 deg at 2.8-3.6 kHz and 67 at 5.7-7 kHz. At 12.7 kHz the level is up to 0.8 dB above the axis within 20 deg.
 - **Look at it:** the sections 37-65 mm from the driver are strongly waisted (top and bottom centre up to 38 % inside the ellipse). Allowed by the pinch-in rule; whether it can be built and looks right is the owner's call. Figures `h15_fav13_sections.png`, `h15_fav13_field_dense.png`.
 - **Not proven:** simulation with a flat source. No real driver wavefront, no woofer or cabinet.
+
+## L25 - 2026-12-27 02:50 - FAV-013 again with more room (`h15_fav13_wide`), search started
+- **Why:** the owner asked for wider limits; `g_lh` (24 mm) and `g_d2` (10 mm) ended at their limits in L24.
+- **How:** solve 40 of L24 (`3c0f5201c601`) is frozen as the new host, all handles back to zero, same ranges around it (wall +-10, front edge +-24 mm). Total reach is now 48 mm for `g_lh` and 20 mm for `g_d2`, without touching the digest-bound family and its 12 mm limit. New script `scripts/rebase_config.py`; the horn surface is identical.
+- **Finding, geometry only:** the shell, not the setting, would have stopped `g_d2`. With `outer_offset: normal` the outside skin folds at the narrow corners when `g_d1`, `g_d2`, `g_v1` or `g_v2` move out by 1 to 2.5 mm. 23 of 40 random shapes were valid. With the other supported mode, `grid`, 40 of 40 are valid and no skin cell is inverted; the wall is locally thinner, 4.2 mm on the new host and 3.6 mm with `g_d2` at +10. This run uses `grid`, so solve 0 also measures what the skin change alone does (L24: 0.762).
+- **Search:** `handle_search.py configs/h15_fav13_wide.yaml --name h15_fav13_wide --solves 50 --probe 1.0 --bulge 8 --lead 2 --diag --diag-max 5`.
+- **Forecast (before any result):** solve 0 within 0.03 of 0.762. The search ends between 0.60 and 0.70, with H at 12.7 kHz nearer 70. Throat resistance at 841 Hz does not recover, because the score does not ask for it above 0.5 and starts at 900 Hz (`docs/handoffs/one_surface_speaker_2026-12-27/01_THROAT_LOADING.md`).
+
+## L26 - 2026-12-27 03:05 - FAV-013 with more room: small gain, the old limits were not what held it back
+- **Run:** `h15_fav13_wide`, 33 solves, none failed, stalled by itself after measuring all 15 handles again around the best horn (predicted gain left 0.006). 0.764 -> 0.708, solve 17 `91af8ae87ac7`. Solve 0 against 0.762 in L24: the change of outside skin does nothing.
+- **Dense check** (55 frequencies, 8 elements per wavelength), `runs/20261227T080129Z-screen-1c07a1/designs/a1d37fc94cdd`; the first row is the dense solve of L24 (skin `normal`):
+
+| | score | H | V | H at 8 / 9 / 10 / 11.3 / 12.7 kHz | V at the same | 45 deg, 1.6-12.7 kHz | min Re z 0.8-5.6 kHz | 8 kHz score |
+|---|---:|---|---|---|---|---|---:|---:|
+| L24 | 0.762 | 76.6 +-2.25 | 53.4 +-2.30 | 78 79 77 78 66 | 52 50 52 57 54 | 60.1 +-5.0 | 0.43 | 0.700 |
+| more room | **0.706** | 74.8 +-2.12 | 53.7 +-2.09 | 76 77 77 77 65 | 53 51 52 57 53 | 59.2 +-5.0 | 0.44 | 0.662 |
+
+- **Handles, mm from the L24 horn:** `g_lh` +8.9, `g_v4` -3.5, `g_v2` -1.6, `g_d3` +1.2, `g_ld` +1.0, `g_d4` +1.0, `g_d2` +0.7, the rest under 1. Nothing is near a limit.
+- **Shape:** edge top 230, corner 232, side 196 mm. `tools/horn_sections.py` warns: corners 2 mm ahead of the top (the `--lead 2` guard sits exactly there). The top and bottom centre pinch is stronger, 44 % against 39 % at 65-68 mm from the driver.
+- **Verdict:** a tie in practice. Wobble gets 0.1 to 0.2 deg better, H mean drops just under the 75 deg the owner asks for, the pinch grows. H at 12.7 kHz, the 45-degree beam and the loading do not move. Keep the L24 horn as the working one unless the owner prefers this one.
+- **Forecast** (L25: 0.60 to 0.70, 12.7 kHz nearer 70) was too optimistic. Skin and loading forecasts held.
+- **Learned:** these 15 handles are used up on this horn. H at 12.7 kHz (65-66) needs something they do not reach: the driver ring, exit size and entry angle are fixed, and none of them was tested here. Do not widen the limits again.
+- **Figures:** `h15_fav13_wide_sections.png`, `h15_fav13_wide_field_dense.png` (host = L24 horn).
+- **Not proven:** simulation with a flat source. No real driver wavefront, no woofer or cabinet.

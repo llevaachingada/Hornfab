@@ -18,6 +18,10 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-27 Front-edge handles on FAV-013, more room - SMALL GAIN, do not repeat
+- Expected 0.60 to 0.70; got 0.71 from 0.76 (dense check, 33 solves). No handle near a limit. H at 12.7 kHz and loading unchanged, throat pinch 39 -> 44 %.
+- Learned: with tight corners near the driver the normal-offset outside skin folds first; `outer_offset: grid` does not, but the wall gets thinner there. [Ledger L25, L26](../evidence/spline_handles_2026-12-26/LEDGER.md).
+
 ### 2026-12-26 Front-edge handles on FAV-013 (`record_handles_lip_v1`) - WORKED, provisional
 - Expected 1.2 to 1.8 after bringing the corners back; got 0.76 (dense check, 41 solves). FAV-013 itself 2.92, wall handles only 1.03.
 - Corners -53 mm, sides +24, top +19; 45-degree wall out 6-10 mm, top and bottom centre in 7 mm near the driver. H 77 +-2.2, V 53 +-2.3, no shape warning.
