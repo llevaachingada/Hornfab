@@ -26,6 +26,7 @@
 **Horn shape and high frequencies**
 
 - [SAWMOD Rev 1.03: plan and PC steps](handoffs/sawmod_2026-12-27/README.md), [research](research/typologies/SAWMOD_REV103_2026-12-27.md), [evidence](evidence/sawmod_rev103_2026-12-27/README.md) - JW Sound's current design in HornFab and Boundary Lab. **CURRENT**
+- [How SAWMOD, multiple-entry horns (MEH) and Boundary Lab work](handoffs/meh_method_2026-12-27/README.md) - air spaces, ports, coupling, design order, stop signs. **CURRENT**
 - [Spline handles on finished horns](evidence/spline_handles_2026-12-26/README.md) - plan, ledger, findings. **CURRENT**
 - [Throat resonances](research/THROAT_RESONANCE_2026-12-24.md) - shown in the app, scoring proposed only; [numbers](evidence/throat_resonance_2026-12-24/README.md). **CURRENT**
 - [Directional throat expansion](evidence/throat_archive_learning_2026-12-16/README.md) - 2,217 stored horns. **REFERENCE**

@@ -2,6 +2,12 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-27 19:55 ET - Small SAWMOD or multiple-entry horn
+
+- OPEN, owner: which route, true small SAWMOD, two-way with ported 6.5s, or his module with 6.5s in the bays ([compare](handoffs/meh_method_2026-12-27/README.md#5-making-it-smaller-what-the-owner-asked-for)). MEH design work has been paused since 2026-11-12 and needs a go.
+- OPEN: at 65 % the throat is 16.5 mm, too small for a dome or a 1-inch driver, and a 6.5-inch frame does not fit the scaled box. A new throat with ports about 35 mm away is unstudied.
+- OPEN: slot-loaded bays on a wall are unsolved.
+
 ## 2026-12-27 13:55 ET - SAWMOD Rev 1.03
 
 - CLOSED: the SAWMOD horns used guessed mouth and knuckle sizes. Replaced by the author's values ([dossier](research/typologies/SAWMOD_REV103_2026-12-27.md)). November results on the old ones do not describe the real horn.

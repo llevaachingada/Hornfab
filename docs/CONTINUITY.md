@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-27 19:55 ET - Handoff: how SAWMOD, multiple-entry horns and Boundary Lab work
+
+- Owner asked for it after a session proposed a small speaker that was not a SAWMOD: no horn, woofers on the outside faces, flat pistons on a plain box, mid ports missing from the model. [Handoff](handoffs/meh_method_2026-12-27/README.md): the air spaces, what is ported and what is not, MEH rules, Boundary Lab's coupled model, a design order with gates, stop signs.
+- For a small version with 6.5s it names three routes. The closest measured design is JW Sound's own DH350 horn (two 6.5s, a 1-inch, 470 x 260 x 200 mm), already in our October dossier.
+- New reading of a saved solve: at 250 Hz the woofer bay's front opening gives 83.7 dB on axis, side slots 73.5, rear slot 72.0. No new solve, no code or scoring change.
+
 ## 2026-12-27 13:55 ET - JW Sound SAWMOD Rev 1.03 brought in, horn and whole speaker
 
 - Owner asked for the current SAWMOD in HornFab and Boundary Lab. Rev 1.03 (2026-04-30) is what his page serves. [Plan and PC steps](handoffs/sawmod_2026-12-27/README.md), [evidence](evidence/sawmod_rev103_2026-12-27/README.md).

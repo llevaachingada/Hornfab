@@ -32,6 +32,7 @@ One page. **Written 2026-12-27.** A pointer, not proof: check with the commands 
 5. Three questions on [throat resonances](research/THROAT_RESONANCE_2026-12-24.md): fine sweeps, a soft score term, two extra frequencies in new goals.
 6. QD v2: review the shortlist, and allow the priced check solves or not.
 7. Lane A checks in every 6 hours and has had nothing to report since 2026-12-24. Pause it?
+8. Small multiple-entry speaker with 6.5s: [which of three routes](handoffs/meh_method_2026-12-27/README.md#5-making-it-smaller-what-the-owner-asked-for), and may MEH design work restart (paused 2026-11-12)?
 
 ## Rules that catch people out
 
