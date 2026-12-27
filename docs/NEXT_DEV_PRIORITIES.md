@@ -7,7 +7,7 @@ The order inside a table is a suggestion. The owner sets priorities.
 
 | Work | Needs | Start |
 |---|---|---|
-| A handle that moves the horn's lip, tried on FAV-013 | Owner's yes | [Ledger L21](evidence/spline_handles_2026-12-26/LEDGER.md) |
+| Front-edge handles on `04d3561b8b20`, whose corners still sit ahead of the top | Owner's yes | [Ledger L24](evidence/spline_handles_2026-12-26/LEDGER.md) |
 | Spline handles on the wrapped speaker horn `wrap051` | Owner's yes, half-model handles | [Ledger L15](evidence/spline_handles_2026-12-26/LEDGER.md) |
 | Better loading at the low end: a throat-length handle | Nothing built. Design notes exist | [Ledger L16](evidence/spline_handles_2026-12-26/LEDGER.md) |
 | Tune December's speaker crossovers again with the real woofer and box air | GPU, Boundary Lab | [E29](evidence/boundary_lab_integration_2026-12-25/README.md) |

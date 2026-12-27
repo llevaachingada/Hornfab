@@ -2,6 +2,21 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-26 21:10 ET - Front-edge handles
+
+- CLOSED: FAV-013 corners ahead of the top. Fixed by `record_handles_lip_v1` with a better score, 0.76 (ledger L24). `04d3561b8b20` still has them.
+- OPEN: that horn's throat resistance is 0.43 at 841 Hz (FAV-013 0.69), and its throat is strongly waisted 37-65 mm from the driver.
+- OPEN: not yet solved with a woofer, a cabinet or a real driver's wavefront.
+
+## 2026-12-26 20:20 ET - Front-edge handles, interim
+
+- OPEN: bringing the FAV-013 corners back costs 2.3 score before tuning (ledger L23). Whether the handles win it back is being solved.
+
+## 2026-12-26 20:15 ET - Front-edge handles
+
+- IN WORK: the 17:30 issue (a handle that moves the lip). Built and tested; the FAV-013 search is running ([ledger L22](evidence/spline_handles_2026-12-26/LEDGER.md)).
+- Lane A 19:30 check-in: no new issue.
+
 ## 2026-12-26 17:30 ET - Spline handles: what they cannot reach
 
 - OPEN, owner: a handle that moves the lip, to bring the corners back on FAV-013 (73 mm ahead of the top) and on `04d3561b8b20` (48 mm).

@@ -2,6 +2,29 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-26 21:10 ET - FAV-013 with front-edge handles: 2.92 -> 0.76, shape rules met, GPU free
+
+- 41 solves, dense check done. H 77 +-2.2, V 53 +-2.3, H at 12.7 kHz 47 -> 66 deg, corners level with the top, no centre bulge. Throat resistance at 841 Hz fell 0.69 -> 0.43 ([ledger L24](evidence/spline_handles_2026-12-26/LEDGER.md)). Simulation only.
+
+## 2026-12-26 20:20 ET - Handover note for collaborators, FAV-013 interim
+
+- [PLAN](evidence/spline_handles_2026-12-26/PLAN.md) opens with who runs what, how to rebuild the best horns without `runs/`, and what is free to take. Interim results in ledger L23: corners back costs 1.05 -> 3.37 before tuning; the search is still running.
+
+## 2026-12-26 20:15 ET - Front-edge handles built, FAV-013 search running
+
+- New horn type `record_handles_lip_v1`: 12 wall handles + 3 that move the front edge. On FAV-013, corners back 73 mm also takes the centre bulge from 32 % to 6 %; the shape check has no warnings. Sound unknown until solved ([ledger L22](evidence/spline_handles_2026-12-26/LEDGER.md)).
+- GPU in use by `handle_search h15_fav13`, 50 solves at most.
+
+## 2026-12-26 19:30 ET (Lane A check-in) - no change
+
+- Lane A 0 GPU-h; GPU free (lock absent; 1129 MiB residual, no night); disk 99.0 GB; `main` clean
+  vs origin (untracked `PR_BODY.md`). B's `g_k`/`spk12l` artifacts absent for a twentieth cycle; no
+  bound invented; the 24 h section 7.1 test remains unmet. No Home segment, A.9 unchanged (g4 STOP
+  delta 0.11; e_v2_compact REFUSED).
+- HF audit (`84651989`) and balloon-cut falsifier (`26435474`) remain the last deliverables; only
+  distance/far-field convergence is left (needs a solve).
+- Next 6 h check-in ~2026-12-27 01:30 ET.
+
 ## 2026-12-26 17:30 ET - FAV-013: handles 2.92 -> 1.03, GPU free
 
 - 31 solves, dense check done. H 73 +-8.4 -> 75 +-2.9, V +-4.5 -> +-3.1, 45 degrees +-8.2 -> +-5.0. H at 12.7 kHz 47 -> 60 deg. Corners stay 73 mm ahead of the top.

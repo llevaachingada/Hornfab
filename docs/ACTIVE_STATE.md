@@ -14,7 +14,7 @@ One page. **Written 2026-12-26.** A pointer, not proof: check with the commands 
 
 | Work | State | Open first |
 |---|---|---|
-| **Spline handles**: tune a finished horn with 12 smooth wall handles | Four horns improved: 2.61 to 0.80, 1.80 to 1.43, 5.40 to 1.95 (beak, not worth keeping), FAV-013 2.92 to 1.03. GPU free on 2026-12-26 17:30 ET | [Ledger L21](evidence/spline_handles_2026-12-26/LEDGER.md) |
+| **Spline handles**: tune a finished horn with smooth wall and front-edge handles | Best result: FAV-013, 2.92 to 0.76, shape rules met. Its throat load fell to 0.43 at 841 Hz (was 0.69). Not yet solved with a woofer, a box or a real driver. GPU free on 2026-12-26 21:10 ET | [Ledger L24](evidence/spline_handles_2026-12-26/LEDGER.md) |
 | **Boundary Lab link** | Built and merged. Final gate 87 of 87 | [Guide](guides/BOUNDARY_LAB_LINK.md) |
 | **Browser app refresh** | Built and merged | [What changed](evidence/gui_refresh_2026-12-24/README.md) |
 | **Rev 6.2 campaign, Lane A** | Idle, no GPU time. Waits for Lane B: a wider `g_k` range for `spk12h`, and a decision on `spk12l` | [Plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |
@@ -23,7 +23,7 @@ One page. **Written 2026-12-26.** A pointer, not proof: check with the commands 
 
 ## Waiting for the owner
 
-1. Next step for spline handles: a handle that moves the lip, tried on FAV-013 (recommended in ledger L21), or handles on `wrap051`, which need a half-model version.
+1. Next step for spline handles. The new FAV-013 has a strongly waisted throat 37 to 65 mm from the driver: does it look right, and can it be built? Still open: handles on `wrap051`, which need a half-model version.
 2. Run nights on Boundary Lab's engine (WP6)? Measured equal ([E27](evidence/boundary_lab_integration_2026-12-25/README.md)). It needs a change to the frozen contracts.
 3. Let a night write its five Boundary Lab files as its last step?
 4. Contact JW Sound, and GPL-3.0-or-later for the plugin, before the plugin is shared.

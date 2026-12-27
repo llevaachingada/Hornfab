@@ -18,6 +18,11 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-26 Front-edge handles on FAV-013 (`record_handles_lip_v1`) - WORKED, provisional
+- Expected 1.2 to 1.8 after bringing the corners back; got 0.76 (dense check, 41 solves). FAV-013 itself 2.92, wall handles only 1.03.
+- Corners -53 mm, sides +24, top +19; 45-degree wall out 6-10 mm, top and bottom centre in 7 mm near the driver. H 77 +-2.2, V 53 +-2.3, no shape warning.
+- Cost: Re z at 841 Hz 0.69 -> 0.43. [Ledger L24](../evidence/spline_handles_2026-12-26/LEDGER.md).
+
 ### 2026-12-26 Spline handles on FAV-013 (`record_handles_v1`) - WORKED, provisional
 - Parent `e914a2d42736`, 36 mm exit. Main moves: 45 degrees out 4-6 mm near the driver and near the mouth, V out 6 mm at mid depth and in 4 mm at the driver.
 - Dense check: score 2.92 -> 1.03, H 73 +-8.4 -> 75 +-2.9, 45 degrees +-8.2 -> +-5.0. H at 12.7 kHz 47 -> 60 deg.

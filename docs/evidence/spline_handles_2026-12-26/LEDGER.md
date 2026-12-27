@@ -200,3 +200,34 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Pattern:** every horn improved in 27-33 solves. What is left is what wall handles cannot reach: the lip (corners) and the throat length (loading).
 - **All 36 mm horns** still narrow in H at 12.7 kHz (57-65 deg). X08 with its 25.4 mm exit holds 78.
 - **Next, needs the owner's word:** a lip handle that brings the corners back, tried on FAV-013. The roll `b2d354d3d0f6` is the last horn on the PLAN list and can run at any time.
+
+## L22 - 2026-12-26 20:15 - Front-edge handles built (`record_handles_lip_v1`), FAV-013 search started
+- **Why:** the owner's shape rule (top and bottom lead, corners back) is broken by FAV-013 by 73 mm, and wall handles cannot reach the lip. The owner said go on 2026-12-26.
+- **What:** three more knobs `g_lh`, `g_ld`, `g_lv`, mm along the horn axis, + = forward. Each meridian is stretched or shortened in depth only: same width at every point, driver ring and entry angle fixed, the lip roll moves as one piece. The twelve wall handles then act on the moved wall. Wall limit raised to +-12 mm, front edge +-120 mm.
+- **New module, not an edit:** `record_handles_family.py` is bound by digest to the saved recipes of L1-L21. The name `record_handles_v2` from L16 stays free for the throat-length idea.
+- **Finding, geometry only:** the trench and the corners are one fault. At a given depth the corners were narrow because they were still on their way forward. With `g_ld` = -73 on solve 30 of L20 the edge is top 210, corner 210, side 163 mm, the centre bulge falls from 32 % to 6 %, and `tools/horn_sections.py` gives no warning. Figure `figures/h15_seed_sections.png`.
+- **Checked:** zero = host bit for bit; without front-edge movement equal to `record_handles_v1`; 50 random shapes over the search range, 46 valid (4 folded shells at the full range, 0 of 25 at a third of it).
+- **Search:** `handle_search.py configs/h15_fav13.yaml --name h15_fav13 --solves 50 --probe 1.25 --bulge 8 --lead 2 --diag --diag-max 5`. New `--lead 2`: corners or sides more than 2 mm ahead of the top cost score. The seed is the horn above, so the search starts from a legal shape; "host" in this run means that seed, not FAV-013.
+- **Forecast (before any result):** the seed scores much worse than 1.03, above 2.5, because the 45-degree wall opens by about 8 deg. The search ends between 1.2 and 1.8. The 45-degree beam gets wider than 59 deg.
+
+## L23 - 2026-12-26 20:20 - FAV-013 front-edge search, interim (6 of at most 50 solves, still running)
+- **Seed** (corners back 73 mm, wall handles of L20 solve 30) `b45d86f43609`: score 3.366 on the search grid, against 1.052 for the same wall handles with the corners forward. H 81.7 +-8.7, V 57.9 +-5.1. So the shape fix alone costs about 2.3; the L22 forecast for the seed (above 2.5) held.
+- **First probes** (+2.1 mm outward, one knob at a time): `g_d1` 3.135, `g_d2` 3.123, `g_d3` 3.341, `g_d4` 3.723, `g_h1` 3.148.
+- No conclusion yet. The final result, raw solves and dense check follow in a later entry.
+
+## L24 - 2026-12-26 21:10 - FAV-013 with front-edge handles: WORKED, shape rules met, best score of the lane
+- **Run:** `h15_fav13`, 41 solves, none failed, stalled by itself. 3.366 (seed) -> 0.762, solve 40 `3c0f5201c601`. The first model step alone gave 2.80 -> 1.21.
+- **Dense check** (55 frequencies, 8 elements per wavelength), `runs/20261227T020256Z-screen-a3004d/designs/e3f715270e27`; the first two rows are the solves of L20 on the same grid:
+
+| | score | H | V | H at 8 / 9 / 10 / 11.3 / 12.7 kHz | V at the same | 45 deg, 1.6-12.7 kHz | min Re z 0.8-5.6 kHz |
+|---|---:|---|---|---|---|---|---:|
+| FAV-013 | 2.924 | 72.8 +-8.39 | 48.1 +-4.54 | 70 62 53 50 47 | 46 41 36 39 44 | 58.8 +-8.2 | 0.69 |
+| 12 handles (L20) | 1.030 | 74.6 +-2.95 | 48.1 +-3.09 | 79 79 70 71 60 | 48 49 49 55 54 | 58.7 +-5.0 | 0.52 |
+| 15 handles | **0.762** | 76.6 +-2.25 | 53.4 +-2.30 | 78 79 77 78 66 | 52 50 52 57 54 | 60.1 +-5.0 | 0.43 |
+
+- **Shape:** edge top 229, corner 231, side 187 mm. No warning from `tools/horn_sections.py`. The horn is 19 mm deeper at the top, 24 mm at the sides, 52 mm shorter at the corners.
+- **Handles, mm:** front edge H +24.0, 45 deg -52.6, V +18.7 | H -4.6 0.0 +3.5 -2.3 | 45 deg +7.5 +9.9 +7.3 +5.9 | V -4.1 -6.9 +4.7 -0.6. `g_lh` (24) and `g_d2` (10) sit at their search limits, so there may be more to gain.
+- **Forecast** (L22: 1.2 to 1.8) was wrong on the good side. The search did not have to choose between shape and sound here.
+- **Costs and open points:** throat resistance at 841 Hz keeps falling, 0.69 -> 0.52 -> 0.43. The 8 kHz score is 0.700 against 0.549 for FAV-013. H at 12.7 kHz is 66, still under 75. The 45-degree beam is 53-54 deg at 2.8-3.6 kHz and 67 at 5.7-7 kHz. At 12.7 kHz the level is up to 0.8 dB above the axis within 20 deg.
+- **Look at it:** the sections 37-65 mm from the driver are strongly waisted (top and bottom centre up to 38 % inside the ellipse). Allowed by the pinch-in rule; whether it can be built and looks right is the owner's call. Figures `h15_fav13_sections.png`, `h15_fav13_field_dense.png`.
+- **Not proven:** simulation with a flat source. No real driver wavefront, no woofer or cabinet.
