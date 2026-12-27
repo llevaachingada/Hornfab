@@ -77,6 +77,7 @@ def main():
     ap.add_argument("--diag", action="store_true", help="cost for 45-degree beam-width wobble above the host's own")
     ap.add_argument("--bulge", type=float, help="handles only: centreline bulge limit in percent, or the host's own bulge where that is larger (tools/horn_sections.py); a cost, not a refusal")
     ap.add_argument("--diag-max", type=float, help="with --diag: 45-degree wobble target in degrees when the host is worse than this")
+    ap.add_argument("--lead", type=float, help="with --bulge: mm by which the corners or sides may stand ahead of the top (owner's front-edge rule); a cost")
     a = ap.parse_args()
     from hornlab_search.dataset.store import DatasetStore
     from hornlab_search.search import cma as C
@@ -97,12 +98,15 @@ def main():
 
     # shape cost: the walls are linear in the handles, so the bulge is read from a first-order model of the sections
     if a.bulge is not None:
-        from hornlab_search.design.generators import record_handles_family as R
+        from hornlab_search.design.generators import family_registry
         from tools.horn_sections import check
+        R = next(f for f in family_registry.mesh_build_families() if f.is_family_spec(cfg.generator))
         P = np.asarray(cfg.generator["rows"]["points"], float); kn = cfg.generator["rows"]["knots"]
 
-        def bulges(x): return np.nan_to_num(np.concatenate([np.ravel(check(R.deform(P, dict(zip(keys, np.asarray(x) * S)), kn))["bulge_pct"][w]) for w in ("top", "side")]))
-        memo, limit = {}, np.maximum(a.bulge, bulges(x_host))
+        def bulges(x):
+            c = check(R.deform(P, dict(zip(keys, np.asarray(x) * S)), kn)); e = c["edge_mm"]
+            return np.nan_to_num(np.r_[c["bulge_pct"]["top"], c["bulge_pct"]["side"], e["corner"] - e["top"], e["side"] - e["top"]])
+        memo, limit = {}, np.maximum(a.bulge, bulges(x_host)); limit[-2:] = np.inf if a.lead is None else a.lead
 
         def shape_cost(x, near=None):
             if near is None: b = bulges(x)

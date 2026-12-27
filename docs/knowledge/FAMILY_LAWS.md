@@ -207,3 +207,8 @@ X08 wrapped round the woofer ([wrap_speakers.py](../evidence/reference_speaker_2
 
 - Every handle within +-8 mm; all twelve named; bounds contain zero (`record_handles_family.py::_inputs`, `validate_search_config`).
 - The edited wall may not turn back more often than the host, and must pass the shell fold and self-approach checks (`resolve_grid`).
+
+## `record_handles_lip_v1` (wall handles plus front edge)
+
+- Wall handles within +-12 mm, front-edge handles within +-120 mm; all fifteen named; bounds contain the seed (`record_handles_lip_family.py::_inputs`, `validate_search_config`).
+- Local stretch of any meridian between 0.35 and 2.0 (`move_front_edge`); then the same turn, fold and self-approach checks as `record_handles_v1`.

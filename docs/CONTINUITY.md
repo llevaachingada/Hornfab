@@ -1,5 +1,10 @@
 # CONTINUITY
 
+## 2026-12-26 20:15 ET - Front-edge handles built, FAV-013 search running
+
+- New horn type `record_handles_lip_v1`: 12 wall handles + 3 that move the front edge. On FAV-013, corners back 73 mm also takes the centre bulge from 32 % to 6 %; the shape check has no warnings. Sound unknown until solved ([ledger L22](evidence/spline_handles_2026-12-26/LEDGER.md)).
+- GPU in use by `handle_search h15_fav13`, 50 solves at most.
+
 ## 2026-12-26 19:30 ET (Lane A check-in) - no change
 
 - Lane A 0 GPU-h; GPU free (lock absent; 1129 MiB residual, no night); disk 99.0 GB; `main` clean

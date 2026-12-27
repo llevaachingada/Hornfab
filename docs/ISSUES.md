@@ -1,5 +1,10 @@
 # ISSUES
 
+## 2026-12-26 20:15 ET - Front-edge handles
+
+- IN WORK: the 17:30 issue (a handle that moves the lip). Built and tested; the FAV-013 search is running ([ledger L22](evidence/spline_handles_2026-12-26/LEDGER.md)).
+- Lane A 19:30 check-in: no new issue.
+
 ## 2026-12-26 17:30 ET - Spline handles: what they cannot reach
 
 - OPEN, owner: a handle that moves the lip, to bring the corners back on FAV-013 (73 mm ahead of the top) and on `04d3561b8b20` (48 mm).

@@ -200,3 +200,12 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Pattern:** every horn improved in 27-33 solves. What is left is what wall handles cannot reach: the lip (corners) and the throat length (loading).
 - **All 36 mm horns** still narrow in H at 12.7 kHz (57-65 deg). X08 with its 25.4 mm exit holds 78.
 - **Next, needs the owner's word:** a lip handle that brings the corners back, tried on FAV-013. The roll `b2d354d3d0f6` is the last horn on the PLAN list and can run at any time.
+
+## L22 - 2026-12-26 20:15 - Front-edge handles built (`record_handles_lip_v1`), FAV-013 search started
+- **Why:** the owner's shape rule (top and bottom lead, corners back) is broken by FAV-013 by 73 mm, and wall handles cannot reach the lip. The owner said go on 2026-12-26.
+- **What:** three more knobs `g_lh`, `g_ld`, `g_lv`, mm along the horn axis, + = forward. Each meridian is stretched or shortened in depth only: same width at every point, driver ring and entry angle fixed, the lip roll moves as one piece. The twelve wall handles then act on the moved wall. Wall limit raised to +-12 mm, front edge +-120 mm.
+- **New module, not an edit:** `record_handles_family.py` is bound by digest to the saved recipes of L1-L21. The name `record_handles_v2` from L16 stays free for the throat-length idea.
+- **Finding, geometry only:** the trench and the corners are one fault. At a given depth the corners were narrow because they were still on their way forward. With `g_ld` = -73 on solve 30 of L20 the edge is top 210, corner 210, side 163 mm, the centre bulge falls from 32 % to 6 %, and `tools/horn_sections.py` gives no warning. Figure `figures/h15_seed_sections.png`.
+- **Checked:** zero = host bit for bit; without front-edge movement equal to `record_handles_v1`; 50 random shapes over the search range, 46 valid (4 folded shells at the full range, 0 of 25 at a third of it).
+- **Search:** `handle_search.py configs/h15_fav13.yaml --name h15_fav13 --solves 50 --probe 1.25 --bulge 8 --lead 2 --diag --diag-max 5`. New `--lead 2`: corners or sides more than 2 mm ahead of the top cost score. The seed is the horn above, so the search starts from a legal shape; "host" in this run means that seed, not FAV-013.
+- **Forecast (before any result):** the seed scores much worse than 1.03, above 2.5, because the 45-degree wall opens by about 8 deg. The search ends between 1.2 and 1.8. The 45-degree beam gets wider than 59 deg.
