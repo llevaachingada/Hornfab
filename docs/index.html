@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);f
     <a class="btn" href="#workbench">Tour the workbench</a>
   </div>
   <figure class="hero-img">
-    <img src="images/readme/gui_explorer.jpg" alt="Horn Explorer in the HornFab GUI, showing solved OSSE waveguides that match a smooth-narrowing brief" width="2560" height="1600">
+    <img src="evidence/gui_refresh_2026-12-24/explorer_after.jpg" alt="Horn Explorer: solved horns with their horizontal and vertical beam width over frequency" width="1800" height="1125">
   </figure>
   <p class="cap">Horn Explorer, captured from the local GUI. Every horn shown is a solved design from the project's own runs.</p>
 </header>
@@ -182,9 +182,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);f
   <p>Every candidate gets a full 3D acoustic solve: beamwidth and directivity in both planes,
   on-axis response and throat impedance. Each run page puts the brief, the score history and the
   verify re-solves side by side.</p>
-  <figure class="shot wide"><img src="images/readme/gui_run.jpg" alt="A run page with targets, scores and GPU and CPU verify re-solves" loading="lazy" width="2560" height="1600">
-    <figcaption><b>Runs.</b> Brief, best score against start, budget, failures and GPU-vs-CPU verify
-    re-solves, plus curves, an evolution time-lapse and a 3D view.</figcaption></figure>
+  <figure class="shot wide"><img src="evidence/gui_refresh_2026-12-24/run_after.jpg" alt="A run page: angles held, size, score, shape cuts and isobars" loading="lazy" width="1800" height="1125">
+    <figcaption><b>Runs.</b> The angle a horn really holds, its size and score, shape cuts and isobars,
+    with one button that opens it in Boundary Lab.</figcaption></figure>
   <p class="wide muted"><b>Checked, not assumed.</b> The GPU solver matches an exact pulsating
   sphere within 0.02 dB and an independent CPU solver within 0.04 dB.</p>
 </div>
@@ -195,6 +195,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);f
   <div class="kicker">The workbench</div>
   <h2>Everything ever solved, one click away.</h2>
   <p>A local web app reads the run archive directly. Browsing never starts a solve.</p>
+  <figure class="shot wide"><img src="evidence/boundary_lab_integration_2026-12-25/images/panel_type_solved.png" alt="The HornFab panel inside Boundary Lab: a bi-radial horn on sliders, solved and scored" loading="lazy" width="2125" height="1313">
+    <figcaption><b>Inside Boundary Lab.</b> HornFab is also a panel in Boundary Lab. Open a stored horn or a
+    new type, move its sliders, solve it there, and the score comes back to the HornFab library.</figcaption></figure>
   <div class="two">
     <figure class="shot"><img src="images/readme/gui_overview.jpg" alt="Project overview with run counts, solve lanes and leaders per scoring identity" loading="lazy" width="2560" height="1600">
       <figcaption><b>Project overview.</b> Leaders for each scoring identity, families compared
@@ -232,7 +235,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);f
   <div class="kicker">Get started</div>
   <h2>Run it locally.</h2>
   <p class="muted">Python 3.11–3.13, a recent NVIDIA driver and Julia 1.12. Details in the
-  <a href="https://github.com/llevaachingada/Hornfab#install-and-first-run">README</a>.</p>
+  <a href="https://github.com/llevaachingada/Hornfab#install">README</a>.</p>
 <pre>py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev,crosscheck]"
 .\.venv\Scripts\hornlab-search.exe doctor

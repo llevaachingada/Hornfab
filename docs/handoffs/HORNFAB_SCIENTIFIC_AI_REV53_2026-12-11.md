@@ -1,5 +1,7 @@
 # Scientific AI Rev 5.2/5.3 handoff — 2026-12-11
 
+> **Finished, kept as history.** Research results. Status checked 2026-12-26: [register](README.md).
+
 Status: research programme complete. No production module, config, queue, lock or frozen
 contract was changed; no GPU solve was launched; the sealed rep3 rows were not used. The
 detailed evidence lives under `scratch/scientific_ai_rev3_2026-12-10/` (git-ignored); this

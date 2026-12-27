@@ -1,6 +1,6 @@
-﻿# tools/fdtd â€” Lane B k-Wave PSTD spike (HF speed research, 2026-12-11)
+﻿# tools/fdtd — Lane B k-Wave PSTD spike (HF speed research, 2026-12-11)
 
-Capped spike from `docs/plan/HORNFAB_HF_SPEED_TWO_LANE_PLAN_2026-12-11.md` Â§4.  k-Wave
+Capped spike from `docs/plan/HORNFAB_HF_SPEED_TWO_LANE_PLAN_2026-12-11.md` §4.  k-Wave
 solves, `trimesh` voxelizes, `hornlab_bempp_bem` computes the far field.  Nothing here
 writes a wave-update kernel, a mesher, a gmsh writer or a Green's function.
 
@@ -52,10 +52,10 @@ $env:PYTHONPATH = $W
 `--span full` runs a full-domain model with no mirror slabs (the F-0 mirror proof uses it;
 there is no unfolding in that mode).
 
-## Conventions (settled by plan Â§4)
+## Conventions (settled by plan §4)
 
 * **Medium**: `c = 343 m/s` everywhere; `rho = rho_air` in air, `rho_air * wall_rho_ratio`
-  (default 1000) in the wall.  `BonA=None` â†’ the linear k-Wave equations.
+  (default 1000) in the wall.  `BonA=None` → the linear k-Wave equations.
 * **Density smoothing is required**: a 1000:1 density step is numerically unstable with
   the k-space correction (measured 2026-12-11: `1e33` blow-up without `smooth_rho0`,
   finite with it).  `kwave_run` always sets `smooth_rho0=True`; the asymptotic contrast is
@@ -77,7 +77,7 @@ there is no unfolding in that mode).
 * **Recording**: six Kirchhoff faces two nodes inside the open edges plus the two mirror
   planes; `p` and the three velocity components.  The velocity is recorded as
   `u_non_staggered` (k-Wave's interpolated velocity on the pressure nodes): the raw
-  staggered component sits half a cell off the face, a 45Â° phase error in `dp/dn` at PPW 4.
+  staggered component sits half a cell off the face, a 45° phase error in `dp/dn` at PPW 4.
 * **Grid**: CFL 0.3, 25 ms record, one random sub-cell translation per run.  The
   translation is **axial only** (recorded as `offset_m` with `x = y = 0`): a sub-cell
   `x`/`y` translation would move the horn's symmetry cut off the mirrored grid plane and
@@ -89,7 +89,7 @@ there is no unfolding in that mode).
   three vertex velocities).  No hand-written Green's function.
 * **Far field**: `hornlab_bempp_bem.evaluate_exterior_from_traces` at 10 m on
   `arc_angles_deg(73)`; H `(R sin a, 0, R cos a)`, V `(0, R sin a, R cos a)`, +a toward
-  +X/+Y, axis +Z (the `01_CONTRACTS.md` Â§3 convention).
+  +X/+Y, axis +Z (the `01_CONTRACTS.md` §3 convention).
 * **Widths**: the primary per-frequency delta is the **connected first-crossing** width
   (`pattern_quality.connected_main_lobe`, the `home_measurement` kernel); the legacy
   **outermost** width (`legacy_outermost_width`) is a separately labelled diagnostic.
@@ -125,8 +125,8 @@ in `source_info`.
 
 ## Limits and measured caveats
 
-1. **Thin walls are thickened.**  The archived wall is 3 mm; at PPW 4â€“8 the cell is
-   2.4â€“4.8 mm.  The voxelizer guarantees at least one solid node across every wall
+1. **Thin walls are thickened.**  The archived wall is 3 mm; at PPW 4–8 the cell is
+   2.4–4.8 mm.  The voxelizer guarantees at least one solid node across every wall
    (surface voxelization of the wall + source-disc surface); at a sub-cell wall the band
    is ~2 nodes across.  Walls thicker than ~1.5 cells use the center-sampled mesh
    interior.  The recorded solid volume therefore differs from the mesh volume at
@@ -142,7 +142,7 @@ in `source_info`.
    voxelizes the convex-hull facets whose normal has a positive z component
    (`hull_mouth_cap`, one node thick; `normal_z_min=0`) and adds that band to the
    leak-test solid.  Measured: M1 PPW 4/8 and M4 PPW 8 all return `pass` with
-   `reached_faces=[]` (cap areas 0.1767, 0.1767, 0.2421 mÂ²).  A stricter z threshold was
+   `reached_faces=[]` (cap areas 0.1767, 0.1767, 0.2421 m²).  A stricter z threshold was
    measured to leak: the low mouth side stayed open.  **Limitation:** a wall hole *inside
    the cap's footprint above the lowest rim point* cannot be distinguished from the
    legitimate mouth opening; a hole below/outside the footprint is detected (the synthetic
@@ -156,9 +156,9 @@ in `source_info`.
 4. **Source accounting is over the same quarter region.**  `source_info["disc_nodes"]` is
    the quarter-disc node count (52 at M1 PPW 8), `disc_nodes_full` is the raw full plane
    (107), `solid_nodes_on_plane` is `disc - source` (7), and `source_area_fraction` is
-   `source_nodes dxÂ² / (pi RÂ²/4)`.  Measured M1: 249.6 mmÂ² of 254.5 mmÂ² at PPW 4
-   (0.9810) and 255.3 mmÂ² of 254.5 mmÂ² at PPW 8 (1.0033).  M4 PPW 8: 52 source nodes on a
-   52-node quarter disc (0 solid, area fraction 1.1594 â€” the disc's boundary nodes are
+   `source_nodes dx² / (pi R²/4)`.  Measured M1: 249.6 mm² of 254.5 mm² at PPW 4
+   (0.9810) and 255.3 mm² of 254.5 mm² at PPW 8 (1.0033).  M4 PPW 8: 52 source nodes on a
+   52-node quarter disc (0 solid, area fraction 1.1594 — the disc's boundary nodes are
    included in the node count) at a one-node shifted source plane.
 5. **Density contrast and stability.**  1000:1 is stable only with `smooth_rho0=True`
    (measured).  100:1 is stable either way; F-0 must compare the two with the same

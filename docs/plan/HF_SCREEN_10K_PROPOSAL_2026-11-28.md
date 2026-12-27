@@ -1,5 +1,7 @@
 # Proposal: screen the regular optimizer to 10 kHz (Home-700 v11 family)
 
+> **Proposal, never approved.** Status checked 2026-12-26: [register](../handoffs/README.md).
+
 **Status: PROPOSAL for the owner's decision, 2026-11-28. Nothing in the code or brief defaults is changed by this document.**
 
 Owner request (2026-11-28): "we need to really increase these screens up to 10 kHz on the regular optimizer run".

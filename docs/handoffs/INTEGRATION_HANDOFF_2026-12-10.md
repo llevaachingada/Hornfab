@@ -1,5 +1,7 @@
 ﻿# HornFab consolidated integration handoff â€” 2026-12-10
 
+> **Replaced, do not follow.** By the close-out package. Status checked 2026-12-26: [register](README.md).
+
 **Status:** successor handoff and task ledger. This replaces the progress tables in the 2026-12-09
 successor handoff and the build-lane handback; their per-package detail remains provenance. No new
 roadmap: every item below maps to an existing work package (Opus W0-W10, WP7a, WP12, build-lane

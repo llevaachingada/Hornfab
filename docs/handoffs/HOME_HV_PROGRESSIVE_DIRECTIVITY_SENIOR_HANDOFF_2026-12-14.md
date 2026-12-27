@@ -1,4 +1,7 @@
 # HornFab senior handoff: progressive H/V directivity toward crossover
+
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](README.md).
+
 Date 2026-12-14 | research/implementation amendment | inspected live HEAD 080be154149b8df7e2dfcd45978aff7a1ed75d7f, task/rev55-sci-2026-12-11, dirty concurrent worktree. Read-only except this handoff. No GPU authorization.
 
 ## 1. Owner intent and decision to adjudicate

@@ -1,5 +1,7 @@
 # Findings remediation plan — Overview "Next solves" (2026-11-28)
 
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](../handoffs/README.md).
+
 Source: `GET http://127.0.0.1:8765/api/overview/findings` (generated 2026-11-28, 148 findings:
 0 critical / 9 high / 112 medium / 27 low).
 Scope of this plan: **9 high + 96 open medium**. The other 16 medium are already `status: resolved`

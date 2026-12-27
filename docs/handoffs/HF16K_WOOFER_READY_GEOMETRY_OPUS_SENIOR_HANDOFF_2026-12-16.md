@@ -1,4 +1,7 @@
 # HornFab | HF16K + woofer-ready geometry: independent senior handoff to Opus
+
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](README.md).
+
 **16 Dec 2026, afternoon ET | Read-only audit of working checkout 8314dca1, task/rev55-sci-2026-12-11.** Live files and results may have advanced. This document is an actionable amendment to the reference-speaker/acoustics campaign, not a competing master architecture or GPU authorization.
 
 ## 0. Assignment (read this first)

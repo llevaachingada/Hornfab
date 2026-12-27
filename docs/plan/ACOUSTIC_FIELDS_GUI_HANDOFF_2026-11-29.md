@@ -1,5 +1,7 @@
 # Acoustic fields GUI integration handoff — 2026-11-29
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](../handoffs/README.md).
+
 ## Implemented in the shared checkout (not committed)
 
 - Main GUI navigation: Acoustic fields; searchable, paginated archive picker, store/tier filters, collapsible archive pane and full viewport link.

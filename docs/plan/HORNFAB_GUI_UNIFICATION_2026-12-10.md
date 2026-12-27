@@ -1,4 +1,7 @@
 # HornFab unified optimization GUI: senior audit and three-release plan
+
+> **Finished, kept as history.** Stages 1 and 2 built. The 2026-12-24 refresh came after. Status checked 2026-12-26: [register](../handoffs/README.md).
+
 Date: 2026-12-10 EST / 2026-12-11 UTC. Status: PROPOSED, verified audit; no implementation authorized by this document. Baseline checkout be6b5eb4, task/closeout-scorer-queue-2026-12-10, dirty concurrent work. Authoring scope: docs only.
 ## 0. Decision
 Keep the existing vanilla JS/Python GUI, registries, packages, physical artifacts and frozen contracts. The user wants the familiar Runs experience for BO/TuRBO and a coherent design workflow, not a new optimizer or data platform. Deliver three independently usable stages: S1 Trustworthy Studies; S2 Unified Runs and horn inspection; S3 Design learning and Explorer/DI integration. Stop after any accepted stage. S1 is the default recommendation; S2/3 need owner authorization. No big-bang routing or framework migration.

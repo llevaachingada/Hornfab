@@ -1,5 +1,7 @@
 # HF18K orchestrator handoff — runbook, rulebook and agent briefs
 
+> **Replaced, do not follow.** By the two HF speed lanes. Status checked 2026-12-26: [register](README.md).
+
 > **Superseded for execution (2026-12-11 PM)** by the two lane handoffs
 > [`HF_SPEED_LANE_A_ORCHESTRATOR_2026-12-11.md`](HF_SPEED_LANE_A_ORCHESTRATOR_2026-12-11.md) and
 > [`HF_SPEED_LANE_B_ORCHESTRATOR_2026-12-11.md`](HF_SPEED_LANE_B_ORCHESTRATOR_2026-12-11.md).

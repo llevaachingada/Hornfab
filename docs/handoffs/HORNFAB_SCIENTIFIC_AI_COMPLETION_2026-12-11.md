@@ -1,4 +1,7 @@
 # START HERE — HornFab Scientific AI completion handoff (Rev 5.2)
+
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-11 ET. Execute, do not create another architecture plan. Read `docs/plan/HORNFAB_SCIENTIFIC_AI_ARCHITECTURE_REV5_2_2026-12-11.md` in full, then current `scratch/scientific_ai_rev3_2026-12-10/LEDGER.md` tail, outgoing agent receipt, and `scratch/cpu_workflow_accel_2026-12-10/USE_NOW.md` and CLOSEOUT.md continuation. Rev 5.2 controls exploration and CPU/CUDA routing; older scientific research and production contracts retained. Do not restart Rev 3.
 
 **Already complete:** D0/D1 accepted, 42 artifacts /23 dependency hashes checked; D1A actual adapter and feature sidecar ready (36 tests, 532 FAV008 /432 Crowe-X dev rows). Preserve rep3 reserved test, separate tasks/labels and D15 provisional identity. Existing G3 synthetic harness, GP baselines and PySR/Shinka fixtures reused. CPU acceleration A/D bounded parity + failure tests passed, still isolated; B targeted 2–4 workers implemented; C Explorer patch validated but not deployed. No production-size speedup established. No full export/test rerun. Current PySR install-only approval: isolated venv and Julia depot; first import was running at 00:43. Check actual final receipt; never interrupt or duplicate. No pilot authorization yet in ledger.

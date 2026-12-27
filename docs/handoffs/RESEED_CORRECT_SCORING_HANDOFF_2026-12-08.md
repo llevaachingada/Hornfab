@@ -1,5 +1,7 @@
 # Reseed the horn families with the correct scoring (2026-12-08)
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 For a separate orchestrator. **Task:** review horn searches since about Nov 20, find the ones scored with the old rule, pick the
 best seeds, and queue new CMA and Bayesian (BO) solves under the owner's real goal.
 

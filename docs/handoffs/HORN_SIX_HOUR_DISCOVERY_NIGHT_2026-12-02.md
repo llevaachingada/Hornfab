@@ -1,5 +1,7 @@
 # Senior six-hour horn discovery night | 2026-12-02
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 ## Latest reconciliation | 2026-12-02 local evening / 2026-12-03 UTC
 Rechecked at cf9c3405 (origin integration branch matched at fetch, 0 ahead / 0 behind). night_status --since-hours 12: GPU lock free; CPU lock free; no hornlab-search search process. Newest completed night directory is still hf16k_wp3_b1_2026-12-01. These are inspection-time facts, not launch authorization. No campaign started by this documentation update.
 - The current target_profile.patch_brief/brief_diff module preserves parent objective, weights and grid for supported coverage changes. Use it for new compact profile variants where applicable; GUI/Launchpad override remains unwired. Do not replace a historical brief, silently translate all preferences, or repurpose comparison-only pilot J. Live Explorer generation still lacks curves_sha256; use exact archive response digests or owner-approved verified snapshot, not unverified global ranking.

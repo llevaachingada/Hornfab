@@ -1,5 +1,7 @@
 # BO arm runner - implementation handoff (2026-12-13)
 
+> **Finished, kept as history.** Built in `72ad7a76`: `tools/analysis/rev6_bo_arm.py`. The file still says not implemented. Status checked 2026-12-26: [register](README.md).
+
 **Status: NOT IMPLEMENTED. This file is the entry point for the senior implementation agent.**
 **Owner decision 2026-12-13 22:55 ET: build the runner now. Extra GPU time is approved; this is to
 work correctly as planned, not to be shelved.** There is no earlier runner plan to amend: `science/BO_ARM_PLAN.md` is the *arm* plan (what to run),

@@ -1,4 +1,7 @@
 # HornFab product completion roadmap | 2026-12-07
+
+> **Replaced, do not follow.** By the [backlog](../NEXT_DEV_PRIORITIES.md). Status checked 2026-12-26: [register](README.md).
+
 Status: proposed execution overlay for owner adoption, not a new scientific specification or compute authorization. Read-only audit baseline: 755f4706 on hornfab-all-2026-11-18; shared dirty checkout. This file routes existing plans and supplies acceptance gates. AGENTS.md, owner amendments and frozen contracts win. No prior experiment, release or hold is implicitly authorized here.
 
 ## 1. Mission and definition of done

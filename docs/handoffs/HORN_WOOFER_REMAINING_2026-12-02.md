@@ -1,5 +1,7 @@
 # Horn + woofer — remaining work and integration checklist
 
+> **Replaced, do not follow.** By [ISSUES](../ISSUES.md). Status checked 2026-12-26: [register](README.md).
+
 2026-12-02 · branch `hornfab-all-2026-11-18` · HEAD `6b475b8d` (in sync with origin)
 Scope: only what is still broken, missing, or un-integrated. The correction itself is committed:
 `docs/handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md` (numbers, lessons, next-step table),

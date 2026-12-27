@@ -1,4 +1,7 @@
 # HornFab GUI correction — usability-first system design workbench, 2026-12-01
+
+> **Replaced, do not follow.** By HORN_WOOFER_NATIVE_GUI_REDESIGN. Status checked 2026-12-26: [register](README.md).
+
 **Replacement dispatch for dedicated GUI agent.** Read this first, then HORN_WOOFER_GUI_INTEGRATION_2026-12-01.md for file ownership/API/test details, and HORN_WOOFER_SCIENTIFIC_CORRECTION_2026-12-01.md for corrected science. This supersedes the earlier instruction to surface existing reports without changing their interpretation. Do not make questionable backend assumptions look authoritative in a more polished UI.
 Baseline HEAD 02999343; backend sprint dirty; ongoing unrelated acoustic-fields work. AGENTS writer cap applies. Coordinate with parent, read-only until assigned files released. No new framework, branch, worktree, package installs, acoustic solve, git mutation or automatic approval. Reuse existing routes, modules and charts. Do not edit shared app.js/server/jobs/adapter files owned by another lane; parent integrates minimal patches after interface agreement.
 

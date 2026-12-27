@@ -1,5 +1,7 @@
 # Work packages and research plan
 
+> **Status 2026-12-26: WP1 to WP5 are done and merged.** Open, each on the owner's word: the search inside the panel (WP2), WP6 and WP7.
+
 For orchestrator agents. Written 2026-12-25, reordered the same day around one path: **Boundary Lab is the main window, HornFab is its extension**
 ([01_THE_PATH.md](01_THE_PATH.md)). Package numbers changed with it.
 

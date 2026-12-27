@@ -1,4 +1,7 @@
 # HornFab — next-day horn + woofer implementation sprint
+
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 **Dispatch to one local orchestrator + three scoped subagents | 2026-11-30**
 Baseline inspected: canonical checkout `C:/Users/hunte/Hrns/hornlab-search`, branch `hornfab-all-2026-11-18`, HEAD `02999343` plus active dirty work. Recheck before dispatch. This is an implementation sprint, not another general research audit. This handoff is a proposal for work and explicit owner decisions, not permission to invent calibration, alter frozen contracts, or consume an occupied compute lane.
 

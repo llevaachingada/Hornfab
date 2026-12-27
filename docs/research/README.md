@@ -104,3 +104,73 @@ Negative result:
 
 - [docs/research/senior_pass_2026-10-24/README.md](senior_pass_2026-10-24/README.md) — 2026-10-24 — The objective often measures the wrong things; 12 kHz fits 1-inch horns, and PointGrid is a public geometry door.
 - [docs/research/boundary_lab_0.5/bl_inventory.md](boundary_lab_0.5/bl_inventory.md) — 2026-10-21 — Rank 1 integration surface is project-file export plus the headless `blab project validate/solve` CLI.
+
+## Studies that had no line until 2026-12-26
+
+Titles as written in each study, newest first. Open it for the outcome.
+
+- [compression_driver_measurements_2026-12-14](compression_driver_measurements_2026-12-14/README.md) - Compression driver measurements — first research pass, 2026-12-14
+- [HELIOS_SENIOR_STUDY_2026-12-11.md](HELIOS_SENIOR_STUDY_2026-12-11.md) - HELIOS senior study — read-only dissection for the HF-speed lane
+- [home_system_synthesis_2026-12-11](home_system_synthesis_2026-12-11/README.md) - Home loudspeaker / horn optimization: design rationale and research routing
+- [SCULPTED_ROSSE_OSSE_TERM_RESEARCH_2026-12-11.md](typologies/SCULPTED_ROSSE_OSSE_TERM_RESEARCH_2026-12-11.md) - Sculpted R-OSSE with OS-SE termination term — typology research dossier (Rev 5.5)
+- [freeform_hybrid_portfolio_2026-12-11.md](typologies/freeform_hybrid_portfolio_2026-12-11.md) - Freeform-hybrid portfolio for the Home 80x50 brief — geometry/source audit
+- [woofer_measurements_2026-12-08](woofer_measurements_2026-12-08/SOURCES.md) - Woofer research, 2026-12-08
+- [source_acquisition_2026-12-01](source_acquisition_2026-12-01/SOURCE_ACQUISITION.md) - Primary-source acquisition and review — 2026-12-01 (research-basis completion tranche)
+- [hf16k_throat_mechanisms_2026-12-01](typologies/hf16k_throat_mechanisms_2026-12-01/README.md) - HF16K throat mechanisms program - START HERE (2026-12-01)
+- [rcf_hf950_reconstruction_2026-12-01](typologies/rcf_hf950_reconstruction_2026-12-01/README.md) - RCF HF950-inspired compact constant-directivity reconstruction (2026-12-01)
+- [ath_reference_benchmark_2026-11-30](typologies/ath_reference_benchmark_2026-11-30/README.md) - ATH reference benchmark — program state (2026-11-30)
+- [FAV_SIDEWALL_RIDGE_BEAK_2026-11-28.md](typologies/FAV_SIDEWALL_RIDGE_BEAK_2026-11-28.md) - Side-wall ridges + pointed horizontal beak on the FAV-001 (osse_rollback) horn (2026-11-28)
+- [rx_freestanding_2026-11-28](typologies/rx_freestanding_2026-11-28/START_HERE.md) - HornFab | Continuous directional sculpting corrective implementation brief
+- [research_view_2026-11-27](research_view_2026-11-27/README.md) - M1 research snapshot — handback (2026-11-27, after senior hardening)
+- [RETURNED_LIP_CD_BACKBONE_WEB_REPORT_2026-11-25.md](typologies/RETURNED_LIP_CD_BACKBONE_WEB_REPORT_2026-11-25.md) - Agent-collected web research report (verbatim), 2026-11-25
+- [sculpted_throat_2026-11-25](typologies/sculpted_throat_2026-11-25/00_HANDOFF_2026-11-25.md) - Hornfab senior research and implementation handoff
+- [FAV_SPLIT_PLANE_PROPOSALS_2026-11-20.md](typologies/FAV_SPLIT_PLANE_PROPOSALS_2026-11-20.md) - Geometry improvements and a new typology from the FAV-001 findings (proposal dossier, 2026-11-20)
+- [ROLLED_CD_WALL_ANGLE_RESEARCH_2026-11-20.md](typologies/ROLLED_CD_WALL_ANGLE_RESEARCH_2026-11-20.md) - Rolled-body CD wall-angle law: research dossier and construction plan (2026-11-20)
+- [FABLE_V2_KLANGFILM_ROLLED_2026-11-19.md](typologies/FABLE_V2_KLANGFILM_ROLLED_2026-11-19.md) - Fable v2: Klangfilm-Lamé c200 and rolled-rect h12, rebuilt (cloud Fable senior, 2026-11-19)
+- [TYPOLOGY_CORRECTNESS_REVIEW_2026-11-19.md](typologies/TYPOLOGY_CORRECTNESS_REVIEW_2026-11-19.md) - Typology correctness review (cloud Fable senior, 2026-11-19)
+- [ANCHOR_ST260_RESEARCH_2026-11-18.md](typologies/ANCHOR_ST260_RESEARCH_2026-11-18.md) - Physical anchor pick: R-OSSE "ST260" (Fable D6 step 1, cloud senior 2026-11-18)
+- [CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md](typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md) - HornFab CROWE-style horn: senior research, geometry specification, and controlled experimental plan (V2)
+- [CROWE_V2A_THROAT_TRANSITION_ADDENDUM_2026-11-16.md](typologies/CROWE_V2A_THROAT_TRANSITION_ADDENDUM_2026-11-16.md) - HornFab CROWE vertical-control V2A addendum: throat transition, parameter economy, and geometry validation
+- [DUAL_LAME_INTEGRATION_2026-11-16.md](typologies/DUAL_LAME_INTEGRATION_2026-11-16.md) - Klangfilm and Le Cléac'h Lamé integration: research and current gate
+- [KLANGFILM_ELLIPSE_HANDOFF_2026-11-16.md](typologies/KLANGFILM_ELLIPSE_HANDOFF_2026-11-16.md) - Elliptical Klangfilm horn cell - hand-off (2026-11-16)
+- [LECLEACH_HV_ELLIPSOID_2026-11-16.md](typologies/LECLEACH_HV_ELLIPSOID_2026-11-16.md) - Le Cléac'h H/V pair — ellipsoidal-wavefront construction (dossier, 2026-11-16)
+- [NON_CD_OBJECTIVE_PROFILE_RFC_2026-11-16.md](typologies/NON_CD_OBJECTIVE_PROFILE_RFC_2026-11-16.md) - Non-CD objective profile — design RFC
+- [NON_CD_SCORING_TRUTH_HANDOFF_2026-11-16.md](typologies/NON_CD_SCORING_TRUTH_HANDOFF_2026-11-16.md) - HornFab acoustic scoring truth and non-constant-directivity correction
+- [dual_lame_2026-11-16](typologies/dual_lame_2026-11-16/) - data files, no write-up
+- [hf1440_diverse_2026-11-16](typologies/hf1440_diverse_2026-11-16/RESULTS.md) - Supplied HF1440 gallery — CPU evidence, 2026-11-16
+- [klangfilm_lame_handoff_2026-11-16](typologies/klangfilm_lame_handoff_2026-11-16/00_START_HERE.md) - START HERE: HornFab Lamé, rollback, and HF1440 throat coupling (v3)
+- [BIRADIAL_CROWE_SOURCES_2026-11-15.md](typologies/BIRADIAL_CROWE_SOURCES_2026-11-15.md) - Research: Biradial CD horn design, Crowe ES-style horns, and mouth rollover
+- [BIRADIAL_CROWE_STUDY_2026-11-15.md](typologies/BIRADIAL_CROWE_STUDY_2026-11-15.md) - Biradial / Crowe-style / rolled-mouth horns: study + senior handoff (2026-11-15, ~15:50 local)
+- [HORN_WHITEPAPERS_2026-11-15.md](typologies/HORN_WHITEPAPERS_2026-11-15.md) - Horn design white papers and analysis practice
+- [ROLLED_FAMILY_EVIDENCE_HANDOFF_2026-11-15.md](typologies/ROLLED_FAMILY_EVIDENCE_HANDOFF_2026-11-15.md) - Crowe / ATH / rolled-family evidence and readiness handoff
+- [ROLLED_FAMILY_MASTER_RESEARCH_2026-11-15.md](typologies/ROLLED_FAMILY_MASTER_RESEARCH_2026-11-15.md) - Rolled-family parameter and optimizer correction
+- [ROLLED_RECT_FAMILY_RESEARCH_2026-11-15.md](typologies/ROLLED_RECT_FAMILY_RESEARCH_2026-11-15.md) - Rectangular rolled-mouth family: construction study, 2026-11-15
+- [SCORING_NON_CD_SOURCES_2026-11-15.md](typologies/SCORING_NON_CD_SOURCES_2026-11-15.md) - Is the v7 CD target fair for exponential / Crowe ES-style horns?
+- [SECTION_PUCKER_RESEARCH_2026-11-15.md](typologies/SECTION_PUCKER_RESEARCH_2026-11-15.md) - Section-based horn with H/V mouth relief
+- [SPIRAL_PUCKER_VS_RADIAL_RIDGE_2026-11-15.md](typologies/SPIRAL_PUCKER_VS_RADIAL_RIDGE_2026-11-15.md) - Spiral pucker vs ATH-style radial ridges (2026-11-15)
+- [STARTING_SEEDS_PLAIN_2026-11-15.md](typologies/STARTING_SEEDS_PLAIN_2026-11-15.md) - Six starting points for the home horn: a plain-language decision brief
+- [audit_2026-11-15](typologies/audit_2026-11-15/ADMISSION_DECISIONS.md) - Admission decisions — senior pass 2026-11-15 (priority: hl__rolled_es_spiral_v7)
+- [evidence_rolled_family_handoff_2026-11-15](typologies/evidence_rolled_family_handoff_2026-11-15/README.md) - Preserved rolled-family execution evidence
+- [img_biradial_crowe_2026-11-15](typologies/img_biradial_crowe_2026-11-15/) - data files, no write-up
+- [LECLEACH_OBJECTIVE_V6_2026-11-05.md](typologies/LECLEACH_OBJECTIVE_V6_2026-11-05.md) - Le Cléac'h / loading_smooth — objective v6
+- [SAWMOD_CONTROL_WAVEGUIDE_2026-11-01.md](typologies/SAWMOD_CONTROL_WAVEGUIDE_2026-11-01.md) - SAWMOD control waveguide (Ath OS-SE + morph) — phase-1 benchmark
+- [SOLANA_WAVEGUIDE_2026-11-01.md](typologies/SOLANA_WAVEGUIDE_2026-11-01.md) - Solana 2.0 waveguide — Ath OS-SE + SF + morph reconstruction
+- [sawmod_2026-11-01](typologies/sawmod_2026-11-01/) - data files, no write-up
+- [solana_2026-11-01](typologies/solana_2026-11-01/SOURCE.md) - Solana 2.0 source snapshot (2026-11-01)
+- [MINI_MEH_RESEARCH_2026-10-29.md](typologies/MINI_MEH_RESEARCH_2026-10-29.md) - Mini multiple-entry horn (MEH): research dossier and plan seeds
+- [mini_meh_2026-10-29](typologies/mini_meh_2026-10-29/BASSBOX_2026-10-31.md) - Bass box, 30-120 Hz (M10) — designs, recommendation, build sheet
+- [CONE_MIDHORN_AXEHEAD_2026-10-28.md](typologies/CONE_MIDHORN_AXEHEAD_2026-10-28.md) - Cone-driven mid horns with a central plug ("axe-head", Funktion-One / Turbosound school)
+- [ATH_CORE_TWINRAY_MORPH_2026-10-25.md](typologies/ATH_CORE_TWINRAY_MORPH_2026-10-25.md) - ATH CORE / TwinRay and the Ath Morph system
+- [BIRADIAL_IWATA_300_RESEARCH_2026-10-25.md](typologies/BIRADIAL_IWATA_300_RESEARCH_2026-10-25.md) - Biradial horns + Iwata 300 - research dossier (2026-10-25)
+- [JMLC_FAMILY_VARIANTS_RESEARCH_2026-10-25.md](typologies/JMLC_FAMILY_VARIANTS_RESEARCH_2026-10-25.md) - JMLC-family variants — research basis for the photo-driven typologies (2026-10-25)
+- [JMLC_LECLEACH_RESEARCH_2026-10-25.md](typologies/JMLC_LECLEACH_RESEARCH_2026-10-25.md) - Le Cléac'h (JMLC) construction — implementation dossier
+- [MOUTH_RIPPLE_SERRATION_RESEARCH_2026-10-25.md](typologies/MOUTH_RIPPLE_SERRATION_RESEARCH_2026-10-25.md) - MOUTH RIPPLE / SERRATION ("the pleats") - research dossier (2026-10-25)
+- [MULTICELL_HORN_RESEARCH_2026-10-25.md](typologies/MULTICELL_HORN_RESEARCH_2026-10-25.md) - Multicell horn research — compilation dossier (started 2026-10-25)
+- [R9_AUDIT_2026-10-25.md](typologies/R9_AUDIT_2026-10-25.md) - R9 audit — "make sure all typologies make sense" (2026-10-25)
+- [S1A_DRIVER_PASS_ORACLE_FINAL_2026-10-25.md](typologies/S1A_DRIVER_PASS_ORACLE_FINAL_2026-10-25.md) - S1a driver pass — ORACLE FINAL DESIGN (decision-maker output, verbatim, 2026-10-25)
+- [SALMON_X_HORN_EXPANSION_2026-10-25.md](typologies/SALMON_X_HORN_EXPANSION_2026-10-25.md) - Salmon / X-horn expansion - research dossier (2026-10-25)
+- [SHAPE_DISCOVERY_SWEEP_2026-10-25.md](typologies/SHAPE_DISCOVERY_SWEEP_2026-10-25.md) - SHAPE DISCOVERY SWEEP - 2026-10-25
+- [WP9_WP9B_GROUNDING_2026-10-25.md](typologies/WP9_WP9B_GROUNDING_2026-10-25.md) - Typology grounding dossier — WP9 (G2 splice, G3 throat_blend, G4 spherical_salmon) + WP9b (organic/elliptical, X-shape)
+- [X_SHAPE_AUDIOHORN_RESEARCH_2026-10-25.md](typologies/X_SHAPE_AUDIOHORN_RESEARCH_2026-10-25.md) - AUDIOHORN X-SHAPE + "NEXT-GEN BI-RADIAL" RESEARCH (2026-10-25)
+- [MESHER_TYPOLOGIES.md](typologies/MESHER_TYPOLOGIES.md) - MESHER_TYPOLOGIES.md
+- [SEARCH_LAYER_GAPS.md](typologies/SEARCH_LAYER_GAPS.md) - SEARCH_LAYER_GAPS.md — Search-Layer Gap Analysis

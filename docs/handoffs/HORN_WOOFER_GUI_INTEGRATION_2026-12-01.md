@@ -1,4 +1,7 @@
 # HornFab horn + woofer GUI integration — secondary audit and execution handoff
+
+> **Replaced, do not follow.** By HORN_WOOFER_GUI_CORRECTION, then the native redesign. Status checked 2026-12-26: [register](README.md).
+
 2026-12-01 | One dedicated frontend agent; backend parent owns integration decisions.
 Canonical repo: C:/Users/hunte/Hrns/hornlab-search. Observed HEAD 02999343, branch hornfab-all-2026-11-18, active dirty work. This is a continuation of HORN_WOOFER_NEXT_DAY_2026-11-30.md and HORN_WOOFER_INTERFACE_FREEZE_2026-11-30.md in this directory. Read both completely before implementing. The interface freeze is the current backend contract, not a second GUI architecture. This document covers integration of the sprint's features, not permission to launch solves or change acoustic assumptions.
 

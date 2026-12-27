@@ -1,5 +1,7 @@
 # Lane A orchestrator — BEM HF audit, rough pass, guards, speed bench
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-11 ET · Executes Lane A of
 [`HORNFAB_HF_SPEED_TWO_LANE_PLAN_2026-12-11.md`](../plan/HORNFAB_HF_SPEED_TWO_LANE_PLAN_2026-12-11.md)
 ("the plan"). Thresholds and specs come from

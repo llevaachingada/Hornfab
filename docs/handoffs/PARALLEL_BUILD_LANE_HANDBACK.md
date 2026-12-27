@@ -1,5 +1,7 @@
 # Parallel build lane + Explorer handback (2026-12-08)
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 > **Successor plan:** the finish/expand/harden work is carried by
 > `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md` on `explorer-live-2026-12-08` (merges first).
 > It lists the remaining packages (C, F, H 3-7, the install-workflow dispatch) and the owner

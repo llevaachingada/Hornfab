@@ -1,4 +1,7 @@
 # HornFab | Senior continuation: system discovery and installed optimization
+
+> **Finished, kept as history.** Result: the handback below. Status checked 2026-12-26: [register](README.md).
+
 14 December 2026. Assignment for a fresh senior agent. This replaces the overlong chat handoff, not the governing plans.
 
 ## Mission and authority

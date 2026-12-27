@@ -1,5 +1,7 @@
 # HornFab scientific discovery and experimental design — Rev 4
 
+> **Replaced, do not follow.** By Rev 5.2. Status checked 2026-12-26: [register](../handoffs/README.md).
+
 2026-12-10 ET | Consolidated research decision, user guide, executable planning handoff and independent review brief. **PROPOSED / NOT EXECUTED.**
 
 ## 0. Start here: decision, precedence, and status

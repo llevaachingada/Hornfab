@@ -1,4 +1,7 @@
 # HornFab specialist agents and research grounding — senior implementation handoff
+
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 Date: 2026-12-02 | Audited local HEAD 238f8b9d | Status: PROPOSED / implement agent configuration and skills only.
 Audience: parent OpenCode Slim integrator. This is an implementation assignment, not another broad research or planning task.
 

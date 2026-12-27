@@ -1,5 +1,7 @@
 # Lane B orchestrator — HELIOS study and FDTD (k-Wave) spike
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-11 ET · Executes Lane B of
 [`HORNFAB_HF_SPEED_TWO_LANE_PLAN_2026-12-11.md`](../plan/HORNFAB_HF_SPEED_TWO_LANE_PLAN_2026-12-11.md)
 ("the plan"). The engineering choices in plan §4 are settled: engine, wall model, symmetry,

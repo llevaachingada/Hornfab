@@ -1,4 +1,7 @@
 # HornFab systems GUI — native design-workbench redesign and geometry correction
+
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-01 evening | owner request | baseline HEAD 07c3027f (dirty concurrent tree).
 Read HORN_WOOFER_SYSTEM_ARCHITECTURE_IMPLEMENTATION_2026-12-01.md and HORN_WOOFER_GUI_CORRECTION_2026-12-01.md. This supersedes frontend priorities, not backend science or solve authorization. Goal: make Systems feel like HornFab, not a separate evidence browser. Reuse shared shell, components, charts and native 3D renderer helpers. Do not build a second app or acoustic solver. AGENTS ownership, 3 writers maximum, no shared file overwrites, no git mutation by subagents. Parent coordinates file handback; many GUI files dirty. No new compute authorized.
 

@@ -1,4 +1,7 @@
 # HornFab | Geometry refinement: targeted research note for Opus
+
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-16 · Advisory material for the existing horn-design session, not a new implementation plan.
 
 ## What I want you to take from this

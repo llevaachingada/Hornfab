@@ -1,4 +1,7 @@
 # HF archive discovery senior re-audit — 2026-12-16 21:20 ET onward
+
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](README.md).
+
 Advisory to existing Engineering parent integrator and Acoustics/QD/BO owners. Scope: trace the Dec14 HF16K diverse-selection/enrichment/throat handoffs into Dec16 implementation; no launch, scorer, runtime or Git mutation. Parent must reconcile, review, stage and push this handoff and the QD milestone with routing receipts per current AGENTS publication amendment. Do not create another orchestration lane.
 ## Current reality
 HEAD at inspection ba564625 on task/rev55-sci-2026-12-11, tracking origin; QD modules/tests/evidence locally dirty after collaborator snapshot 02bfac15 and recovered HF 4639af7f. Current lock PID25008 hf21_p3_60, runs/20261217T011703Z-screen-0aafc3. Read docs/ACTIVE_STATE.md and reference speaker STATUS_2026-12-16_1905.md including 21:20 amendment: 8mm exterior folds behind rolled lip; finish frozen active run, clean leader re-solves, new 5/4/3mm nonfolding wall and rear factor3. Do not change current queue. R5/R2/R7/HF16K exited 0 per Dec15 handoff; R7 three designs, calibration 5/9 HF ok, 3 B DOF refusals, 1 config refusal; X04/X05/S2 executed; R1 solved but record verification refusal then (reconcile newest receipt; don't blindly re-solve); R6 verified 51 bins; 10C resumed 60/60, 12C 79 valid watchdog. X04/X08 installed 220mm; component preview has measured scattering error and is not optimizer truth.

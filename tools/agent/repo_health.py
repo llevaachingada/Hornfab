@@ -13,9 +13,10 @@ Checks (each prints OK / WARN / FAIL with the fix):
   unsaved   tracked files modified and not committed; FAIL when the oldest edit is > 12 h old
             (finished work left uncommitted for days happened three times in November)
   untracked non-ignored files; WARN on big untracked folders that look like data
-  branch    ahead/behind origin (with --fetch) and main vs the integration branch
+  branch    ahead/behind origin (with --fetch)
   skills    .agents/skills mirror matches .claude/skills (tools/agent/sync_skills.py)
   agents_md AGENTS.md fits Codex's 32 KiB project-doc budget
+  docs      the start pages match the repository (tools/agent/docs_health.py)
 Stdlib only; never writes anything.
 """
 from __future__ import annotations
@@ -27,10 +28,10 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import docs_health  # noqa: E402
 import sync_skills  # noqa: E402
 
 CANONICAL = Path("C:/Users/hunte/Hrns/hornlab-search")
-INTEGRATION_BRANCH = "hornfab-all-2026-11-18"
 STALE_HOURS = 12.0
 BIG_UNTRACKED_MB = 20.0
 CODEX_DOC_BUDGET = 32 * 1024
@@ -105,10 +106,6 @@ def checks(root: Path, fetch: bool = False, now: float | None = None) -> list[tu
         msg += f"; vs origin: {ahead} ahead, {behind} behind" + ("" if fetch else " (last fetch)")
         if behind:
             level = "WARN"
-    lag = git(root, "rev-list", "--count", f"main..{INTEGRATION_BRANCH}")
-    if lag and lag != "0":
-        msg += f"; main is {lag} behind {INTEGRATION_BRANCH}"
-        level = "WARN"
     out.append((level, "branch", msg))
 
     errs = sync_skills.check(top)
@@ -119,6 +116,11 @@ def checks(root: Path, fetch: bool = False, now: float | None = None) -> list[tu
     size = agents_md.stat().st_size if agents_md.is_file() else 0
     out.append(("OK" if 0 < size <= CODEX_DOC_BUDGET else "FAIL", "agents_md",
                 f"AGENTS.md {size / 1024:.1f} KiB (Codex reads at most 32 KiB)"))
+
+    wrong = {name: len(items) for name, items in docs_health.problems(top).items() if items}
+    out.append(("OK", "docs", "start pages match the repository") if not wrong else
+               ("WARN", "docs", ", ".join(f"{n} {k}" for k, n in wrong.items())
+                + " - list: tools/agent/docs_health.py"))
     return out
 
 

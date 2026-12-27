@@ -1,5 +1,7 @@
 # Explorer alignment plan (2026-12-08)
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](../handoffs/README.md).
+
 > **Owner correction, 20:50. Read [the home two-way goal](../evidence/home_goal_2026-12-08/README.md) first; it wins wherever this
 > plan differs.** Rank on how steady each plane is, then on whether its angle is inside the window. H and V count equally, width is
 > 500 mm at most, and vertical coverage below the knee follows the woofer. The 600 x 480 x 480 box, the half-weight V and

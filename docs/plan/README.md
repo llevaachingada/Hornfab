@@ -1,5 +1,8 @@
 # hornlab-search implementation plan, v2
 
+> **This page is the October 2026 build plan, finished.** Which of the plans in this folder still count: [the register](../handoffs/README.md). Governing plan now:
+> [Rev 6.2](HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md). Files 00 and 01 stay binding.
+
 **Hardened and ready to hand off.** Thirteen files. Give an orchestrator `00_ORCHESTRATOR.md` and it dispatches the rest.
 
 This is a rewrite of the first plan after a verification pass against the live repositories. Nine findings changed it materially; `12_RESEARCH_BASIS.md` lists every one with sources.

@@ -1,4 +1,7 @@
 # HornFab source-recovery register and adversarial research priorities
+
+> **Finished, kept as history.** Same. Status checked 2026-12-26: [register](README.md).
+
 2026-11-30 Eastern. Companion to RESEARCH_BASIS_ORCHESTRATOR_HANDOFF_2026-11-30.md.
 Status: candidate intake and routing, not a verified bibliography or current acoustic policy. Prior chat retrieval and uploaded prior summaries supply leads; fresh public searches verified bibliographic landing metadata and some patent excerpts, not a full-text reread. All entries require source identity/access/rights reconciliation locally. Never infer full-text reading or permission from link presence. These are ordinary stable URLs, not chat citation tokens.
 

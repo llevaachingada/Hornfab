@@ -1,5 +1,7 @@
 # Horn + woofer system closeout — senior handoff (2026-11-21)
 
+> **Replaced, do not follow.** State of 2026-11-21. Now: Rev 6.2. Status checked 2026-12-26: [register](README.md).
+
 **Purpose.** Hand this to a senior reviewer/decision-maker. It states what is now implemented,
 where the evidence lives, which owner decisions are still open, and what each decision changes in
 the code. It also points at the portable CSV bundle so a cloud agent can inspect the actual solve

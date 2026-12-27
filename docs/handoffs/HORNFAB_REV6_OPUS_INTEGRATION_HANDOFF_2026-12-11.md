@@ -1,4 +1,7 @@
 # HornFab Rev 6 — Opus senior integration assignment
+
+> **Finished, kept as history.** Result: Rev 6.2. Status checked 2026-12-26: [register](README.md).
+
 2026-12-11 | Planning only | Owner-requested consolidation of Compact355/Home500 and Scientific AI.
 Do not launch R4, run GPU jobs, alter campaign state, commit/push, or implement code under this assignment. Produce one long-form, executable architecture and implementation plan for subsequent implementation agents. This is not a request for a third independent research program.
 

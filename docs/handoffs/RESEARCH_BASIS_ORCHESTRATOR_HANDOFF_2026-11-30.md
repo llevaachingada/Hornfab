@@ -1,4 +1,7 @@
 # HornFab research basis, source recovery and agent retrieval — senior orchestrator implementation handoff
+
+> **Finished, kept as history.** Result: `research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md`. Status checked 2026-12-26: [register](README.md).
+
 Date: 2026-11-30 (Eastern). Status: proposed implementation, owner requested handoff; not a production acoustic contract.
 Companion: RESEARCH_BASIS_SOURCE_RECOVERY_2026-11-30.md (read in full).
 Observed local HEAD 0299934372cb75dc1d2f0e21d2d366e12f652573, hornfab-all-2026-11-18, dirty concurrent checkout. Reinspect live state before editing. This is not authorization for GPU, new acoustic gates, objective changes, or Git mutations by children.

@@ -2,7 +2,8 @@
 
 > **Start here before writing a new tool.** This is the map of the 214 entry points the
 > 2026-11-25 tools inventory found (`docs/handoffs/repo_findability_2026-11-25/inventory/I4_tools.csv`):
-> **186 live, 24 one-off, 4 dead**. Every live row appears once below; dead and one-off tools are
+> **186 live, 24 one-off, 4 dead**. Tools added since are listed under
+> [Tools without a row above](#tools-without-a-row-above-2026-12-26). Every live row appears once below; dead and one-off tools are
 > kept in [Historical tools](#historical-tools), never hidden.
 >
 > Run every command from the repository root with the project interpreter
@@ -195,7 +196,7 @@ The tables below are the complete live inventory. Descriptions are the tools' ow
 **Environment exception.** `tools/bo_compare/prepare_study.py` runs on the
 BoTorch/Torch/GPyTorch interpreter named in its own header
 (`..\oc-wt\bo-study\bayes-venv\Scripts\python.exe`), **not** `.venv`. For the
-in-repo study path use `hornlab-search study` (see `docs/BAYESIAN_STUDIES_RUNBOOK.md`);
+in-repo study path use `hornlab-search study` (see `docs/guides/BAYESIAN_STUDIES_RUNBOOK.md`);
 the table row shows the historical BoTorch-venv invocation so the existing night files
 stay reproducible.
 
@@ -308,6 +309,162 @@ stay reproducible.
 | `.venv\Scripts\python.exe tools/system/verify_evidence_quotes.py` | Verify quoted evidence blocks in a Markdown document against their source files. | n | [`tools/system/verify_evidence_quotes.py`](../tools/system/verify_evidence_quotes.py) |
 | `hornlab-search dataset stats\|verify\|export` | inspect, verify or export the training dataset | n | [`hornlab_search/cli.py`](../hornlab_search/cli.py) |
 | `hornlab-search export-step --run <dir> [--top 3] [--out DIR]` | export STEP solids (mm) of a run's top designs or a config seed | n | [`hornlab_search/cli.py`](../hornlab_search/cli.py) |
+
+## Tools without a row above (2026-12-26)
+
+Added after the November inventory, in each tool's own words. Run `--help` first. GPU use was not checked here: read the file before running anything named `solve`, `run` or `arm`.
+
+**`tools/agent`**
+
+- [`repo_health.py`](../tools/agent/repo_health.py): Session-start repo health report: the things that went wrong silently in November 2026.
+- [`sync_skills.py`](../tools/agent/sync_skills.py): One skill source, three agent tools: Claude Code, OpenCode (oh-my-opencode-slim) and Codex.
+
+**`tools/analysis`**
+
+- [`canonical_pilot.py`](../tools/analysis/canonical_pilot.py): Bounded canonical-replay pilot (Gate 3 of 07_SENIOR_HARDENING_AND_PILOT_PROTOCOL).
+- [`compact_ab_compare.py`](../tools/analysis/compact_ab_compare.py): Compare compact_replay outputs of two briefs (A/B): per-family bests, size vs acoustic trade-off, FAV-010 reference.
+- [`compact_replay.py`](../tools/analysis/compact_replay.py): CPU replay of stored responses against a revised brief, with size measured against THAT brief's product box.
+- [`driver_coupling_report.py`](../tools/analysis/driver_coupling_report.py): WP3 driver-coupled Tier B pilot report (CPU, read-only, 2026-11-27).
+- [`dt_calibration_compare.py`](../tools/analysis/dt_calibration_compare.py): Compare saved single-evaluation calibration arms (mesh policies x designs) against a reference arm.
+- [`dt_campaign_ledger.py`](../tools/analysis/dt_campaign_ledger.py): Directional-throat generated-family campaign ledger (V2/V3/V4/V5 + parent controls), CPU only.
+- [`f_home_support_audit.py`](../tools/analysis/f_home_support_audit.py): A1 materiality audit for the opt-in `home_w1_v1` search fitness (close-out Q-F).
+- [`field_observation_validation.py`](../tools/analysis/field_observation_validation.py): CPU-only replay of archived complex cuts at their recorded observation points.
+- [`installed_case_solve.py`](../tools/analysis/installed_case_solve.py): Build, reuse or solve one installed case: a saved design on a library cabinet.
+- [`isobar_compare.py`](../tools/analysis/isobar_compare.py): Isobar (normalized-to-axis, 3 dB rainbow bands + hairlines) and -6 dB beamwidth comparison of stored designs.
+- [`loading_policy_audit.py`](../tools/analysis/loading_policy_audit.py): WP4 loading-policy audit over stored runs (CPU only; no solve, mesher or GPU).
+- [`metric_bo_benchmark.py`](../tools/analysis/metric_bo_benchmark.py): Offline benchmark C6/C7/C11 on archived cohorts (CPU only, bayes runtime).
+- [`metric_bo_held_export.py`](../tools/analysis/metric_bo_held_export.py): Export a HELD metric-size5 research package with zero backend calls (C6).
+- [`metric_bo_home_benchmark.py`](../tools/analysis/metric_bo_home_benchmark.py): C11 Home fitness offline comparison: scalar F GP vs 4-component Home composite (CPU, bayes).
+- [`metric_bo_loro.py`](../tools/analysis/metric_bo_loro.py): Leave-one-run-out offline validation: metric-composite GP vs scalar-J GP on a prepared cohort.
+- [`metric_bo_size_authority_audit.py`](../tools/analysis/metric_bo_size_authority_audit.py): CPU-only C2 audit: sampled-surface size proxy vs archived solved-mesh size.
+- [`metric_bo_size_parity_replay.py`](../tools/analysis/metric_bo_size_parity_replay.py): CPU-only replay of archived v11 size5 rows through the C1 measured parity adapter.
+- [`metric_bo_size_prediction_compare.py`](../tools/analysis/metric_bo_size_prediction_compare.py): C8 bounded research comparison: scalar vs oracle-size vs predicted-size arms (CPU, bayes runtime).
+- [`reflection_retrospective.py`](../tools/analysis/reflection_retrospective.py): WP6 R0 retrospective reflection report (CPU only; no solve, no mesher, no GPU).
+- [`rev6_alt_profile_replay.py`](../tools/analysis/rev6_alt_profile_replay.py): B5 / App. A.6: alternate-angle replay of compact responses (report-only, CPU).
+- [`rev6_b2_join.py`](../tools/analysis/rev6_b2_join.py): B2 installed dry join: verified StagePlanV1 -> capability-checked dry run ledger.
+- [`rev6_bo_arm.py`](../tools/analysis/rev6_bo_arm.py): Rev 6.2 section 4b: the BO arm runner (turns journal proposals into real solves).
+- [`rev6_bo_arm_loop.py`](../tools/analysis/rev6_bo_arm_loop.py): Rev 6.2 section 4b: propose -> solve cycle driver for the BO arms.
+- [`rev6_bo_follow.py`](../tools/analysis/rev6_bo_follow.py): Rev 6.2 section 4b: TuRBO follow-up after CMA.
+- [`rev6_delay_rule.py`](../tools/analysis/rev6_delay_rule.py): Independent check of the owner's in-phase installed delay rule (2026-12-11 amendment).
+- [`rev6_fav008_star.py`](../tools/analysis/rev6_fav008_star.py): Build the six missing Arm D fav008_roll_v2 screens (2026-12-12, Lane B).
+- [`rev6_g2_census.py`](../tools/analysis/rev6_g2_census.py): G2: official W1 replay on stored responses of other horn types (CPU, report-only).
+- [`rev6_g4_wall_parity.py`](../tools/analysis/rev6_g4_wall_parity.py): G4 zero-correction parity and a nonzero mesh probe for the v2p-wall family (CPU).
+- [`rev6_kappa.py`](../tools/analysis/rev6_kappa.py): Recompute kappa for speaker_v1 after the in-phase re-score (owner 2026-12-11 amendment).
+- [`rev6_mechanisms.py`](../tools/analysis/rev6_mechanisms.py): Emit the Rev 6.2 B4 mechanism configs (M-A per-plane roll timing, M-B H-only throat waist).
+- [`rev6_predicted_curves.py`](../tools/analysis/rev6_predicted_curves.py): Export predicted curves from a stored horn response (Lane B build-package artefact).
+- [`rev6_seed_check.py`](../tools/analysis/rev6_seed_check.py): Emit the Queue-1 item 6 compact seed-check configs (one verify/screen solve per seed).
+- [`rev6_segment_check.py`](../tools/analysis/rev6_segment_check.py): Lane B rev 6.2 segment check (CPU, read-only): seed vs best, eligibility, top rows, bound pinning.
+- [`rev6_speaker_review.py`](../tools/analysis/rev6_speaker_review.py): Independent S2 review: speaker score on every stored installed case + required checks.
+- [`rev6_split_plane_parity.py`](../tools/analysis/rev6_split_plane_parity.py): B5 / App. A.4 WO-B2: split-plane neutral parity on the Crowe-X parent a9d9616a788a.
+- [`rev6_w1_replay.py`](../tools/analysis/rev6_w1_replay.py): Rev 6.2 seed shortlist: official W1 replay and deterministic speaker-use ranking.
+- [`throat_res_arm.py`](../tools/analysis/throat_res_arm.py): Study-only mesh arm: refine ONLY the throat end of the mesher's axial size ramp, then run the CLI.
+- [`v_onset_term_audit.py`](../tools/analysis/v_onset_term_audit.py): Audit: do v11 terms other than cov_profile indirectly penalize physically appropriate V widening below the V onset? cov_profile honours the per-plane V onset ...
+
+**`tools/ath_benchmark`**
+
+- [`build_acquisition_manifest.py`](../tools/ath_benchmark/build_acquisition_manifest.py): Build the consolidated acquisition manifest from the saved pages, scripts and files.
+- [`cohort_table.py`](../tools/ath_benchmark/cohort_table.py): Render a cohort.json as a ranked weighted-term table.
+- [`compare_transcriptions.py`](../tools/ath_benchmark/compare_transcriptions.py): Compare authentic forum scripts against the earlier web transcriptions, parameter by parameter.
+- [`emit_core_fit.py`](../tools/ath_benchmark/emit_core_fit.py): Emit the ATH CORE wall-angle law as a legal cos-series for the pinned importer.
+- [`extract_core_scripts.py`](../tools/ath_benchmark/extract_core_scripts.py): Extract verbatim Ath script blocks from the saved ATH CORE page (CC BY 4.0).
+- [`extract_post_scripts.py`](../tools/ath_benchmark/extract_post_scripts.py): Extract verbatim script blocks from a saved forum post HTML fragment.
+- [`extract_posts.py`](../tools/ath_benchmark/extract_posts.py): Extract verbatim code blocks from saved diyAudio pages, with post provenance.
+- [`fetch_direct.py`](../tools/ath_benchmark/fetch_direct.py): Paced, validating fetcher for direct (non-forum) public archives.
+- [`fit_core_law.py`](../tools/ath_benchmark/fit_core_law.py): Can our expression vocabulary represent ATH CORE's wall-angle law? CORE: a(p) = 5 + 35*sf(4,12,15,16,1,0.618,p) - 15*cos(p)^10, with the Gielis superformula sf(theta) ...
+- [`inspect_config.py`](../tools/ath_benchmark/inspect_config.py): Inspect the imported config object shape (read-only).
+- [`inspect_post.py`](../tools/ath_benchmark/inspect_post.py): Inspect one saved post: code containers, images, and the plain-text body.
+- [`inventory_archives.py`](../tools/ath_benchmark/inventory_archives.py): Inventory and safe extraction of acquired archives into the private reference library.
+- [`mesher_probe.py`](../tools/ath_benchmark/mesher_probe.py): Probe an Ath script through the pinned hornlab_mesher importer (read-only).
+- [`parse_forum_pages.py`](../tools/ath_benchmark/parse_forum_pages.py): Index saved diyAudio thread pages: posts, authors, dates, permalinks, attachments.
+- [`summarize_parity.py`](../tools/ath_benchmark/summarize_parity.py): Print a parity report JSON as a fixed-width table (mm).
+
+**`tools/bench`**
+
+- [`beat_quadrature_bench.py`](../tools/bench/beat_quadrature_bench.py): BEAT regular-quadrature bench (WP-S1, HF18K §13.4).
+
+**`tools/cad`**
+
+- [`hf950_source_cap_probe.py`](../tools/cad/hf950_source_cap_probe.py): HF950 research-only source-cap closure / labelled STEP admission test.
+- [`hf950_v2_vane_prototype.py`](../tools/cad/hf950_v2_vane_prototype.py): HF950 v2 research CAD: finite-thickness vane solids fitted to the native wall mesh.
+- [`hf950_v3_area_guided_vanes.py`](../tools/cad/hf950_v3_area_guided_vanes.py): Area-fraction-guided HF950 vane prototype on an existing native wall mesh.
+- [`printable_horns_2026-12-08.py`](../tools/cad/printable_horns_2026-12-08.py): One-off evidence runner: printable favourites, 2026-12-08 (build lane A).
+
+**`tools/`**
+
+- [`evidence_bytecheck_typology_smoke.py`](../tools/evidence_bytecheck_typology_smoke.py): Pre-publish byte-check for docs/evidence/TYPOLOGY_SMOKE_MATRIX_2026-10-25.md (m4/m5/m6 template).
+
+**`tools/fdtd/engine_tests`**
+
+- [`test_engine_side.py`](../tools/fdtd/engine_tests/test_engine_side.py): FDTD-engine tests (`.venv-fdtd` only; deliberately outside the canonical `tests/`).
+
+**`tools/fdtd`**
+
+- [`far_field.py`](../tools/fdtd/far_field.py): Far-field evaluation from the unfolded Kirchhoff box (BEM side, plan §4).
+- [`kirchhoff_box.py`](../tools/fdtd/kirchhoff_box.py): Kirchhoff-box unfolding and P1/DP0 traces for the Lane B spike (BEM side, plan §4).
+- [`kwave_run.py`](../tools/fdtd/kwave_run.py): k-Wave PSTD run for the Lane B spike (plan §4, B2).
+- [`to_response.py`](../tools/fdtd/to_response.py): HornFab-shaped response and `hf_report_v1` comparison for the Lane B spike.
+- [`voxelize.py`](../tools/fdtd/voxelize.py): Quarter/full solid voxelization for the Lane B k-Wave spike (plan §4, B2).
+
+**`tools/geometry`**
+
+- [`directional_sculpt_continuous_return.py`](../tools/geometry/directional_sculpt_continuous_return.py): CPU-only independent-return seam trial on a frozen directional-sculpt recipe.
+- [`directional_sculpt_photo_throat.py`](../tools/geometry/directional_sculpt_photo_throat.py): E6 photo-driven V channel and short versus extended rounded H pinch, CPU geometry only.
+- [`directional_sculpt_projected_source.py`](../tools/geometry/directional_sculpt_projected_source.py): Plot the axial line-of-sight mask on each directional-sculpt source disk.
+- [`directional_sculpt_relief.py`](../tools/geometry/directional_sculpt_relief.py): Test an outward V recess and an independent reduction of the E6 H pinch.
+- [`directional_sculpt_v2.py`](../tools/geometry/directional_sculpt_v2.py): Directional-sculpt v2 geometry bank: resolve, shell, mesh and measure every case (CPU only).
+- [`directional_sculpt_v2_atlas.py`](../tools/geometry/directional_sculpt_v2_atlas.py): Directional-sculpt v2 atlas plates and group sheets from a built bank (project venv; CPU).
+- [`directional_sculpt_v2_fidelity.py`](../tools/geometry/directional_sculpt_v2_fidelity.py): Directional-sculpt v2: emitted-mesh fidelity vs the analytic point grid, and native-BLD CAD parity (CPU).
+- [`directional_sculpt_v2_render.py`](../tools/geometry/directional_sculpt_v2_render.py): Full-horn views of BUILT directional-sculpt v2 meshes (viz env: scratch\vizenv\Scripts\python.exe).
+- [`directional_sculpt_v3.py`](../tools/geometry/directional_sculpt_v3.py): Build the frozen RX comparison controls and repaired native entries, CPU only.
+- [`directional_sculpt_v3_bld_reference.py`](../tools/geometry/directional_sculpt_v3_bld_reference.py): Replay native R2 against local ST260-BLD sections and the cited STL, CPU only.
+- [`directional_sculpt_v3_compare.py`](../tools/geometry/directional_sculpt_v3_compare.py): Compare emitted directional walls at common physical depths and their actual core joins.
+- [`directional_sculpt_v3_fidelity.py`](../tools/geometry/directional_sculpt_v3_fidelity.py): CPU-only classified meridian audit of saved directional-sculpt meshes.
+- [`directional_sculpt_v3_render.py`](../tools/geometry/directional_sculpt_v3_render.py): Render the corrected geometry comparison using the existing PyVista mesh renderer.
+- [`directional_sculpt_vneck.py`](../tools/geometry/directional_sculpt_vneck.py): CPU-only E6 vertical neck and shoulder geometries on the frozen E6 point grid.
+- [`directional_sculpt_vneck_render.py`](../tools/geometry/directional_sculpt_vneck_render.py): Render and section the archived E6 and V-neck meshes on common physical scales.
+- [`directional_throat_crest_config.py`](../tools/geometry/directional_throat_crest_config.py): Create a versioned V3 rounded-crest optimizer config from a successful V2 row.
+- [`directional_throat_v5_config.py`](../tools/geometry/directional_throat_v5_config.py): Write a V5 (true-waist) search config from an existing V4 config of the SAME parent/brief/mesh.
+- [`dt_hf_export.py`](../tools/geometry/dt_hf_export.py): Export a STRATIFIED sample of generated-family directional designs to lane case dirs for gate-2 HF checks (CPU).
+- [`fav008_independent_v_probe.py`](../tools/geometry/fav008_independent_v_probe.py): FAV008 independent vertical return and moderated whole-profile study.
+- [`fav008_rebuild_probe.py`](../tools/geometry/fav008_rebuild_probe.py): FAV008 geometry-only redesign: integrated slope law, broad directional waist, true G2 return.
+- [`fav008_rebuild_whole_profile.py`](../tools/geometry/fav008_rebuild_whole_profile.py): FAV008 geometry-only redesign: integrated slope law, broad directional waist, true G2 return.
+- [`fav008_secondary_flare_probe.py`](../tools/geometry/fav008_secondary_flare_probe.py): CPU-only FAV008 geometry experiment; no registered recipe or BEM admission.
+- [`fav008_whole_meridian_probe.py`](../tools/geometry/fav008_whole_meridian_probe.py): Geometry-only E6 whole-meridian reference transfer for FAV008 size.
+- [`hf1440_j_contact_sheet.py`](../tools/geometry/hf1440_j_contact_sheet.py): Render pinned J designs through current API, preserving explicit rejections.
+- [`hf950_termination_reference.py`](../tools/geometry/hf950_termination_reference.py): Fixed prebuilt-mesh HF950 termination A/B, CPU lane only.
+- [`hf950_termination_study.py`](../tools/geometry/hf950_termination_study.py): HF950 termination experiment.
+- [`hf950_v3_law_bank.py`](../tools/geometry/hf950_v3_law_bank.py): Research-only HF950 staged feeder recipe compiler; emits native FREEFORM seeds.
+- [`hf950_v4_smooth_arc_bank.py`](../tools/geometry/hf950_v4_smooth_arc_bank.py): HF950 V4 smooth meridians, offline native FREEFORM compiler.
+- [`hf950_v5_mechanism_bank.py`](../tools/geometry/hf950_v5_mechanism_bank.py): HF950 V5 mechanism bank. Reuse V4 law and native FREEFORM; no registry changes.
+- [`rosse_dir_v2_config.py`](../tools/geometry/rosse_dir_v2_config.py): Write sculpted_rosse_dir_v2 configs from a sculpted_rosse_meridians_v1 parent config (same brief/mesh/solve).
+- [`rosse_dir_v2f_config.py`](../tools/geometry/rosse_dir_v2f_config.py): Write sculpted_rosse_dir_v2f configs (v2 + mouth finish knobs) from a v2 config; --set overrides seed knobs.
+- [`section_v3_diagnostics.py`](../tools/geometry/section_v3_diagnostics.py): Section-sweep geometry diagnostics for HornFab section horns (CPU, numpy + matplotlib).
+- [`sobol_seed_configs.py`](../tools/geometry/sobol_seed_configs.py): Space-filling (scrambled Sobol) single-evaluation configs for a generated-family search box.
+- [`solve_directional_photo_screen.py`](../tools/geometry/solve_directional_photo_screen.py): Screen the three photo-throat cases against the unchanged E6 mesh (shared runner, fresh output).
+- [`solve_directional_relief_screen.py`](../tools/geometry/solve_directional_relief_screen.py): Screen the admitted outward-relief cases against the unchanged E6 mesh.
+- [`throat_sculpt_report.py`](../tools/geometry/throat_sculpt_report.py): Matched-pilot report for throat-sculpt cases: J deltas vs both controls, weighted terms, raw pattern diagnostics, HF beamwidths, DI, throat resistance, and ...
+- [`write_dual_lame_diagnostic_configs.py`](../tools/geometry/write_dual_lame_diagnostic_configs.py): Write fixed, geometry-only examples from the supplied first K and L seeds.
+
+**`tools/gui`**
+
+- [`check_acoustic_fields.py`](../tools/gui/check_acoustic_fields.py): Live Chromium smoke for the integrated field viewer (requires Playwright).
+
+**`tools/night_queue`**
+
+- [`mirror_directional_screens.py`](../tools/night_queue/mirror_directional_screens.py): Mirror directional-sculpt matched screens into ordinary run folders so the GUI lists them.
+
+**`tools/system`**
+
+- [`build_calibration_records.py`](../tools/system/build_calibration_records.py): Write Lane A `CalibrationRecord` JSON for the solved system cases inside the store.
+- [`gui_installed_job.py`](../tools/system/gui_installed_job.py): Installed-speaker GUI job worker (handoff §7): one reviewed build or one deliberate solve.
+- [`speaker_solve_parity.py`](../tools/system/speaker_solve_parity.py): S1 acceptance: half-model installed solve vs the stored full solve, one fresh process per case.
+
+**`tools/visualizations`**
+
+- [`acoustic_field_3d.py`](../tools/visualizations/acoustic_field_3d.py): Local-only 3D field research viewer.
+- [`acoustic_field_3d_v3.py`](../tools/visualizations/acoustic_field_3d_v3.py): Frequency-sweep research viewer, using the existing validated field evaluator/cache.
+- [`acoustic_field_clearance.py`](../tools/visualizations/acoustic_field_clearance.py): Conservative 3D near-surface exclusion for the research field viewer.
+- [`acoustic_field_preview.py`](../tools/visualizations/acoustic_field_preview.py): Standalone archived-BEM field preview; no solve, GUI or dataset mutations.
 
 ## Historical tools
 

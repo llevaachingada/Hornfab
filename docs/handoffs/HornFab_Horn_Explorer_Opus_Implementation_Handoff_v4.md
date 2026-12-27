@@ -1,4 +1,7 @@
 # HornFab Horn Explorer
+
+> **Finished, kept as history.** The Explorer exists. Status checked 2026-12-26: [register](README.md).
+
 ## Senior architecture, adversarial review and implementation mandate
 **2026-12-01 ET | Revision 4: Opus continuation after WP1.5, full optimizer-independent archive coverage | Latest inspected baseline: `511fa22f`**
 

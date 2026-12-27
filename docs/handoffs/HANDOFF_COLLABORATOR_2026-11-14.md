@@ -1,5 +1,7 @@
 # Collaborator handoff, 2026-11-14: what was built, with the optimization side first
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 **Who this is for:** a collaborator with an applied-mathematics background, not a loudspeaker
 background, who is pulling `main` and the Hugging Face data today. The acoustics is kept to what
 you need to read the optimization problem. Everything here points at a file you can open.

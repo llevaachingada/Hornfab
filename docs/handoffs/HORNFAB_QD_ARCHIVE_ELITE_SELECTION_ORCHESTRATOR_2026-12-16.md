@@ -1,4 +1,7 @@
 # HornFab | Quality-diversity archive, elite selection and discovery
+
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 **Implementation handoff to LRTH AI orchestrator | 2026-12-16 ET | Status: proposed execution overlay; not implemented, not GPU-authorized.**
 
 ## 0. Mission and authority

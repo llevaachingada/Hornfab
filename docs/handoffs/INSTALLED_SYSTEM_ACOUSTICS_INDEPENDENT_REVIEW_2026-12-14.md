@@ -1,5 +1,7 @@
 # Independent senior review: installed system / compact product, 2026-12-14
 
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](README.md).
+
 Status: ADVISORY, read-only audit of implementation and stored evidence; no queue, purchase, fabrication, scoring or contract authorization. Canonical checkout HEAD f0e4ab1c, task/rev55-sci-2026-12-11, dirty with concurrent lane work. This report is a separate reviewer-owned handoff; do not overwrite Acoustics/Engineering/Components evidence. Parent integrator owns indexing and git.
 
 ## Executive decision

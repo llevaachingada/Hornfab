@@ -1,4 +1,7 @@
 # HornFab: Design Neighborhoods and additive design provenance
+
+> **Replaced, do not follow.** By `plan/design_intelligence_2026-12-02/08_DESIGN_NEIGHBORHOODS_INTEGRATION.md`. Status checked 2026-12-26: [register](README.md).
+
 ## Research-backed senior implementation amendment | 2026-12-02 | owner review
 
 Status: proposed, not implemented or authorized to launch solves. Baseline inspected HEAD 0834d152. Companion to docs/handoffs/HornFab_Horn_Explorer_Opus_Implementation_Handoff_v4.md and HornFab_Explorer_GUI_UX_Implementation_Handoff.md. Reconcile with docs/plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md and its 00-07 execution package. The active DI parent owns its shared contracts; this document does not grant permission to edit another agent's files. Follow AGENTS.md and frozen contracts. Do not change physical identity, objectives, existing artifacts, active queues or solve eligibility. No new BEM, remeshing, campaign, dependency, worktree or git mutation without applicable authorization.

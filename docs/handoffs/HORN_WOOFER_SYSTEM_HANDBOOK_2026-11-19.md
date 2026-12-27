@@ -1,5 +1,7 @@
 # HornLab + Horn/Woofer System — Complete Senior Handoff Handbook
 
+> **Replaced, do not follow.** State of 2026-11-19. Now: HORN_WOOFER_GUI_SENIOR_AUDIT and Rev 6.2. Status checked 2026-12-26: [register](README.md).
+
 **Snapshot:** 2026-11-19 (evening US Eastern); canonical checkout `C:/Users/hunte/Hrns/hornlab-search`,
 branch `hornfab-all-2026-11-18`, HEAD at scan time `ddfba68`. The tree also contains uncommitted GUI
 work from another lane; this handbook documents the working tree as found, and flags where the

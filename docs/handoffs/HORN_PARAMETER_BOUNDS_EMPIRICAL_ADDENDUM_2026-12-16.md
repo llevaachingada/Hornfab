@@ -1,4 +1,7 @@
 # HornFab | Parameter-bound pressure: empirical addendum for Opus
+
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-16. Supplemental guidance to HORN_GEOMETRY_REFINEMENT_OPUS_RESEARCH_NOTE_2026-12-16.md. No new campaign or implementation mandate.
 
 ## Finding

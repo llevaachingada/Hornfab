@@ -1,4 +1,7 @@
 # Component assembly senior acceptance and closeout | 2026-12-16
+
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 ## Verdict: accept the direction and CPU core as research infrastructure; NOT feature-complete, NOT acoustically validated, NOT optimizer-ready.
 Reviewed on HAL canonical checkout task/rev55-sci-2026-12-11, HEAD 2cbdeb4f (advanced from implementation's 8314dca1). New component_assembly.py, GUI adapter and tests are untracked; cli.py/server.py/hw_installed.js modified. Multiple unrelated lanes are dirty. No production edit, commit, push, engine change, GPU launch or service restart made by reviewer. This is the closeout amendment to REUSABLE_ACOUSTIC_COMPONENTS_BOUNDARY_LAB_GUI_IMPLEMENTATION_2026-12-16.md and existing installed GUI plan. Read the agent evidence README and current AGENTS/coordination before changes. The parent owns integration and GPU authorization.
 

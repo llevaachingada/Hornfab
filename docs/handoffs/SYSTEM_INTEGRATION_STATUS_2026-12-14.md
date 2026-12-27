@@ -1,5 +1,7 @@
 # System integration status - 2026-12-14
 
+> **Finished, kept as history.** State of one day. Status checked 2026-12-26: [register](README.md).
+
 **Owner of this file and of Git in this pass:** parent integrator (this session). The plan
 (`docs/plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md`, "One parent takes
 integration and Git") assigns staging and commits to the parent alone. This is a working status

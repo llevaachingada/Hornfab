@@ -1,4 +1,7 @@
 # HornFab senior research packet: freestanding asymmetric horns, continuous exterior and woofer-conditioned directivity
+
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-14 | Context, scientific background, evidence and architecture options | NOT an approved implementation plan
 Inspected HAL: task/rev55-sci-2026-12-11, HEAD 080be154, dirty concurrent worktree. Read-only investigation except this new document. No GPU, meshing, staging, installation, git mutation or production configuration change.
 

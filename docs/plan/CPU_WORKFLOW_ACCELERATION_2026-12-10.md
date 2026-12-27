@@ -1,4 +1,7 @@
 # HornFab CPU workflow acceleration — implementation runbook
+
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](../handoffs/README.md).
+
 Date: 2026-12-10 | Owner-requested implementation handoff | Scope: CPU-only supporting software, NOT BEM.
 Baseline observed: branch task/closeout-scorer-queue-2026-12-10, HEAD be6b5eb4. Recheck on arrival; do not reset to this pin.
 Mission: reduce turnaround of historical-data export/replay, scientific-AI comparisons and ordinary tests; reduce idle indexing waste. Implement small changes, not a new platform. This file is the complete assignment; no additional literature survey is required. Follow AGENTS.md, current dated owner amendments, docs/plan/00_ORCHESTRATOR.md and frozen 01_CONTRACTS.md. The owner permits parallel implementation agents within this scope; not parallel heavy validation or interference with running workloads.

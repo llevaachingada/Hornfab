@@ -1,5 +1,7 @@
 # Handoff: design horns that stop narrowing at high frequency
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 2026-12-14 ET. For a reviewing/design agent. CPU review of existing solves. **Nothing here authorises GPU work, a queue, a new
 scorer, a commit or a push.** Labels: [measured] = read from stored solves, [inferred] = reasoning to test.
 

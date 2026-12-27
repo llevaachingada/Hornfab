@@ -1,5 +1,7 @@
 # HANDBACK (cloud senior, 2026-11-18): G1-G6 done; what the local orchestrator runs next
 
+> **Finished, kept as history.** Status checked 2026-12-26: [register](README.md).
+
 Branch `cloud/fable-next-2026-11-18`, based on `origin/hornfab-all-2026-11-18` @ `18ec991`.
 Draft PR into `hornfab-all-2026-11-18`. Nothing merged, no GPU, no queue or night file touched,
 `scalar_v9.py` untouched, no objective default changed, no historical J / row / config_sha changed.

@@ -1,4 +1,7 @@
 # HornFab Scientific AI Rev 5.2 — controlling execution and compute plan
+
+> **Finished, kept as history.** Results in REV53. Status checked 2026-12-26: [register](../handoffs/README.md).
+
 2026-12-11 ET | Continue the existing Rev 3 research implementation to a decision-ready result. Supersedes Rev 3/4/5/5.1 exploratory sequencing, blanket CPU serialization and CPU-only assumptions, not frozen production contracts or owner approval boundaries. Prior architecture research remains the scientific promotion reference.
 
 ## 1. Current verified state (00:43 ET)

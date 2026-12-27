@@ -1,4 +1,7 @@
 # HF16K diverse archive selection — implementation handoff (2026-12-14)
+
+> **Advice, not an instruction.** Status checked 2026-12-26: [register](README.md).
+
 Companion to HF16K_ARCHIVE_ENRICHMENT_OWNER_PROPOSAL_2026-12-14.md and HF16K_THROAT_SOURCE_DESIGN_ADJUDICATION_2026-12-14.md. One Engineering parent, existing Acoustics lane, no new platform, no new GPU dispatch authority. User wants best exemplars of physically distinct typologies and variations, not another cohort of near clones. Size soft, one constant angle per plane, smooth 3–5 degrees potentially excellent. Preserve frozen objectives and historical artifacts.
 ## Verified selection deficiencies and reusable tools
 A10/build_priority.py in prior hf-research evidence selects top 15 fit_raw from one f95f7c run and only deduplicates design_hash; 21 related failures are not proof across families. Current Explorer CURRENT points to snapshot-20261211T140811Z-95790024b1.json.gz (70,057 occurrences, 62,243 representatives per DI manifest), missing later runs unless separately joined or new snapshot explicitly pinned. DI index MANIFEST.json shows 640 descriptors/P3 from four r2 runs, not fleet coverage; 0 P1/P2 in that scoped index, recorded warm-start edges sparse. Do not rebuild/publish/replace shared index without parent coordination. DI history alone cannot prove independence or causal lineage. neighborhoods.py explicitly refuses approximate geometry grouping; Atlas bins size/coverage, not equivalence. 
