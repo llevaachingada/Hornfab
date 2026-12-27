@@ -2,6 +2,13 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-27 11:15 ET - Plan for the one-surface speaker, and a scoring review
+
+- Owner's answers: 12-inch at 800-850 Hz, printed front on a plywood box, about 500 x 950 x 420 mm, and "reevaluate our optimizer scoring" instead of a price for loading.
+- [Plan](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md): one CAD half body grown from `recess.py`, CPU proofs, a five-shape test, about 60 solves and 5 GPU hours at most. It lists eight points where the kickoff was off.
+- [Scoring review](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md): 11 papers and all nine solve shards replayed on the CPU (32,442 distinct horns). Beam and loading hardly fight in the archive; at the edge about 1 degree per dB. Proposal: loading as a soft limit of 1 dB lost, beam wobble as the goal, `L_spk` as a check.
+- No code, no solve, no scoring change. Drivers are inferred, everything is simulation. Waits for the owner's five decisions.
+
 ## 2026-12-27 03:05 ET - FAV-013 with wider handle limits: 0.76 -> 0.71, a tie in practice, GPU free
 
 - 33 solves, dense check done. H 74.8 +-2.1, V 53.7 +-2.1, H at 12.7 kHz still 65, loading unchanged (0.44 at 841 Hz), throat pinch stronger. The old limits were not what held it back; the 15 handles are used up on this horn ([ledger L25, L26](evidence/spline_handles_2026-12-26/LEDGER.md)). Simulation only.

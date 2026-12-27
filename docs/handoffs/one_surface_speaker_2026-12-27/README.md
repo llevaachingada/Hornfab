@@ -4,6 +4,8 @@
 
 ![Today two bodies with a gap, the idea is one continuous zoned surface](one_surface_zones.svg)
 
+**Answered 2026-12-27:** [03 Plan](03_PLAN.md) and [04 Scoring review](04_SCORING_REVIEW.md). Where they correct this page, they win.
+
 ## In one minute
 
 - **The idea (owner):** stop designing a horn, a box and a woofer as a kit of parts. Treat the whole two-way speaker as **one continuous surface**. The horn mouth melts into the cabinet. Zones on that surface have different jobs, and the optimizer may shape all of them together.

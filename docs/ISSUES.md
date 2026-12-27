@@ -2,6 +2,14 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-27 11:15 ET - One-surface speaker: plan and scoring review
+
+- OPEN, owner: [five decisions](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md#your-decisions-with-my-pick): host horn, three AGENTS.md rules, GPU hours, the 1 dB loading limit, a driver measurement later.
+- ANSWERED, as a proposal: the exchange rate asked for at 02:15. Stored horns show about 1 degree of wobble per dB at the edge, and the first 0.3 dB nearly free ([review](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)).
+- OPEN: `0523bad3409d`, the proposed host, was never solved above 8 kHz or checked against the owner's shape rules. The HF1440's depth is not in our files, and only 117 mm is left behind that horn.
+- OPEN: `L_spk` differs by about 0.08 between good speakers. The listening model behind it misses by 0.8. Do not rank good speakers by it.
+- OPEN: at 300 mm spacing the 12PR300 frame reaches 11 mm under the horn's lip, at 250 mm about 61 mm. The woofer needs rear mounting.
+
 ## 2026-12-27 03:05 ET - FAV-013 handles, wider limits
 
 - CLOSED: two handles at their search limits (L24). More room gave 0.76 -> 0.71 and no handle ends near a limit ([ledger L26](evidence/spline_handles_2026-12-26/LEDGER.md)).

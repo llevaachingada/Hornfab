@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 680" font-family="system-ui,Segoe UI,Arial,sans-serif" role="img" aria-label="Zones of the one-surface speaker, and the five shapes of the shape test">
+<rect width="1180" height="680" fill="#fcfcfb"/>
+<text x="24" y="34" font-size="18" fill="#0b0b0b" font-weight="700" text-anchor="start">What we are building</text>
+<text x="470" y="34" font-size="18" fill="#0b0b0b" font-weight="700" text-anchor="start">The shape test: same horn wall, same woofer, same drivers</text>
+<text x="470" y="56" font-size="13" fill="#52514e" font-weight="400" text-anchor="start">Side cuts, front faces right. Only the surface between the parts changes.</text>
+<rect x="40.0" y="90.0" width="220.0" height="418.0" rx="26.4" fill="#8b897f" fill-opacity="0.22" stroke="#8b897f" stroke-width="1.5"/>
+<rect x="43.5" y="93.5" width="213.0" height="333.1" rx="30.8" fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="1.5"/>
+<rect x="46.6" y="106.3" width="206.8" height="134.6" rx="48.4" fill="#2a78d6" fill-opacity="0.45" stroke="#2a78d6" stroke-width="1.5"/>
+<circle cx="150.0" cy="305.6" r="66.0" fill="#1baf7a" fill-opacity=".40" stroke="#1baf7a" stroke-width="1.5"/>
+<circle cx="150.0" cy="305.6" r="57.6" fill="#fcfcfb" stroke="#52514e"/>
+<circle cx="150.0" cy="173.6" r="8.8" fill="#e34948"/>
+<line x1="150" y1="174" x2="284" y2="168" stroke="#52514e" stroke-width="1"/><circle cx="295" cy="168" r="11" fill="#e34948"/>
+<text x="295" y="173" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<text x="312" y="173" font-size="13" fill="#0b0b0b" font-weight="400" text-anchor="start">Throat, fixed</text>
+<line x1="216" y1="204" x2="284" y2="200" stroke="#52514e" stroke-width="1"/><circle cx="295" cy="200" r="11" fill="#2a78d6"/>
+<text x="295" y="205" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<text x="312" y="205" font-size="13" fill="#0b0b0b" font-weight="400" text-anchor="start">Horn wall, fixed at first</text>
+<line x1="254" y1="226" x2="284" y2="232" stroke="#52514e" stroke-width="1"/><circle cx="295" cy="232" r="11" fill="#eda100"/>
+<text x="295" y="237" font-size="13" fill="#0b0b0b" font-weight="700" text-anchor="middle">3</text>
+<text x="312" y="237" font-size="13" fill="#0b0b0b" font-weight="400" text-anchor="start">Blend, free</text>
+<line x1="216" y1="306" x2="284" y2="306" stroke="#52514e" stroke-width="1"/><circle cx="295" cy="306" r="11" fill="#1baf7a"/>
+<text x="295" y="311" font-size="13" fill="#0b0b0b" font-weight="700" text-anchor="middle">4</text>
+<text x="312" y="311" font-size="13" fill="#0b0b0b" font-weight="400" text-anchor="start">Woofer area, free</text>
+<line x1="256" y1="468" x2="284" y2="468" stroke="#52514e" stroke-width="1"/><circle cx="295" cy="468" r="11" fill="#8b897f"/>
+<text x="295" y="473" font-size="13" fill="#0b0b0b" font-weight="700" text-anchor="middle">5</text>
+<text x="312" y="473" font-size="13" fill="#0b0b0b" font-weight="400" text-anchor="start">Outer shell, free</text>
+<text x="40" y="530" font-size="13" fill="#52514e" font-weight="400" text-anchor="start">500 wide x 950 high x 420 deep, mm</text>
+<text x="40" y="548" font-size="13" fill="#52514e" font-weight="400" text-anchor="start">Printed front, plywood box behind it</text>
+<text x="480" y="81" font-size="14" fill="#0b0b0b" font-weight="700" text-anchor="start">0  Today</text>
+<text x="480" y="330" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">Separate horn in front.</text>
+<text x="480" y="346" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">The yardstick.</text>
+<path d="M480.0 309.75 H566.1 V182.64999999999998 H480.0 Z" fill="#8b897f" fill-opacity=".22" stroke="#52514e" stroke-width="1.5"/>
+<path d="M553.8 164.61 C578.4 160.1 596.85 145.75 615.3 136.935 L611.2 135.5 C592.75 143.29 576.35 157.025 553.8 161.74 Z M553.8 171.99 C578.4 176.5 596.85 190.85 615.3 199.665 L611.2 201.1 C592.75 193.31 576.35 179.575 553.8 174.86 Z" fill="#2a78d6" fill-opacity=".7"/>
+<rect x="535.35" y="157.025" width="18.45" height="22.549999999999997" fill="#e34948"/>
+<path d="M566.1 192.695 L550.725 213.39999999999998 V225.7 L566.1 246.405" fill="none" stroke="#1baf7a" stroke-width="3"/>
+<text x="730" y="81" font-size="14" fill="#0b0b0b" font-weight="700" text-anchor="start">1  Sharp edges</text>
+<text x="730" y="330" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">One body, hard corners.</text>
+<path d="M730.41 309.75 H815.69 Q816.1 309.75 816.1 309.34 V242.305 L800.725 221.6 V209.3 L816.1 188.595 V185.315 C797.65 176.5 778.585 162.56 753.985 157.64 V150.26 C778.585 145.34 797.65 131.4 816.1 122.585 V115.41 Q816.1 115.0 815.69 115.0 H730.41 Q730.0 115.0 730.0 115.41 V309.34 Q730.0 309.75 730.41 309.75 Z" fill="#8b897f" fill-opacity=".22" stroke="#52514e" stroke-width="1.5"/>
+<rect x="735.535" y="142.675" width="18.45" height="22.549999999999997" fill="#e34948"/>
+<path d="M753.985 157.64 C778.585 162.56 797.65 176.5 816.1 185.315 M753.985 150.26 C778.585 145.34 797.65 131.4 816.1 122.585" fill="none" stroke="#2a78d6" stroke-width="3"/>
+<path d="M816.1 242.305 L800.725 221.6 V209.3 L816.1 188.595" fill="none" stroke="#1baf7a" stroke-width="3"/>
+<path d="M824.71 153.95 V215.45 M822.25 153.95 h4.9 M822.25 215.45 h4.9" stroke="#52514e" stroke-width="1.2" fill="none"/>
+<text x="828" y="189" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">300</text>
+<text x="950" y="81" font-size="14" fill="#0b0b0b" font-weight="700" text-anchor="start">2  Large roundover</text>
+<text x="950" y="330" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">Big radius wherever</text>
+<text x="950" y="346" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">it fits.</text>
+<path d="M964.35 309.75 H1021.75 Q1036.1 309.75 1036.1 295.4 V242.305 L1020.725 221.6 V209.3 L1036.1 188.595 V185.315 C1017.65 176.5 998.585 162.56 973.985 157.64 V150.26 C998.585 145.34 1017.65 131.4 1036.1 122.585 V121.97 Q1036.1 115.0 1021.75 115.0 H964.35 Q950.0 115.0 950.0 129.35 V295.4 Q950.0 309.75 964.35 309.75 Z" fill="#8b897f" fill-opacity=".22" stroke="#52514e" stroke-width="1.5"/>
+<rect x="955.535" y="142.675" width="18.45" height="22.549999999999997" fill="#e34948"/>
+<path d="M973.985 157.64 C998.585 162.56 1017.65 176.5 1036.1 185.315 M973.985 150.26 C998.585 145.34 1017.65 131.4 1036.1 122.585" fill="none" stroke="#2a78d6" stroke-width="3"/>
+<path d="M1036.1 121.97 Q1036.1 115.0 1021.75 115.0 M1021.75 309.75 Q1036.1 309.75 1036.1 295.4" fill="none" stroke="#eda100" stroke-width="4"/>
+<path d="M1036.1 242.305 L1020.725 221.6 V209.3 L1036.1 188.595" fill="none" stroke="#1baf7a" stroke-width="3"/>
+<path d="M1044.71 153.95 V215.45 M1042.25 153.95 h4.9 M1042.25 215.45 h4.9" stroke="#52514e" stroke-width="1.2" fill="none"/>
+<text x="1048" y="189" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">300</text>
+<text x="480" y="376" font-size="14" fill="#0b0b0b" font-weight="700" text-anchor="start">3  Full blend</text>
+<text x="480" y="625" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">No flat between horn,</text>
+<text x="480" y="641" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">woofer and edges.</text>
+<path d="M494.35 604.75 H551.75 Q566.1 604.75 566.1 590.4 V537.305 L550.725 516.6 V504.3 L566.1 483.595 Q566.92 481.135 563.23 477.855 C547.65 469.45 528.585 457.56 503.985 452.64 V445.26 C528.585 440.34 546.625 427.425 559.13 419.225 C564.05 413.895 553.8 410.0 535.35 410.0 H488.2 Q480.0 410.0 480.0 418.2 V590.4 Q480.0 604.75 494.35 604.75 Z" fill="#8b897f" fill-opacity=".22" stroke="#52514e" stroke-width="1.5"/>
+<rect x="485.535" y="437.675" width="18.45" height="22.549999999999997" fill="#e34948"/>
+<path d="M503.985 452.64 C528.585 457.56 547.65 469.45 563.23 477.855 M503.985 445.26 C528.585 440.34 546.625 427.425 559.13 419.225" fill="none" stroke="#2a78d6" stroke-width="3"/>
+<path d="M559.13 419.225 C564.05 413.895 553.8 410.0 535.35 410.0 M563.23 477.855 Q566.92 481.135 566.1 483.595" fill="none" stroke="#eda100" stroke-width="4"/>
+<path d="M566.1 537.305 L550.725 516.6 V504.3 L566.1 483.595" fill="none" stroke="#1baf7a" stroke-width="3"/>
+<path d="M574.71 448.95 V510.45 M572.25 448.95 h4.9 M572.25 510.45 h4.9" stroke="#52514e" stroke-width="1.2" fill="none"/>
+<text x="578" y="484" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">300</text>
+<text x="730" y="376" font-size="14" fill="#0b0b0b" font-weight="700" text-anchor="start">4  Blend, woofer closer</text>
+<text x="730" y="625" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">Horn's lower lip is cut</text>
+<text x="730" y="641" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">back round the cone.</text>
+<path d="M744.35 604.75 H801.75 Q816.1 604.75 816.1 590.4 V527.055 L800.725 506.35 V494.05 L816.1 473.345 Q816.92 472.525 813.23 470.885 C797.65 469.45 778.585 457.56 753.985 452.64 V445.26 C778.585 440.34 796.625 427.425 809.13 419.225 C814.05 413.895 803.8 410.0 785.35 410.0 H738.2 Q730.0 410.0 730.0 418.2 V590.4 Q730.0 604.75 744.35 604.75 Z" fill="#8b897f" fill-opacity=".22" stroke="#52514e" stroke-width="1.5"/>
+<rect x="735.535" y="437.675" width="18.45" height="22.549999999999997" fill="#e34948"/>
+<path d="M753.985 452.64 C778.585 457.56 797.65 469.45 813.23 470.885 M753.985 445.26 C778.585 440.34 796.625 427.425 809.13 419.225" fill="none" stroke="#2a78d6" stroke-width="3"/>
+<path d="M809.13 419.225 C814.05 413.895 803.8 410.0 785.35 410.0 M813.23 470.885 Q816.92 472.525 816.1 473.345" fill="none" stroke="#eda100" stroke-width="4"/>
+<path d="M816.1 527.055 L800.725 506.35 V494.05 L816.1 473.345" fill="none" stroke="#1baf7a" stroke-width="3"/>
+<path d="M824.71 448.95 V500.2 M822.25 448.95 h4.9 M822.25 500.2 h4.9" stroke="#52514e" stroke-width="1.2" fill="none"/>
+<text x="828" y="479" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">250</text>
+<text x="950" y="430" font-size="14" fill="#0b0b0b" font-weight="700" text-anchor="start">Reading the drawings</text>
+<rect x="950" y="448" width="18" height="12" fill="#2a78d6"/>
+<text x="976" y="459" font-size="13" fill="#0b0b0b" font-weight="400" text-anchor="start">horn wall, same in 1 to 3</text>
+<rect x="950" y="472" width="18" height="12" fill="#eda100"/>
+<text x="976" y="483" font-size="13" fill="#0b0b0b" font-weight="400" text-anchor="start">what the test changes</text>
+<rect x="950" y="496" width="18" height="12" fill="#1baf7a"/>
+<text x="976" y="507" font-size="13" fill="#0b0b0b" font-weight="400" text-anchor="start">woofer cone</text>
+<rect x="950" y="520" width="18" height="12" fill="#e34948"/>
+<text x="976" y="531" font-size="13" fill="#0b0b0b" font-weight="400" text-anchor="start">compression driver</text>
+<text x="950" y="566" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">300 and 250: height from horn</text>
+<text x="950" y="582" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">centre to woofer centre, mm.</text>
+<text x="950" y="602" font-size="12" fill="#52514e" font-weight="400" text-anchor="start">Sketch, not a drawing to build from.</text>
+</svg>

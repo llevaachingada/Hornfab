@@ -18,6 +18,7 @@
 
 **Complete speakers**
 
+- [One-surface speaker: plan](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md) - zones, routes, shape test, GPU budget. Nothing built. **CURRENT**
 - [Queue review and speaker results, 2026-12-17](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md) - `wrap051` leads. **CURRENT**
 - [Decision record of the reference speaker](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md), [status 2026-12-16](evidence/reference_speaker_2026-12-14/STATUS_2026-12-16_1905.md). **REFERENCE**
 - [Component assembly preview](evidence/component_assembly_2026-12-16/README.md) - research only, not for ranking. **REFERENCE**
@@ -34,6 +35,7 @@
 
 **Goals and scoring**
 
+- [Scoring review for a whole speaker, 2026-12-27](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md) - papers and 32,442 stored horns; proposes limits plus one beam goal. A proposal, not in force. **CURRENT**
 - [Home goal, one constant angle](evidence/home_goal_2026-12-08/README.md) and its [brief and rules](evidence/home_goal_2026-12-08/FINAL_BRIEF_AND_RULES.md). **CURRENT**
 - [Product size policy](knowledge/SIZE_POLICY.md). **CURRENT**
 - [Loading score experiment](evidence/reference_speaker_2026-12-14/LOADING_SCORE_2026-12-16.md) - not the default. **REFERENCE**
