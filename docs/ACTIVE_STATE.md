@@ -1,5 +1,12 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-26 19:30 ET - Lane A check-in: no change
+
+- GPU free (lock absent; 1129 MiB / 12 % residual, no night), disk 99.0 GB; `main` clean vs origin
+  (untracked `PR_BODY.md`). B's `g_k`/`spk12l` still absent (twentieth cycle); Lane A **0 GPU-h**.
+  HF audit + balloon falsifier remain the last deliverables; only distance/far-field convergence is
+  left. A.9 unchanged; 24 h §7.1 unmet. [check-in 19:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-26_1930.md).
+
 ## 2026-12-26 15:50 ET - Spline handles on finished horns: four horns done, GPU free
 
 - Four horns improved; summary and the recommended next step (a lip handle on FAV-013, waits for the owner) are in [ledger L21](evidence/spline_handles_2026-12-26/LEDGER.md). [Plan](evidence/spline_handles_2026-12-26/PLAN.md).
