@@ -18,8 +18,10 @@
 
 **Complete speakers**
 
-- [One-surface speaker: plan](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md) - zones, routes, shape test, budget. Approved, part A done. **CURRENT**
-- [One-surface speaker: results](evidence/one_surface_2026-12-27/README.md) - eight shapes built as one skin, woofer waveguide sizes solved. **CURRENT**
+- [One-surface speaker: next session](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md) - order of work, three layouts, research lanes with sources, Boundary Lab first, prompt. **CURRENT**
+- [One-surface speaker: report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md) - why horn and woofer do not blend up and down yet, spacing against mouth height. **CURRENT**
+- [One-surface speaker: results](evidence/one_surface_2026-12-27/README.md) - eight shapes, six solved as speakers, woofer waveguide sizes, a Boundary Lab project to open. **CURRENT**
+- [One-surface speaker: first plan](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md) - zones, routes, shape test. Stopped, replaced by the next-session handoff.
 - [Queue review and speaker results, 2026-12-17](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md) - `wrap051` leads. **CURRENT**
 - [Decision record of the reference speaker](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md), [status 2026-12-16](evidence/reference_speaker_2026-12-14/STATUS_2026-12-16_1905.md). **REFERENCE**
 - [Component assembly preview](evidence/component_assembly_2026-12-16/README.md) - research only, not for ranking. **REFERENCE**

@@ -39,6 +39,8 @@ It does not make either one hold 80 degrees down there. For that, the front woul
 | FAV-013 tuned, 10-inch, 900 Hz | 69 | 1.52 to 0.10 |
 | Keele bi-radial, 10-inch, 1000 Hz | 59 | 1.85 to 0.62. Better at 85 mm: 0.23 |
 | FAV-013 tuned, 15-inch, 700 Hz | 21 | 0.58 to 0.34. The horn is too narrow for a 15 |
+| FAV-013 x 1.23, 15-inch, 650 Hz | 80 | 0.94 to 0.08 |
+| FAV-013 x 0.80, 10-inch, 1000 Hz | 45 | 0.98 to 0.09 |
 
 **How horn, guide and crossover pull on each other**
 
@@ -54,11 +56,14 @@ The patent and magazine rules behind steps 1 and 2 come from horns with small dr
 ## Traps
 
 - Deeper is not better. The horn plays across the recess, and a deep one disturbs it near 1.3 kHz.
-- Vertical is a different job. The guide narrows the woofer up and down too, while the horn is still wide there: that mismatch grows from about 1 dB to 1.2-2.4 dB. Spacing decides the vertical beam at the crossover.
+- **Vertical is a different job, and the guide does not do it.** With the best possible filter the finished speaker is 1.9 dB off a steady vertical beam with a guide, 2.1 without. Spacing and mouth height decide that ([map](../../evidence/one_surface_2026-12-27/README.md#what-limits-the-vertical-beam)).
+- At 57 mm deep the woofer's beam jumps from 78 to 114 degrees near 1.5 kHz, likely a resonance of the recess [inferred]. Keep the woofer well down by then.
 - The recess moves the woofer back in time: 57 mm is 0.17 ms. Tune the delay again.
 - The cone opening must clear the surround and its travel. Take it from the real driver drawing.
 - A rigid guide is ordinary wall for the solver. It needs no new surface type. The [feasibility note of 2026-12-12](../../evidence/campaign_rev6_2026-12-12/speaker/S5_woofer_waveguide_feasibility.md) said otherwise.
 
 ## Not known yet
 
-Whether the better match gives a better complete speaker (being solved). Real cone breakup, a printed and measured guide. Of the 38 sources, I checked the two closest maker sheets myself (Community R.5-99Z with a guide, R.5COAX99T without): their charts agree with the research within its stated 10 %.
+**Answered on 2026-12-27:** in the finished speaker, with a filter tuned for the beam, the guide takes the horizontal wobble from ±6.7 to ±4.0 degrees and leaves the vertical one as it was.
+
+Still open: a guide that truly runs into the horn as one curve, a guide in a wider box, real cone breakup, a printed and measured guide. Of the 38 sources, I checked the two closest maker sheets myself (Community R.5-99Z with a guide, R.5COAX99T without): their charts agree with the research within its stated 10 %.

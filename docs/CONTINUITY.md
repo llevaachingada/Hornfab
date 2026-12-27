@@ -2,6 +2,15 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-27 14:05 ET - One-surface speaker: report and handoff to a new planning session
+
+- Owner: horn and woofer guide must be one surface in two zones, the vertical blend comes first, 250 Hz to 4 kHz, try a wider box. Then: stop, write a report and guidance for an ultracode session with more research and Boundary Lab as the base. Done: [05 Report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md), [06 Next session](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md) with a ready prompt.
+- The owner was right on both counts. Between horn and guide there is a step, not a morph. Up and down, all six solved speakers stay 1.9 to 2.2 dB off a steady beam from 800 to 2000 Hz, whatever the filter ([numbers](evidence/one_surface_2026-12-27/README.md#complete-speakers-250-hz-to-4-khz)).
+- Not the filter, the edges or the size of the front. It is spacing and mouth height. A paper map from solved fields says 2.0 can become about 1.1 dB. A real solve with a 30 % larger horn gave 1.83 dB where the map said 1.82.
+- Boundary Lab `5033c9d` opens and solves the body as one skin with ten named zones, 0.0004 dB from our engine. Real motors work in the author's open pull request 98. A project to open is in the repository.
+- Own errors corrected: a layout sum with an evenly filled mouth said spacing hardly matters, which is wrong. The mesh file was first written by hand, now by `meshio`.
+- CPU only, 0 GPU hours. No scoring change, no package code changed, full test suite not run. Simulation only.
+
 ## 2026-12-27 13:05 ET - Woofer waveguide fits other horns, proposed score replayed, shape rules cost loading
 
 - The guide recipe holds on four other base horns and with 10-, 12- and 15-inch cones, 700 to 1000 Hz: woofer within 10 degrees of the horn at the crossover, mismatch down by 40 to 93 % ([results](evidence/one_surface_2026-12-27/README.md#other-base-horns-woofers-and-crossovers)). `sizing.py` gives sizes for any horn, `fit_guide.py` solves three depths and picks one.

@@ -1,6 +1,7 @@
 # Plan: the one-surface speaker
 
-**Approved and running, 2026-12-27.** The owner answered the five decisions below with "I trust you to make decisions. Continue". Results so far: [evidence page](../../evidence/one_surface_2026-12-27/README.md). It answers the [kickoff](README.md). Scoring has its own page: [04 Scoring review](04_SCORING_REVIEW.md).
+**Stopped and handed over, 2026-12-27.** Part A done, B4 done for six of eight shapes, the rest not started. The owner asked for a report and a fresh start with more research: [05 Report](05_REPORT.md), [06 Next session](06_NEXT_SESSION.md). **Do not continue this plan as it stands**, 06 replaces its order of work.
+It was approved with "I trust you to make decisions. Continue" and answers the [kickoff](README.md). Results: [evidence page](../../evidence/one_surface_2026-12-27/README.md). Scoring: [04](04_SCORING_REVIEW.md).
 Parent integrator: the session that runs the work, one at a time. For this plan, the cloud session on `claude/nifty-bell-hrfrn9`.
 
 ## In one minute
@@ -21,6 +22,8 @@ Parent integrator: the session that runs the work, one at a time. For this plan,
 | **That host misses the 1 dB loading limit** | It loses about 2 dB at the crossover. The shape test still works, since every shape uses the same horn. The loading question moves to B7 |
 | **Three new shapes, 5, 6 and 7: a waveguide round the woofer** | Your idea of 2026-12-27. First solves: a guide 50 to 75 mm deep makes the woofer's beam follow the horn's |
 | **Part B runs on a cloud CPU, not on your GPU** | Your PC is not reachable from here. The CPU gives the same numbers as your GPU (0.00 dB on a stored speaker). GPU hours used: 0 |
+| **The shape test has its answer: none of the six wins up and down** | All sit 1.9 to 2.2 dB off a steady vertical beam with the best possible filter. Spacing and mouth height decide, not the edges ([report](05_REPORT.md#why-up-and-down-does-not-blend)). None of the six had a real morph between horn and woofer, so that zone is still untested |
+| **B1 to B3 and B5 to B7 were not run** | You stopped the work to set it up better first |
 
 ## What you decided
 

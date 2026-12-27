@@ -5,6 +5,9 @@
 > **Correction, 2026-12-27, after step A1.** The chart below counts horns you would not accept. I checked the 1,292 best of them against your shape rules: **49 pass, and only 4 of those lose less than 1 dB** ([list](../../evidence/one_surface_2026-12-27/data/shape_rules_stored_horns.csv)).
 > With the rules on, the steadiest passing horn has 2.8 degrees of wobble and loses 1.4 dB. The best one inside the 1 dB limit has 4.0 degrees and is 390 mm high. So loading costs **nearly 2 degrees per dB, not 1**, and "the first 0.3 dB is nearly free" is not true for shapes you accept. The 1 dB limit stays a starting point. You choose again from real horns after step B7.
 
+> **Addition, later the same day.** Filters tuned for `L_spk` gave a vertical beam that wobbles 7 to 13 degrees from the crossover to 4 kHz. Tuned for the beam, the same speakers wobble 5 to 6. So the vertical blend needs its own measure: the [best-filter limit](../../evidence/one_surface_2026-12-27/scripts/perfect_filter.py), in both planes, 250 Hz to 4 kHz.
+> With real motors in the model, loading can be read as dB, ohms and travel ([proof](05_REPORT.md#boundary-lab)). Research measures only, not in force.
+
 ![Stored horns that pass the shape rules](../../evidence/one_surface_2026-12-27/loading_with_shape_rules.png)
 
 ## In one minute

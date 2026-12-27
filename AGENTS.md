@@ -122,7 +122,10 @@ For a speaker whose horn, woofer area and cabinet are **one closed surface** ([p
 - **Loading:** read as driver output in dB from 0.8 to 1.6 times the crossover, not as reflection. Starting limit 1 dB lost. Soft, never a gate. The scoring in force stays until a new one is validated and promoted.
 - **Budget:** 5 GPU hours and about 60 solves for part B of the plan. A search over the whole surface needs a new yes.
 
-Basis: the owner answered the plan's five decisions with "I trust you to make decisions. Continue", and asked for the woofer waveguide right after. The plan lists the picks this accepts.
+- **Direction, later the same day:** horn and woofer guide are two zones of **one** surface, each tuned for its own driver. The zone between them and the vertical blend come first, judged from 250 Hz to 4 kHz in both planes. A wider box may be studied.
+- **Now:** no new shapes. The next session researches and plans, with Boundary Lab as the base: [06 Next session](docs/handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md).
+
+Basis: the owner answered the plan's five decisions with "I trust you to make decisions. Continue", asked for the woofer waveguide right after, and then for a report and a handoff to a new planning session. The plan lists the picks this accepts.
 
 ## One consolidated checkout (owner amendment 2026-11-12)
 

@@ -1,10 +1,12 @@
 # Kickoff: one-surface speaker, and a throat-loading score that means something
 
-**For a senior agent in a new thread. Written 2026-12-27. Your job is an exploratory plan. Do not build it, do not start solves, do not change scoring.**
+**New here? Start with [06 Next session](06_NEXT_SESSION.md), then [05 Report](05_REPORT.md). This page is the first kickoff, answered and kept as background.**
+
+Written 2026-12-27 for a senior agent in a new thread. Its job was an exploratory plan only: no building, no solves, no scoring change.
 
 ![Today two bodies with a gap, the idea is one continuous zoned surface](one_surface_zones.svg)
 
-**Answered 2026-12-27:** [03 Plan](03_PLAN.md) and [04 Scoring review](04_SCORING_REVIEW.md). Where they correct this page, they win.
+**Answered 2026-12-27:** [03 Plan](03_PLAN.md) and [04 Scoring review](04_SCORING_REVIEW.md). Tried the same day: [05 Report](05_REPORT.md). Where they correct this page, they win.
 
 ## In one minute
 

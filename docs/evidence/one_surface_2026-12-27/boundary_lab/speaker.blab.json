@@ -1,0 +1,274 @@
+{
+ "schema_version": 10,
+ "symmetry": "x",
+ "stitch_exterior_meshes": false,
+ "active_generator_document_id": null,
+ "generator_documents": [],
+ "imported_meshes": [
+  {
+   "name": "speaker",
+   "source_file": "speaker.msh",
+   "cleaned_file": null,
+   "enabled": true,
+   "scale_factor": 1.0,
+   "translation_mm": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "channel_config_by_name": {
+  "horn": {
+   "level_db": 4.175309822081815,
+   "polarity": 1,
+   "delay_ms": 0.0,
+   "hpf": {
+    "type": "highpass",
+    "filter": "linkwitz_riley",
+    "frequency_hz": 581.4953441180455,
+    "order": 2
+   },
+   "lpf": {}
+  },
+  "woofer": {
+   "level_db": 0.0,
+   "polarity": -1,
+   "delay_ms": -0.08335343254582636,
+   "hpf": {},
+   "lpf": {
+    "type": "lowpass",
+    "filter": "linkwitz_riley",
+    "frequency_hz": 1353.1711195265834,
+    "order": 8
+   }
+  }
+ },
+ "component_channel_by_id": {
+  "component:throat": "horn",
+  "component:cone": "woofer"
+ },
+ "project_preferences": {
+  "freq_min_hz": 250.0,
+  "freq_max_hz": 4000.0,
+  "freq_count": 48,
+  "polar_angle_step_deg": 5.0,
+  "polar_observation_distance_m": 10.0,
+  "spherical_sampling_enabled": false
+ },
+ "physical_system": {
+  "id": "system:one-surface",
+  "name": "One-surface speaker",
+  "model_version": 1,
+  "metadata": {},
+  "meshes": [
+   {
+    "id": "mesh:speaker",
+    "name": "speaker",
+    "file": "speaker.msh",
+    "purpose": "bem_surface",
+    "scale_to_m": 1.0,
+    "translation_m": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "regions": [
+   {
+    "id": "region:exterior-air",
+    "name": "Exterior Air",
+    "kind": "unbounded_air",
+    "density_kg_per_m3": 1.21,
+    "sound_speed_m_per_s": 343.0,
+    "mesh_ids": [
+     "mesh:speaker"
+    ],
+    "volume_groups": [],
+    "loss_model": {}
+   }
+  ],
+  "boundaries": [
+   {
+    "id": "boundary:back",
+    "name": "back",
+    "region_id": "region:exterior-air",
+    "group": {
+     "mesh_id": "mesh:speaker",
+     "dimension": 2,
+     "name": "back",
+     "tag": null
+    },
+    "kind": "rigid",
+    "parameters": {}
+   },
+   {
+    "id": "boundary:cone",
+    "name": "cone",
+    "region_id": "region:exterior-air",
+    "group": {
+     "mesh_id": "mesh:speaker",
+     "dimension": 2,
+     "name": "cone",
+     "tag": null
+    },
+    "kind": "moving",
+    "parameters": {}
+   },
+   {
+    "id": "boundary:edge",
+    "name": "edge",
+    "region_id": "region:exterior-air",
+    "group": {
+     "mesh_id": "mesh:speaker",
+     "dimension": 2,
+     "name": "edge",
+     "tag": null
+    },
+    "kind": "rigid",
+    "parameters": {}
+   },
+   {
+    "id": "boundary:front",
+    "name": "front",
+    "region_id": "region:exterior-air",
+    "group": {
+     "mesh_id": "mesh:speaker",
+     "dimension": 2,
+     "name": "front",
+     "tag": null
+    },
+    "kind": "rigid",
+    "parameters": {}
+   },
+   {
+    "id": "boundary:guide",
+    "name": "guide",
+    "region_id": "region:exterior-air",
+    "group": {
+     "mesh_id": "mesh:speaker",
+     "dimension": 2,
+     "name": "guide",
+     "tag": null
+    },
+    "kind": "rigid",
+    "parameters": {}
+   },
+   {
+    "id": "boundary:horn",
+    "name": "horn",
+    "region_id": "region:exterior-air",
+    "group": {
+     "mesh_id": "mesh:speaker",
+     "dimension": 2,
+     "name": "horn",
+     "tag": null
+    },
+    "kind": "rigid",
+    "parameters": {}
+   },
+   {
+    "id": "boundary:port",
+    "name": "port",
+    "region_id": "region:exterior-air",
+    "group": {
+     "mesh_id": "mesh:speaker",
+     "dimension": 2,
+     "name": "port",
+     "tag": null
+    },
+    "kind": "rigid",
+    "parameters": {}
+   },
+   {
+    "id": "boundary:ring",
+    "name": "ring",
+    "region_id": "region:exterior-air",
+    "group": {
+     "mesh_id": "mesh:speaker",
+     "dimension": 2,
+     "name": "ring",
+     "tag": null
+    },
+    "kind": "rigid",
+    "parameters": {}
+   },
+   {
+    "id": "boundary:shell",
+    "name": "shell",
+    "region_id": "region:exterior-air",
+    "group": {
+     "mesh_id": "mesh:speaker",
+     "dimension": 2,
+     "name": "shell",
+     "tag": null
+    },
+    "kind": "rigid",
+    "parameters": {}
+   },
+   {
+    "id": "boundary:throat",
+    "name": "throat",
+    "region_id": "region:exterior-air",
+    "group": {
+     "mesh_id": "mesh:speaker",
+     "dimension": 2,
+     "name": "throat",
+     "tag": null
+    },
+    "kind": "moving",
+    "parameters": {}
+   }
+  ],
+  "interfaces": [],
+  "components": [
+   {
+    "id": "component:throat",
+    "name": "Horn driver",
+    "kind": "ideal_velocity_source",
+    "boundary_ids": [
+     "boundary:throat"
+    ],
+    "parameters": {
+     "motion_profile": "rigid_translation",
+     "motion_axis": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "id": "component:cone",
+    "name": "Woofer",
+    "kind": "ideal_velocity_source",
+    "boundary_ids": [
+     "boundary:cone"
+    ],
+    "parameters": {
+     "motion_profile": "rigid_translation",
+     "motion_axis": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "excitation_ports": [
+   {
+    "id": "excitation:throat",
+    "name": "Horn driver",
+    "component_id": "component:throat",
+    "kind": "normal_velocity"
+   },
+   {
+    "id": "excitation:cone",
+    "name": "Woofer",
+    "component_id": "component:cone",
+    "kind": "normal_velocity"
+   }
+  ]
+ }
+}

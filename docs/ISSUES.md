@@ -2,6 +2,16 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-27 14:05 ET - One-surface speaker: handed over
+
+- ANSWERED: does the better woofer match give a better complete speaker? Side to side yes (wobble ±6.7 to ±4.0 degrees with a filter tuned for the beam). Up and down no ([report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md)).
+- OPEN, owner: [six questions](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md#six-questions-for-you) before the next session: box width, horn size, woofer under the horn, filters, compression driver, PC or cloud.
+- OPEN: no builder can fold the front back under the horn's lip. `one_body.py` cuts the lip instead, which costs about 0.5 dB up and down. Needed for layout B.
+- OPEN: does the pocket behind the lip ring in layout B? Not solved, paper only.
+- OPEN: box air, port and motors on `main` need an inside mesh for our skin, as a half model. Not built.
+- OPEN: the beam filters run the compression driver to about 570 Hz with a 2nd-order slope. Travel not checked, driver values guessed.
+- OPEN: 57 mm deep, the woofer guide lets the woofer's beam jump from 78 to 114 degrees near 1.5 kHz.
+
 ## 2026-12-27 13:05 ET - One-surface speaker: score replay, other horns
 
 - OPEN, owner later: with the shape rules on, no stored horn has both a steady beam and good loading. Best passing: 2.8 degrees with 1.4 dB lost, or 4.0 degrees with 0.8 dB lost and 390 mm high ([list](evidence/one_surface_2026-12-27/data/shape_rules_stored_horns.csv)).
@@ -11,7 +21,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 ## 2026-12-27 12:36 ET - One-surface speaker: first builds
 
 - CLOSED: the five owner decisions (accepted), the shape check of `0523bad3409d` (failed, replaced by FAV-013 tuned), the "no tool for a woofer flare" note of 2026-12-12 (research builder exists).
-- OPEN: does the better woofer match give a better complete speaker? Shape test running on the CPU.
+- ANSWERED at 14:05: does the better woofer match give a better complete speaker? Side to side yes, up and down no.
 - ANSWERED at 13:05: the host loses about 2 dB at the crossover. Four stored horns pass the shape rules and stay inside 1 dB, at about 4 degrees of wobble.
 - CLOSED at 13:05: "the first 0.3 dB is nearly free" is not true for horns that pass the shape rules. Expect nearly 2 degrees per dB ([correction](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)).
 - OPEN: skin thickness (8 mm) is assumed. The 12PR300 opening is now the maker's cutout, 283 mm.
