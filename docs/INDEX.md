@@ -18,7 +18,8 @@
 
 **Complete speakers**
 
-- [One-surface speaker: plan](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md) - zones, routes, shape test, GPU budget. Nothing built. **CURRENT**
+- [One-surface speaker: plan](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md) - zones, routes, shape test, budget. Approved, part A done. **CURRENT**
+- [One-surface speaker: results](evidence/one_surface_2026-12-27/README.md) - eight shapes built as one skin, woofer waveguide sizes solved. **CURRENT**
 - [Queue review and speaker results, 2026-12-17](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md) - `wrap051` leads. **CURRENT**
 - [Decision record of the reference speaker](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md), [status 2026-12-16](evidence/reference_speaker_2026-12-14/STATUS_2026-12-16_1905.md). **REFERENCE**
 - [Component assembly preview](evidence/component_assembly_2026-12-16/README.md) - research only, not for ranking. **REFERENCE**
@@ -111,6 +112,7 @@
 - [favl_canonical.md](knowledge/typologies/favl_canonical.md) — favL / `osse_rollback` (FAV-001 canonical). **CURRENT**
 - [klangfilm_lame.md](knowledge/typologies/klangfilm_lame.md) — Klangfilm–Lamé. **CURRENT**
 - [lecleach_iwata.md](knowledge/typologies/lecleach_iwata.md) — Le Cléac'h / JMLC and Iwata: provisional family note. **REFERENCE**
+- [woofer_waveguide.md](knowledge/typologies/woofer_waveguide.md) - Waveguide round a 10-15 inch woofer: sizes, rules, traps. With [raw research](research/typologies/WOOFER_WAVEGUIDE_RESEARCH_2026-12-27.md). **PROVISIONAL**
 - [meh.md](knowledge/typologies/meh.md) — Multiple-entry horns (MEH). **REFERENCE**
 - [multicell.md](knowledge/typologies/multicell.md) — Multicell. **REFERENCE**
 - [osse_ath.md](knowledge/typologies/osse_ath.md) — OS-SE / ATH. **REFERENCE**

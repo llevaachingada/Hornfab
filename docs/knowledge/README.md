@@ -50,6 +50,7 @@ not evidence and not an authorization.
 | Rolled rectangle and section | [Family card](typologies/rolled.md) |
 | CD backbone hybrids | [Family card](typologies/cd_backbone.md) |
 | Rim beak | [Family card](typologies/rim_beak.md) |
+| Waveguide round the woofer, one-surface speakers (provisional) | [Card](typologies/woofer_waveguide.md) |
 | Klangfilm-Lamé | [Family card](typologies/klangfilm_lame.md) |
 | Wide 80 x 50-60 horns: design rules learned from our solved horns (provisional) | [Rules](typologies/wide_horn_design_rules.md) |
 | Fewer knobs, each with a measured job (provisional) | [Lean parameters](typologies/lean_parameters.md) |

@@ -2,9 +2,17 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-27 12:36 ET - One-surface speaker: first builds
+
+- CLOSED: the five owner decisions (accepted), the shape check of `0523bad3409d` (failed, replaced by FAV-013 tuned), the "no tool for a woofer flare" note of 2026-12-12 (research builder exists).
+- OPEN: does the better woofer match give a better complete speaker? Shape test running on the CPU.
+- OPEN: the host loses about 2 dB at the crossover, more than the 1 dB limit. No stored horn is known yet that loads well **and** passes the shape rules.
+- OPEN: the "first 0.3 dB is nearly free" reading rests on horns never checked against the shape rules ([correction](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)).
+- OPEN: 12PR300 opening (280 mm) and skin thickness (8 mm) are assumed. Needs the real drawing.
+
 ## 2026-12-27 11:15 ET - One-surface speaker: plan and scoring review
 
-- OPEN, owner: [five decisions](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md#your-decisions-with-my-pick): host horn, three AGENTS.md rules, GPU hours, the 1 dB loading limit, a driver measurement later.
+- CLOSED at 12:36, accepted: [five decisions](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md#your-decisions-with-my-pick): host horn, three AGENTS.md rules, GPU hours, the 1 dB loading limit, a driver measurement later.
 - ANSWERED, as a proposal: the exchange rate asked for at 02:15. Stored horns show about 1 degree of wobble per dB at the edge, and the first 0.3 dB nearly free ([review](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)).
 - OPEN: `0523bad3409d`, the proposed host, was never solved above 8 kHz or checked against the owner's shape rules. The HF1440's depth is not in our files, and only 117 mm is left behind that horn.
 - OPEN: `L_spk` differs by about 0.08 between good speakers. The listening model behind it misses by 0.8. Do not rank good speakers by it.

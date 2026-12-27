@@ -112,6 +112,18 @@ DSP can align arrival times on a reference axis. Check the combined response
 above and below that axis with installed fields at each physical placement.
 See the [implementation handoff and evidence](docs/coordination/installed_system/REQUESTS/senior_2026-12-15_spacing_first.md).
 
+## Owner amendment 2026-12-27: one-surface speakers
+
+For a speaker whose horn, woofer area and cabinet are **one closed surface** ([plan](docs/handoffs/one_surface_speaker_2026-12-27/03_PLAN.md)). Speakers with a separate horn keep every rule above.
+
+- **Placement:** the 2026-12-14 rule for freestanding horns does not apply, there is no gap. Behind the skin, the woofer's frame and magnet must still clear the horn.
+- **Spacing:** start at the distance where horn rim and woofer opening just clear each other (about 300 mm for a 12-inch), and at 250 mm with the horn's lower lip cut. Crossover about 825 Hz.
+- **Woofer area:** may be shaped as a waveguide, so the woofer's spread matches the horn's around the crossover. It must stay reusable: sizes follow from the base horn, the woofer, the crossover and the box.
+- **Loading:** read as driver output in dB from 0.8 to 1.6 times the crossover, not as reflection. Starting limit 1 dB lost. Soft, never a gate. The scoring in force stays until a new one is validated and promoted.
+- **Budget:** 5 GPU hours and about 60 solves for part B of the plan. A search over the whole surface needs a new yes.
+
+Basis: the owner answered the plan's five decisions with "I trust you to make decisions. Continue", and asked for the woofer waveguide right after. The plan lists the picks this accepts.
+
 ## One consolidated checkout (owner amendment 2026-11-12)
 
 Work only in `C:/Users/hunte/Hrns/hornlab-search`; no worktrees or private copies unless the owner

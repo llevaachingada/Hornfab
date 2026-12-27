@@ -2,6 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-27 12:36 ET - One-surface speaker: approved, bodies built, woofer waveguide works on its own
+
+- Owner: "I trust you to make decisions. Continue", then asked for a waveguide round the woofer that matches the horn and fits other base horns. Recorded in [AGENTS.md](../AGENTS.md#owner-amendment-2026-12-27-one-surface-speakers).
+- Host horn changed: `0523bad3409d` breaks the owner's shape rules (corners 81 mm ahead of the top). FAV-013 tuned passes and is the host.
+- Eight shapes built as closed bodies, no crossing faces, horn wall within 0.04 mm ([results](evidence/one_surface_2026-12-27/README.md)).
+- 20 waveguide sizes solved on a coarse mesh: 50 to 75 mm deep brings the 12-inch from 130 to 90-95 degrees at 825 Hz, the horn is at 92. Mismatch 0.98 -> 0.15 dB. Deeper than 100 mm hurts.
+- All on a cloud CPU, which gives the same numbers as the stored GPU solves. 0 GPU hours. Complete-speaker comparison is running. No scoring change. Simulation only.
+
 ## 2026-12-27 11:15 ET - Plan for the one-surface speaker, and a scoring review
 
 - Owner's answers: 12-inch at 800-850 Hz, printed front on a plywood box, about 500 x 950 x 420 mm, and "reevaluate our optimizer scoring" instead of a price for loading.

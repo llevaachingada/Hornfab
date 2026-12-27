@@ -67,6 +67,7 @@ Superseded:
 
 ## Typologies, geometry and published seeds
 
+- [docs/research/typologies/WOOFER_WAVEGUIDE_RESEARCH_2026-12-27.md](typologies/WOOFER_WAVEGUIDE_RESEARCH_2026-12-27.md) - 2026-12-27 - Waveguide round a 12-15 inch woofer: maker data, patents, sizing rules, 38 sources, raw. Our solves want a shallower guide than the rules ([card](../knowledge/typologies/woofer_waveguide.md)).
 - [docs/research/typologies/RETURNED_LIP_CD_BACKBONE_RESEARCH_2026-11-25.md](typologies/RETURNED_LIP_CD_BACKBONE_RESEARCH_2026-11-25.md) — 2026-11-25 — Rolled `bb_h` 0.5 passes H 65.7 deg at 8 kHz and J 8.121 to 5.407; rolled 1.0 and both Lame doses fail.
 - [docs/research/compact400_2026-11-19/README.md](compact400_2026-11-19/README.md) — 2026-11-19 — The 1.4-inch horn inside a 400 mm cube is the least-explored archive cell; floor is 0.1293 J.
 - [docs/research/compact_horn_system_2026-11-19/candidate_register.md](compact_horn_system_2026-11-19/candidate_register.md) — 2026-11-19 — Under the crossover-aware identity `fold_warm` 1.0624 beats A3/A1/A2; no candidate has installed or exterior BEM.

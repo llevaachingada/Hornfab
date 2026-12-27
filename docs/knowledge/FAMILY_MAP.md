@@ -87,6 +87,7 @@ Source of truth: `hornlab_search/design/generators/family_registry.py`. Almost a
 | `biradial` profile loft | [biradial](typologies/biradial.md) and its [identity register](typologies/BIRADIAL_IDENTITY_2026-12-12.md) |
 | multicell | [multicell](typologies/multicell.md) |
 | multiple-entry (MEH) | [MEH](typologies/meh.md) |
+| woofer waveguide and one-surface body (research scripts, not a registered horn type) | [woofer waveguide](typologies/woofer_waveguide.md) |
 | throat sculpting in general | [throat constriction guide](typologies/throat_constriction.md) first, then [throat sculpt](typologies/throat_sculpt.md) |
 | `directional_wall_v1` (research module, not registered in production) | [throat constriction guide](typologies/throat_constriction.md) |
 

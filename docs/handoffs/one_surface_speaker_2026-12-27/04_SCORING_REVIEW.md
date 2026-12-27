@@ -2,6 +2,8 @@
 
 **Research and arithmetic only, 2026-12-27. Today's scoring stays in force. Nothing was changed.** Part of [the plan](03_PLAN.md).
 
+> **Correction, 2026-12-27, after step A1.** The horns on the best line in the chart below were never checked against your shape rules. The one I checked, `0523bad3409d`, breaks them. Most of the others on that line come from the same family. So read "the first 0.3 dB is nearly free" and "1 degree per dB" as true for any shape, and **not yet shown for shapes you would accept**. The 1 dB limit stays a starting point, to be judged on real horns in step B7.
+
 ## In one minute
 
 - **Stop adding everything into one number.** Set limits for the things that only need to be good enough, then spend the search on what you hear most: a steady beam.
@@ -20,7 +22,7 @@ I replayed all nine shards of stored solves on the CPU: 32,442 distinct horns, 3
 |---|---:|---:|---:|
 | Steadiest beam, `4086770a3c43` | 1.9 | -1.3 dB | .66 |
 | At the proposed limit, `0318e857e0bf` | 2.0 | -1.0 dB | .70 |
-| Proposed host, `0523bad3409d` | 2.4 | -0.7 dB | .82 |
+| First pick as host, `0523bad3409d` (fails the shape rules) | 2.4 | -0.7 dB | .82 |
 | Best loaded under 4 degrees, `dcaf5d21fb60` | 3.4 | +0.6 dB | 1.17 |
 | *FAV-013 as it was* | *see L24* | *about -1.0 dB* | *.69* |
 | *FAV-013 tuned* | *see L24* | *about -2.0 dB* | *.43* |

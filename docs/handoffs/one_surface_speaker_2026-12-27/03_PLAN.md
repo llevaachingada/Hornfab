@@ -1,6 +1,6 @@
 # Plan: the one-surface speaker
 
-**Exploratory plan, 2026-12-27. Nothing here is built, solved or scored yet.** It answers the [kickoff](README.md). Scoring has its own page: [04 Scoring review](04_SCORING_REVIEW.md).
+**Approved and running, 2026-12-27.** The owner answered the five decisions below with "I trust you to make decisions. Continue". Results so far: [evidence page](../../evidence/one_surface_2026-12-27/README.md). It answers the [kickoff](README.md). Scoring has its own page: [04 Scoring review](04_SCORING_REVIEW.md).
 Parent integrator: the session that runs the work, one at a time. For this plan, the cloud session on `claude/nifty-bell-hrfrn9`.
 
 ## In one minute
@@ -12,6 +12,15 @@ Parent integrator: the session that runs the work, one at a time. For this plan,
 - **First GPU budget: 3.5 hours expected, 5 hours maximum, about 60 solves.** Every step has a stop rule.
 
 ![Zones of the speaker and the five shapes of the test](shape_test.svg)
+
+## What changed since you approved it
+
+| Change | Why |
+|---|---|
+| **Host horn is now FAV-013 tuned** | Step A1 threw out `0523bad3409d`: its corners run 81 mm ahead of the top and its centrelines bulge out 33 % and 14 % |
+| **That host misses the 1 dB loading limit** | It loses about 2 dB at the crossover. The shape test still works, since every shape uses the same horn. The loading question moves to B7 |
+| **Three new shapes, 5, 6 and 7: a waveguide round the woofer** | Your idea of 2026-12-27. First solves: a guide 50 to 75 mm deep makes the woofer's beam follow the horn's |
+| **Part B runs on a cloud CPU, not on your GPU** | Your PC is not reachable from here. The CPU gives the same numbers as your GPU (0.00 dB on a stored speaker). GPU hours used: 0 |
 
 ## What you decided
 
@@ -58,9 +67,9 @@ Route 1 needs new geometry code in our own scripts. It needs no new mesher or so
 | Beam to 8 kHz | H 76 +-2.4, V 48 +-1.2 | H 77, V 53 |
 | Beam to 12.7 kHz | **Unknown, stored solve stops at 8 kHz** | H +-2.3, V +-2.3, narrows to 66 at the top |
 | Crossover loading | -0.7 dB, resistance .82 at 841 Hz | about -2.0 dB, resistance .43 |
-| Shape | Owner shape rules not yet checked | Strong waist near the driver. You have not approved the look |
+| Shape | **Fails the owner shape rules** (A1) | **Passes** (A1). Strong waist near the driver. You have not approved the look |
 
-Of 1,862 stored horns that fit your size, `0523bad3409d` sits on the best line between steady beam and loading ([chart](04_SCORING_REVIEW.md#what-our-own-horns-say)). If it fails the shape check or falls apart above 8 kHz, switch to the backup.
+Of 1,862 stored horns that fit your size, `0523bad3409d` sits on the best line between steady beam and loading ([chart](04_SCORING_REVIEW.md#what-our-own-horns-say)). If it fails the shape check or falls apart above 8 kHz, switch to the backup. **It failed the shape check, so the backup is in.**
 
 Check early: 303 mm of horn plus the driver behind it must fit in 420 mm. That leaves 117 mm for driver, cable and panel. The HF1440's depth is not in our files.
 
@@ -68,9 +77,9 @@ Check early: 303 mm of horn plus the driver behind it must fit in 420 mm. That l
 
 **Part A. Proofs on the CPU, no GPU**
 
-- [ ] **A1 Horn check.** `tools/horn_sections.py` on the host. *Stop:* corners ahead of top or a centre bulge, use the backup.
-- [ ] **A2 One closed half body.** Named faces for all five zones, cone and port. *Pass:* watertight, no crossing faces, no slivers, horn wall within 0.2 mm of the original.
-- [ ] **A3 Five shapes from one recipe.** Only the drawn differences change. Slice pictures for you to look at. *Stop:* if route 1 fails here, go to route 3 for the shape test.
+- [x] **A1 Horn check.** `tools/horn_sections.py` on the host. *Stop:* corners ahead of top or a centre bulge, use the backup. **Done: first pick failed, backup passes and is the host.**
+- [x] **A2 One closed half body.** Named faces for all five zones, cone and port. *Pass:* watertight, no crossing faces, no slivers, horn wall within 0.2 mm of the original.
+- [x] **A3 Five shapes from one recipe.** (Now eight.) Only the drawn differences change. Slice pictures for you to look at. *Stop:* if route 1 fails here, go to route 3 for the shape test.
 - [ ] **A4 Score replay.** The checks in [page 04](04_SCORING_REVIEW.md#tests-before-any-search-uses-it), on stored solves only.
 
 **Part B. Small GPU steps, one job at a time**
@@ -92,7 +101,7 @@ Times: B4 and B7 come from our own runs (about 2 min per speaker, 41 horn solves
 
 ## The shape test
 
-Shapes 0 to 4 are in the drawing. Same drivers and box volume, filter tuned separately for each. Shapes 1 to 3 also share the horn wall and the 300 mm driver spacing, about as close as horn and cone go without touching. Shape 4 moves the woofer up to 250 mm, and that is only possible by cutting the horn's lower lip.
+Shapes 0 to 4 are in the drawing, and [pictures of all eight](../../evidence/one_surface_2026-12-27/bodies.png) are on the evidence page. Shapes 5, 6 and 7 add the woofer waveguide: 5 at 300 mm spacing, 6 at 250 mm, 7 with sloped side walls only. Same drivers, filter tuned separately for each. Shape 0 hangs in front of our 12-inch library box, 420 x 620 x 420 mm. Shapes 1 to 3 also share the horn wall and the 300 mm driver spacing, about as close as horn and cone go without touching. Shape 4 moves the woofer up to 250 mm, and that is only possible by cutting the horn's lower lip.
 
 **Mounting:** the 12PR300 frame is 315 mm across. At 300 mm it already reaches 11 mm under the horn's lip, at 250 mm about 61 mm. So the woofer goes in from behind, set back a little. Check this clash in A2 before any solve.
 
@@ -110,6 +119,7 @@ Judged side by side, never as one number:
 | 3 or 4 beats 2 | The blend earns its keep. Go to part C with all blend handles |
 | 2 ties or beats 3 | Still one body, with a simple radius. Easier to build, fewer handles |
 | 1 ties with everything | The surface between the parts does not matter here. Spend the effort on spacing and horn |
+| 5, 6 or 7 beats 3 and 4 | The waveguide goes into the design. Its sizes become handles in part C |
 | 0 beats them all | Stop the one-surface line and say so |
 
 **My forecast** [inferred]: 4 is best up and down at crossover and worst on horizontal wobble. 2 and 3 land close together. 250 mm instead of 300 mm is worth about 1.6 dB at 25 degrees off axis [calculated].
@@ -129,6 +139,8 @@ Judged side by side, never as one number:
 
 ## Your decisions, with my pick
 
+**Answered 2026-12-27: "I trust you to make decisions. Continue".** So the picks below stand, except the host horn, which A1 changed. The rules are in [AGENTS.md](../../../AGENTS.md#owner-amendment-2026-12-27-one-surface-speakers).
+
 1. **Host horn.** Pick: `0523bad3409d`, FAV-013 as backup.
 2. **Three AGENTS.md rules for one-surface work.** Pick: placement rule does not apply (no gap). Spacing starts at 300 and 250 mm. Loading is read in dB, not as reflection. The old rules stay for separate horns.
 3. **GPU: 5 hours maximum for part B.** Pick: yes.
@@ -140,7 +152,7 @@ Judged side by side, never as one number:
 - **Checked:** kickoff arithmetic, `aperture_blend_mm` never built, `recess.py` and the scoring code read, all nine solve shards replayed on the CPU (32,442 distinct horns), papers listed on page 04.
 - **Assumed:** 12PR300, ideal flat driver wavefront, damping factor 0.2 in the box, printer and glue lines good enough to act as one skin.
 - **Unknown:** any real measurement. No horn has been printed and measured. No published test of a full blend against a good roundover turned up.
-- **Not run:** no solve, no mesh, no repo tests beyond the document check.
+- **Not run when this was written:** no solve, no mesh, no repo tests beyond the document check. What ran since is on the [evidence page](../../evidence/one_surface_2026-12-27/README.md).
 
 ## Publication checkpoint
 
