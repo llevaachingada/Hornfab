@@ -18,6 +18,11 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-27 JW Sound SAWMOD Rev 1.03 horn (`sawmod_v103_waveguide`) - REFERENCE, not a search
+- Parent: `sawmod_knuckle_osse`. Change: the author's own Ath values instead of our guesses. Mouth 280 x 196 to 362 x 218 mm, knuckle curve 120 to 55 mm wide.
+- Expected: wall within 1 mm of his printable part. Got: median 0.36 mm, worst 2.1 mm at the rim (the old one was up to 36 mm off).
+- Shape checks: no warning, front edge level all round, side centreline pinched in 65 % at 40 mm, 1,766 dofs. [Evidence](../evidence/sawmod_rev103_2026-12-27/README.md).
+
 ### 2026-12-27 Front-edge handles on FAV-013, more room - SMALL GAIN, do not repeat
 - Expected 0.60 to 0.70; got 0.71 from 0.76 (dense check, 33 solves). No handle near a limit. H at 12.7 kHz and loading unchanged, throat pinch 39 -> 44 %.
 - Learned: with tight corners near the driver the normal-offset outside skin folds first; `outer_offset: grid` does not, but the wall gets thinner there. [Ledger L25, L26](../evidence/spline_handles_2026-12-26/LEDGER.md).

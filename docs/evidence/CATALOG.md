@@ -367,6 +367,7 @@ Sixteen folders present in the checkout but absent from this catalog; recorded h
 
 Titles as written in each folder, newest first. Open the folder for the outcome.
 
+- [sawmod_rev103_2026-12-27](sawmod_rev103_2026-12-27/README.md) - JW Sound SAWMOD Rev 1.03: horn checked against his printable part, box rebuilt, solved in Boundary Lab on the processor
 - [spline_handles_2026-12-26](spline_handles_2026-12-26/README.md) - Spline handles on finished horns (started 2026-12-26)
 - [gui_refresh_2026-12-24](gui_refresh_2026-12-24/README.md) - GUI refresh, 2026-12-24
 - [throat_resonance_2026-12-24](throat_resonance_2026-12-24/README.md) - Throat-load swing: archive numbers, 2026-12-24

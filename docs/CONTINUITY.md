@@ -2,6 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-27 13:55 ET - JW Sound SAWMOD Rev 1.03 brought in, horn and whole speaker
+
+- Owner asked for the current SAWMOD in HornFab and Boundary Lab. Rev 1.03 (2026-04-30) is what his page serves. [Plan and PC steps](handoffs/sawmod_2026-12-27/README.md), [evidence](evidence/sawmod_rev103_2026-12-27/README.md).
+- **Our November SAWMOD horns were wrong.** His own Ath file gives a 362 x 218 mm mouth and a 55 mm knuckle curve, not 280 x 196 and 120. New `sawmod_v103_waveguide` is 0.36 mm (median) from his printable part.
+- New `tools/cad/sawmod.py all`: checked download from his links to `third_party/`, then the Rev 1.03 box as a Boundary Lab project. Boundary Lab's own example has an earlier box (401 mm deep, 31.5 l).
+- Solved on the processor, 10 frequencies: H 117-122 degrees at 300-630 Hz, 97-117 at 1.6-10 kHz. The example's woofer polarity cancelled at the crossover and is reversed. Simulation only, no graphics card used.
+- His files are free for personal use, so none are in this public repo.
+
 ## 2026-12-27 03:05 ET - FAV-013 with wider handle limits: 0.76 -> 0.71, a tie in practice, GPU free
 
 - 33 solves, dense check done. H 74.8 +-2.1, V 53.7 +-2.1, H at 12.7 kHz still 65, loading unchanged (0.44 at 841 Hz), throat pinch stronger. The old limits were not what held it back; the 15 handles are used up on this horn ([ledger L25, L26](evidence/spline_handles_2026-12-26/LEDGER.md)). Simulation only.

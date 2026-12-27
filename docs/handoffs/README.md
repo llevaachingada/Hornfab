@@ -20,6 +20,7 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 | File | Note |
 |---|---|
 | [one_surface_speaker_2026-12-27](one_surface_speaker_2026-12-27/README.md) | **Kickoff for the next plan**: horn, cabinet and woofer as one surface, and a loading score in dB. Plan only, nothing built. With [loading evidence](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) and [research](one_surface_speaker_2026-12-27/02_ONE_SURFACE_RESEARCH.md) |
+| [sawmod_2026-12-27](sawmod_2026-12-27/README.md) | JW Sound SAWMOD Rev 1.03 in HornFab and Boundary Lab. Built and checked here; the run on the owner's PC is next |
 | [plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11](../plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) | The governing plan, Rev 6.2: whole loudspeaker first. Lane A idle since mid December |
 | [THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16](THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) | Planned scoring change. Not promoted, today's scoring stays. [New evidence of 2026-12-27](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) questions its formula |
 | [qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22](qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md) | Diverse shortlists in the app: mapped, not built, owner decisions open |

@@ -2,6 +2,13 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-27 13:55 ET - SAWMOD Rev 1.03
+
+- CLOSED: the SAWMOD horns used guessed mouth and knuckle sizes. Replaced by the author's values ([dossier](research/typologies/SAWMOD_REV103_2026-12-27.md)). November results on the old ones do not describe the real horn.
+- OPEN, owner: run `tools\cad\sawmod.py all` on the PC and solve on the graphics card ([steps](handoffs/sawmod_2026-12-27/README.md)).
+- OPEN, owner: the SAWMOD whitepaper PDF has been in this public repo since November. His page allows personal use and says nothing about republishing.
+- OPEN: delays, levels and EQ for the Rev 1.03 box; the diyAudio thread could not be read by us.
+
 ## 2026-12-27 03:05 ET - FAV-013 handles, wider limits
 
 - CLOSED: two handles at their search limits (L24). More room gave 0.76 -> 0.71 and no handle ends near a limit ([ledger L26](evidence/spline_handles_2026-12-26/LEDGER.md)).

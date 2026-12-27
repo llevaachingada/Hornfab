@@ -154,6 +154,7 @@ Titles as written in each study, newest first. Open it for the outcome.
 - [img_biradial_crowe_2026-11-15](typologies/img_biradial_crowe_2026-11-15/) - data files, no write-up
 - [LECLEACH_OBJECTIVE_V6_2026-11-05.md](typologies/LECLEACH_OBJECTIVE_V6_2026-11-05.md) - Le Cléac'h / loading_smooth — objective v6
 - [SAWMOD_CONTROL_WAVEGUIDE_2026-11-01.md](typologies/SAWMOD_CONTROL_WAVEGUIDE_2026-11-01.md) - SAWMOD control waveguide (Ath OS-SE + morph) — phase-1 benchmark
+- [SAWMOD_REV103_2026-12-27.md](typologies/SAWMOD_REV103_2026-12-27.md) - SAWMOD Rev 1.03: the current design, from the author's own files. **CURRENT**
 - [SOLANA_WAVEGUIDE_2026-11-01.md](typologies/SOLANA_WAVEGUIDE_2026-11-01.md) - Solana 2.0 waveguide — Ath OS-SE + SF + morph reconstruction
 - [sawmod_2026-11-01](typologies/sawmod_2026-11-01/) - data files, no write-up
 - [solana_2026-11-01](typologies/solana_2026-11-01/SOURCE.md) - Solana 2.0 source snapshot (2026-11-01)
