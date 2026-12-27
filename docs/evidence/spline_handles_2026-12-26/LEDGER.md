@@ -209,3 +209,8 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Checked:** zero = host bit for bit; without front-edge movement equal to `record_handles_v1`; 50 random shapes over the search range, 46 valid (4 folded shells at the full range, 0 of 25 at a third of it).
 - **Search:** `handle_search.py configs/h15_fav13.yaml --name h15_fav13 --solves 50 --probe 1.25 --bulge 8 --lead 2 --diag --diag-max 5`. New `--lead 2`: corners or sides more than 2 mm ahead of the top cost score. The seed is the horn above, so the search starts from a legal shape; "host" in this run means that seed, not FAV-013.
 - **Forecast (before any result):** the seed scores much worse than 1.03, above 2.5, because the 45-degree wall opens by about 8 deg. The search ends between 1.2 and 1.8. The 45-degree beam gets wider than 59 deg.
+
+## L23 - 2026-12-26 20:20 - FAV-013 front-edge search, interim (6 of at most 50 solves, still running)
+- **Seed** (corners back 73 mm, wall handles of L20 solve 30) `b45d86f43609`: score 3.366 on the search grid, against 1.052 for the same wall handles with the corners forward. H 81.7 +-8.7, V 57.9 +-5.1. So the shape fix alone costs about 2.3; the L22 forecast for the seed (above 2.5) held.
+- **First probes** (+2.1 mm outward, one knob at a time): `g_d1` 3.135, `g_d2` 3.123, `g_d3` 3.341, `g_d4` 3.723, `g_h1` 3.148.
+- No conclusion yet. The final result, raw solves and dense check follow in a later entry.

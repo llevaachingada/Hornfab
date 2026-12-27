@@ -1,5 +1,9 @@
 # CONTINUITY
 
+## 2026-12-26 20:20 ET - Handover note for collaborators, FAV-013 interim
+
+- [PLAN](evidence/spline_handles_2026-12-26/PLAN.md) opens with who runs what, how to rebuild the best horns without `runs/`, and what is free to take. Interim results in ledger L23: corners back costs 1.05 -> 3.37 before tuning; the search is still running.
+
 ## 2026-12-26 20:15 ET - Front-edge handles built, FAV-013 search running
 
 - New horn type `record_handles_lip_v1`: 12 wall handles + 3 that move the front edge. On FAV-013, corners back 73 mm also takes the centre bulge from 32 % to 6 %; the shape check has no warnings. Sound unknown until solved ([ledger L22](evidence/spline_handles_2026-12-26/LEDGER.md)).

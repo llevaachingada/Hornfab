@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-26 20:20 ET - Front-edge handles, interim
+
+- OPEN: bringing the FAV-013 corners back costs 2.3 score before tuning (ledger L23). Whether the handles win it back is being solved.
+
 ## 2026-12-26 20:15 ET - Front-edge handles
 
 - IN WORK: the 17:30 issue (a handle that moves the lip). Built and tested; the FAV-013 search is running ([ledger L22](evidence/spline_handles_2026-12-26/LEDGER.md)).
