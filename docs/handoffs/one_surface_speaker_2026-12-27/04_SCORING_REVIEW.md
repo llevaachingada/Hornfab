@@ -2,14 +2,17 @@
 
 **Research and arithmetic only, 2026-12-27. Today's scoring stays in force. Nothing was changed.** Part of [the plan](03_PLAN.md).
 
-> **Correction, 2026-12-27, after step A1.** The horns on the best line in the chart below were never checked against your shape rules. The one I checked, `0523bad3409d`, breaks them. Most of the others on that line come from the same family. So read "the first 0.3 dB is nearly free" and "1 degree per dB" as true for any shape, and **not yet shown for shapes you would accept**. The 1 dB limit stays a starting point, to be judged on real horns in step B7.
+> **Correction, 2026-12-27, after step A1.** The chart below counts horns you would not accept. I checked the 1,292 best of them against your shape rules: **49 pass, and only 4 of those lose less than 1 dB** ([list](../../evidence/one_surface_2026-12-27/data/shape_rules_stored_horns.csv)).
+> With the rules on, the steadiest passing horn has 2.8 degrees of wobble and loses 1.4 dB. The best one inside the 1 dB limit has 4.0 degrees and is 390 mm high. So loading costs **nearly 2 degrees per dB, not 1**, and "the first 0.3 dB is nearly free" is not true for shapes you accept. The 1 dB limit stays a starting point. You choose again from real horns after step B7.
+
+![Stored horns that pass the shape rules](../../evidence/one_surface_2026-12-27/loading_with_shape_rules.png)
 
 ## In one minute
 
 - **Stop adding everything into one number.** Set limits for the things that only need to be good enough, then spend the search on what you hear most: a steady beam.
-- **Loading becomes a limit:** lose no more than 1 dB at the crossover. In our archive that costs about 0.1 degree of beam wobble, as little as the solver's own noise.
+- **Loading becomes a limit:** lose no more than 1 dB at the crossover. In our archive that costs about 0.1 degree of beam wobble if any shape will do, about 1.2 degrees among shapes that pass your rules.
 - **A price per dB is the wrong tool.** A low price does nothing. A slightly higher one flips the search to a different horn with 1.4 degrees more wobble.
-- **The speaker score (`L_spk`) becomes a fault detector, not a judge.** It cannot tell two good speakers apart.
+- **The speaker score (`L_spk`) becomes a fault detector, not a judge.** It cannot tell two good speakers apart, but it does catch a rough crossover. The replay showed it has to be a limit, not a side note.
 - **So you don't need to name a price.** You pick a dot on a curve, looking at real horns.
 
 ## What our own horns say
@@ -80,6 +83,7 @@ Working name `one_surface_v1`. Not built. It would never be ranked against any o
 |---|---|---|
 | Beam angle | H 75-85, V 45-55 | Your rule |
 | Crossover handover | Drop within 20 degrees up or down no more than 6 dB, also with small delay and level errors | December's rule |
+| **Speaker score** | `L_spk` no worse than 2.0 (lower is better) | Added after the replay. 58 of the 60 December speakers stay under it, the two others have 2.2 and 2.8 |
 | **Crossover loading** | **No more than 1 dB lost, 0.8 to 1.6 x crossover** | Knee of the curve above, and what FAV-013 had before tuning |
 | Load evenness | No sharp peak, value from the fine sweep | Stops a resonance from passing as good loading |
 | Size | 500 x 950 x 420 mm | Your answer |
@@ -87,7 +91,7 @@ Working name `one_surface_v1`. Not built. It would never be ranked against any o
 
 The limits are **soft**. Inside, they cost nothing. Outside, the cost grows smoothly: 1 dB of missing loading costs about as much as 1 degree of wobble. No horn is thrown out for its loading, so this respects the "no hard loading gate" rule.
 
-**3. Shown next to it, never added in:** `L_spk`, diaphragm travel at 110 dB, box-air check, resistance curve.
+**3. Shown next to it, never added in:** diaphragm travel at 110 dB, box-air check, resistance curve.
 
 Two details that matter:
 
@@ -98,13 +102,24 @@ Two details that matter:
 
 ## Tests before any search uses it
 
-All on the CPU, from stored solves:
+**Done on 2026-12-27, all on the CPU, from stored solves.** 60 complete speakers from December (X08 wrapped round a 10- or 12-inch woofer), each with its stored filter near 833 Hz. Script: [`replay_score.py`](../../evidence/one_surface_2026-12-27/scripts/replay_score.py), score: [`score_v1.py`](../../evidence/one_surface_2026-12-27/scripts/score_v1.py), table: [`replay_december.csv`](../../evidence/one_surface_2026-12-27/data/replay_december.csv). Research code, no search uses it.
 
-- [ ] **Noise:** real horns must differ at least three times more than the same horn solved twice.
-- [ ] **Known answers:** more wrap gives a better crossover and a worse beam. FAV-013 tuned gets flagged for its lost dB. `wrap051` gets flagged for weak loading.
-- [ ] **Cheats:** a resonance peak, missing load data, a narrow top octave and an oversized horn must all lose.
-- [ ] **Old speakers:** replay the 60 December wraps. Look at the top five by eye. If they look wrong, the score is wrong.
-- [ ] **Limits moved** by 20 %: the winner should shift a little, not jump.
+| Test | Result | Pass? |
+|---|---|---|
+| **Noise:** real speakers must differ three times more than the same one solved twice | 13 speakers solved twice: scatter 0.3. The 60 speakers spread 3.2 | **Yes** |
+| **More wrap** gives a better crossover and a worse beam | Wrap 30 / 60 / 100 %: crossover loss 1.63 / 1.51 / 1.45, H wobble 4.9 / 6.4 / 9.3 degrees | **Yes** |
+| **Lost loading** gets flagged | FAV-013 tuned pays 0.8 alone and 1.3 in a box, FAV-013 as it was pays nothing. `wrap051` pays 4.7 | **Yes** |
+| **Cheats** must lose | Load not reported, load from one sharp peak, narrow top octave, data that stops at 8 kHz, 20 % larger, rough crossover, deep dip: all seven lose. A load above perfect earns nothing | **Yes** |
+| **Old speakers**, top five by eye | First version put `wrap034` on top: the steadiest beam of all, but a rough crossover (`L_spk` 2.84, 58 of the 60 are at 1.81 or less). With `L_spk` as a limit the top five are `wrap057`, `060`, `051`, `055`, `049`. Three of them were in December's own top five | **After one fix** |
+| **Limits moved by 20 %** | Tighter: the same five. Looser: `wrap034` comes back, because the `L_spk` limit then sits at 2.4 | **Not fully** |
+
+**What this means**
+
+- The score works as research code. **It is not ready for a search yet.** The `L_spk` limit decides the winner, so it must be set on real one-surface speakers.
+- **Why `wrap034` is a fault and not a taste question:** its in-room curve steps down about 3 dB between 650 and 900 Hz. The woofer spreads far wider than the horn there. Beam wobble only looks above 1.2 kHz, so it cannot see this. `L_spk` can. That step is what the woofer waveguide is meant to remove.
+- **Never compare speakers solved on different frequency lists.** The second solve of the same 13 speakers used fewer frequencies and read 1.1 lower every time.
+- Inside the top ten, a difference below 1 is not a real difference.
+- All 60 December speakers lose about 6 dB to a perfect load at the crossover. They have a 25 mm throat, and nothing in the old score asked for more.
 
 ## The one GPU test
 

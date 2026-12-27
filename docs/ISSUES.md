@@ -2,13 +2,19 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-27 13:05 ET - One-surface speaker: score replay, other horns
+
+- OPEN, owner later: with the shape rules on, no stored horn has both a steady beam and good loading. Best passing: 2.8 degrees with 1.4 dB lost, or 4.0 degrees with 0.8 dB lost and 390 mm high ([list](evidence/one_surface_2026-12-27/data/shape_rules_stored_horns.csv)).
+- OPEN: the `L_spk` limit of 2.0 in the proposed score decides the winner. Set it on real one-surface speakers before any search.
+- OPEN: `solve/beat.py` `release()` stops all solver hosts, also those of a parallel job. Fine for one job at a time (the GPU rule), a trap on a CPU machine with several.
+
 ## 2026-12-27 12:36 ET - One-surface speaker: first builds
 
 - CLOSED: the five owner decisions (accepted), the shape check of `0523bad3409d` (failed, replaced by FAV-013 tuned), the "no tool for a woofer flare" note of 2026-12-12 (research builder exists).
 - OPEN: does the better woofer match give a better complete speaker? Shape test running on the CPU.
-- OPEN: the host loses about 2 dB at the crossover, more than the 1 dB limit. No stored horn is known yet that loads well **and** passes the shape rules.
-- OPEN: the "first 0.3 dB is nearly free" reading rests on horns never checked against the shape rules ([correction](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)).
-- OPEN: 12PR300 opening (280 mm) and skin thickness (8 mm) are assumed. Needs the real drawing.
+- ANSWERED at 13:05: the host loses about 2 dB at the crossover. Four stored horns pass the shape rules and stay inside 1 dB, at about 4 degrees of wobble.
+- CLOSED at 13:05: "the first 0.3 dB is nearly free" is not true for horns that pass the shape rules. Expect nearly 2 degrees per dB ([correction](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)).
+- OPEN: skin thickness (8 mm) is assumed. The 12PR300 opening is now the maker's cutout, 283 mm.
 
 ## 2026-12-27 11:15 ET - One-surface speaker: plan and scoring review
 

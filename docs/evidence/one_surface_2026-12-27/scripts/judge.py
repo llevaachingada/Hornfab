@@ -23,14 +23,14 @@ def diagonal(F, T):
     d = F["dirs"]; th = np.degrees(np.arccos(np.clip(d[:, 2], -1, 1))); ph = np.degrees(np.arctan2(d[:, 1], d[:, 0])) % 360; o = []; near = lambda q: np.flatnonzero((abs(ph-q) < 3.1) & (th > .1)); on = int(np.argmin(th))
     for t in T: o.append(sum((lambda k: pt.edge(np.r_[0, th[k]], np.r_[pt.db(t[on]), pt.db(t[k])], 1))(near(q)) for q in (45., 225.)))
     return np.array(o)
-def loading(f, z, r_mm, lo=.8, hi=1.6, fx=825.):
-    """driver output against a perfect load (dB, middle of 8 inferred drivers on a 36 mm throat, tools/analysis/xo_loading_report.py), mean over lo..hi x crossover, no credit above perfect"""
+def loading(f, z, r_mm, lo=.8, hi=1.6, fx=825., ref_mm=18., curve=False):
+    """driver output against a perfect load on a throat of radius ref_mm (dB, middle of 8 inferred 36 mm drivers, tools/analysis/xo_loading_report.py), mean over lo..hi x crossover: without and with credit above perfect. curve = the 21 values themselves"""
     import tools.analysis.xo_loading_report as X; from hornlab_search.driver import compression as C; area = [0.]; keep = C.throat_area_m2, C.onaxis_pressure_per_accel
     C.throat_area_m2 = lambda r: area[0]; C.onaxis_pressure_per_accel = lambda r: np.ones(len(r.freqs_hz)); g = np.geomspace(lo*fx, hi*fx, 21); Z = np.interp(np.log(g), np.log(f), z.real)+1j*np.interp(np.log(g), np.log(f), z.imag); D = [C.CompressionDriver.from_dict(dict(name="b", **X.BRACKET_FIXED, **dict(zip(X.BRACKET, c)))) for c in itertools.product(*X.BRACKET.values())][::4]
     def w(d, q, a): area[0] = a; return C.drive(d, types.SimpleNamespace(z_throat=q, freqs_hz=g, meta={"distance_m": 2.}, p_h=None, axis_index=0))["acoustic_power_w"]
-    try: m = np.median([10*np.log10(w(d, Z, np.pi*(r_mm/1e3)**2)/w(d, np.ones(len(g), complex), np.pi*.018**2)) for d in D], 0)
+    try: m = np.median([10*np.log10(w(d, Z, np.pi*(r_mm/1e3)**2)/w(d, np.ones(len(g), complex), np.pi*(ref_mm/1e3)**2)) for d in D], 0)
     finally: C.throat_area_m2, C.onaxis_pressure_per_accel = keep
-    return float(np.minimum(m, 0).mean()), float(m.mean())
+    return m if curve else (float(np.minimum(m, 0).mean()), float(m.mean()))
 def wob(f, w, lo, hi): g = np.geomspace(lo, hi, 60); y = np.interp(np.log(g), np.log(f), w); return float(y.mean()), float(y.std())
 def one(a):
     d, fx, sl = a; import final220 as Q; from speaker_loop_score import load

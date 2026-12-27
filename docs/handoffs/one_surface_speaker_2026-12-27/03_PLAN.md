@@ -80,7 +80,7 @@ Check early: 303 mm of horn plus the driver behind it must fit in 420 mm. That l
 - [x] **A1 Horn check.** `tools/horn_sections.py` on the host. *Stop:* corners ahead of top or a centre bulge, use the backup. **Done: first pick failed, backup passes and is the host.**
 - [x] **A2 One closed half body.** Named faces for all five zones, cone and port. *Pass:* watertight, no crossing faces, no slivers, horn wall within 0.2 mm of the original.
 - [x] **A3 Five shapes from one recipe.** (Now eight.) Only the drawn differences change. Slice pictures for you to look at. *Stop:* if route 1 fails here, go to route 3 for the shape test.
-- [ ] **A4 Score replay.** The checks in [page 04](04_SCORING_REVIEW.md#tests-before-any-search-uses-it), on stored solves only.
+- [x] **A4 Score replay.** The checks in [page 04](04_SCORING_REVIEW.md#tests-before-any-search-uses-it), on stored solves only. **Done: works after one fix, not ready for a search.** The `L_spk` limit has to be set on real one-surface speakers first.
 
 **Part B. Small GPU steps, one job at a time**
 

@@ -9,8 +9,8 @@ def params(k):
     import one_body as ob; p = dict(ob.SHAPES[k]) if k in ob.SHAPES else json.loads(Path(k).read_text()); return (k if k in ob.SHAPES else Path(k).stem), p
 def make(out, k, band):
     """build one mesh, unless it is there already"""
-    import one_body as ob; name, p = params(k); d = Path(out)/name/band; q = BANDS[band]
-    if not (d/"mesh.msh").exists(): horn = p.pop("horn", ob.HOST); I, h = ob.horn_grid(horn); b = ob.Body(p, I); X, T, g = ob.build(b, q["size"], rear=q["rear"], reach=q["reach"]); ob.save(d, X, T, g, dict(shape=name, horn=h, size_mm=q["size"], p=b.p, facts=b.facts(), throat_radius_mm=float(np.hypot(*I[:, 0, :2].T).mean()), check=ob.check(X, T, g, b, I)))
+    d = Path(out)/Path(k).stem/band; q = BANDS[band]                                          # shape 0 comes ready-made from separate.py
+    if not (d/"mesh.msh").exists(): import one_body as ob; name, p = params(k); p.pop("fc", None); I, h = ob.horn_grid(p.pop("horn", ob.HOST), p.pop("horn_scale", 1.)); b = ob.Body(p, I); X, T, g = ob.build(b, q["size"], rear=q["rear"], reach=q["reach"]); ob.save(d, X, T, g, dict(shape=name, horn=h, size_mm=q["size"], p=b.p, facts=b.facts(), throat_radius_mm=float(np.hypot(*I[:, 0, :2].T).mean()), check=ob.check(X, T, g, b, I)))
     return d
 def run(out, k, bands=("low", "mid", "high"), be=None, threads=4):
     import solve_cpu as sc
@@ -21,4 +21,4 @@ def run(out, k, bands=("low", "mid", "high"), be=None, threads=4):
 if __name__ == "__main__":
     a = [x for x in sys.argv[2:] if not x.startswith("--")]; bands = next((x[8:].split(",") for x in sys.argv if x.startswith("--bands=")), ("low", "mid", "high")); n = int(next((x[10:] for x in sys.argv if x.startswith("--threads=")), 4)); be = None; t = time.time()
     for k in a: be = run(sys.argv[1], k, bands, be, n); print("SHAPE DONE", k, round(time.time()-t), "s", flush=True)
-    if be is not None: be.release()
+    if be is not None: import solve_cpu; solve_cpu.close()

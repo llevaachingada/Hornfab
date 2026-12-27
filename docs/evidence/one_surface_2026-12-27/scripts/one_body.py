@@ -12,15 +12,15 @@ import numpy as np; from scipy.interpolate import make_interp_spline, NdBSpline;
 from hornlab_search.system import speaker_solve as ss
 HOST = ROOT/"docs/evidence/spline_handles_2026-12-26/configs/h15_fav13_wide.yaml"; TAG = dict(throat=ss.THROAT, cone=ss.CONE, port=ss.PORT); S5 = lambda t: (lambda q: q**3*(10-15*q+6*q*q))(np.clip(t, 0., 1.))
 #: mm. rc = piston radius (Sd circle), ring = radius of the opening the cone and surround need, frame / depth = outer radius and depth of the basket.
-#: 12PR300 sizes: docs/research/compression_driver_measurements_2026-12-14/MECHANICAL_INPUTS.md; its ring (surround plus clearance) is ASSUMED. The 15 inch is a placeholder, replace it with the real driver.
-WOOFERS = {"12PR300": dict(rc=ss.BOXES["12in"]["driver_diameter_m"]*500, ring=140., frame=157.6, depth=140.6), "15_typical": dict(rc=165., ring=176., frame=195., depth=170.)}
+#: FaitalPRO sizes from the maker's pages (docs/research/compression_driver_measurements_2026-12-14/MECHANICAL_INPUTS.md): ring = half the baffle cutout, frame = half the outside diameter. The 15 inch is a placeholder, replace it with the real driver.
+WOOFERS = {"12PR300": dict(rc=ss.BOXES["12in"]["driver_diameter_m"]*500, ring=141.5, frame=157.6, depth=140.6), "10PR320": dict(rc=ss.BOXES["10in"]["driver_diameter_m"]*500, ring=115., frame=130.5, depth=110.), "15_typical": dict(rc=165., ring=176., frame=195., depth=170.)}
 #: S horn axis to woofer axis | a, b how far in from the side the front starts to turn, how far back the turn runs (a_low = a below the horn) | r_in corner radius seen from the front
 #: d how far the cone sits behind the front plane (0 = flush, no guide) | gx, gt, gb guide mouth: half width, reach above and below the woofer axis | gn squareness of that mouth (2 = ellipse) | rm lip radius of the guide
 #: land strip left between two rims | r_cut lip radius where the horn is cut back | L how far a dip in a rim is carried into the front
 BASE = dict(woofer="12PR300", W=500., H=950., D=420., top=185., S=300., port_y=-570., port_r=30., a=0., b=0., a_low=0., r_in=0., d=0., gx=0., gt=0., gb=0., gn=2.6, rm=30., land=8., r_cut=10., L=70.)
 _B = dict(a=36., b=150., a_low=36., r_in=84.)
 SHAPES = {"1_sharp": dict(), "2_round": dict(a=36., b=36., a_low=36., r_in=24.), "3_blend": dict(_B, a_low=76.), "4_close": dict(_B, S=250., d=65., gx=185., gt=149., gb=185., gn=2.2, rm=45.),
-          "5_guide": dict(_B, d=57., gx=200., gt=150.5, gb=200.), "6_guide_close": dict(_B, S=250., d=67., gx=200., gt=149., gb=200.), "7_guide_sides": dict(_B, d=57., gx=200., gt=150.5, gb=155.)}      # 5 and 6 are what sizing.py gives for this horn; 7 = side walls only
+          "5_guide": dict(_B, d=57., gx=200., gt=150.5, gb=200.), "6_guide_close": dict(_B, S=250., d=67., gx=200., gt=149., gb=200.), "7_guide_sides": dict(_B, d=57., gx=200., gt=150.5, gb=155.)}      
 def spl(P, t=None):
     """interpolating cubic through a grid (n, m, 3) or a curve (n, 3): control net, and (knots, multiplicities, full knot vector) per direction. t = parameter of the rows (default even steps)"""
     out = []; C = np.asarray(P, float)
@@ -30,13 +30,15 @@ def even(P, n):
     """the same curve with n points at equal distances"""
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; k = np.r_[True, np.diff(s) > 1e-9]; return make_interp_spline(s[k], P[k], k=3)(np.linspace(0, s[-1], n))
 # ------------------------------------------------------------------------------------------------ the two walls
-def horn_grid(src=HOST):
-    """half-span inner grid (rows -90..+90 deg round the axis) of a base horn: a config, or a saved .npy grid (n_phi, n_s, 3) of a quarter (0..90) or a half (-90..90)"""
+def horn_grid(src=HOST, scale=1.):
+    """half-span inner grid (rows -90..+90 deg round the axis) of a base horn: a config, or a saved .npy grid (n_phi, n_s, 3) of a quarter (0..90) or a half (-90..90). scale = the whole horn larger or smaller, same wall angles, with the first 40 % of the wall eased back to the driver's own exit"""
+    src = src if Path(src).exists() else ROOT/str(src)
     if str(src).endswith(".npy"): I = np.load(src).astype(float); name = Path(src).stem
     else:
         from hornlab_search.config import load_config; from hornlab_search.design.space import DesignSpace; from hornlab_search.geometry.record import record_for_design
         cfg = load_config(src); d = DesignSpace.from_config(cfg).seed; I = np.asarray(record_for_design(d, cfg, n_phi=121, n_s=97).inner, float); name = d.hash()
     if I[..., 1].min() > -1: I = np.concatenate([I[::-1]*[1, -1, 1], I[1:]])
+    if scale != 1: L = np.concatenate([np.zeros((len(I), 1)), np.linalg.norm(np.diff(I, axis=1), axis=2).cumsum(1)], 1); rim = L[np.arange(len(I)), I[..., 2].argmax(1)][:, None]; I = scale*(I-[0, 0, I[0, 0, 2]])+[0, 0, I[0, 0, 2]]; I[..., :2] *= (1+(1/scale-1)*(1-S5(L/(.4*rim))))[..., None]; name += f"_x{scale:.3g}"
     I[0, :, 0] = I[-1, :, 0] = 0.; return I, name
 def polar(R, yc=0.): return np.arctan2(R[:, 1]-yc, R[:, 0]), np.hypot(R[:, 0], R[:, 1]-yc), R[:, 2]
 def mouth(p, psi):

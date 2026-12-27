@@ -2,6 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-27 13:05 ET - Woofer waveguide fits other horns, proposed score replayed, shape rules cost loading
+
+- The guide recipe holds on four other base horns and with 10-, 12- and 15-inch cones, 700 to 1000 Hz: woofer within 10 degrees of the horn at the crossover, mismatch down by 40 to 93 % ([results](evidence/one_surface_2026-12-27/README.md#other-base-horns-woofers-and-crossovers)). `sizing.py` gives sizes for any horn, `fit_guide.py` solves three depths and picks one.
+- 1,292 best stored horns checked against the shape rules: 49 pass, 4 of them lose less than 1 dB at the crossover, at about 4 degrees of wobble ([scoring review, corrected](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)).
+- Proposed score `one_surface_v1` replayed on 60 December speakers. Noise, wrap, loading and cheat tests pass. It needed one fix: `L_spk` must be a limit, or a speaker with a 3 dB step in its room curve wins. Research code only, **not in force, not ready for a search**.
+- First two complete speakers judged: rounding the edges takes the H wobble from 4.5 to 2.5 degrees (1.2-8 kHz). Six more are solving. CPU only, 0 GPU hours.
+- Trap found: the solver backend's `release()` stops every solver host on the machine, so one finishing job killed two others. The scripts now stop only their own.
+
 ## 2026-12-27 12:36 ET - One-surface speaker: approved, bodies built, woofer waveguide works on its own
 
 - Owner: "I trust you to make decisions. Continue", then asked for a waveguide round the woofer that matches the horn and fits other base horns. Recorded in [AGENTS.md](../AGENTS.md#owner-amendment-2026-12-27-one-surface-speakers).
