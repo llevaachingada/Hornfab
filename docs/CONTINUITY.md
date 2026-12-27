@@ -2,6 +2,19 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-27 15:30 ET (Lane A check-in) - campaign idle; distance/far-field diagnostic running
+
+- Coverage gap: last Lane A check-in 2026-12-26 19:30; the 01:30/07:30/13:30 slots were missed
+  (~20 h). Lane A 0 GPU-h in the gap; GPU free; `main` clean (untracked `PR_BODY.md`).
+- **Last HF-audit gap being measured:** v4 `wrap220` re-run at 23 m (2 D^2/lambda for the 0.5 m mouth
+  at 16 kHz), same 31-point 250-16000 Hz grid:
+  `examples/typologies/rolled_family_2026-12-12/fav008_roll_v4_wrap220_hf16k_d23.yaml`, night
+  `owner_hfdist_2026-12-27`; dry-run 0, gate passed, lock at 15:46:57. Owner-lane diagnostic, not
+  section 7.1.
+- Campaign queue empty; B's `g_k` widening and `spk12l` decision absent for a twenty-first cycle;
+  no bound invented; 24 h section 7.1 unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11;
+  e_v2_compact REFUSED). [check-in 15:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-27_1530.md).
+
 ## 2026-12-27 03:05 ET - FAV-013 with wider handle limits: 0.76 -> 0.71, a tie in practice, GPU free
 
 - 33 solves, dense check done. H 74.8 +-2.1, V 53.7 +-2.1, H at 12.7 kHz still 65, loading unchanged (0.44 at 841 Hz), throat pinch stronger. The old limits were not what held it back; the 15 handles are used up on this horn ([ledger L25, L26](evidence/spline_handles_2026-12-26/LEDGER.md)). Simulation only.
