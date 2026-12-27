@@ -1,5 +1,9 @@
 # CONTINUITY
 
+## 2026-12-26 21:10 ET - FAV-013 with front-edge handles: 2.92 -> 0.76, shape rules met, GPU free
+
+- 41 solves, dense check done. H 77 +-2.2, V 53 +-2.3, H at 12.7 kHz 47 -> 66 deg, corners level with the top, no centre bulge. Throat resistance at 841 Hz fell 0.69 -> 0.43 ([ledger L24](evidence/spline_handles_2026-12-26/LEDGER.md)). Simulation only.
+
 ## 2026-12-26 20:20 ET - Handover note for collaborators, FAV-013 interim
 
 - [PLAN](evidence/spline_handles_2026-12-26/PLAN.md) opens with who runs what, how to rebuild the best horns without `runs/`, and what is free to take. Interim results in ledger L23: corners back costs 1.05 -> 3.37 before tuning; the search is still running.

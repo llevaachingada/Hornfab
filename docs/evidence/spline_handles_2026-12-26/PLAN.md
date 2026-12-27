@@ -4,9 +4,9 @@ Read [LEDGER.md](LEDGER.md) first. Do the first step that has no result there.
 
 
 ## Handover note for anyone joining (2026-12-26 20:20)
-- **Running now, do not start a second copy:** `h15_fav13`, front-edge handles on FAV-013, on the owner's PC (one GPU job at a time, lock `runs/.gpu.lock`). The session that started it does the dense check, the ledger entry and the push.
+- **Nothing is running** (2026-12-26 21:10). `h15_fav13` is finished: best horn of the lane, LEDGER L24.
 - **Read in this order:** LEDGER L21 (four horns, one table), L22 (front-edge handles and why), the newest entry, then the rules below.
-- **Rebuild any horn without the `runs/` folder** (it is not in git): take `configs/NAME.yaml`, put the `x` of the wanted line of `data/NAME.jsonl` into `seed_params` in the order of `data/NAME.keys.json`. Best lines: `h12_04d3` lowest `F`, `h12_x08_guard` n 32 (config `h12_x08`), `h12_fav13` n 30.
+- **Rebuild any horn without the `runs/` folder** (it is not in git): take `configs/NAME.yaml`, put the `x` of the wanted line of `data/NAME.jsonl` into `seed_params` in the order of `data/NAME.keys.json`. Best lines: `h12_04d3` lowest `F`, `h12_x08_guard` n 32 (config `h12_x08`), `h12_fav13` n 30, `h15_fav13` n 40.
 - **Free to take without colliding:** the roll `b2d354d3d0f6` (needs its run from the owner's PC to freeze it), the throat-length handle (design notes in L16, not built; the owner set it aside, so ask first), a half-model version for `wrap051` (ask first).
 - **Do not edit** `record_handles_family.py`, `record_handles_lip_family.py` or `lame_shell.py`: saved recipes are bound to their exact bytes. Add a new module instead.
 
@@ -82,7 +82,7 @@ Test-Path runs\.gpu.lock
 - **No gain, and the predictions were bad:** use +1 mm steps, or fit the model below 10 kHz only. Try once, then log.
 
 ## Other horns (step 8), in this order
-State 2026-12-26 16:20: X08 done (ledger L14, L16). Beak done (L18), weak parent. FAV-013 done (L20). Front-edge handles on FAV-013 running (L22). The roll is left.
+State 2026-12-26 16:20: X08 done (ledger L14, L16). Beak done (L18), weak parent. FAV-013 done (L20). Front-edge handles on FAV-013 done, 0.76 (L24). The roll is left.
 1. **X08** `570524569ede`, `runs/20261216T020641Z-screen-3b8eca`: 25.4 mm exit, already holds H 75-79 to 12.7 kHz. Weak: V wobble 4.8, load. Shell mode `grid`. The speaker leader wrap051 is this horn wrapped round the woofer.
 2. **Beak** `867787ea0441`, `runs/20261209T224138Z-screen-b9bc90`: simple edits already helped, so the method must win here. Shell mode `grid`, host grid only 15 x 33.
 3. **FAV-013** `e914a2d42736`, `runs/20261211T144842Z-screen-f95f7c`: owner's star, wants better high-frequency directivity. Same family as the first host.

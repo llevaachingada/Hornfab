@@ -214,3 +214,20 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Seed** (corners back 73 mm, wall handles of L20 solve 30) `b45d86f43609`: score 3.366 on the search grid, against 1.052 for the same wall handles with the corners forward. H 81.7 +-8.7, V 57.9 +-5.1. So the shape fix alone costs about 2.3; the L22 forecast for the seed (above 2.5) held.
 - **First probes** (+2.1 mm outward, one knob at a time): `g_d1` 3.135, `g_d2` 3.123, `g_d3` 3.341, `g_d4` 3.723, `g_h1` 3.148.
 - No conclusion yet. The final result, raw solves and dense check follow in a later entry.
+
+## L24 - 2026-12-26 21:10 - FAV-013 with front-edge handles: WORKED, shape rules met, best score of the lane
+- **Run:** `h15_fav13`, 41 solves, none failed, stalled by itself. 3.366 (seed) -> 0.762, solve 40 `3c0f5201c601`. The first model step alone gave 2.80 -> 1.21.
+- **Dense check** (55 frequencies, 8 elements per wavelength), `runs/20261227T020256Z-screen-a3004d/designs/e3f715270e27`; the first two rows are the solves of L20 on the same grid:
+
+| | score | H | V | H at 8 / 9 / 10 / 11.3 / 12.7 kHz | V at the same | 45 deg, 1.6-12.7 kHz | min Re z 0.8-5.6 kHz |
+|---|---:|---|---|---|---|---|---:|
+| FAV-013 | 2.924 | 72.8 +-8.39 | 48.1 +-4.54 | 70 62 53 50 47 | 46 41 36 39 44 | 58.8 +-8.2 | 0.69 |
+| 12 handles (L20) | 1.030 | 74.6 +-2.95 | 48.1 +-3.09 | 79 79 70 71 60 | 48 49 49 55 54 | 58.7 +-5.0 | 0.52 |
+| 15 handles | **0.762** | 76.6 +-2.25 | 53.4 +-2.30 | 78 79 77 78 66 | 52 50 52 57 54 | 60.1 +-5.0 | 0.43 |
+
+- **Shape:** edge top 229, corner 231, side 187 mm. No warning from `tools/horn_sections.py`. The horn is 19 mm deeper at the top, 24 mm at the sides, 52 mm shorter at the corners.
+- **Handles, mm:** front edge H +24.0, 45 deg -52.6, V +18.7 | H -4.6 0.0 +3.5 -2.3 | 45 deg +7.5 +9.9 +7.3 +5.9 | V -4.1 -6.9 +4.7 -0.6. `g_lh` (24) and `g_d2` (10) sit at their search limits, so there may be more to gain.
+- **Forecast** (L22: 1.2 to 1.8) was wrong on the good side. The search did not have to choose between shape and sound here.
+- **Costs and open points:** throat resistance at 841 Hz keeps falling, 0.69 -> 0.52 -> 0.43. The 8 kHz score is 0.700 against 0.549 for FAV-013. H at 12.7 kHz is 66, still under 75. The 45-degree beam is 53-54 deg at 2.8-3.6 kHz and 67 at 5.7-7 kHz. At 12.7 kHz the level is up to 0.8 dB above the axis within 20 deg.
+- **Look at it:** the sections 37-65 mm from the driver are strongly waisted (top and bottom centre up to 38 % inside the ellipse). Allowed by the pinch-in rule; whether it can be built and looks right is the owner's call. Figures `h15_fav13_sections.png`, `h15_fav13_field_dense.png`.
+- **Not proven:** simulation with a flat source. No real driver wavefront, no woofer or cabinet.

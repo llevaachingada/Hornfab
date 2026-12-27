@@ -9,7 +9,7 @@
 
 ## 2026-12-26 15:50 ET - Spline handles on finished horns: four horns done, GPU free
 
-- Four horns improved; summary and the recommended next step (a lip handle on FAV-013, waits for the owner) are in [ledger L21](evidence/spline_handles_2026-12-26/LEDGER.md). 2026-12-26 20:15: the lip handle is built and its FAV-013 search is running on the GPU (L22). [Plan](evidence/spline_handles_2026-12-26/PLAN.md).
+- FAV-013 with front-edge handles is the best of the lane: 2.92 -> 0.76, shape rules met, GPU free ([ledger L24](evidence/spline_handles_2026-12-26/LEDGER.md)). [Plan](evidence/spline_handles_2026-12-26/PLAN.md). Next step waits for the owner.
 
 ## 2026-12-26 13:30 ET - Lane A check-in: no change; checkout back on main
 
