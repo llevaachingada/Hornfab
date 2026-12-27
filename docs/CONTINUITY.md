@@ -2,6 +2,11 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-27 14:10 ET - One-surface handoff: a worked example for box air and real drivers
+
+- Boundary Lab's own example `Multi_region_SAWMOD` is a quarter model with three inside air volumes and three real drivers. One frequency solved here on the released version `5033c9d`, 1 min 43 s on 4 cores. So a half model with box air is a known method, not an open question.
+- HornFab pull request 96 (another session, SAWMOD Rev 1.03) builds such a model in code. The [handoff](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md#boundary-lab-first) now points to it. Pull requests 95 and 96 both edit this log, ISSUES and the handoff list: the second one to be merged needs those three joined by hand.
+
 ## 2026-12-27 14:05 ET - One-surface speaker: report and handoff to a new planning session
 
 - Owner: horn and woofer guide must be one surface in two zones, the vertical blend comes first, 250 Hz to 4 kHz, try a wider box. Then: stop, write a report and guidance for an ultracode session with more research and Boundary Lab as the base. Done: [05 Report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md), [06 Next session](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md) with a ready prompt.

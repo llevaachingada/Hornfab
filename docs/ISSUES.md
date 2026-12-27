@@ -8,7 +8,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN, owner: [six questions](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md#six-questions-for-you) before the next session: box width, horn size, woofer under the horn, filters, compression driver, PC or cloud.
 - OPEN: no builder can fold the front back under the horn's lip. `one_body.py` cuts the lip instead, which costs about 0.5 dB up and down. Needed for layout B.
 - OPEN: does the pocket behind the lip ring in layout B? Not solved, paper only.
-- OPEN: box air, port and motors on `main` need an inside mesh for our skin, as a half model. Not built.
+- OPEN: box air, port and motors on `main` need an inside mesh for our skin, as a half model. Not built. The method is known: Boundary Lab's SAWMOD example solves here, and HornFab pull request 96 builds one in code.
 - OPEN: the beam filters run the compression driver to about 570 Hz with a 2nd-order slope. Travel not checked, driver values guessed.
 - OPEN: 57 mm deep, the woofer guide lets the woofer's beam jump from 78 to 114 degrees near 1.5 kHz.
 

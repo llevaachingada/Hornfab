@@ -105,10 +105,10 @@ flowchart LR
 | Master file | Project, schema 10: one skin, a named group per zone | **Works.** [`to_boundary_lab.py`](../../evidence/one_surface_2026-12-27/scripts/to_boundary_lab.py) writes it, half model, two channels with the crossover |
 | Same answer as ours | `blab project solve` | **Works.** Within 0.0004 dB, gate: [`boundary_lab_check.py`](../../evidence/one_surface_2026-12-27/scripts/boundary_lab_check.py) |
 | Real motors | `electrodynamic_transducer` | On `main` only together with an inside air region. Outside-only motors plus a sealed rear chamber: [pull request 98](https://github.com/JWSound/boundary-lab/pull/98), open. Our body passes there (`--motors`) |
-| Box air, port, lining | `fem_volume` mesh, interface at the port, foam materials | Not done for our skin. Their own box generator only makes whole models |
+| Box air, port, lining | `fem_volume` mesh, interface at the port, foam materials | Not built for our skin. **The method works on `main`:** their example `Multi_region_SAWMOD` is a quarter model with three inside air volumes and three real drivers. One frequency solved here in 1 min 43 s on 4 CPU cores |
 | Sliders in their window | Generator plugin, provider API 1 | Our plugin does single horns. A one-surface tab is not built |
 | Half model through a plugin | `GeneratedGeometry(..., reduced=True)` | In their guide, not tried here. So half a speaker is possible, which their own box generator cannot do |
-| Compression driver on a throat | Example `Multi_region_SAWMOD` joins a real one to a waveguide | Read. Our older note said this was not seen |
+| Compression driver on a throat | The same example joins a real one to a waveguide | Works. Our older note said this was not seen |
 | Plots | Isobars, spinorama, impedance, travel, max SPL, field planes | Work. `blab results plane` made the side cuts in the report |
 | Crossover | Channels: slopes, delay, level, polarity, 32 EQ bands | Works. The project we wrote carries it |
 | Agents driving the window | MCP, [pull request 90](https://github.com/JWSound/boundary-lab/pull/90) | Open. Do not depend on it |
@@ -120,10 +120,14 @@ flowchart LR
 | | Proof | Pass | If it fails |
 |---|---|---|---|
 | P1 | Run the gate on the saved body | Under 0.05 dB | Fix the set-up, nothing else |
-| P2 | Half model **with** inside air, both motors and the port, on `main` | Outside beams match P1 where the box does not matter. One frequency matches a whole model | Motors outside-only with pull request 98, box air for finalists only |
+| P2 | Half model **with** inside air, both motors and the port, on `main`. Copy the method below | Outside beams match P1 where the box does not matter. One frequency matches a whole model | Motors outside-only with pull request 98, box air for finalists only |
 | P3 | Time and memory on the RTX 4060, 250 Hz to 4 kHz | Fits in 8 GB | Coarser box air, or air for finalists only. Whole models needed 7.8 GB, so expect far less for a half [inferred] |
 | P4 | The same speaker through a plugin tab | Drag a handle, press Generate, solve | Project files by hand. That works today |
 | P5 | Ten different recipes in a row, unattended | No crash, same answers twice | No search until fixed |
+
+**Worked example for P2:** [HornFab pull request 96](https://github.com/llevaachingada/Hornfab/pull/96) (not Boundary Lab's 96), another session's work, open on 2026-12-27. Its `tools/cad/sawmod.py` builds JW Sound's SAWMOD as a quarter model: outside skin, sealed chamber, side bay, slots, exact joins.
+It reports 10 frequencies solved, about 40 s each on 4 cores, and two traps [not repeated by me]: air volumes must be Gmsh 4.1 text, or the solver refuses what Boundary Lab's own check accepts. And chambers that share the cone must be cut in one go.
+Copy the method, not the files: JW Sound's design is free for personal use only, and this repository is public. Write mesh files with `meshio` or gmsh. That tool writes one by hand, which our rules don't allow.
 
 Read before planning: their [plugin guide](https://github.com/JWSound/boundary-lab/blob/main/docs/advanced/geometry-provider-api.md), [command line guide](https://github.com/JWSound/boundary-lab/blob/main/docs/advanced/cli-workflow.md),
 and our [architecture and contracts](../boundary_lab_integration_2026-12-25/03_ARCHITECTURE_AND_CONTRACTS.md) with its unit table and traps. `main` stood at `5033c9d` (0.5.1, BEAT 0.15.0) on 2026-12-27. Pin by commit.
@@ -135,11 +139,11 @@ One agent per lane, a second agent to check. The answer to each lane is **what i
 | # | Lane | Questions | Start here |
 |---|---|---|---|
 | 1 | **Two unlike sources, one vertical beam** | Which level and phase per frequency keeps one beam from a tall mouth and a round cone below it? What does one-sidedness cost at best? Steep slopes or a long overlap? JBL in 1983 said little overlap, Horbach and Keele build the beam from overlap | S1 to S7 |
-| 2 | **Shared mouths and the zone between** | Who let a woofer's opening run into a horn's mouth, or slid it under the lip? What did the ridge look like, what was measured, what rang? | S8 to S14 |
+| 2 | **Shared mouths and the zone between** | Who let a woofer's opening run into a horn's mouth, or slid it under the lip? What did the ridge look like, what was measured, what rang? SAWMOD plays its woofers through slots beside the horn: what does its paper say about their cancellation? | S8 to S14, our [SAWMOD notes](../../research/typologies/SAWMOD_CONTROL_WAVEGUIDE_2026-11-01.md) and the newer ones in HornFab pull request 96 |
 | 3 | **Where the wave lets go of the wall** | How far does the wave fade towards the lip? Which roll radius, in wavelengths, keeps it attached at 800 Hz to 2 kHz? Can the upper front act as the last part of the horn? | S15 to S18 |
 | 4 | **Optimizing with few solves** | Which handles, how many solves per handle, limits against weighted sums, how to stop the search from cheating? | S19 to S23, our [handle ledger](../../evidence/spline_handles_2026-12-26/LEDGER.md) |
 | 5 | **Describing the surface** | One curve swept to the sides, a control cage, or blended solids? It must fold back, keep named zones, always close, and work with the pinned mesher. Try three small ones on the CPU | [`one_body.py`](../../evidence/one_surface_2026-12-27/scripts/one_body.py), `hornlab_search/mesh/step_build.py`, `record_handles_lip_v1` |
-| 6 | **Boundary Lab, deep** | Inside air for our skin in a half model, plugin tab, speed on the RTX 4060, state of pull requests 90, 96 and 98, licence of the plugin | Table above, S24 |
+| 6 | **Boundary Lab, deep** | Inside air for our skin in a half model, plugin tab, speed on the RTX 4060, state of their pull requests 90, 96 and 98, licence of the plugin | Table above, S24 |
 | 7 | **Real drivers** | Measured impedance or motor values for 36 mm drivers. Travel at 570-800 Hz with a gentle filter. How to measure one in the garage | [01 Throat loading](01_THROAT_LOADING.md), `docs/research/compression_driver_measurements_2026-12-14/` |
 | 8 | **Building it** | Thinnest crest that stays stiff in print, sections and bolts, rear-mounting a 315 mm frame under a lip, sealing, lining | Owner's experience first |
 
