@@ -2,6 +2,11 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-27 02:15 ET - Kickoff for a one-surface speaker, and a check of the loading score
+
+- Owner's new direction: horn, cabinet and woofer as one continuous, zoned surface, optimized as a whole speaker. [Kickoff](handoffs/one_surface_speaker_2026-12-27/README.md) for a new thread. It asks for a plan only. No code, no solve, no scoring change.
+- [Loading check](handoffs/one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) on 3,845 stored horns: today's cost is zero on 85 %. Rank match with calculated driver output at crossover: today 0.59, planned reflection cost 0.68, average resistance in dB 0.998. Drivers are inferred, not measured.
+
 ## 2026-12-26 21:10 ET - FAV-013 with front-edge handles: 2.92 -> 0.76, shape rules met, GPU free
 
 - 41 solves, dense check done. H 77 +-2.2, V 53 +-2.3, H at 12.7 kHz 47 -> 66 deg, corners level with the top, no centre bulge. Throat resistance at 841 Hz fell 0.69 -> 0.43 ([ledger L24](evidence/spline_handles_2026-12-26/LEDGER.md)). Simulation only.

@@ -18,6 +18,7 @@ The order inside a table is a suggestion. The owner sets priorities.
 
 | Work | Needs | Start |
 |---|---|---|
+| Loading cost in dB of crossover output, tested against the planned reflection cost | Owner's exchange rate, replay, matched test | [Evidence](handoffs/one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) |
 | Broadband loading cost, resistance and reactance, no hard gate | Replay, matched test, owner's approval | [Handoff](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) |
 | Let the search score see 45 degrees | Decision on a new score name | [Ledger L13](evidence/spline_handles_2026-12-26/LEDGER.md) |
 | A 2 m comparison column across all stored horns | Owner's choice of profile | [Decision so far](handoffs/universal_scoring_2026-12-02/06_ORCHESTRATOR_ADJUDICATION.md) |

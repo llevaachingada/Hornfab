@@ -2,6 +2,12 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-27 02:15 ET - Loading score, one-surface speaker
+
+- OPEN, owner: the horn score sees no loading on most horns, and the planned formula charges reactance and high resistance that drivers hardly notice ([evidence](handoffs/one_surface_speaker_2026-12-27/01_THROAT_LOADING.md)). Needs an exchange rate: degrees of wobble per dB of crossover output.
+- OPEN: the complete-speaker score has no loading term. The horn behind `wrap051` has resistance .12 at 830 Hz.
+- OPEN, owner: three AGENTS.md rules are written for a separate horn and a 10-inch woofer. A one-surface speaker may need an amendment ([list](handoffs/one_surface_speaker_2026-12-27/README.md#rules-this-may-bend-ask-the-owner-do-not-decide)).
+
 ## 2026-12-26 21:10 ET - Front-edge handles
 
 - CLOSED: FAV-013 corners ahead of the top. Fixed by `record_handles_lip_v1` with a better score, 0.76 (ledger L24). `04d3561b8b20` still has them.
