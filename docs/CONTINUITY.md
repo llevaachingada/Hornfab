@@ -2,6 +2,21 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-27 23:15 ET (Lane A check-in) - distance/far-field PASS; HF audit complete
+
+- The v4 `wrap220` was re-run at **23 m** (2 D^2/lambda for the 0.5 m mouth at 16 kHz):
+  `runs/20261227T204704Z-screen-e690af`, J 16.7817 report-only, 280 s solve. Against the 10 m run:
+  max |dH| **0.5 deg**, max |dV| 0.3 deg across 8-16 kHz. **PASS** - the 10 m near-field does not
+  distort the HF angle widths; no distance caveat needed.
+- All four HF audit axes are now tested: cut definition, balloon/DI, mesh and distance are
+  falsified as artifacts; only the measured ideal-source bracket (+/-5 deg H, +/-7-10 deg V at
+  12.7 kHz) remains a model limitation. The H collapse is a computed-field property of the 36 mm
+  family, not a measurement/metric artifact. Audit doc and v4 evidence note updated.
+- Lane A 0.09 GPU-h in the window (distance run); GPU free; disk 104.4 GB; `main` clean. Campaign
+  queue empty; B's `g_k`/`spk12l` absent for a twenty-second cycle; no bound invented; 24 h section
+  7.1 unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+  [check-in 23:15](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-27_2315.md).
+
 ## 2026-12-27 15:30 ET (Lane A check-in) - campaign idle; distance/far-field diagnostic running
 
 - Coverage gap: last Lane A check-in 2026-12-26 19:30; the 01:30/07:30/13:30 slots were missed
