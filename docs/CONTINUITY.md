@@ -2,6 +2,56 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 01:30 ET - Guide: how many handle lines a horn needs, and where the diagonal goes
+
+- Owner was right that 45 degrees is wrong: on FAV-013 the corner is at 34 and the 45 line ends almost on the top edge. New [guide](knowledge/typologies/handle_lines_guide.md) and `tools/handle_lines.py`; 1, 2, 3, 5 or 8 lines by symmetry, diagonal from 45 at the driver to the corner.
+- The working FAV-013 beam wobbles +-5.1 deg at 40 degrees around the axis against 2.4 and 2.0 in H and V. Pictures of L27 corrected (ledger L28). CPU only, no solve, no generator change.
+
+## 2026-12-29 00:30 ET - Handle limits and spacing by distance from the driver: researched, drawn, not built
+
+- Owner's idea checked on 72 stored test solves: the effect of 1 mm falls as distance to the power 0.82, so equal +-10 mm limits are lopsided. Spacing is already graded about 1.5 x per step, but nothing sits near the driver or in the outer third of the wall.
+- Proposal: +-10 % of the distance, five places per wall plus the mouth edge ([note, sources, pictures](evidence/spline_handles_2026-12-26/research/handle_scaling.md), ledger L27). CPU only, no solve, no generator change. Building it waits for the owner.
+
+## 2026-12-28 23:30 ET (Lane A check-in) - 24 h gap; still idle
+
+- Coverage gap: last check-in 2026-12-27 23:15; the 05:15/11:15/17:15 slots were missed (~24 h).
+  Lane A 0 GPU-h; GPU free (lock absent; 1017 MiB residual, no night); disk 97.9 GB. `main` ahead
+  2 (the last two check-ins; this commit makes 3, no push).
+- No new acoustic work. The HF audit is complete (distance/far-field PASS: 10 vs 23 m, max |dH|
+  0.5 deg, |dV| 0.3 deg); the v4 `wrap220` verify 2.99452 (-5.1 % vs seed) remains the best
+  candidate. No pending Lane A GPU work.
+- Campaign queue empty; B's `g_k`/`spk12l` artifacts absent for a twenty-third cycle; no bound
+  invented; the 24 h section 7.1 test remains unmet. No Home segment, A.9 unchanged (g4 STOP delta
+  0.11; e_v2_compact REFUSED). [check-in 23:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-28_2330.md).
+
+## 2026-12-27 23:15 ET (Lane A check-in) - distance/far-field PASS; HF audit complete
+
+- The v4 `wrap220` was re-run at **23 m** (2 D^2/lambda for the 0.5 m mouth at 16 kHz):
+  `runs/20261227T204704Z-screen-e690af`, J 16.7817 report-only, 280 s solve. Against the 10 m run:
+  max |dH| **0.5 deg**, max |dV| 0.3 deg across 8-16 kHz. **PASS** - the 10 m near-field does not
+  distort the HF angle widths; no distance caveat needed.
+- All four HF audit axes are now tested: cut definition, balloon/DI, mesh and distance are
+  falsified as artifacts; only the measured ideal-source bracket (+/-5 deg H, +/-7-10 deg V at
+  12.7 kHz) remains a model limitation. The H collapse is a computed-field property of the 36 mm
+  family, not a measurement/metric artifact. Audit doc and v4 evidence note updated.
+- Lane A 0.09 GPU-h in the window (distance run); GPU free; disk 104.4 GB; `main` clean. Campaign
+  queue empty; B's `g_k`/`spk12l` absent for a twenty-second cycle; no bound invented; 24 h section
+  7.1 unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+  [check-in 23:15](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-27_2315.md).
+
+## 2026-12-27 15:30 ET (Lane A check-in) - campaign idle; distance/far-field diagnostic running
+
+- Coverage gap: last Lane A check-in 2026-12-26 19:30; the 01:30/07:30/13:30 slots were missed
+  (~20 h). Lane A 0 GPU-h in the gap; GPU free; `main` clean (untracked `PR_BODY.md`).
+- **Last HF-audit gap being measured:** v4 `wrap220` re-run at 23 m (2 D^2/lambda for the 0.5 m mouth
+  at 16 kHz), same 31-point 250-16000 Hz grid:
+  `examples/typologies/rolled_family_2026-12-12/fav008_roll_v4_wrap220_hf16k_d23.yaml`, night
+  `owner_hfdist_2026-12-27`; dry-run 0, gate passed, lock at 15:46:57. Owner-lane diagnostic, not
+  section 7.1.
+- Campaign queue empty; B's `g_k` widening and `spk12l` decision absent for a twenty-first cycle;
+  no bound invented; 24 h section 7.1 unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11;
+  e_v2_compact REFUSED). [check-in 15:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-27_1530.md).
+
 ## 2026-12-27 14:10 ET - One-surface handoff: a worked example for box air and real drivers
 
 - Boundary Lab's own example `Multi_region_SAWMOD` is a quarter model with three inside air volumes and three real drivers. One frequency solved here on the released version `5033c9d`, 1 min 43 s on 4 cores. So a half model with box air is a known method, not an open question.

@@ -39,6 +39,7 @@ or heuristic across typologies.
 | Integrate QD shortlists into the GUI / reuse GUI seams | [QD GUI map (2026-12-22)](handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md), then [runbook](handoffs/qd_gui_integration_2026-12-17/00_RUNBOOK.md) + [design](handoffs/qd_gui_integration_2026-12-17/01_DESIGN.md) |
 | Work with Boundary Lab, the main window | [The link: install, use, contract](guides/BOUNDARY_LAB_LINK.md). Which tool owns a job: [what each tool has](handoffs/boundary_lab_integration_2026-12-25/02_WHAT_EACH_TOOL_HAS.md) |
 | Change the browser app | [CODE_MAP: page to file](CODE_MAP.md#browser-app-page-to-file), then [what the December refresh changed](evidence/gui_refresh_2026-12-24/README.md) |
+| Choose how many handle lines a horn needs, and their angles | [Guide](knowledge/typologies/handle_lines_guide.md), `tools/handle_lines.py` |
 | Tune a finished horn with wall handles | [Spline handles](evidence/spline_handles_2026-12-26/README.md), last ledger entry first |
 | Design horn, woofer and box as one surface | [Next session](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md), [report so far](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md) |
 | Work on complete speakers | [Speaker results](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md), [Rev 6.2 plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |

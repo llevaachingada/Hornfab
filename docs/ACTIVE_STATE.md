@@ -1,6 +1,6 @@
 # ACTIVE_STATE: what is true now
 
-One page. **Written 2026-12-27.** A pointer, not proof: check with the commands below. History: [CONTINUITY](CONTINUITY.md).
+One page. **Written 2026-12-29.** A pointer, not proof: check with the commands below. History: [CONTINUITY](CONTINUITY.md).
 
 ## In one minute
 
@@ -15,17 +15,17 @@ One page. **Written 2026-12-27.** A pointer, not proof: check with the commands 
 | Work | State | Open first |
 |---|---|---|
 | **One-surface speaker**: horn, woofer guide and cabinet as one shape | **Handed over to a new planning session, nothing running.** Six speakers solved. Side to side the woofer guide works. Up and down none blends: 1.9 to 2.2 dB off a steady beam with the best filter. Closer woofer or taller mouth would fix most of it. No real morph between horn and woofer built yet. Opens and solves in Boundary Lab. 0 GPU hours used | [Next session](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md), [report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md) |
-| **Spline handles**: tune a finished horn with smooth wall and front-edge handles | Best result: FAV-013, 2.92 to 0.76, shape rules met. Its throat load fell to 0.43 at 841 Hz (was 0.69). Not yet solved with a woofer, a box or a real driver. Wider limits gave only 0.71 (L26), so the handles are used up on this horn. GPU free on 2026-12-27 03:05 ET | [Ledger L24, L26](evidence/spline_handles_2026-12-26/LEDGER.md) |
+| **Spline handles**: tune a finished horn with smooth wall and front-edge handles | Best result: FAV-013, 2.92 to 0.76, shape rules met. Its throat load fell to 0.43 at 841 Hz (was 0.69). Not yet solved with a woofer, a box or a real driver. Wider limits gave only 0.71 (L26), so the handles are used up on this horn. New layout proposed, not built: limits and spacing grow with distance from the driver, diagonal on the corner ([pictures](evidence/spline_handles_2026-12-26/research/handle_scaling.md), [line guide](knowledge/typologies/handle_lines_guide.md)) | [Ledger L24, L26](evidence/spline_handles_2026-12-26/LEDGER.md) |
 | **Boundary Lab link** | Built and merged. Final gate 87 of 87 | [Guide](guides/BOUNDARY_LAB_LINK.md) |
 | **Browser app refresh** | Built and merged | [What changed](evidence/gui_refresh_2026-12-24/README.md) |
-| **Rev 6.2 campaign, Lane A** | Idle, no GPU time. Waits for Lane B: a wider `g_k` range for `spk12h`, and a decision on `spk12l` | [Plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |
+| **Rev 6.2 campaign, Lane A** | Idle on the campaign queue; waits for Lane B (a wider `g_k` range for `spk12h`, a decision on `spk12l`). HF audit complete: distance 10 vs 23 m PASS (max |dH| 0.5 deg, |dV| 0.3 deg). No pending Lane A GPU work | [Plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |
 | **Throat-loading score** | Planned. **Today's scoring stays in force** until a validated change is promoted. Today's loading cost is zero on 85 % of the horns checked, and the planned formula misses what drivers feel ([evidence](handoffs/one_surface_speaker_2026-12-27/01_THROAT_LOADING.md)). Proposed for one-surface work: a soft limit of 1 dB lost at crossover, replayed on 60 stored speakers, not ready for a search ([review](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)) | [Handoff](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) |
 | **Diverse shortlists (QD v2) in the app** | Mapped, not built | [Map](handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md) |
 
 ## Waiting for the owner
 
 1. One-surface speaker: start the new session with the [ready prompt](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md#how-to-start), and answer its [six questions](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md#six-questions-for-you): box width, horn size, woofer under the horn, filters, driver, PC or cloud. Merge [pull request 95](https://github.com/llevaachingada/Hornfab/pull/95) or start from its branch.
-2. Next step for spline handles. The new FAV-013 has a strongly waisted throat 37 to 65 mm from the driver: does it look right, and can it be built? Still open: handles on `wrap051`, which need a half-model version.
+2. Next step for spline handles: build and try the distance-scaled layout with the diagonal on the corner (L27, L28)? The new FAV-013 has a strongly waisted throat 37 to 65 mm from the driver: does it look right, and can it be built? Still open: handles on `wrap051`, which need a half-model version.
 3. Run nights on Boundary Lab's engine (WP6)? Measured equal ([E27](evidence/boundary_lab_integration_2026-12-25/README.md)). It needs a change to the frozen contracts.
 4. Let a night write its five Boundary Lab files as its last step?
 5. Contact JW Sound, and GPL-3.0-or-later for the plugin, before the plugin is shared.

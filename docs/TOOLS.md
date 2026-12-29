@@ -22,6 +22,7 @@
 | Task | Exact command | GPU | Source |
 |---|---|---|---|
 | Is this search config worth GPU time? | `.venv\Scripts\python.exe tools/search_preflight.py CONFIG [CONFIG ...] [--samples N] [--json]` — CONFIG may be a shell-style glob (`*`, `?`, `[]`) expanded when the literal path does not exist; reports `job_kind`/`pair_kind`; every requested path is reported, a load failure exits 2 while the valid configs are still analyzed; exit 1 on hard faults, `--strict` promotes warnings | n | [`tools/search_preflight.py`](../tools/search_preflight.py) |
+| How many handle lines does this horn need, and at which angles? | `.venv\Scripts\python.exe tools/handle_lines.py --h 80 --v 50 [--mouth W H] [--symmetry half]` | n | [`tools/handle_lines.py`](../tools/handle_lines.py) |
 | Does the seed mesh, fit the cap/envelope and couple to the driver? | `.venv\Scripts\python.exe tools/shape_check.py examples/typologies/<folder>/*.yaml [--brief examples/briefs/<brief>.yaml] [--save-mesh <dir>]` | n | [`tools/shape_check.py`](../tools/shape_check.py) |
 | Validate a night file without starting it | `.venv\Scripts\python.exe tools/run_campaign_night.py --night runs/nights/<night>.yaml --dry-run` | n | [`tools/run_campaign_night.py`](../tools/run_campaign_night.py) |
 | What is the night doing right now? | `.venv\Scripts\python.exe tools/night_status.py [--since-hours 24] [--top 6]` | n | [`tools/night_status.py`](../tools/night_status.py) |

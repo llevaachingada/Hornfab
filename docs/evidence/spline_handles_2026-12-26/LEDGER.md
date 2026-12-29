@@ -255,3 +255,24 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Learned:** these 15 handles are used up on this horn. H at 12.7 kHz (65-66) needs something they do not reach: the driver ring, exit size and entry angle are fixed, and none of them was tested here. Do not widen the limits again.
 - **Figures:** `h15_fav13_wide_sections.png`, `h15_fav13_wide_field_dense.png` (host = L24 horn).
 - **Not proven:** simulation with a flat source. No real driver wavefront, no woofer or cabinet.
+
+## L27 - 2026-12-29 00:30 - Handle limits and spacing by distance from the driver: researched and drawn, not built, no solve
+- **Why:** the owner asked that the movement limit grow with the distance from the centre of the driver exit, and that handles sit closer together near the driver.
+- **How:** `scripts/handle_layout.py` (CPU only) on the L24 horn, the 72 stored one-handle test solves, and papers. Full note with sources: [research/handle_scaling.md](research/handle_scaling.md).
+- **Limits, the owner is right:** the effect of 1 mm falls as distance to the power 0.82 +- 0.03. With today's equal +-10 mm the strongest handle does 3.7 to 4.9 times as much as the weakest; with limits proportional to distance 1.8 to 2.5 times.
+- **Spacing, already graded:** about 1.5 x per step (51, 80, 121, 174 mm on the side wall). But no handle sits nearer than 47 mm to the driver, and the outer 105 to 115 mm has none of its own. The remaining H error sits at those two ends: 53 to 55 % at 10-12.7 kHz, 15 to 28 % at 0.9-1.6 kHz.
+- **Proposal:** limit +-10 % of the distance, first nudge a third of that. Five places per wall at about 37, 58, 91, 136, 190 mm, plus the mouth edge moving forward / back and, new, in / out. 21 handles.
+- **Checked:** 40 of 40 random shapes build at +-10 %, 36 of 40 at +-15 %. Zero = host exactly.
+- **Sources:** the principle is supported (relative steps in ducts, scaling by measured effect, spacing growing with distance in wide-band antennas). No paper found gives a millimetre rule for loudspeaker horns; the 10 % and 1.5 are ours.
+- **Expect:** the new places may help. The new limits alone probably not, because L26 ended with no handle near a limit. From a raw horn use +-15 %: the L24 horn needed 12 and 15 % on two 45-degree handles.
+- **Next, needs the owner's word:** a new module (the two existing ones are bound to saved recipes) and one search on the L24 horn, at most 60 solves.
+
+## L28 - 2026-12-29 01:30 - How many lines, and where the diagonal goes: guide and calculator, no solve
+- **Why:** the owner asked how many lines a horn needs, and said the diagonal should not sit at 45 degrees but follow the H and V goals. Right on both counts.
+- **Result:** [guide](../../knowledge/typologies/handle_lines_guide.md) for every horn type, calculator `tools/handle_lines.py`, picture `figures/handle_lines.png`.
+- **Correction to L27:** its pictures called the 45 line the corner wall. It is not. On the L24 horn the corner is at 34 degrees, and the 45 line ends at 137 of 140 mm height, almost on the top edge. Pictures redrawn, diagonal now on the corner. 40 of 40 random shapes build at +-10 %, 35 of 40 at +-15 %.
+- **Rule:** diagonal at 45 at the driver, at the corner of the mouth (or of the coverage goal, 29 degrees for 80 x 50) from half the wall on. Three lines for our usual horns, five when top and bottom differ or the lines must draw a tight corner, never four.
+- **Trap for the next module:** moving the middle point inside today's round / oval / square law changes nothing. The blend has to be stretched. `tools.handle_lines.weights` does it, and gives today's law exactly at 45.
+- **Found on the way:** the L24 beam holds +-2.4 deg in H and +-2.0 in V but +-5.1 at 40 degrees around the axis. The guard listened at 45 and allowed 5; the horn used all of it.
+- **How:** existing solves and shapes only (72 test nudges, 8 dense or search-grid balloons, 5 frozen horns). Beam numbers per angle in `data/beam_by_angle_L24.json`.
+- **Next, needs the owner's word:** the new module from L27 with this diagonal, listening at the corner angle with a limit below 5 degrees.

@@ -147,3 +147,26 @@ by <=0.03 deg).
 - Remaining untested axis: observation distance/far-field convergence (`distance_m = 10.0`; needs a
   solve). The ideal-source bracket remains the measured +/-5 deg H at 12.7 kHz, not a sampling
   effect.
+
+## Distance/far-field check - PASS (2026-12-27)
+
+The last untested axis was the observation distance. The v4 `wrap220` geometry was re-run at **23 m**
+(2D^2/lambda for the 0.5 m mouth at 16 kHz), same 31-point 250-16000 Hz grid:
+`runs/20261227T204704Z-screen-e690af`, J 16.7817 (report-only), 12,919 dofs, 280 s solve.
+
+| f (Hz) | H 10 m | H 23 m | dH | V 10 m | V 23 m | dV |
+|---|---:|---:|---:|---:|---:|---:|
+| 8000 | 74.7 | 74.9 | +0.2 | 54.7 | 54.6 | -0.1 |
+| 10000 | 66.7 | 66.6 | -0.1 | 53.0 | 53.0 | 0.0 |
+| 11200 | 57.4 | 57.9 | +0.5 | 48.3 | 48.5 | +0.2 |
+| 12500 | 48.9 | 49.3 | +0.4 | 43.5 | 43.8 | +0.3 |
+| 14000 | 42.1 | 42.3 | +0.2 | 39.8 | 39.9 | +0.1 |
+| 16000 | 36.8 | 36.9 | +0.1 | 36.2 | 36.2 | 0.0 |
+
+Max |dH| = **0.5 deg**, max |dV| = 0.3 deg. The near-field at 10 m does not distort the angle
+widths at 8-16 kHz. **Verdict: PASS**; no distance caveat is needed for the HF H/V numbers.
+
+With this, all four audit axes are tested: cut definition, balloon/DI, mesh and distance are
+falsified as artifacts; only the measured ideal-source bracket (+/-5 deg H, +/-7-10 deg V at
+12.7 kHz) remains a model limitation. The H collapse is a property of the computed field for this
+36 mm-throat family, not a measurement/metric artifact.

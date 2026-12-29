@@ -7,6 +7,7 @@ Question (owner): once a formula horn has converged, can we improve it by draggi
 | [LEDGER.md](LEDGER.md) | **Start here.** What was done, why, what came out, newest entry last. Its last entry names the next step |
 | [PLAN.md](PLAN.md) | Runbook: rules, steps, exact commands, decision rules. Written so another agent can continue |
 | [FINDINGS.md](FINDINGS.md) | What the audit and the research found, with corrections |
+| [research/handle_scaling.md](research/handle_scaling.md) | How far a handle may move and how far apart handles sit: rule, sources, pictures (2026-12-29, proposal) |
 | [research/](research/) | The full agent reports and the two check reports. `check_*.md` wins over the others |
 | `scripts/` | The code used here |
 
