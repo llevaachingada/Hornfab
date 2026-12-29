@@ -6,10 +6,12 @@ class Fit:
         s.m, D, n = m, m.D, len(m.D); P = m.P; s.n = n; s.iswall = np.array([t[0] != 'lip' for t in m.tag]); s.up = m.f >= 1600; s.lb = (m.f >= 820) & (m.f <= 5600); s.wh, s.wv = weights(m.f, 900., 12699.21), weights(m.f, 1600., 12699.21)
         s.L0, s.dL = {}, {}                                                            # level re axis is exactly linear in x in the log model
         for g in PHI: k = MAIN[ix[g]]; a = m.p[:, k]; r = (m.J[:, k] / a[:, :, None]).real; s.L0[g] = 20 * np.log10(np.abs(a / a[:, :1])); s.dL[g] = 8.685889638 * (r - r[:, :1])
-        s.dorig = dents(P).ravel(); s.shape_at(np.zeros(n)); s.pose = Pose(P, D, S); N = normals(P); tip = P[:, :, 2].argmax(1); r_ = np.arange(len(P)); s.tz, s.dtz = P[r_, tip, 2], D[:, r_, tip, 2]; s.rows = np.arange(len(P))[1:-1]; s.dn = np.einsum('nijc,ijc->nij', D[s.iswall], N)[:, ::3, ::4].reshape(s.iswall.sum(), -1).T; s.far = np.linalg.norm(P[::3, ::4], axis=-1).ravel()
+        s.dorig = dents(P).ravel(); s.shape_at(np.zeros(n)); s.tot = None; s.pose = Pose(P, D, S); N = normals(P); tip = P[:, :, 2].argmax(1); r_ = np.arange(len(P)); s.tz, s.dtz = P[r_, tip, 2], D[:, r_, tip, 2]; s.rows = np.arange(len(P))[1:-1]; s.dn = np.einsum('nijc,ijc->nij', D[s.iswall], N)[:, ::3, ::4].reshape(s.iswall.sum(), -1).T; s.far = np.linalg.norm(P[::3, ::4], axis=-1).ravel()
         s.R1 = np.linalg.qr(rough(D[s.iswall], 1.), mode='r')
     def shape_at(s, x, e=.5):                                                          # trench and dent rules measured on the moved wall, with slopes there
         P, D = s.m.wall(x), s.m.D; s.xr = x.copy(); s.e0 = edges(P); s.ej = np.array([edges(P + e * d) - edges(P - e * d) for d in D]).T; s.d0 = dents(P).ravel(); s.dj = np.array([(dents(P + e * d) - dents(P - e * d)).ravel() for d in D]).T
+    def against(s, ref):                                                               # waves that built up over all steps, measured against the smooth start horn
+        P, N = s.m.P, normals(s.m.P); d = ((P - np.load(W / f'{ref}_wall.npy')) * N).sum(-1); dn = np.einsum('nijc,ijc->nij', s.m.D, N); h = lambda a: np.diff(a, 2, axis=-1)[..., ::3, 3:80]; R = lambda a: h(a).reshape(a.shape[:-2] + (-1,)); s.tot = (R(d), R(dn).T); return s
     def half(s, g, x):                                                                 # half width and its slope, every frequency
         L = s.L0[g] + s.dL[g] @ x; w, J = np.zeros(len(L)), np.zeros((len(L), s.n))
         for k, row in enumerate(L):
@@ -36,6 +38,7 @@ class Fit:
         rr = np.hypot(Q[:, 0], Q[:, 1] - b['y']); k = (rr <= b['r'] + 1) & (Q[:, 2] < 33); hinge('cone', 32. - Q[k, 2], -(q.dQ[:, k, 2].T - q.dz), 1.)
         for (v, d, lim), g_ in zip(q.o, (a.side, a.top, 0.)): vv = v + x @ d - lim - g_; k = vv > 0; hinge('outline', vv[k], d[:, k].T, .7)
         xw = x[s.iswall]; Z = np.zeros((s.R1.shape[0], s.n)); Z[:, s.iswall] = a.reg * s.R1; add('smooth', a.reg * s.R1 @ xw, Z); lim = np.maximum(a.mm, a.rel * s.far); y = s.dn @ xw; Z = np.zeros((len(y), s.n)); Z[:, s.iswall] = np.sign(y)[:, None] * s.dn; hinge('trust', np.abs(y) - lim, Z, 3.)
+        if s.tot is not None and a.tot > 0: add('waves', a.tot * (s.tot[0] + s.tot[1] @ x), a.tot * s.tot[1])
         k = np.flatnonzero(~s.iswall); Z = np.zeros((len(k), s.n)); Z[np.arange(len(k)), k] = np.sign(x[k]); hinge('lip', np.abs(x[k]) - a.lip, Z, 1.)
         if spk is not None: v, j = spk(x); add('speaker', v, j)
         return np.concatenate(r), np.concatenate(J), np.array(tag)
@@ -52,7 +55,7 @@ class Fit:
             if verbose: print(f'   it {it} cost {F:.4f} lam {lam:.1e}', flush=True)
             if gain < 1e-5 * F: break
         return x, {t: round(float((r[tag == t] ** 2).sum()), 3) for t in dict.fromkeys(tag)}
-ARGS = dict(inner=3., load=.3, wload=1., zmax=99., all=4., wall=.6, tilt=1.5, wtilt=.25, bulge=8., dent=4., keep=1., reg=.5, lip=8., rel=0., nfev=60, hmin=76.5, hmax=83.5, vmin=46.5, vmax=52.5, wwin=.4, th=3., tv=3., lead=1., wdent=.3, side=0., top=0., mm=3.)
+ARGS = dict(inner=3., load=.3, wload=1., zmax=99., all=4., wall=.6, tilt=1.5, wtilt=.25, bulge=8., dent=4., keep=1., reg=.5, lip=8., rel=0., nfev=60, hmin=76.5, hmax=83.5, vmin=46.5, vmax=52.5, wwin=.4, th=3., tv=3., lead=1., wdent=.3, tot=0., side=0., top=0., mm=3.)
 def args(**k): return argparse.Namespace(**{**ARGS, **k})
 def tell(m, a, x, cost, name='', full=True):
     P1 = m.wall(x); p1, z1 = m.at(x); F0 = home(m.f, m.p, m.z)[0]; e = check(P1)

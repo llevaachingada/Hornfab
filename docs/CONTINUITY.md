@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 06:45 ET - Wrapped speaker horn: two results (CPU, GPU check to come)
+
+- **Short horn, one wall step:** complete speaker 1.88 by December's own score, `wrap051` 2.03, parent 2.21.
+- **Long throat, three wall steps:** home score 0.98 (`wrap051` 2.43), fine check 0.95, H 76.2 +-1.2, V 54.1 +-3.2, throat resistance 0.39 (0.16). Complete speaker with the horn channel flat 1.92, parent 2.30; December score 2.48 ([ledger L33, L36](evidence/field_first_2026-12-29/LEDGER.md)).
+- GPU config ready: `configs/wr_long_throat.yaml`. A last polishing step and the short horn's second step are running. No project code, scoring or queue change.
+
 ## 2026-12-29 06:05 ET - The wall map predicts a complete speaker, crossover included (CPU)
 
 - Long throat, step 2, on the 10-inch box with the horn channel flat: 1.967, predicted 1.978, parent 2.301. Archive score 2.455, parent 2.205, for the reason in [ledger L33](evidence/field_first_2026-12-29/LEDGER.md) ([L35](evidence/field_first_2026-12-29/LEDGER.md)).

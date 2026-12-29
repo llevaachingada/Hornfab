@@ -2,6 +2,11 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 06:45 ET - Wrapped speaker horn, ready for the GPU
+
+- OPEN: GPU check of the long throat, horn alone (`configs/wr_long_throat_dense.yaml`) and as a complete speaker (`scripts/wrap/pc_speaker.py`), in [the evidence folder](evidence/field_first_2026-12-29/README.md).
+- OPEN, small: free-wall steps add up to waves of 0.5 to 0.8 mm along the top and bottom line. Halving them is free, removing them is not ([ledger L36](evidence/field_first_2026-12-29/LEDGER.md)).
+
 ## 2026-12-29 05:45 ET - The complete-speaker score punishes throat loading
 
 - OPEN, owner: `speaker_score` flattens the whole speaker with one shared EQ limited to +-6 dB and an ideal driver. A horn with three times the throat resistance is 5 to 7 dB louder from 850 Hz to 1.4 kHz at the same diaphragm motion, runs into that limit and loses 0.4 points. All 60 December speakers were ranked that way. Suggestion: report a second number with the horn channel flattened first ([ledger L33](evidence/field_first_2026-12-29/LEDGER.md)). Nothing changed. The long throat scores 2.46 one way and 1.97 the other, its parent 2.21 and 2.30 ([L35](evidence/field_first_2026-12-29/LEDGER.md)).

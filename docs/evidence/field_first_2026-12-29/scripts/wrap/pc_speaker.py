@@ -2,7 +2,7 @@
 
     .venv\\Scripts\\python.exe -B docs\\evidence\\field_first_2026-12-29\\scripts\\wrap\\pc_speaker.py wr_NAME [wr_OTHER ...]
 
-Reads ..\\..\\configs\\wr_NAME.yaml, takes the horn's points from it and hands them to wrap_speakers.py (same box, 220 mm spacing, same pose rule, same
+Reads ..\\..\\configs\\wr_NAME.yaml and wr_poses.json (how far the front edge stood in front of the box in the cloud solve), takes the horn's points from it and hands them to wrap_speakers.py (same box, 220 mm spacing, same pose rule, same
 crossover search as wrap051). Two GPU solves per horn: complete speaker to 4 kHz (about 4 minutes) and the horn alone to 12.7 kHz (about 1 minute).
 Prints J next to wrap051 (2.03) and writes data/pc_NAME.json. "--check" stops before any solve: geometry, pose and the solver mesh only."""
 import json, sys; from pathlib import Path; from concurrent.futures import ProcessPoolExecutor
@@ -12,7 +12,7 @@ def horn(name): return np.array(yaml.safe_load((HERE.parents[2] / f"configs/{nam
 def main(names, check=False):
     import speaker_loop as SL, wrap_speakers as WS
     for n in names:
-        H = horn(n); SL.shape = lambda s, H=H: (H.copy(), None); s = dict(id=n, arm="X", woofer="10", x=dict(S=220., dp=0., t=1., cut=0., u0=.25), how="wall map, field_first_2026-12-29"); p, w, h, d = SL.position(H, s)
+        H = horn(n); SL.shape = lambda s, H=H: (H.copy(), None); s = dict(id=n, arm="X", woofer="10", x=dict(S=220., dp=0., t=1., cut=0., u0=.25), how="wall map, field_first_2026-12-29"); p, w, h, d = SL.position(H, s); want = json.loads((HERE.parents[2] / "configs/wr_poses.json").read_text()).get(n, p); s["x"]["dp"] = want - p; assert want >= p - 1e-6, "closer than the pose rule allows"; p = want
         print(f"{n}: {w:.0f} x {h:.0f} x {d:.0f} mm, front edge {p:.0f} mm in front of the box", flush=True)
         if check: continue
         f = SL.ROOT / "runs/wrap_speakers_2026-12-17/spec" / f"{n}.json"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(s)); WS.one(str(f)); e = json.loads(f.with_suffix(".done.json").read_text())

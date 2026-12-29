@@ -426,3 +426,11 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **Short horn, step 1 solved:** home score 1.806 (predicted 1.702), H 77.5 +-1.5, V 54.7 +-4.4, resistance 0.12. Its second step and its speaker score are running.
 - **Slip in my queue:** the second scoring ran before the first had finished and failed; step 3 waited 7 minutes for nothing. Order fixed.
 
+## L36 - 2026-12-29 06:45 ET - Long throat finished after three steps; the short horn beats `wrap051` by December's own score
+- **Long throat, step 3 (`b3`), horn alone:** home score 0.983. H 76.2 +-1.2, V 54.1 +-3.2 (52 to 55 from 2 kHz up), 70 at 12.7 kHz, resistance at 826 Hz 0.39, every direction around the axis within +-3.4.
+- **Fine check, 45 frequencies: PASS.** Home score 0.954, H 70 to 79 from 1.6 kHz, V 52 to 55 from 2 kHz, highest resistance 1.62.
+- **As a complete speaker:** horn channel flat **1.915** (losses 1.52 / 1.69 / 2.34, predicted 1.927), parent 2.301. December score 2.479 for the reason in L33.
+- **Short horn, step 1 (`a1`), complete speaker: December score 1.879** (losses 1.42 / 1.60 / 1.98). `wrap051` 2.03, parent 2.205. Horn channel flat 2.111.
+- **Waves:** three smooth steps add up. The top centre line lies up to 0.76 mm off its own 60 mm curve, the bottom 0.64, the parent 0.1. Ironing them out completely would cost the beam (home score above 1.4, predicted), halving them costs nothing. A last polishing step (`b4`) is queued: predicted home score 0.98, waves 0.50 and 0.37 mm.
+- **GPU files:** `configs/wr_long_throat.yaml` and `_dense.yaml` (now step 3). Dry run 21,599 triangles, 10,950 unknowns, size, sections and shape check pass, no warning.
+
