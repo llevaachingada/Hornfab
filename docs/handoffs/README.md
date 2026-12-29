@@ -68,6 +68,7 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
+| [low_wide_horn_2026-12-29](low_wide_horn_2026-12-29/README.md) | **Low, wide 1.4-inch horn 185 mm from a 12-inch**, crossover 750 Hz. Proposal of 2026-12-29 with five starts from the archive, nothing solved |
 | [plan/HF16K_TIER_PROPOSAL_2026-11-29](../plan/HF16K_TIER_PROPOSAL_2026-11-29.md) | Proposal for a 16 kHz tier in one lane. Never decided |
 | [plan/HF_SCREEN_10K_PROPOSAL_2026-11-28](../plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md) | Proposal to search to 10 kHz. Never decided; later searches to 12.7 kHz use their own score names |
 | [plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08](../plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08.md) | Written before a search that was not approved |

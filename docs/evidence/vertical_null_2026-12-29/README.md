@@ -1,6 +1,8 @@
 # The up-and-down null: cause and fix
 
-**2026-12-29. Answer: horn and woofer are too far apart for the crossover frequency, and the crossover search does not look where the null is. Tuning the horn wall cannot fix either.** Calculated from the [solved speakers](../two_way_solves_2026-12-29/README.md), CPU only. No new solve.
+**2026-12-29. Answer: horn and woofer are too far apart for the crossover frequency, and the crossover search does not look where the null is. Tuning the horn wall cannot fix either.** Calculated from the [solved speakers](../two_way_solves_2026-12-29/README.md), CPU only.
+
+**Checked the same day, 17:30 ET: steps 1 and 2 below are done.** [Results](#checked-new-crossovers-and-two-solves). The predictions hold inside 40 degrees. Inside 60 they were far too kind: a deep, narrow null remains at 50 to 60 degrees below the axis.
 
 ![Today, better crossover, lower crossover, closer drivers](vertical_null.png)
 
@@ -47,11 +49,45 @@ Horn in front of a square box, 11.5 mm clearance, front edge at most 140 mm ahea
 
 Closer than that, the horn hits the top of the box. A 12-inch at 180 to 190 mm therefore needs a cabinet that opens up for the horn: the [one-surface speaker](../../handoffs/one_surface_speaker_2026-12-27/README.md). This gives that project a measurable goal.
 
-## Proposed order (nothing started, owner decides)
+## Checked: new crossovers and two solves
+
+![Up and down, before and after](../../handoffs/two_way_six_2026-12-29/figures/crossover40_maps.png)
+
+**Step 1, crossover search again,** no solve. Horn on its own EQ, 24 or 48 dB per octave on the horn, 48 on the woofer. "Hole" = share of the +-60 degree map, 500 to 1600 Hz, that loses more than 6 dB.
+
+| Speaker | Crossover | Hole, before and after | Deepest dip inside 40 deg, before and after | On-axis ripple after EQ | Loss L |
+|---|---:|---|---|---|---|
+| **W1**, 12-inch, 250 mm | 833 Hz | 7.6 to **2.0 %** | -40 to -37 dB | 1.7 to 1.2 dB | 1.48 to 1.66 |
+| **W2**, 12-inch, 250 mm | 833 Hz | 9.6 to **2.0 %** | -45 to -36 dB | 1.8 to 1.5 dB | 1.57 to 1.81 |
+| W3, 12-inch, 250 mm | 833 Hz | 7.9 to 5.5 % | -50 to -19 dB | 1.5 to 2.1 dB | 1.53 to 2.24 |
+| W3, 12-inch, 250 mm | 686 Hz | 7.9 to 5.3 % | -50 to -15 dB | 1.5 to 1.7 dB | 1.53 to 1.43 |
+| W3, 12-inch, **220 mm** | 686 Hz | 4.5 to 2.7 % | -35 to -24 dB | 2.1 to 2.4 dB | 2.20 to 1.66 |
+| **W3, 10-inch, 190 mm** | 686 Hz | 5.7 to **2.0 %** | -23 to **-8 dB** | 3.0 to 1.7 dB | 2.00 to 1.53 |
+
+- **The null gets narrow, not shallow,** as this page said. "No dip beyond 6 dB inside 40 degrees" cannot be met by any of the five.
+- **A trap:** a wider window alone makes the search move the null onto the axis, because dips are read relative to the axis. It "passed" with 20 dB of ripple. The new search therefore limits on-axis loss and ripple to 3 dB, keeps December's 6 dB limit inside 20 degrees, and shrinks the hole out to 40.
+- 48 dB per octave on both sides wins at 690 Hz. At 833 Hz the search prefers 24 on the horn.
+- Every setting in the table came back from two other random starts. [All settings](../../handoffs/two_way_six_2026-12-29/data/crossover40.md), script `crossover40.py`.
+
+**Step 2, tuned W3 solved closer,** ideal 48 dB per octave filters as in the table above, interference inside 40 / 60 degrees and hole:
+
+| | This page's prediction | Solved |
+|---|---|---|
+| 12-inch at 220 mm, 700 Hz | -5.7 / -13 dB, 1.6 % | **-6.4 / -30 dB, 1.8 %** |
+| 12-inch at 220 mm, 750 Hz | -6.6 / -13 dB, 1.6 % | **-6.3 / -33 dB, 1.7 %** |
+| 10-inch at 190 mm, 700 Hz | -5.0 / -12 dB, 1.8 % | **-4.8 / -33 dB, 1.7 %** |
+| 10-inch at 190 mm, 750 Hz | -4.2 / -11 dB, 1.1 % | **-2.8 / -46 dB, 1.3 %** |
+
+- **The null moved from 35 to 50 or 60 degrees below the axis.** It did not go away. Numbers for 180 and 190 mm with a 12-inch need the same caution.
+- **A cost this page did not name:** the mouth now hangs in front of the cone and shades it, so the woofer spreads wider. Match side to side 1.4 to 2.5 dB (12-inch) and 3.4 dB (10-inch), up and down 3.0 to 4.6 and 5.4 dB. The whole speaker side to side stays smooth with the 12-inch at 686 Hz (5 degrees of wobble, 4 before), less so with the 10-inch (8).
+- **The driver body is not in the solves.** At 220 mm the horn axis is 50 mm above the box top, and an HF1440 is 124 mm across: it needs a step of about 15 to 20 mm in the cabinet top. Same for the 10-inch at 190 mm.
+
+## Proposed order (1 and 2 done)
 
 1. No solve: search the crossover again for W1, W2 and W3 with the window at +-40 degrees and 48 dB per octave allowed on both sides. Check on-axis ripple, which this page does not.
 2. Two complete-speaker solves on today's box: tuned W3 with the 12-inch at 220 mm and with the 10-inch at 190 mm.
-3. If step 2 agrees with the table, a one-surface cabinet for W3 and a 12-inch at 180 to 190 mm, crossover 700 to 750 Hz.
+3. Instead of or before a new cabinet: a [low, wide horn](../../handoffs/low_wide_horn_2026-12-29/README.md) that fits 185 mm from the 12-inch on today's box (proposal).
+4. If step 2 agrees with the table, a one-surface cabinet for W3 and a 12-inch at 180 to 190 mm, crossover 700 to 750 Hz.
 
 ## Limits
 

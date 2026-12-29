@@ -504,3 +504,12 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **Crossover:** 830 to 880 Hz as before. At 980 Hz the longer throats lose more than before (3.2 and 3.6 against 2.5, December's way).
 - **For the owner's eye:** W1 and W2 now have a nearly straight throat for 20 mm (13 mm before), and W2 has two soft folds in the lower half. Neither trips a rule.
 - **Effort:** 23 shapes solved (W1 14, W2 6, W3 3) plus five wall maps. One map of W2 was stopped after three surfaces because its throat was about to change; it was made again later.
+
+## L44 - 2026-12-29 17:30 ET - The up-and-down null: new crossover search, W3 solved closer, a low horn proposed
+- **Search with the window at 40 degrees and on-axis limits** ([crossover40.py](../../handoffs/two_way_six_2026-12-29/scripts/crossover40.py), 832 searches, CPU): hole in the map W1 7.6 to 2.0 %, W2 9.6 to 2.0 %, W3 7.9 to 5.3 %. The null stays deep (-36 dB) but is narrow.
+- **My first version of that search was wrong:** it moved the null onto the axis and called it a pass, with 20 dB of on-axis ripple. Dips are read relative to the axis, so the axis needs its own limit.
+- **Solved:** W3 with the 12-inch at 220 mm and the 10-inch at 190 mm. The [null page](../vertical_null_2026-12-29/README.md) was right inside 40 degrees (-6.3 against -6.6, -2.8 against -4.2 at 750 Hz) and wrong inside 60 (-33 and -46 against -13 and -11).
+- **Side effect:** a mouth that hangs over the cone makes the woofer wider: match side to side 1.4 to 2.5 dB, with the 10-inch 3.4.
+- **Estimating a new speaker from a horn solved alone:** needs the horn's place relative to the microphone centre (offset fitted on five speakers, right within 20 mm). Even then it is too kind by 3 to 4 dB for W3 and useless for W1 and W2. Order only.
+- **Archive:** five clean low horns, 339 to 384 mm wide and 185 to 208 mm high, fit 185 to 195 mm from a 12-inch on today's box. [Proposal](../../handoffs/low_wide_horn_2026-12-29/README.md).
+- **Throat rule replaced by the owner:** a nearly straight section is allowed if a fine sweep shows the beam holds to the top of the band.

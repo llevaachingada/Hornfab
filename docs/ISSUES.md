@@ -4,8 +4,11 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 
 ## 2026-12-29 17:00 ET - Null up and down at the crossover
 
-- OPEN: the crossover search limits dips inside +-20 degrees only. The null of W1, W2 and W3 sits at 35 to 40 degrees and is not seen ([page](evidence/vertical_null_2026-12-29/README.md)).
-- OPEN, owner: solve tuned W3 with the 12-inch at 220 mm and the 10-inch at 190 mm, crossover 700 to 750 Hz? Then a one-surface cabinet that allows 180 to 190 mm with a 12-inch.
+- CLOSED 17:30 ET for the two-way work: `crossover40.py` looks out to 40 degrees and limits the axis too ([result](evidence/vertical_null_2026-12-29/README.md#checked-new-crossovers-and-two-solves)). OPEN: December's `final220` and `best220` still look at +-20 only, and `two_way_set.py` still uses them.
+- CLOSED 17:30 ET: tuned W3 solved with the 12-inch at 220 mm and the 10-inch at 190 mm. The null moves to 50 to 60 degrees below the axis, it does not go away.
+- OPEN, owner: go for the [low, wide horn](handoffs/low_wide_horn_2026-12-29/README.md) at 185 mm? Or the one-surface cabinet?
+- OPEN: at 220 mm and closer the driver body needs a step in the cabinet top (15 to 20 mm for W3, about 50 mm for the low horn). The solves do not contain the driver body.
+- OPEN: a mouth in front of the cone makes the woofer spread wider and costs 1 to 2 dB of match.
 - NOTE: the 12-inch speakers of the two-way work kept 250 mm. The owner's spacing-first rule was not applied.
 
 ## 2026-12-29 12:55 ET - Throat length rule
@@ -17,7 +20,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 
 - CLOSED 14:24 ET: `tune12.py` aims at the woofer really used, H and V, with listening points to 60 degrees. Proven on W1: predicted 2.537, solved 2.540 ([ledger L41](evidence/field_first_2026-12-29/LEDGER.md)). A 3 mm step failed above 9 kHz.
 - OPEN: `two_way_match_r1` weights (dB / 2, both planes equal) are choices, not validated. The speaker loss does not react to the match, so it cannot confirm them.
-- CLOSED, owner, 2026-12-29: the nearly straight 20 mm throat of tuned W1 and W2 is accepted, the performance counts ([ledger L43](evidence/field_first_2026-12-29/LEDGER.md)). OPEN: tuned W2 has two soft folds in its lower half.
+- CLOSED, owner, 2026-12-29: the nearly straight 20 mm throat of tuned W1 and W2 is accepted, the performance counts ([ledger L43](evidence/field_first_2026-12-29/LEDGER.md)). The old "no cylinder first" rule is replaced: allowed if a fine sweep shows the beam holds to the top of the band ([rule 7](knowledge/typologies/throat_constriction.md#rules-for-a-correct-build)). OPEN: tuned W2 has two soft folds in its lower half.
 - OPEN: at a 980 Hz crossover the longer throats lose more than the short ones (3.2 and 3.6 against 2.5). Not looked into; 830 to 880 Hz is unchanged.
 - OPEN: W1 and W2 are too wide up and down below 1 kHz, B1 and the wrapped horns too narrow. Outside sources disagree on the vertical: JBL goes wide with the woofer, Parham and Meyer Sound stay near 40 to 50 degrees because of the driver spacing. The owner's rule is followed: match the woofer.
 - NOTE: runs still print `home_w1_12k7_v1`. Do not read it as a ranking for horns over a woofer.

@@ -25,7 +25,10 @@ Simulation only. Labels: **M** measured in our own solves, **P** predicted, not 
 - W2 was also solved on a finer mesh: every width within 1 degree.
 - **Not improved:** up and down all three still miss their woofer by about 3 dB below 1 kHz.
 - **Decided, owner, 2026-12-29:** the nearly straight throat of 20 mm is fine. W1 and W2 get their loading from it. Without it W1 (`w1_a`) holds 77 to 79 deg to the top, with resistance 0.27.
-- **The null up and down** comes from 250 mm spacing and from the crossover search, not from the wall: [cause and fixes](../../evidence/vertical_null_2026-12-29/README.md).
+- **The null up and down** comes from 250 mm spacing and from the crossover search, not from the wall: [cause, fixes and check](../../evidence/vertical_null_2026-12-29/README.md).
+- **New crossovers, same horns, no solve** (17:30 ET): the hole in the up-and-down map shrinks from 7.6 to 2.0 % (W1) and from 9.6 to 2.0 % (W2), on-axis ripple gets no worse. [Maps](figures/crossover40_maps.png). Use `crossover40.py`, not December's search, for new speakers.
+- **W3 closer** (`tune_w3_2S220`, `tune_w3_2T190`): the best up-and-down map of all is W3 with the 10-inch at 190 mm, crossed at 686 Hz. It matches its woofer worse.
+- **Next, waiting for the owner:** a [low, wide 1.4-inch horn](../low_wide_horn_2026-12-29/README.md) 185 mm from the 12-inch. Proposal, nothing solved.
 
 ## Result of step 2: eleven speakers solved, three picks
 

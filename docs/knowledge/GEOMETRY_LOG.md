@@ -18,6 +18,13 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-29 W1, W2 and W3 tuned toward a 12-inch - WORKED (simulation)
+- Who and parent: two-way handoff; archive horns `59e439151221`, `be3333a6bd3b`, `7e305d5ec4c2`, wrapped round a 12-inch.
+- Change and why: W1 and W2 got 15 mm more throat, pulled mostly at the driver, for loading; W2's corners back 10 mm and its top and bottom forward 8 mm; then one wall step of 0.5 to 1.4 mm near the driver from the adjoint map.
+- Shape checks: no warning. Throat nearly straight for 20 mm (accepted by the owner under the new rule). W2 has two soft folds in its lower half.
+- Result: match score W2 2.74 to 1.96, W1 2.92 to 2.17, W3 4.26 to 2.63. 75 x 54, 73 x 53 and 67 x 51 degrees at 12.7 kHz. Resistance at 830 Hz 0.43, 0.41, 0.39.
+- Failed on the way: a 3 mm step near the driver (beam 52 degrees at 12.7 kHz); 25 and 35 mm more throat; the full 1 mm step on W1's longer throat. [Ledger L41 to L44](../evidence/field_first_2026-12-29/LEDGER.md).
+
 ### 2026-12-29 Whole-wall steps from the adjoint map: FAV-013, textbook start, wrapped speaker horn - WORKED (simulation)
 - Change and why: move the whole wall 3 to 4 mm per step where the two waves say it helps ([method and decision tree](ADJOINT_METHOD.md)).
 - Result: FAV-013 working horn 0.762 to 0.463 on the GPU, 6 solves, diagonal wobble 5.0 to 1.9 degrees, throat resistance 0.43 to 0.56. Textbook start 6.46 to 1.33 (CPU). Wrapped horn as a complete speaker 1.80 against `wrap051` 2.03 (CPU).

@@ -2,6 +2,13 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 17:30 ET - Null up and down: crossovers searched again, W3 solved closer, low horn proposed
+
+- **Crossover search with a 40 degree window** and on-axis limits: the hole in the map of W1 and W2 shrinks from 8 to 10 % to 2.0 %, ripple no worse. No solve. [Result](evidence/vertical_null_2026-12-29/README.md#checked-new-crossovers-and-two-solves), [maps](handoffs/two_way_six_2026-12-29/figures/crossover40_maps.png).
+- **Two solves:** tuned W3 with the 12-inch at 220 mm and the 10-inch at 190 mm (149 and 121 s). Predictions hold inside 40 degrees, not inside 60: the null moves to 50 to 60 degrees below. The mouth shades the cone, so the woofer match gets worse.
+- **Owner:** the "no cylinder first" throat rule is dropped. A nearly straight throat is allowed if a fine sweep shows the beam holds to the top of the band (AGENTS.md, [throat guide rule 7](knowledge/typologies/throat_constriction.md#rules-for-a-correct-build)).
+- **Proposed, not solved:** a [low, wide 1.4-inch horn](handoffs/low_wide_horn_2026-12-29/README.md) 185 mm from the 12-inch. No scoring, brief, queue, generator or solver change.
+
 ## 2026-12-29 17:00 ET - Why the up-and-down map has a null, and what removes it
 
 - Horn and woofer 250 mm apart are 0.61 wavelength at 833 Hz, and the crossover search only looks at +-20 degrees while the null sits at 35 to 40. [Cause, fixes, table](evidence/vertical_null_2026-12-29/README.md). Calculated from the solve bundle, no new solve.

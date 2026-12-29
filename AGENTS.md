@@ -216,6 +216,9 @@ handling. Write it in with `.venv\Scripts\python.exe -m hornlab_search.mesh.poli
   Scores do not see shape: two searches improved for hours while their corners ran 47 and 149 mm ahead of the top.
 - **Wall centrelines pinch in toward the driver axis. They never bulge out into a trench.** Top and bottom edges are never behind the sides, and
   corners never ahead of the top. A warning means fix the shape or its limits, or ask the owner. It is not a score refusal.
+- **Straight throat, owner 2026-12-29 (replaces "no cylinder first"):** a nearly straight throat section is allowed if a fine frequency sweep shows the
+  beam holds to the top of the band. The usual frequency list is too coarse there: it hid a beam closing from 77 to 60 degrees between 11.6 and 12.7 kHz
+  ([how to sweep](docs/knowledge/typologies/throat_constriction.md#rules-for-a-correct-build)).
 - **Complete speakers come first** for the reference two-way: box, woofer and horn solved together, about 20-28 frequencies dense near the crossover,
   with delay, gain and slopes solved per design. Horn-alone searches support that work; they do not replace it. Prefer horns that wrap round the woofer.
 - **At most 60 solves per search** in the current pass. Ask the owner before going longer.
