@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 00:25 ET - Wave first, wall second: research started, first round-horn tests (WORK IN PROGRESS)
+
+- Owner's idea: choose a wave that already has the beam, then find the wall. [Findings](evidence/field_first_2026-12-29/FINDINGS.md), [ledger](evidence/field_first_2026-12-29/LEDGER.md). Research and CPU tests only, no code, scoring or queue change, no GPU.
+- The literal version fails: a picked beam has no surface for a rigid wall, except near the mouth at the top of the band. Fitting wave and wall together works at one frequency.
+- Sending the wanted beam back through the real horn gives an exact map of where to push the wall, from two surface pressures. On a round 36 mm test horn: 79 +-3 degrees to 12.7 kHz in 11 to 29 solves. Not tested in 3D yet. Simulation only.
+
 ## 2026-12-27 03:05 ET - FAV-013 with wider handle limits: 0.76 -> 0.71, a tie in practice, GPU free
 
 - 33 solves, dense check done. H 74.8 +-2.1, V 53.7 +-2.1, H at 12.7 kHz still 65, loading unchanged (0.44 at 841 Hz), throat pinch stronger. The old limits were not what held it back; the 15 handles are used up on this horn ([ledger L25, L26](evidence/spline_handles_2026-12-26/LEDGER.md)). Simulation only.

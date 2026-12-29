@@ -1,6 +1,6 @@
 # ACTIVE_STATE: what is true now
 
-One page. **Written 2026-12-27.** A pointer, not proof: check with the commands below. History: [CONTINUITY](CONTINUITY.md).
+One page. **Written 2026-12-29.** A pointer, not proof: check with the commands below. History: [CONTINUITY](CONTINUITY.md).
 
 ## In one minute
 
@@ -16,6 +16,7 @@ One page. **Written 2026-12-27.** A pointer, not proof: check with the commands 
 |---|---|---|
 | **One-surface speaker**: horn, cabinet and woofer as one shape | Owner's new direction. Kickoff written, plan is next, nothing built | [Kickoff](handoffs/one_surface_speaker_2026-12-27/README.md) |
 | **Spline handles**: tune a finished horn with smooth wall and front-edge handles | Best result: FAV-013, 2.92 to 0.76, shape rules met. Its throat load fell to 0.43 at 841 Hz (was 0.69). Not yet solved with a woofer, a box or a real driver. Wider limits gave only 0.71 (L26), so the handles are used up on this horn. GPU free on 2026-12-27 03:05 ET | [Ledger L24, L26](evidence/spline_handles_2026-12-26/LEDGER.md) |
+| **Wave first, wall second**: choose the beam, then find the wall | Research with round-horn tests, in progress. Nothing in the project code | [Findings](evidence/field_first_2026-12-29/FINDINGS.md) |
 | **Boundary Lab link** | Built and merged. Final gate 87 of 87 | [Guide](guides/BOUNDARY_LAB_LINK.md) |
 | **Browser app refresh** | Built and merged | [What changed](evidence/gui_refresh_2026-12-24/README.md) |
 | **Rev 6.2 campaign, Lane A** | Idle, no GPU time. Waits for Lane B: a wider `g_k` range for `spk12h`, and a decision on `spk12l` | [Plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |

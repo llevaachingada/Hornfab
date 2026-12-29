@@ -25,6 +25,7 @@
 
 **Horn shape and high frequencies**
 
+- [Wave first, wall second](evidence/field_first_2026-12-29/README.md) - research and round-horn tests of field-first horn design. **WORK IN PROGRESS**
 - [Spline handles on finished horns](evidence/spline_handles_2026-12-26/README.md) - plan, ledger, findings. **CURRENT**
 - [Throat resonances](research/THROAT_RESONANCE_2026-12-24.md) - shown in the app, scoring proposed only; [numbers](evidence/throat_resonance_2026-12-24/README.md). **CURRENT**
 - [Directional throat expansion](evidence/throat_archive_learning_2026-12-16/README.md) - 2,217 stored horns. **REFERENCE**

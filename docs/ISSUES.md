@@ -2,6 +2,12 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 00:25 ET - Wave first, wall second
+
+- OPEN: does the returned-wave wall map hold on a real 3D horn (FAV-013) with the check solver? [Ledger, next steps](evidence/field_first_2026-12-29/LEDGER.md). If yes, a handle search needs far fewer solves to learn its handles.
+- OPEN, owner, only if the wave fit is wanted in the project itself: hard rule 2 (no own solver or Green's function) would need an amendment.
+- NOTE: the HF18K plan put gradients off because they need solver derivatives. For rigid walls two surface pressures are enough (checked on round horns).
+
 ## 2026-12-27 03:05 ET - FAV-013 handles, wider limits
 
 - CLOSED: two handles at their search limits (L24). More room gave 0.76 -> 0.71 and no handle ends near a limit ([ledger L26](evidence/spline_handles_2026-12-26/LEDGER.md)).
