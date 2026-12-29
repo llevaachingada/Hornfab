@@ -51,7 +51,7 @@ Not the same: **topology optimization** adds or removes material anywhere. **Fin
 
 ## Rules learned
 
-- **Step size:** 3 to 4 mm at most, 2.5 mm near the driver on a raw start. Then solve again. **On W1 (1-inch) 3 mm failed above 9 kHz, 0.5 and 1 mm near the driver held to 12.7 kHz** ([ledger L41](../evidence/field_first_2026-12-29/LEDGER.md)). Solve the horn alone after every step, it takes a minute.
+- **Step size:** 3 to 4 mm at most, 2.5 mm near the driver on a raw start. Then solve again. **On W1 (1-inch) 3 mm failed above 9 kHz, 0.5 and 1 mm near the driver held to 12.7 kHz** ([ledger L41](../evidence/field_first_2026-12-29/LEDGER.md)). Solve the horn alone after every step at half **and** full size, about 40 s each, and keep the better one: on a longer throat the full step was wrong at 12.7 kHz only, half was right ([ledger L42](../evidence/field_first_2026-12-29/LEDGER.md)).
 - **Stop** when the real gain is under half of the predicted gain twice, or under 0.02.
 - **Watch enough frequencies.** One step with only two above 8 kHz failed: predicted 1.97, solved 3.73.
 - **Shape rules must cover the whole surface.** A free wall finds every hole in a rule. A dent limit on the centre line moved the dent 30 degrees sideways.

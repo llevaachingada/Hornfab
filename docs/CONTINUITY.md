@@ -2,10 +2,10 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
-## 2026-12-29 14:28 ET - Tuning toward the 12-inch works on W1, after one failed step (WORK IN PROGRESS)
+## 2026-12-29 14:24 ET - Tuning toward the 12-inch works on W1, after one failed step (WORK IN PROGRESS)
 
 - New target built into [tune12.py](handoffs/two_way_six_2026-12-29/scripts/tune12.py). First step too big: predicted 2.399, solved 3.801. Smaller steps hold: predicted 2.537 / 2.522, solved 2.540 / 2.522, start 2.915 ([ledger L41](evidence/field_first_2026-12-29/LEDGER.md)).
-- W1 now 77 x 53 degrees at 12.7 kHz (73 x 49), steadier in both planes. 15 mm more throat lifts loading from 0.27 to 0.43; its map is running, then a second step.
+- W1 now 77 x 53 degrees at 12.7 kHz (73 x 49), steadier in both planes. 15 mm more throat lifts loading from 0.27 to 0.42. With half a wall step it scores 2.281 and holds 71 to 75 degrees at the top; the full step closed above 11.6 kHz ([ledger L42](evidence/field_first_2026-12-29/LEDGER.md)).
 - No scoring, brief, queue, generator or solver change.
 
 ## 2026-12-29 14:10 ET - Solve data of all two-way speakers is in the repo; tuning of W1 may start

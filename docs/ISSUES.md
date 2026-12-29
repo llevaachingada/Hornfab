@@ -9,7 +9,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 
 ## 2026-12-29 12:15 ET - Scores and the woofer match
 
-- CLOSED 14:28 ET: `tune12.py` aims at the woofer really used, H and V, with listening points to 60 degrees. Proven on W1: predicted 2.537, solved 2.540 ([ledger L41](evidence/field_first_2026-12-29/LEDGER.md)). A 3 mm step failed above 9 kHz.
+- CLOSED 14:24 ET: `tune12.py` aims at the woofer really used, H and V, with listening points to 60 degrees. Proven on W1: predicted 2.537, solved 2.540 ([ledger L41](evidence/field_first_2026-12-29/LEDGER.md)). A 3 mm step failed above 9 kHz.
 - OPEN: `two_way_match_r1` weights (dB / 2, both planes equal) are choices, not validated. The speaker loss does not react to the match, so it cannot confirm them.
 - OPEN: W1 and W2 are too wide up and down below 1 kHz, B1 and the wrapped horns too narrow. Outside sources disagree on the vertical: JBL goes wide with the woofer, Parham and Meyer Sound stay near 40 to 50 degrees because of the driver spacing. The owner's rule is followed: match the woofer.
 - NOTE: runs still print `home_w1_12k7_v1`. Do not read it as a ranking for horns over a woofer.

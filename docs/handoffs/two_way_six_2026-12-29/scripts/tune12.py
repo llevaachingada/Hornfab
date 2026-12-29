@@ -7,7 +7,10 @@
     .venv\\Scripts\\python.exe -B $S step w1_0 w1_1 mm=3   # CPU: choose the wall movement, writes wall and prediction
     .venv\\Scripts\\python.exe -B $S solve w1_1            # GPU: complete speaker, then the horn alone to 12.7 kHz
     .venv\\Scripts\\python.exe -B $S compare w1_1          # CPU: predicted against solved
-    .venv\\Scripts\\python.exe -B $S longer w1_1 w1L25 25 80   # CPU: throat 25 mm longer, first 80 mm pulled apart, every slice keeps its shape
+    .venv\\Scripts\\python.exe -B $S longer w1_1 w1L25 25 110 1.3   # CPU: 25 mm longer, the first 110 mm pulled apart evenly, every slice keeps its shape
+    .venv\\Scripts\\python.exe -B $S sweep w1_2          # GPU: horn alone with 10 more frequencies from 9.5 to 12.6 kHz
+    .venv\\Scripts\\python.exe -B $S part w1_2 w1_2h .5   # CPU: the step that made w1_2, only half of it
+    .venv\\Scripts\\python.exe -B $S edge w2_0 w2e191 191 .4   # CPU: front edge no further than 191 mm, top and bottom lead, only the outer 60 % of the wall moves
     .venv\\Scripts\\python.exe -B $S alone w1L25           # GPU: only the horn alone, about a minute
 
 Target = two_way_match_r1 (match.py): 800-1500 Hz like the 12-inch in H and V; one steady angle above, H from 1.5 kHz in 75-85, V from 2 kHz in 45-55, to 12.7 kHz; loading.
@@ -170,18 +173,44 @@ def solve(n):
     e["standalone"] = str(D[-1].parent); m = meta(n); m.update(case=e["case"], standalone=e["standalone"]); (TUNE / n / "meta.json").write_text(json.dumps(m, default=float, indent=1)); print(n, f"solved in {time.time() - t:.0f} s", flush=True); T.store(e, "tune_" + n); compare(n)
 
 
-def longer(a, b, mm, zc):
-    """the driver moves back, the mouth stays where it is on the box (stretch.py of the wrapped horn, ledger L31)"""
-    P, m, mm, zc = wall(a), meta(a), float(mm), float(zc); u = np.clip(P[..., 2] / zc, 0, 1); P[..., 2] += mm * (1 - (1 - u) ** 3); from tools.horn_sections import check; c = check(P); d = TUNE / b; d.mkdir(parents=True, exist_ok=True); np.save(d / "wall.npy", P); g = clearance(P, m["S"], m["pose"], m["woofer"])
-    (d / "meta.json").write_text(json.dumps(dict(name=b, parent=a, start=m["start"], woofer=m["woofer"], S=m["S"], pose=m["pose"], longer=dict(mm=mm, over_mm=zc)), indent=1)); print(b, c["edge_mm"], c["warnings"] or "no shape warning", "clearance", [round(v, 1) for v in g])
+def longer(a, b, mm, zc, p=3.):
+    """the driver moves back, the mouth stays where it is on the box (stretch.py of the wrapped horn, ledger L31). p=3 pulls mostly at the driver and makes a tube there, which spoils 12.7 kHz on one-inch horns; p=1.3 spreads it evenly"""
+    P, m, mm, zc, p = wall(a), meta(a), float(mm), float(zc), float(p); u = np.clip(P[..., 2] / zc, 0, 1); P[..., 2] += mm * (1 - (1 - u) ** p); from tools.horn_sections import check; c = check(P); d = TUNE / b; d.mkdir(parents=True, exist_ok=True); np.save(d / "wall.npy", P); g = clearance(P, m["S"], m["pose"], m["woofer"])
+    (d / "meta.json").write_text(json.dumps(dict(name=b, parent=a, start=m["start"], woofer=m["woofer"], S=m["S"], pose=m["pose"], longer=dict(mm=mm, over_mm=zc, p=p)), indent=1)); print(b, c["edge_mm"], c["warnings"] or "no shape warning", "clearance", [round(v, 1) for v in g])
 
 
-def alone(n):
-    """the horn alone, same config as the speaker solve writes (speaker_loop.one)"""
+def edge(a, b, top, u0):
+    """front edge rises steadily from the side to the top and stops at `top` mm: corners come back, top and bottom come forward. Depth only, seen from the front nothing moves"""
+    P, m, top, u0 = wall(a), meta(a), float(top), float(u0); z = P[..., 2]; i = np.arange(len(P)); j = z.argmax(1); e = z[i, j]; mid = len(P) // 2; E = np.r_[np.maximum.accumulate(e[:mid + 1][::-1])[::-1], np.maximum.accumulate(e[mid:])[1:]]; t = np.minimum(E, top) - 4 * np.log1p(np.exp(-abs(E - top) / 4)); from scipy.ndimage import gaussian_filter1d; d = gaussian_filter1d(t - e, 1.5, mode="nearest")
+    u = np.clip((z / e[:, None] - u0) / (1 - u0), 0, 1); u[np.arange(P.shape[1])[None] >= j[:, None]] = 1; Q = P.copy(); Q[..., 2] = z + d[:, None] * u * u * (3 - 2 * u); from tools.horn_sections import check; c = check(Q); pose = m["pose"] + float(Q[..., 2].max() - z.max()); g = clearance(Q, m["S"], pose, m["woofer"]); f = TUNE / b; f.mkdir(parents=True, exist_ok=True); np.save(f / "wall.npy", Q)
+    (f / "meta.json").write_text(json.dumps(dict(name=b, parent=a, start=m["start"], woofer=m["woofer"], S=m["S"], pose=pose, edge=dict(top=top, start=u0)), indent=1)); print(b, {k: round(float(v), 1) for k, v in c["edge_mm"].items()}, c["warnings"] or "no shape warning", "moved", round(float(d.min()), 1), round(float(d.max()), 1), "dent", round(float(dents(Q, slices(Q)).max()), 1), "clearance", [round(v, 1) for v in g])
+
+
+FINE = (9500., 10600., 11000., 11600., 11900., 12100., 12250., 12400., 12500., 12600.)     # the config refuses points above the 12.7 kHz band edge
+
+
+def run_horn(n, extra=()):
+    """the horn alone, same config as the speaker solve writes (speaker_loop.one). Returns the folder with the answer"""
     import speaker_loop as SL, yaml; from hornlab_search.config import load_config; from hornlab_search.design.space import DesignSpace; from hornlab_search.design.generators import record_body as rb; from hornlab_search.geometry.record import SurfaceRecord
     if SL.busy(): raise SystemExit("GPU busy: stop and wait")
-    P, d, C = wall(n), TUNE / n, ROOT / "docs/evidence/crowex_1in_loading_2026-12-14/configs"; br = yaml.safe_load((C / "brief_r12p7_a2.yaml").read_text(encoding="utf8")); br["driver"] = dict(br["driver"], exit_radius_mm=round(float(np.hypot(*P[len(P) // 2, 0, :2])), 3), exit_angle_deg=2.0); (d / "brief.yaml").write_text(yaml.safe_dump(br, sort_keys=False)); sp = rb.spec_from_record(SurfaceRecord(inner=P, arc_length_mm=np.zeros(P.shape[:2]), route="loop", meta={"edit": "tune_" + n}), wall_thickness_mm=3., source_auto_angle_deg=2.0, row_span="half"); y = yaml.safe_load((C / "X08_kv1_ah39p6_av25_L190.yaml").read_text(encoding="utf8")); y.update(name="tune_" + n, brief_file="brief.yaml", description="tune12.py " + n, generator=dict(sp, seed_policy="explicit"), seed_params={}, bounds={}); y["mesh"]["quadrants"] = "14"; (d / "config.yaml").write_text(yaml.safe_dump(y, sort_keys=False)); hh = DesignSpace.from_config(load_config(d / "config.yaml")).seed.hash()
-    r = subprocess.run([SL.HS, "run", "--config", str(d / "config.yaml"), "--mode", "screen"], capture_output=True, text=True, timeout=900, cwd=str(ROOT)); D = sorted((ROOT / "runs").glob(f"20*/designs/{hh}/response.npz"), key=lambda q: q.stat().st_mtime); assert D, (r.stdout + r.stderr)[-500:]; m = meta(n); m["standalone"] = str(D[-1].parent); (d / "meta.json").write_text(json.dumps(m, default=float, indent=1)); compare(n)
+    P, d, C = wall(n), TUNE / n / ("fine" if extra else "."), ROOT / "docs/evidence/crowex_1in_loading_2026-12-14/configs"; d.mkdir(exist_ok=True); br = yaml.safe_load((C / "brief_r12p7_a2.yaml").read_text(encoding="utf8")); br["driver"] = dict(br["driver"], exit_radius_mm=round(float(np.hypot(*P[len(P) // 2, 0, :2])), 3), exit_angle_deg=2.0); (d / "brief.yaml").write_text(yaml.safe_dump(br, sort_keys=False)); sp = rb.spec_from_record(SurfaceRecord(inner=P, arc_length_mm=np.zeros(P.shape[:2]), route="loop", meta={"edit": "tune_" + n}), wall_thickness_mm=3., source_auto_angle_deg=2.0, row_span="half"); y = yaml.safe_load((C / "X08_kv1_ah39p6_av25_L190.yaml").read_text(encoding="utf8")); y.update(name="tune_" + n, brief_file="brief.yaml", description="tune12.py " + n, generator=dict(sp, seed_policy="explicit"), seed_params={}, bounds={}); y["mesh"]["quadrants"] = "14"; y["solve"]["screen_grid"]["freqs_hz"] = sorted({*y["solve"]["screen_grid"]["freqs_hz"], *extra}); (d / "config.yaml").write_text(yaml.safe_dump(y, sort_keys=False)); t0 = time.time(); hh = DesignSpace.from_config(load_config(d / "config.yaml")).seed.hash()
+    r = subprocess.run([SL.HS, "run", "--config", str(d / "config.yaml"), "--mode", "screen"], capture_output=True, text=True, timeout=900, cwd=str(ROOT)); D = [q for q in sorted((ROOT / "runs").glob(f"20*/designs/{hh}/response.npz"), key=lambda q: q.stat().st_mtime) if q.stat().st_mtime > t0]; assert D, (r.stdout + r.stderr)[-500:]; return str(D[-1].parent)
+
+
+def alone(n): q = run_horn(n); m = meta(n); m["standalone"] = q; (TUNE / n / "meta.json").write_text(json.dumps(m, default=float, indent=1)); compare(n)
+
+
+def widths_of(r): on = lambda S, b: S - S[:, [int(np.argmin(abs(b)))]]; H, V = on(r.spl_h_db, r.h_angles_deg), on(r.spl_v_db, r.v_angles_deg); c = H.shape[1] // 2; return half_width(H[:, c:]) + half_width(H[:, c::-1]), half_width(V[:, c:]) + half_width(V[:, c::-1])
+
+
+def sweep(n):
+    """the horn alone with 10 more frequencies from 9.5 to 12.6 kHz: is the top octave steady or is there a hole between the usual points?"""
+    q = run_horn(n, FINE); m = meta(n); m["fine"] = q; (TUNE / n / "meta.json").write_text(json.dumps(m, default=float, indent=1)); r = response(q); k = r.freqs_hz > 7500; H, V = widths_of(r); print(n + " fine\n   Hz", *[f"{v:5.0f}" for v in r.freqs_hz[k]], "\n    H", *[f"{v:5.0f}" for v in H[k]], "\n    V", *[f"{v:5.0f}" for v in V[k]], flush=True)
+
+
+def part(a, b, t):
+    """the step that led to `a`, only the fraction t of it: tells a wrong map from a horn that reacts non-linearly"""
+    m = meta(a); h = Horn(m["parent"]); x = float(t) * np.array(m["x"]); P = h.moved(x); P[0, :, 0] = P[-1, :, 0] = 0.; d = TUNE / b; d.mkdir(parents=True, exist_ok=True); np.save(d / "wall.npy", P); q = h.score(x); (d / "meta.json").write_text(json.dumps(dict(name=b, parent=m["parent"], start=h.m["start"], woofer=h.w, S=h.m["S"], pose=h.m["pose"] + float(P[..., 2].max() - h.P[..., 2].max()), part=float(t), x=x.tolist(), predicted=q), default=float, indent=1)); print(say(b + " PREDICTED", q))
 
 
 def compare(n):
@@ -197,5 +226,8 @@ if __name__ == "__main__":
     elif a[0] == "step": step(a[1], a[2], a[3:])
     elif a[0] == "solve": solve(a[1])
     elif a[0] == "compare": compare(a[1])
-    elif a[0] == "longer": longer(*a[1:5])
+    elif a[0] == "longer": longer(*a[1:6])
+    elif a[0] == "edge": edge(*a[1:5])
     elif a[0] == "alone": [alone(n) for n in a[1:]]
+    elif a[0] == "sweep": [sweep(n) for n in a[1:]]
+    elif a[0] == "part": part(*a[1:4])

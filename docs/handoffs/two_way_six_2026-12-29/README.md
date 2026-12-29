@@ -142,7 +142,7 @@ These guide, they do not block. Show the owner the beam plots before tuning.
 | Fail, symmetric horn | [Corner handles](../../knowledge/typologies/handle_lines_guide.md), `record_handles_corner_v1` | about 45 |
 | Fail, wrapped horn | No route on this PC. The cloud session has the half model on its CPU | 3 to 6 |
 
-**Update 2026-12-29 14:28 ET:** all three are built into `scripts/tune12.py` and proven on W1 ([ledger L41](../../evidence/field_first_2026-12-29/LEDGER.md)). Keep steps at 1 mm near the driver.
+**Update 2026-12-29 14:55 ET:** all three are built into `scripts/tune12.py` and proven on W1 ([ledger L41](../../evidence/field_first_2026-12-29/LEDGER.md)). Keep steps at 1 mm near the driver, solve half and full step, and check the winner with `sweep` ([ledger L42](../../evidence/field_first_2026-12-29/LEDGER.md)).
 
 Three things were **not ready** and belong to this step:
 

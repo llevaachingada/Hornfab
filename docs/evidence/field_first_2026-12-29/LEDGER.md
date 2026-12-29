@@ -467,12 +467,21 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **Reading:** the 0.6 came from one step, parent horn to 40 mm longer, before any refit. Do not use it as a rule. KH-049 and the geometry log carry the correction.
 - **Lead:** 15 mm more length plus a wall refit. Resistance 0.88 at 826 Hz is the best loading of this horn without the ringing of 30 mm (predicted from nothing, solved once).
 
-## L41 - 2026-12-29 14:28 ET - Wall map aimed at the 12-inch: works on W1 with small steps, fails with a 3 mm step
+## L41 - 2026-12-29 14:24 ET - Wall map aimed at the 12-inch: works on W1 with small steps, fails with a 3 mm step
 - **New target and script:** `two_way_match_r1`, the 12-inch from 800 to 1500 Hz in H and V, one steady angle above, loading ([tune12.py](../../handoffs/two_way_six_2026-12-29/scripts/tune12.py)). 36 listening points up to 60 degrees and on four diagonals. Predictions are scored by the same code as solves.
 - **Map of W1 on the GPU:** 37 solves, 845 s, 4,832 unknowns. Levels read from the returned wave agree with the normal solve within 0.07 to 0.18 dB rms.
 - **Failed, my mistake:** first step with `mm=3, reg=.15`. Predicted 2.399, solved **3.801** (start 2.915). Exact to 7 kHz, wrong from 10 kHz: H at 12.7 kHz 52 instead of 80. The wall moved up to 3.7 mm where a wave is 27 mm long, and the smoothness rule was too loose. The complete speaker of this version was solved too and is of no use.
 - **Works:** 0.5 mm near the driver, predicted 2.537, solved **2.540**. 1 mm, predicted 2.522, solved **2.522**. Smoothness back at 0.5. The first half millimetre brings three quarters of the gain.
 - **What changed on W1 (0.5 mm):** H 78.2 +-2.21 (was 2.86), V 55.7 +-2.94 (3.70), 77 x 53 degrees at 12.7 kHz (73 x 49). Loading and the match with the woofer unchanged (0.27, 0.38 / 1.46 dB).
 - **The match up and down does not move with the wall:** all of it is near 900 Hz, where a 218 mm high mouth lets go of the beam.
-- **Throat longer, wall not refitted:** 15 mm gives resistance 0.43 at 830 Hz, highest value 2.1 near 1.4 kHz, H 71 at 12.7 kHz, score 2.580. 25 mm gives 0.62, highest 2.4, H 61, score 3.538. Map of the 15 mm version is running.
+- **Throat longer, wall not refitted:** 15 mm gives resistance 0.43 at 830 Hz, highest value 2.1 near 1.4 kHz, H 71 at 12.7 kHz, score 2.580. 25 mm gives 0.62, highest 2.4, H 61, score 3.538. 35 mm gives 0.93, H 54, score 4.890.
 - **Rule for one-inch horns:** 1 mm near the driver is the largest step tested that holds to 12.7 kHz. The older "3 to 4 mm" was learned with 1.5 mm near the driver and more only further out.
+
+## L42 - 2026-12-29 14:53 ET - A longer throat on a one-inch horn: 12.7 kHz sits on an edge, so check half the step too
+- **W1 with 15 mm more throat, wall step of 1 mm** (`w1_2`, solved as complete speaker and alone): predicted 2.113, solved **2.386**. Right within 0.2 dB up to 11.3 kHz. At 12.7 kHz the change had the wrong sign: H 60 instead of 77.
+- **Half of the same step** (`w1_2h`): predicted 2.254, solved **2.281**. Better than the full step. So the map is right and the horn is strongly non-linear there.
+- **Fine sweep of `w1_2`:** H 77 up to 11.6 kHz, then 74 / 72 / 70 / 68 / 65 / 63 / 60 at 11.9 / 12.1 / 12.25 / 12.4 / 12.5 / 12.6 / 12.7 kHz. A real, steady closing, not one bad point. The usual list has a single point between 11.4 and 12.7 kHz.
+- **Likely reason (inferred):** at 12.7 kHz a two-lobed pattern starts to travel in a round passage of 13.2 mm radius (formula 3.054 c / 2 pi f). The stretch pulled mostly at the driver and left a tube of 12.7 to 13.3 mm over the first 20 mm. That also breaks the owner's rule: one gradual throat curve, never a tube.
+- **Even stretch instead** (15 mm over the first 110 mm, `w1aU15`): no closing at the top, but the whole beam gets narrower: H 72.5, score 3.210. 22 mm: 4.291. In between (`w1aM15`, pull falls off faster): 2.748.
+- **Best start for the next map:** `w1_2h`. Resistance 0.42 at 830 Hz, H 76.4 +-2.91, V 55.4 +-2.86, 71 x 53 at 12.7 kHz, steady in the fine sweep. The short-throat `w1_a` stays 77 to 79 all the way up, with resistance 0.27.
+- **Working rule:** after every wall step solve the horn alone at half and at full step, keep the better one. Two solves, about 40 s each.
