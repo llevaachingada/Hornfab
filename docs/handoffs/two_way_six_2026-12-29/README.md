@@ -24,7 +24,8 @@ Simulation only. Labels: **M** measured in our own solves, **P** predicted, not 
 - Hand-over in both planes: [before and after](figures/tune_pairs.png). How it was done, and what failed: [ledger L41 to L43](../../evidence/field_first_2026-12-29/LEDGER.md).
 - W2 was also solved on a finer mesh: every width within 1 degree.
 - **Not improved:** up and down all three still miss their woofer by about 3 dB below 1 kHz.
-- **Open, owner:** is a nearly straight throat of 20 mm acceptable? W1 and W2 get their loading from it. Without it W1 (`w1_a`) holds 77 to 79 deg to the top, with resistance 0.27.
+- **Decided, owner, 2026-12-29:** the nearly straight throat of 20 mm is fine. W1 and W2 get their loading from it. Without it W1 (`w1_a`) holds 77 to 79 deg to the top, with resistance 0.27.
+- **The null up and down** comes from 250 mm spacing and from the crossover search, not from the wall: [cause and fixes](../../evidence/vertical_null_2026-12-29/README.md).
 
 ## Result of step 2: eleven speakers solved, three picks
 

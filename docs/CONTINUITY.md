@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 17:00 ET - Why the up-and-down map has a null, and what removes it
+
+- Horn and woofer 250 mm apart are 0.61 wavelength at 833 Hz, and the crossover search only looks at +-20 degrees while the null sits at 35 to 40. [Cause, fixes, table](evidence/vertical_null_2026-12-29/README.md). Calculated from the solve bundle, no new solve.
+- Steeper crossover on both sides cuts the bad area of W2 from 9.4 to 2.7 % of the map. W3 at 190 mm and 700 Hz: 0.3 % (paper). Today's box allows 220 mm for W3 with a 12-inch.
+- Owner: the nearly straight 20 mm throat of W1 and W2 is fine, the performance counts.
+
 ## 2026-12-29 16:12 ET - W1, W2 and W3 tuned toward the 12-inch, solved as complete speakers
 
 - Match score, lower is better: **W2 2.74 to 1.96**, W1 2.92 to 2.17, W3 4.26 to 2.63. Every prediction within 0.05. [Result and plots](handoffs/two_way_six_2026-12-29/README.md), [ledger L43](evidence/field_first_2026-12-29/LEDGER.md).
