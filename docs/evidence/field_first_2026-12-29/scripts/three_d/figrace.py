@@ -1,0 +1,10 @@
+"""Best score so far against the number of solves: the archived handle searches (GPU) and the wall map (CPU check solver), same start horns."""
+from figs import *
+A = Path('/home/user/Hornfab/docs/evidence/spline_handles_2026-12-26/data'); best = lambda n: np.minimum.accumulate([r['F'] if r['ok'] else 9. for r in map(json.loads, open(A / f'{n}.jsonl'))])
+fig, ax = plt.subplots(1, 2, figsize=(11.4, 5.0)); fig.subplots_adjust(left=.065, right=.985, bottom=.115, top=.75, wspace=.16)
+for a, n, m, t, yl, lab in ((ax[0], 'h12_fav13', [2.784, .628], 'Original FAV-013', (0, 3.1), ('12 handles, one solve per handle', '50 handles, wall map')), (ax[1], 'h15_fav13_wide', [.755, .523, .441, .424], 'Working horn (L24)', (0, .86), ('15 handles, wider limits', '63 handles, wall map'))):
+    b_ = best(n); grid(a, 'y'); a.plot(range(1, len(b_) + 1), b_, color=ORANGE, lw=2, drawstyle='steps-post'); a.plot(range(1, len(m) + 1), m, color=BLUE, lw=2, marker='o', ms=9, mec=SURF, mew=2, zorder=3); a.plot([len(b_)], [b_[-1]], 'o', ms=9, color=ORANGE, mec=SURF, mew=2, zorder=3)
+    a.set_xlim(0, 36); a.set_ylim(*yl); a.set_title(t, loc='left', fontsize=11, fontweight='bold', pad=6); a.set_xlabel('number of solves'); s = yl[1]
+    a.annotate(f'{lab[0]}: {b_[-1]:.2f} after {len(b_)}', (len(b_), b_[-1]), xytext=(0, -20), textcoords='offset points', ha='right', fontsize=9); a.annotate(f'{lab[1]}: {m[-1]:.2f} after {len(m)}', (len(m), m[-1]), xytext=(12, -4), textcoords='offset points', ha='left', fontsize=9)
+ax[0].set_ylabel('best score so far, lower is better'); fig.legend(handles=[plt.Line2D([], [], color=ORANGE, lw=2, label='handle search, our archive (GPU solver)'), plt.Line2D([], [], color=BLUE, lw=2, marker='o', ms=8, label='wave sent back, this test (CPU check solver)')], loc='upper left', bbox_to_anchor=(.055, .87), frameon=False, ncols=2, fontsize=9.5)
+head(fig, 'Same start horns, far fewer solves', 'The two solvers differ by 0.01 to 0.14 on the same horn, so compare the drops, not the last digit. Simulation.', x=.03, y=.975, dy=.065); fig.savefig(FIG / 'solves_race.png', dpi=170); print([len(best(n)) for n in ('h12_fav13', 'h15_fav13_wide')])

@@ -8,7 +8,7 @@
 
 | Stage | What | Who or where | Solves | Go on only if |
 |---|---|---|---:|---|
-| **0** | GPU solver confirms the new horn | Owner's PC, one command | 2 | score within 0.15 of 0.441 and clearly better than L24 (0.762), 45 degrees at 5 or less |
+| **0** | GPU solver confirms the new horn | Owner's PC, one command | 2 | score within 0.15 of 0.439 and clearly better than L24 (0.762), 45 degrees at 3 or less |
 | **1** | One new source type in the GPU solver: a point source at a listening position | Solver fork, one agent | about 5 | reciprocity within 2 % of the loudest angle at all 23 frequencies, old results byte-identical |
 | **2** | Wall-map module in the project | This repo, same agent | about 6 | the blind test below passes on the GPU solver |
 | **3** | Free-wall search with 60 or more fields | Same | 3 to 6 per horn | real gain at least half of the predicted gain |
@@ -18,17 +18,25 @@
 
 ## Stage 0: confirm on the GPU (ready)
 
+**Easiest:** paste this into a Claude session on the PC that has the GPU.
+
+```text
+Fetch branch claude/eloquent-mendel-inyaoo and do stage 0 of docs/evidence/field_first_2026-12-29/PLAN.md: solve ff_w29 and ff_w29_dense on the GPU, compare with the dense solve of the working horn, and write score, H, V, 45 degrees and lowest throat resistance into LEDGER.md in that folder. Do not start while another GPU job runs.
+```
+
+**By hand:**
+
 - [ ] Pull this branch. Check that no other GPU job runs.
 - [ ] Solve the horn at the search frequencies:
 
 ```powershell
-.venv\Scripts\hornlab-search.exe run --config docs\evidence\field_first_2026-12-29\configs\ff_w26.yaml --mode screen
+.venv\Scripts\hornlab-search.exe run --config docs\evidence\field_first_2026-12-29\configs\ff_w29.yaml --mode screen
 ```
 
 - [ ] Then the fine check, 55 frequencies and a finer mesh:
 
 ```powershell
-.venv\Scripts\hornlab-search.exe run --config docs\evidence\field_first_2026-12-29\configs\ff_w26_dense.yaml --mode screen
+.venv\Scripts\hornlab-search.exe run --config docs\evidence\field_first_2026-12-29\configs\ff_w29_dense.yaml --mode screen
 ```
 
 - [ ] Compare with the dense solve of the old working horn (spline ledger L24):
@@ -67,8 +75,9 @@ If "GPU busy" and exit code 3 appears: stop and wait, do not retry in a loop.
 ## Stage 3: free-wall search
 
 - **Each step:** solve, read the table, choose the best step with the rules inside, freeze the new wall as a point grid with all handles at zero (`gpu_config.py` does this), mesh, solve.
-- **Settings that worked:** 12 places x 5 around + 3 front edge. At most 3 mm per step, 8 mm from a raw start. Loading asked up to 0.7 from 826 Hz, weight 1.5. Listen at H, V, 45 and the corner direction (35).
-- **Rules inside:** centre bulge at most 8 %, corners at most 1 mm ahead in the fit (2 mm is the limit), wobble at 45 and 35 degrees at most 4.6 in the fit (5 is the limit), H 75 to 85, V 45 to 55, smooth wall.
+- **Settings that worked:** 12 places x 5 around + 3 front edge. At most 3 to 4 mm per step. From a raw start 2.5 mm at the driver, growing to 10 % of the distance from it. Loading asked up to 0.7 from 826 Hz, weight 1.5. Listen at H, V, 45 and the corner direction (35).
+- **Rules inside:** centre bulge at most 8 %, corners at most 1 mm ahead in the fit (2 mm is the limit), wobble at 45 and 35 degrees at most 2.5, no dent deeper than 3 mm anywhere in a slice (string rule, `step4.py --hull`), H 75 to 85, V 45 to 55, smooth wall.
+- **All 23 frequencies in every step.** Fewer let the top octave slip (ledger L18).
 - **Stop when:** the real gain is under half of the predicted gain twice in a row, or under 0.02.
 - **Always:** dense check of the winner. The map is a compass. No predicted score goes into a results table without the word "predicted".
 
@@ -85,6 +94,7 @@ If "GPU busy" and exit code 3 appears: stop and wait, do not retry in a loop.
 | 1 | Allow the listening source in the solver fork (stage 1)? | Yes |
 | 2 | How much loading is worth how much beam? | Hold resistance at 0.5 or more from 826 Hz. It cost 0.02 in score on this horn |
 | 3 | Which horn next? | `wrap051` |
+| 4 | Is the look of the slices right ([picture](figures/working_horn_sections.png))? The pinch is half as deep, but from 80 to 150 mm there are more shallow dips | Confirm the sound first. If the look bothers you, limit the number of dips in the next step. The price is not known yet |
 
 ## Before handing back
 

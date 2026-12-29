@@ -2,10 +2,19 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 02:05 ET - Wave first, wall second: hand-over horn at 0.439, steady diagonal, dents half as deep (CPU solver, GPU check pending)
+
+- Working FAV-013 0.755 -> 0.439 in 6 solves. H 76.5 +-1.3, V 53.4 +-1.3, 71 at 12.7 kHz, 45 degrees +-4.8 -> +-1.9, lowest resistance 0.39 -> 0.51. Beam only: 0.424 in 4 solves ([ledger L19 to L23](evidence/field_first_2026-12-29/LEDGER.md)).
+- **Correction to 01:25:** the pinch near the driver was not halved in that version. I had read the bulge percentage as the pinch; the real dent was 7.6 mm against 6.3 mm in the working horn. The new version really has 3.0 mm, but more, shallower dips from 80 to 150 mm.
+- Costs: the loading hump at 1.5 kHz grows from 1.7 to 1.95.
+- Textbook start: 6.46 -> 1.33 in five solves (one thrown away) with all 23 frequencies watched, 77 degrees at 12.7 kHz.
+- The project's own `run` command (pinned Bempp solver) agrees within 0.4 degrees and 0.01 in throat resistance up to 4.8 kHz. Fine-frequency check of the top octave still running.
+- [Findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md). Scratch code only, no project code, scoring or queue change, no GPU.
+
 ## 2026-12-29 01:25 ET - Wave first, wall second: the working FAV-013 goes 0.755 -> 0.441 in 3 solves (CPU solver, GPU check pending)
 
 - The wanted beam is sent back into the real horn. Outgoing and returned wave on the wall say what every push of the wall does to beam and loading. One solve serves any number of handles, so 63 were used instead of 15. H 76.5 +-1.2, V 53.9 +-1.4, 72 at 12.7 kHz, lowest resistance 0.39 -> 0.52, 45 degrees +-4.6, shape rules met ([ledger L13 to L18](evidence/field_first_2026-12-29/LEDGER.md)).
-- The old search was short of handles, not of room: from the same solve 15 handles reach 0.69, 63 reach 0.49 (predicted). The strong waist near the driver is not needed (predicted, being solved).
+- The old search was short of handles, not of room: from the same solve 15 handles reach 0.69, 63 reach 0.49 (predicted). The strong waist near the driver is not needed (predicted, being solved). [Wrong as written, see the 02:05 entry.]
 - From a textbook start in no archive: 6.46 -> 2.71 in one step, then a too large step failed (3.73) and was rejected.
 - [Findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md). Scratch code only, no project code, scoring or queue change, no GPU. Still running: fine-mesh check, half-waist version.
 

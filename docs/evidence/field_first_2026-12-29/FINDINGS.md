@@ -6,7 +6,7 @@
 
 1. **As asked, it does not work.** Pick a beam, trace it back, put the wall where no air crosses: that wall does not exist, except roughly in the outer horn at the top of the band. (C, M)
 2. **Turned around once more, it works very well.** Send the wanted beam *back into the real horn*. Where the outgoing and the returned wave meet on the wall, you can read what every spot of the wall does to the beam and to the loading. One solve shows all spots at once. (M)
-3. **It beats our best search on our best horn.** Working horn (FAV-013 L24): score **0.755 to 0.441 in 3 solves**, loading back above 0.5, all shape rules met. The handle search needed 41 solves to find that horn, then 33 more only brought it to 0.71. (M)
+3. **It beats our best search on our best horn.** The working horn (FAV-013, spline ledger L24) goes from score **0.755 to 0.439**. The diagonal beam steadies from ± 4.8 to ± 1.9 degrees, loading at the bottom of the band goes up by a third, and the pinch near the driver is half as deep. (M) The handle search needed 41 solves to find that horn, and 33 more only brought it to 0.71.
 4. **Recommendation: option B below.** Use it now as it is, confirm on the GPU solver, then build it into the project.
 
 ![Where to push the wall](figures/wall_map_w24.png)
@@ -15,30 +15,54 @@
 
 ## Results with real 3D solves (M)
 
-Score `home_w1_12k7_v1`, lower is better, 23 frequencies, CPU check solver. Every "after" is a new mesh and a new solve, not a prediction.
+Score `home_w1_12k7_v1`, lower is better, 23 frequencies, CPU check solver. Every "after" is a new mesh and a new solve, not a prediction. Solves count the starting horn, not the trust checks further down.
 
-| Horn | before | after | solves here | for comparison |
+| Start | before | after | solves | for comparison |
 |---|---:|---:|---:|---|
-| FAV-013, original | 2.784 | **0.628** | 2 | GPU handle search: 1.049 after 31 |
-| **Working horn** (`w24` to `w26`) | 0.755 | **0.441** | 3 | GPU handle search, wider limits: 0.71 after 33 more |
-| Textbook 80 x 50 horn, in no archive (`os1`, `os2`) | 6.457 | **2.714** so far | 2 | level with the original FAV-013 after one step. A second step that was too big failed (ledger L18), the next is running |
+| FAV-013, original. Shape rules not asked: it breaks them, like its start | 2.784 | **0.628** | 2 | GPU handle search: 1.049 after 31 |
+| Working horn, **beam first** | 0.755 | **0.424** | 4 | GPU handle search, wider limits: 0.71 after 33 more |
+| Working horn, **hand-over version:** steady diagonal and shallow dents asked too | 0.755 | **0.439** | 6 | the old search never asked for these |
+| Textbook 80 x 50 horn, drawn from formulas, in no archive | 6.457 | **1.333** | 5, one thrown away | not finished, see option C |
 
-| Working horn | before | after | your rule |
-|---|---|---|---|
-| Side to side | 76.9 ± 2.3 | **76.5 ± 1.2** | one angle in 75 to 85 |
-| Up and down | 53.6 ± 2.3 | **53.9 ± 1.4** | one angle in 45 to 55 |
-| At 12.7 kHz | 67 | **72** | |
-| 45 degree wobble | 4.8 | **4.6** | 5 or less |
-| Lowest throat resistance, 0.8 to 5.6 kHz | 0.39 | **0.52** | |
-| Corners ahead of the top | 2.0 mm | 1.4 mm | 2 mm or less |
-| Centre bulge | 0 % | 2 % | 8 % or less |
-| Largest wall move | | 6.5 mm | |
-| Waist near the driver (top centre) | 39 % | 47 % | you have not decided |
+The two versions of the working horn (files `w27` and `w29` in `data/walls/`):
+
+| | before | beam first | **hand-over** | your rule |
+|---|---|---|---|---|
+| Side to side | 76.9 ± 2.3 | 76.4 ± 1.1 | **76.5 ± 1.3** | one angle in 75 to 85 |
+| Up and down | 53.6 ± 2.3 | 53.9 ± 1.3 | **53.4 ± 1.3** | one angle in 45 to 55 |
+| Side to side at 12.7 kHz | 67 | 72 | **71** | |
+| Diagonal, 45 degrees | ± 4.8 | ± 4.6 | **± 1.9** | 5 or less |
+| Throat resistance at 826 Hz, the lowest point | 0.39 | 0.56 | **0.51** | |
+| Deepest dent in any slice | 6.3 mm | 8.1 mm | **3.0 mm** | your open question: does the waist look right? |
+| Corners ahead of the top | 2.0 mm | 1.0 mm | **1.1 mm** | 2 mm or less |
+| Centre bulge | 0 % | 2 % | **5 %** | 8 % or less |
+
+± is the average wobble over frequency.
 
 ![Before and after](figures/working_horn_before_after.png)
+![Slices](figures/working_horn_sections.png)
 ![What moved](figures/working_horn_wall_change.png)
 
-The check between the search frequencies, on a finer mesh, is running.
+**What got worse, or is still not right:**
+
+- The loading hump at 1.4 to 1.6 kHz grows from 1.7 to 1.95.
+- From 80 to 150 mm the slices have more, shallower dips (4 to 6, before 2 to 4), and at 150 mm a soft hump in the middle of the top. It is not an oval horn.
+- At 12.7 kHz the beam is still 5 degrees narrower than its average (before: 10).
+
+**Fine check** (frequencies halfway between the search points, finer mesh): still running when this was committed. The version two steps earlier passed it (0.441 on the search points, 0.432 on all points, ledger L19).
+
+**Independent check** (the project's own `run` command and its pinned Bempp solver on the same config file, none of my scratch code): **agrees** within 0.4 degrees and 0.01 in throat resistance at 826 Hz, 2, 3.3 and 4.8 kHz ([numbers](data/independent_check_w29.txt)). So the loading gain is real for this solver. The GPU solver is still the true second opinion, because this check uses the same solver library.
+
+## The part that changes how you work: wishes have a visible price
+
+One solve answers "what if" questions in seconds. Predictions for the working horn, ledger L16, L20, L21:
+
+| Wish | What it costs |
+|---|---|
+| Diagonal as steady as H and V (± 5 to ± 2) | almost nothing |
+| Throat resistance at 826 Hz of 0.43 / 0.51 / 0.58 / 0.60 | score 0.430 / 0.454 / 0.521 / 0.570 |
+| Dents of at most 5 mm / 3 mm anywhere | score 0.396 / 0.429 |
+| 15 handles / 63 / 123 | score 0.69 / 0.49 / 0.44 |
 
 ## Can we trust the map? (M)
 
@@ -46,12 +70,12 @@ The check between the search frequencies, on a finer mesh, is running.
 |---|---|
 | Blind test: predict 12 old GPU handle probes from one CPU solve | correlation 0.999, typical miss 0.012 where the score moved 0.27 |
 | Five wall movements really made and solved again | misses 0.5-0.8 % at 1 kHz, 0.3-0.7 % at 4 kHz, 1-2.4 % at 8 kHz, 3-5 % at 12.7 kHz |
-| Prediction of the three horns above | 0.578 / 0.526 / 0.454, solved 0.628 / 0.523 / 0.441 |
+| Predicted and then solved, six steps of 3 to 4 mm | 0.58 / 0.53 / 0.45 / 0.42 / 0.43 / 0.43, solved 0.63 / 0.52 / 0.44 / 0.42 / 0.47 / 0.44 |
+| One step that failed: 6 mm at the throat of a raw start, only 2 frequencies watched above 8 kHz | predicted 1.97, solved 3.73, rejected |
 | Driver to listener against listener to driver | equal within 0.1 % (1 kHz) to 3 % (12.7 kHz) of the loudest angle |
 
 ![Blind test](figures/blind_test.png)
-
-**The waist you were not sure about is not needed.** From the solve of `w26`, a version with half the waist (22 % instead of 47 %) is predicted to be as good or better: 0.415, 74 degrees at 12.7 kHz, resistance 0.56. Below about 15 % it starts to cost. It was a side effect of having few handles. The real solve is running.
+![Solves](figures/solves_race.png)
 
 **Why the old search got stuck:** too few handles, not too little room. From the same solve, 15 handles can reach about 0.69, 63 handles 0.49, 123 handles 0.44 (predictions, ledger L15). Every handle used to cost a solve. Now they are free.
 
@@ -61,7 +85,7 @@ The check between the search frequencies, on a finer mesh, is running.
 
 - **Wave 1:** the driver plays. Note the pressure everywhere on the wall, `p`.
 - **Wave 2:** the driver is silent. A small source stands where the listener is and plays into the horn. Note the wall pressure again, `q`. By reciprocity this is the wanted direction, travelling back to the driver.
-- **Multiply them on the wall:** `change at the listener = sum over the wall of push x (k² p q - slope(p) . slope(q))`.
+- **Multiply them on the wall:** `change at the listener = sum over the wall of (outward push) x (k² p q - slope(p) . slope(q))`.
 - For throat loading wave 2 is wave 1 itself. That map costs nothing.
 - All listening angles share one solve, because only the source changes, not the horn. Any number of handles then costs a multiplication.
 - It is a compass, not a map of the whole country: true for a few millimetres. Step, solve again, step.
@@ -82,15 +106,15 @@ This is why the gradient idea was put off in December (HF18K plan, C4: "needs BE
 
 ### B in detail: send the wave back
 
-- **Do:** solve once with the driver and the listening sources. Read the table for 60 smooth wall fields and 3 front-edge fields. Let the optimizer pick the best step of at most 3 mm (8 mm from a raw start) with the rules in it. Mesh, solve, repeat.
+- **Do:** solve once with the driver and the listening sources. Read the table for 60 smooth wall fields and 3 front-edge fields. Let the optimizer pick the best step with the rules in it: at most 3 to 4 mm, from a raw start 2.5 mm near the driver and more toward the mouth. Mesh, solve, repeat.
 - **Stops when:** the real gain is under half of the predicted gain twice, or under 0.02.
 - **Risk:** it walks downhill from its start. It will not jump to another family. That is what C and the archive are for.
 - **Needs in the GPU solver:** a point source at a listening position as one more right-hand side. The fork already solves several sources with one factorization ([TOOLCHAIN](../../../TOOLCHAIN.md), 2026-11-03), so the extra cost should be small (I).
 
 ### C in detail: textbook waves as starts
 
-- The start `os1` is drawn from textbook waves only: the flow lines of a round disc are hyperbolas, so the side wall is a hyperbola that ends at 40 degrees and the top wall one that ends at 25. Rounded-rectangle sections between them, a 60 mm roll at the mouth.
-- It is not a good horn: score 6.46, V only 30 to 35 degrees above 8 kHz. One step of option B brought it to 2.71.
+- The start is drawn from textbook waves only: the flow lines of a round disc are hyperbolas, so the side wall is a hyperbola that ends at 40 degrees and the top wall one that ends at 25. Rounded-rectangle sections between them, a 60 mm roll at the mouth.
+- It is not a good horn: score 6.46, V only 30 to 35 degrees above 8 kHz. Option B took it to **1.33** in five solves: H 76.7 ± 2.1, V 55.0 ± 4.5, and 77 degrees at 12.7 kHz. The next step is predicted at 1.14. One step in between failed and was thrown away: too big at the throat, too few frequencies watched (ledger L18).
 - Its value is that it comes from no earlier design of ours. Other cheap starts of this kind: two apex lines at different depths (the old constant-directivity recipe), or a mild waist, which was the best family in the round test.
 
 ### 0 in detail: the limit map
@@ -106,7 +130,7 @@ So V cannot hold 50 below about 1.6 kHz on this mouth, whatever the wall does. T
 
 ### A in detail: wave and wall together
 
-- One frequency, no solver, 5 seconds: 93 to 79 degrees at 1.5 kHz, 56 to 78 at 4 kHz, checked by an independent solver. One wall for seven frequencies: ± 7 to 11 degrees. (M, round horns)
+- One frequency, no solver, 5 seconds: 93 to 79 degrees at 1.5 kHz, 56 to 78 at 4 kHz, checked by an independent solver. One wall for seven frequencies: ± 7 to 11 degrees from three of four starts, worse from the fourth. (M, round horns)
 - It is your idea in its working form: do not demand the exact beam *and* a perfect wall. Allow a little of both errors and shrink them together. Photonics came to the same point ("objective-first", 2012) and then finished with option B's method.
 - As a start for B it saved about half the solves in one case of four, and led to no shape that ordinary starts miss.
 
@@ -132,9 +156,10 @@ A rigid wall must stop the air at every moment, not on average. In plain words, 
 
 ## Not proven
 
-- **Second solver.** These scores come from the CPU check solver with a faster scratch assembly (within 0.04 dB of the pinned solver at 2 kHz). The GPU solver should confirm them. Ready config: `configs/ff_w26.yaml`, commands in [PLAN.md](PLAN.md). The two solvers gave 0.762 and 0.755 for the same start horn.
+- **Second solver.** These scores come from the CPU check solver with a faster scratch assembly (within 0.04 dB of the pinned solver at 2 kHz). The GPU solver should confirm them. Ready config: `configs/ff_w29.yaml`, commands in [PLAN.md](PLAN.md). The two solvers gave 0.762 and 0.755 for the same start horn.
 - **Real driver, woofer, box, print.** The source is a flat 36 mm cap. At 12.7 kHz the result depends on the driver's exit wave.
-- **Buildability.** The top wall stays at the driver's height (18 to 19 mm) for the first 50 mm, before it was 30. The tightest bend along the side and top wall is 55 mm in radius, before it was 58, so 63 handles did not make finer ripples here.
+- **Buildability.** Slices near the driver are still a rounded X, not an oval. Bends along the wall are about as before: tightest 24 mm (26 before), front edge 12 mm (12 before). No print was made.
+- **A free wall finds every hole in a rule.** It did so once here: a limit on the centre dent moved the pinch 30 degrees to the side (ledger L21). Shape rules must cover the whole surface.
 - **Other goals.** Two horn families and one goal (80 x 50) tested.
 - Round-horn results do not carry over by themselves.
 
@@ -149,7 +174,7 @@ A rigid wall must stop the air at every moment, not on average. In plain words, 
 | Horns, Hipperson, Hargreaves, Cox 2026 (JAX-BEM) | 70 x 50 horn, 4 to 18 kHz, gradients through the whole solver, about 100 GB | Closest to us. We need two wall pressures instead | at the source |
 | Sound-hard objects, Takahashi 2021 | The same formula, 3D, with a point source as wave 2 | Confirms our formula | at the source |
 | Gyrotron launchers (170 GHz tubes), KIT 2019 | Correct the wall until both waves match. Built and measured | 96 % of the wanted beam. Smoothing the ripples from 1.5 to 29 mm radius cost 0.3 % | at the source |
-| Lamps and solar, Winston, US4237332 (1980) | A mirror along the lines of energy flow leaves the flow undisturbed | For a round disc the answer is a turned hyperbola, the same curve as the oblate spheroidal waveguide (I). Walls that are not round are possible if they are made of flow lines. That is your idea for rays, and our start `os1` | patent at the source |
+| Lamps and solar, Winston, US4237332 (1980) | A mirror along the lines of energy flow leaves the flow undisturbed | For a round disc the answer is a turned hyperbola, the same curve as the oblate spheroidal waveguide (I). Walls that are not round are possible if they are made of flow lines. That is your idea for rays, and our textbook start | patent at the source |
 | Low to high frequency, Borges and Greengard 2014 | Fit the low end first, add wall detail as frequency rises | Good rule for raw starts | at the source |
 
 Outside agent's full report: [research/outside_report.md](research/outside_report.md). Where it differs, this page wins.

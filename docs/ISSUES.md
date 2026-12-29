@@ -2,11 +2,18 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 02:05 ET - Wave first, wall second: hand-over horn
+
+- OPEN: GPU confirmation, now `configs/ff_w29.yaml` (replaces `ff_w26`). Passes dry run, size, shape and section checks ([plan, stage 0](evidence/field_first_2026-12-29/PLAN.md)).
+- OPEN, owner: the look. The pinch near the driver is 3.0 mm deep instead of 6.3, but the slices from 80 to 150 mm have more, shallower dips ([picture](evidence/field_first_2026-12-29/figures/working_horn_sections.png)).
+- OPEN, small: `tools/horn_sections.py` warns when a centre stands out. A pinch at the centre is allowed on purpose and only printed; a pinch beside the centre is not measured at all. A string stretched around the whole slice shows both in mm ([ledger L21](evidence/field_first_2026-12-29/LEDGER.md)).
+- CLOSED in simulation: the working FAV-013 wobbles at the diagonal. +-1.9 at 45 and +-2.5 at 35 degrees.
+
 ## 2026-12-29 01:25 ET - Wave first, wall second: results on the working horn
 
 - CLOSED: a free wall beats the 15-handle FAV-013 on a real solve with the shape rules met, 0.755 -> 0.441 ([ledger L16](evidence/field_first_2026-12-29/LEDGER.md)). CPU check solver.
 - CLOSED for this solver: "H at 12.7 kHz stays at 65-66 deg, needs the driver ring or exit size" (2026-12-27). 72 solved with the same driver ring.
-- OPEN: GPU confirmation, `configs/ff_w26.yaml` is ready and passes the dry run ([plan, stage 0](evidence/field_first_2026-12-29/PLAN.md)).
+- OPEN: GPU confirmation, `configs/ff_w26.yaml` is ready and passes the dry run (replaced by `ff_w29`, see above) ([plan, stage 0](evidence/field_first_2026-12-29/PLAN.md)).
 - OPEN, owner: allow a listening-point source in the solver fork (plan, stage 1).
 - NOTE for the one-surface speaker: its kickoff leaves gradients out as "a solver project". For rigid walls two wall pressures are enough.
 

@@ -200,3 +200,98 @@ Target 80 deg. The two upper runs stopped early; not tuned further.
 - **What went wrong in `os3`:** the beam at 12.7 kHz fell to 40 degrees, predicted 75. Two causes: 6 mm is nearly a quarter of a wavelength at 12.7 kHz (27 mm), and to save time only 2 frequencies above 8 kHz were solved.
 - **Rule from now on:** all 23 frequencies in every step. Move limit 2.5 mm near the driver, growing with distance (6 % of it), as the new handle-scaling note on main proposes. A step that comes out worse is rejected.
 - **What the step was trying to do:** V is 77 degrees at 1.8 kHz. The fit answers by pulling the top edge forward, from 183 to 205 mm. The working horn has 229. The method finds the same cure by itself.
+
+## L19 - 2026-12-29 01:23 ET - Fine check of `w26`: the gain is real between the search points
+- **How:** 22 frequencies halfway between the 23 search points, the top four again with 8 instead of 6 elements per wavelength, 12 directions around the axis (`dense4.py`, `denseread.py`, `data/dense_w26.txt`).
+
+| `w26` | score | H | V | lowest Re z |
+|---|---:|---|---|---:|
+| 23 search points | 0.441 | 76.5 +-1.20 | 53.9 +-1.36 | 0.52 |
+| all 45 points | **0.432** | 76.4 +-1.14 | 53.8 +-1.35 | 0.52 |
+
+- **Mesh:** H at 12.7 kHz 72.2 with 6 and 71.9 with 8 elements per wavelength. Same within 0.4 degrees at all four.
+- **Weak spot:** the diagonal. Around the axis, 1.6 kHz up: 0: +-1.3, 20: +-3.7, 30: +-4.8, 35: +-5.1, **40: +-5.3**, 45: +-5.2, 60: +-4.5, 90: +-1.5. The limit of 5 holds on the search points only (4.6). L24 has +-5.1 at 40, so it is no worse than before, but not fixed.
+
+## L20 - 2026-12-29 01:28 ET - `w27` solved: 0.424. And a correction: its waist is NOT half as strong
+- **`w27` solved:** 0.424 (predicted 0.415), H 76.4 +-1.07, V 53.9 +-1.33, 72 at 12.7 kHz, lowest Re z 0.56, 45 degrees +-4.6, 35 degrees +-4.6, corner 1.0 mm ahead, no warning.
+- **CORRECTION of L17:** the project's bulge number fell from 47 to 22 %, and I read that as half the waist. It is not. That number compares the centre with an ellipse through the wall beside it, and that wall moved in too. The dent itself, measured as greatest height minus centre height of the slice (`dents.py`):
+
+| | L24 (`w24`) | `w26` | `w27` |
+|---|---:|---:|---:|
+| deepest dent at the top centre | 6.3 mm | 9.5 mm | 7.6 mm |
+| centre height / greatest height, 66 mm from the driver | 0.80 | 0.69 | 0.75 |
+
+- So L17's table shows only that a *wider, flatter* pinch is free. The question had to be asked again with the dent in mm.
+- **Asked again** (`step4.py --dent`, predictions from the solve of `w27`):
+
+| Wish | predicted score | dent | diagonal wobble 45 / 35 | H / V wobble | H at 12.7 kHz | lowest Re z |
+|---|---:|---:|---:|---|---:|---:|
+| none new, dent at most 6 | 0.377 | 6.3 mm | 4.5 / 4.6 | 0.92 / 1.20 | 74 | 0.58 |
+| dent 3 | 0.421 | 3.5 | 4.3 / 4.6 | 1.11 / 1.31 | 73 | 0.55 |
+| dent 3, diagonal 3 | 0.417 | 3.6 | 3.0 / 3.0 | 1.18 / 1.27 | 73 | 0.54 |
+| **dent 3, diagonal 2** | **0.429** | 3.7 | **2.0 / 2.0** | 1.27 / 1.29 | 72 | 0.54 |
+| dent 2, diagonal 2.5 | 0.446 | 2.8 | 2.5 / 2.5 | 1.34 / 1.33 | 71 | 0.54 |
+
+- **Reading:** a smoother throat and a diagonal as steady as H and V cost almost nothing. Nobody had asked for them, because every wish used to cost solves.
+- The version with dent 3 and diagonal 2 is `w28`, being solved now.
+
+## L21 - 2026-12-29 01:32 ET - `w28` solved: the diagonal is as steady as H and V, but the dent rule had a hole
+- **Solved:** score 0.471 (predicted 0.429). H 76.3 +-1.42, V 53.9 +-1.37, 74 at 12.7 kHz, lowest Re z 0.54, corner 1.1 mm ahead.
+- **Diagonal: +-4.8 (L24) to +-1.9 at 45 and at 35 degrees.** This part came out as predicted.
+- **Miss:** H at 11.3 kHz is 80 instead of 79 and 74 at 10 kHz, which costs 0.04.
+- **Hole in my rule:** I limited the dent at the top and side centre. It went to 3.2 mm there, but the pinch moved to 60 degrees, 7.9 mm deep. L24 has 6.3 mm in one place.
+- **New rule** (`step4.py --hull`): stretch a string around every slice; no point of the wall may lie more than a set distance inside it, at any angle.
+
+| From the solve of `w28`, predicted | score | deepest dent anywhere | diagonal 45 / 35 | H / V wobble | H at 12.7 kHz | lowest Re z |
+|---|---:|---:|---:|---|---:|---:|
+| 4 mm asked | 0.396 | 4.7 mm | 2.1 / 2.5 | 1.18 / 1.19 | 72 | 0.54 |
+| **2 mm asked** | **0.429** | **3.0 mm** | 2.0 / 2.5 | 1.31 / 1.23 | 71 | 0.51 |
+
+- The second line is `w29`, being solved now. If it holds, it is the horn to hand over: half the dents of L24, everywhere, for no loss.
+- **Lesson:** a free wall finds every hole in a rule. Write shape rules for the whole surface, not for two centrelines. This also holds for the project's own bulge check.
+
+## L22 - 2026-12-29 01:37 ET - Textbook start, corrected step: 2.66 -> 1.89 (real solve)
+- **`os2` again with all 23 frequencies:** 2.663 (2.714 on 12 frequencies).
+- **`os4`, the step taken again from `os2` with the rule of L18** (2.5 mm near the driver, up to 10 % of the distance farther out, all frequencies): **1.885**, predicted 1.775. H 77.0 +-2.2, V 56.2 +-6.0, 72 at 12.7 kHz, 45 degrees +-4.2, corner 1 mm ahead, lowest Re z 0.37. `os3` (3.73) stays rejected.
+- **What is left:** V between 1.6 and 2.3 kHz (70 degrees at 1.8 kHz) and loading. Next step predicted 1.29 (`os5`, queued).
+- **For scale:** the poor parent of the archive ended at 1.95 after a full handle search (spline ledger L18).
+
+## L23 - 2026-12-29 01:41 ET - Hand-over horn (`w29`) solved: 0.439, steady diagonal, dents half as deep but more of them
+- **Solved:** score 0.439 (predicted 0.429). H 76.5 +-1.34, V 53.4 +-1.26, 71 at 12.7 kHz. H at 8 / 9 / 10 / 11.3 / 12.7 kHz: 76, 78, 75, 79, 71. V there: 53, 55, 53, 54, 53.
+- **Around the axis:** 45 degrees +-1.9, 35 degrees +-2.5 (working horn +-4.8 at 45).
+- **Loading:** lowest Re z 0.51 at 826 Hz (0.39 before). **Side effect:** the hump at 1.4 to 1.6 kHz grows from 1.7 to 1.95. From 2 to 3.5 kHz it comes closer to 1 (1.28 against 1.50 at 2 kHz).
+- **Shape:** 466 x 311 x 244 mm outside, corner 1.1 mm ahead of the top, centre bulge at most 5 %, no shape warning.
+- **Correction to L21,** which said "half the dents, everywhere". Measured on all slices (`ripples.py`, `bends.py`):
+
+| Slice, mm from the driver | 38 | 50 | 58 | 66 | 74 | 82 | 94 | 108 | 122 | 136 | 150 | 165 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Before, deepest dent (mm) / dips around the slice | 2.7 / 4 | 5.3 / 4 | 6.2 / 4 | 6.3 / 4 | 5.5 / 4 | 4.2 / 2 | 2.4 / 2 | 1.9 / 2 | 2.4 / 4 | 3.5 / 4 | 4.5 / 4 | 5.1 / 2 |
+| After | 0.7 / 4 | 2.2 / 4 | 2.4 / 4 | 2.5 / 4 | 2.7 / 4 | 3.0 / 4 | 2.8 / 4 | 1.8 / 6 | 1.3 / 6 | 2.1 / 6 | 2.6 / 6 | 1.3 / 4 |
+
+- **In words:** the pinch near the driver is half as deep. From 80 to 150 mm there are more, shallower dips, and at 150 mm a soft hump in the middle of the top. It is not an oval horn.
+- **Bends along the wall** are about as before: tightest 24 mm (26 before), top line 46 mm (65 before), front edge 12 mm (12 before).
+- **Config:** `configs/ff_w29.yaml` and `ff_w29_dense.yaml`. Dry run 10,506 triangles, 5,414 dofs. Dense 17,229 triangles, 8,812 dofs, 55 frequencies. Size policy, shape check and section check pass.
+- **Next if the look bothers the owner:** a rule on the number of dips, or fewer fields around the horn. Price unknown.
+
+*(Number L24 is left out on purpose. "L24" is the nickname of the working horn, from the spline ledger.)*
+
+## L25 - 2026-12-29 01:47 ET - Textbook start: 6.46 to 1.33, and it holds 77 degrees at 12.7 kHz
+- **Chain:** `os1` 6.457, `os2` 2.663, `os3` 3.733 (rejected), `os4` 1.885, **`os5` 1.333** (predicted 1.289). Five solves, one of them thrown away.
+- **`os5`:** H 76.7 +-2.05, V 55.0 +-4.49, 77 at 12.7 kHz, 45 degrees +-3.6, 35 degrees +-3.5, lowest Re z 0.36, deepest dent 6.7 mm (at 175 mm), corner 1 mm ahead.
+- **What is left:** V is 80 at 1.55 kHz and 65 at 1.76 kHz (hand-over horn: 61 and 54, same mouth, so there is room), and loading below 1 kHz.
+- **Next step predicted 1.135.** Not taken. The question "does it work from a start that is not ours" is answered.
+- **For scale:** the original FAV-013 scores 2.78, the poor archive parent ended at 1.95 after a full handle search.
+
+## L26 - 2026-12-29 01:47 ET - Independent check of the hand-over horn: agrees within 0.4 degrees up to 4.8 kHz
+- **How:** the project's own `run` command on `configs/ff_w29.yaml`, only the frequency list and the solver changed (pinned Bempp instead of the GPU). Its own mesher, its own mesh (2,444 triangles for the quarter), nothing from my scratch code. Solve time 218 s for 4 frequencies.
+
+| Hz | H project / mine | V project / mine | throat z project / mine |
+|---:|---|---|---|
+| 826 | 81.9 / 81.9 | 106.4 / 106.3 | 0.507-1.199j / 0.513-1.208j |
+| 2,000 | 77.1 / 77.0 | 53.1 / 53.0 | 1.275+0.144j / 1.277+0.152j |
+| 3,311 | 76.5 / 76.7 | 53.2 / 53.1 | 1.046+0.142j / 1.038+0.149j |
+| 4,832 | 75.5 / 75.9 | 52.2 / 52.5 | 0.924+0.032j / 0.915+0.018j |
+
+- **So** the config file, the wall in it, the mesh and the solver chain are right. The loading gain is confirmed (0.51 at 826 Hz).
+- **Limit:** same solver library underneath (Bempp kernels), so this checks my assembly, mesh and reading, not the physics model. The GPU solver is the second opinion.
+- **An earlier try** on `w28` with the full 12.7 kHz mesh (42,000 triangles) got through none of its frequencies in 13 minutes and was stopped.
