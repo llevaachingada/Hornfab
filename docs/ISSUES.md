@@ -18,7 +18,8 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 
 ## 2026-12-29 09:54 ET - Six horns for a two-way
 
-- OPEN: 11 speakers to solve after the GPU batch ([handoff](handoffs/two_way_six_2026-12-29/README.md)). `7e305d5ec4c2` first: it opens up and loads well, but was never solved with a woofer or above 8 kHz.
+- CLOSED 13:00 ET: 11 speakers solved ([result](handoffs/two_way_six_2026-12-29/README.md)). `7e305d5ec4c2` (W3) opens up and loads well, but its beam closes from 80 to about 50 degrees above 8 kHz.
+- OPEN, owner: tune W1_12w, W2_12w and W3_12w? The woofer target has to be built into the tuning code first (12:15 entry).
 - OPEN: both tuning routes aim at 80 degrees from 900 Hz and would close a horn that should open toward the woofer. The woofer target exists (`home_handoff_12k7_r3v50`) but is not wired to either.
 - NOTE: the speaker loss does not see the beam narrowing to 58 degrees at 1.1 kHz in `wrap051`. Read the hand-over plot next to it.
 

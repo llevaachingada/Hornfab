@@ -2,6 +2,13 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 13:15 ET - Eleven speakers solved, three picks for the 12-inch, nothing tuned
+
+- All eleven solved on the GPU, 12:28 to 13:00 ET, no failure (VRAM 1473 MiB before). [Result and plots](handoffs/two_way_six_2026-12-29/README.md).
+- Match score with the 12-inch, lower is better: W2 2.74 to 2.77, W1 2.85 to 2.91, B1 3.98 and 4.58, W3 4.26 and 4.45, `wrap027` 4.75. W1 and W2 follow the woofer within 0.5 dB side to side, no other horn within 1.4.
+- **Picks:** W1_12w (clean shape), W2_12w (lowest score, corners need repair), W3_12w (best loading of the openers, beam closes to 52 x 39 degrees at 12.7 kHz). B1 left out: 4 to 6 dB too narrow, set by its mouth width.
+- New: `scripts/match.py`, `step2.py`, `picks.py` in the handoff. The crossover search now runs while the next speaker solves. No scoring, brief, queue or generator change.
+
 ## 2026-12-29 12:35 ET - GPU batch finished, 23 of 23. The wall map runs on the PC. Eleven speakers being solved
 
 - 103 minutes, no failure, peak 2923 MiB ([results](handoffs/gpu_runs_2026-12-29/results/RESULTS.md), [ledger L39](evidence/field_first_2026-12-29/LEDGER.md)). Gate and `map_pilot` passed. All nine horns and five speakers that were only predicted came out within 0.05 of the prediction.

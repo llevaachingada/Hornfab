@@ -1,6 +1,6 @@
 # Six horns for a two-way with a 10- or 12-inch woofer
 
-**Status: LIVE, ready to run.** Written 2026-12-29. Owner's question: which 5 or 6 horns get the wall-tuning method next, and how are they chosen and solved?
+**Status: steps 1 to 3 done 2026-12-29 13:15 ET, waiting for the owner's word on the three picks. Nothing tuned.** Written 2026-12-29. Owner's question: which 5 or 6 horns get the wall-tuning method next, and how are they chosen and solved?
 **Parent integrator:** the agent thread that takes this over. It alone commits and pushes. Branch: `claude/eloquent-mendel-inyaoo`.
 Simulation only. Labels: **M** measured in our own solves, **P** predicted, not solved.
 
@@ -9,7 +9,23 @@ Simulation only. Labels: **M** measured in our own solves, **P** predicted, not 
 > Rank with `scripts/match.py` (`two_way_match_r1`): `home_handoff_12k7_r3v50` of 16 December, with the match taken against the woofer actually used and in both planes.
 > Report measure of this handoff, not project scoring. Never rank it against J, F, L or r3v50.
 
-## Answer
+## Result of step 2: eleven speakers solved, three picks
+
+![The three picks](figures/step2_picks.png)
+
+| | Pick | Match score | Why | What tuning must fix |
+|---|---|---:|---|---|
+| 1 | **W1_12w** | 2.91 | Follows the 12-inch within 0.4 dB side to side. Clean shape. Best top octave of the openers: 73 x 49 deg at 12.7 kHz | Loading 0.26. Too wide up and down below 950 Hz |
+| 2 | **W2_12w** | 2.74 | Lowest score, 0.5 dB side to side, 70 x 48 deg at 12.7 kHz | Corners 18 mm ahead of the top (shape rule). Loading 0.28 |
+| 3 | **W3_12w** | 4.26 | Best loading of the horns that open up, 0.38. 1.4 dB side to side | Beam closes above 8 kHz: 52 x 39 deg at 12.7 kHz. 7 deg wobble |
+
+- **The four W1 and W2 versions with a 12-inch (2.74 to 2.91) are a tie.** The wrapped ones were preferred because they hold about 6 deg more side to side and 5 to 7 deg more up and down at 12.7 kHz. The plain ones cross over slightly better (loss 1.34 and 1.39 against 1.46 and 1.54).
+- **B1_12p scores better than W3 (3.98) and was still left out.** It is the steadiest and loads best (0.53), but it is 4.2 dB too narrow side to side and 6.1 dB up and down. Its 460 mm mouth decides that; a few millimetres of wall cannot.
+- **W3's top octave can probably be won back (inferred).** B1 has the same 36 mm exit and holds 70 deg. The long-throat wrapped horn went from 52 to 70 deg at 12.7 kHz in three wall steps ([ledger L31 to L36](../../evidence/field_first_2026-12-29/LEDGER.md)).
+- **Up and down, no horn follows its woofer** closer than 2.9 dB. At the crossover the speaker's own up-and-down beam is set by the spacing of the two drivers: a deep null about 30 deg below the axis.
+- Every plot, both planes: [12-inch](figures/step2_12inch.png), [10-inch](figures/step2_10inch.png). Full table: [data/step2.md](data/step2.md).
+
+## Answer (as written before step 2)
 
 1. **Solve these six as complete speakers first, tune the best three after.** Tuning moves the wall a few millimetres. It cannot turn a horn that stays narrow into one that opens up toward the woofer; mouth width decides that.
 2. **The horns that open up are the best lead.** They hand over to the woofer in one smooth line, and with the horn on its own EQ they lose least: 1.34 to 1.50 near 850 Hz, against 1.57 for `wrap051` and 1.77 for `wrap027` (M).
@@ -161,9 +177,9 @@ Three things are **not ready** and belong to this step:
 
 ## Hand back
 
-- [ ] `table` output and `data/handover.json`, new figure (`scripts/figure.py`), the three picks with reasons
-- [ ] Status here and in the [register](../README.md), `docs/ACTIVE_STATE.md`, `docs/CONTINUITY.md`, `docs/ISSUES.md`
-- [ ] `tools/agent/docs_health.py` clean, commit, push, remote SHA compared, no leftover files of yours
+- [x] `table` output and `data/handover.json`, new figures (`scripts/step2.py`, `scripts/picks.py`), the three picks with reasons
+- [x] Status here and in the [register](../README.md), `docs/ACTIVE_STATE.md`, `docs/CONTINUITY.md`, `docs/ISSUES.md`
+- [x] `tools/agent/docs_health.py` clean, commit, push, remote SHA compared, no leftover files of yours
 
 | File | What |
 |---|---|
@@ -172,5 +188,6 @@ Three things are **not ready** and belong to this step:
 | `scripts/menu_cma_me.py` | the CMA-ME menu |
 | `scripts/match.py` | match with the 10- or 12-inch in both planes, for every solved speaker |
 | `scripts/step2.py` | result table and hand-over plots, both planes |
+| `scripts/picks.py` | sheet of the picks: shape and dispersion maps of the whole speaker |
 | `scripts/figure.py` | the picture above |
 | `data/` | archive map and hand-over curves |
