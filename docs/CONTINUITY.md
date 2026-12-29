@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 10:05 ET - 23 GPU runs handed to the session on the PC (nothing run yet)
+
+- Owner asked for more runs from the wall-map results, executed on the local GPU. [Handoff with commands, gates and predictions](handoffs/gpu_runs_2026-12-29/README.md); parent integrator is the session on the PC.
+- Contents: both finished wrapped horns first, five new complete speakers, four horns alone (two of them FAV-013), five ladders for throat length and mouth height, four box positions, one pilot that builds the wall map on the GPU.
+- Checked on the CPU only: size policy, shape, mesh and clearances for all; scoring gives back the known 2.479 and 1.915; map route within 0.5 % of the known map up to 4.8 kHz, 2.0 % at 10 kHz ([ledger L38](evidence/field_first_2026-12-29/LEDGER.md)). No project code, scoring or queue change.
+
 ## 2026-12-29 07:15 ET - Wrapped speaker horn finished: 1.80 by the December score, or three times its parent's loading (CPU, GPU check to come)
 
 - **Short horn, two wall steps:** complete speaker 1.796, `wrap051` 2.03, parent 2.21. H 76.6 +-0.8, V 54.6 +-3.8, 78 at 12.7 kHz. Loading unchanged (0.12).

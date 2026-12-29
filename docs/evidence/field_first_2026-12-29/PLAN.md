@@ -51,6 +51,8 @@ If "GPU busy" and exit code 3 appears: stop and wait, do not retry in a loop.
 
 ## Stage 1: the listening source in the solver
 
+**Try the cheaper way first (2026-12-29):** a small pulsating ball in the mesh does the same job with today's solver. Pilot: job `map_pilot` in the [GPU batch](../../handoffs/gpu_runs_2026-12-29/README.md). If it passes, this stage is not needed.
+
 - **Where:** the project's fork `hornlab-beat-bem`, new branch from the pinned commit. Rules: [FORKS.md](../../guides/FORKS.md).
 - **What:** for each listening point add one right-hand side made from a point source there. Same matrix, same factorization. Return the wall pressure for each point. Off by default.
 - **Already there:** wall pressure output (`surface_traces=True`), several sources with one factorization (`velocity_sources`, up to 8), driver pressure. So this is a small addition, not a new solver.

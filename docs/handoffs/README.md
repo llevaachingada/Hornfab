@@ -19,6 +19,7 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
+| [gpu_runs_2026-12-29](gpu_runs_2026-12-29/README.md) | **Ready to run on the PC.** 23 GPU jobs from the wall maps: confirm both wrapped horns, five new complete speakers, throat and mouth ladders, box positions, and a pilot that builds the wall map on the GPU |
 | [one_surface_speaker_2026-12-27](one_surface_speaker_2026-12-27/README.md) | **Kickoff for the next plan**: horn, cabinet and woofer as one surface, and a loading score in dB. Plan only, nothing built. With [loading evidence](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) and [research](one_surface_speaker_2026-12-27/02_ONE_SURFACE_RESEARCH.md) |
 | [plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11](../plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) | The governing plan, Rev 6.2: whole loudspeaker first. Lane A idle since mid December |
 | [THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16](THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) | Planned scoring change. Not promoted, today's scoring stays. [New evidence of 2026-12-27](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) questions its formula |

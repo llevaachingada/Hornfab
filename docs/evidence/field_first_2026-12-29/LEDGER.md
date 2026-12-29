@@ -442,3 +442,10 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **PC script:** checks the real clearances instead of the 5 mm grid of the December pose rule. Long throat 18.3 mm to the box and 43.6 mm in front of the cone, short horn 12.7 and 34.4 (limits 11.5 and 31.5).
 - **Slip:** my job queue reached its two-hour limit and was stopped once; one job was lost and restarted.
 - **Finer mesh at 12.7 kHz, long throat** (7 instead of 6 elements per wavelength): H 69.9 against 69.8, V 53.5 against 53.5.
+
+## L38 - 2026-12-29 10:05 ET - 23 GPU runs prepared, and a way to build the wall map on the GPU without touching the solver
+- **Owner:** design more runs for the local GPU, with a handoff and a pull request. [Handoff](../../handoffs/gpu_runs_2026-12-29/README.md). Nothing in it has run on a GPU yet.
+- **Wall map without a new source type:** the solver already returns wall pressure and drives any tagged surface. A 20 mm pulsating ball at 10 m gives the same wall pressure pattern as a point source (difference 0.01 % at 2 kHz, 0.27 % at 6.2 kHz). Its strength cancels out.
+- **Whole route tested with the CPU solver in place of the GPU,** long throat, 9 listening directions, 131 wall movements: level slopes within 0.5 % of the known map at 900 Hz, 2.3 and 4.8 kHz; 2.0 % at 10 kHz.
+- **New horns, predicted from the maps, not solved.** Long throat: home score 0.87 with a steadier vertical, resistance 0.48 when loading is asked for, 1.88 as a speaker with the horn on its own EQ. Short horn: December score 1.73. FAV-013: resistance 0.62 at home score 0.48, or home score 0.37 for beam only.
+- **Limit:** single precision on the GPU and its near-field rule are the open risk of the pilot. That is what it tests.

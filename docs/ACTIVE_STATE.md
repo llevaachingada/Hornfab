@@ -25,7 +25,7 @@ One page. **Written 2026-12-29.** A pointer, not proof: check with the commands 
 
 ## Waiting for the owner
 
-1. Wave first: allow one new source type in the solver fork, so the wall map runs on the GPU? Report a second speaker score with the horn channel on its own EQ, because today's punishes loading? Which wrapped horn leads, short or long throat? [Plan](evidence/field_first_2026-12-29/PLAN.md), [page](evidence/field_first_2026-12-29/WRAPPED_HORN.md).
+1. Wave first: [23 GPU runs are ready](handoffs/gpu_runs_2026-12-29/README.md) for the session on the PC, including a pilot that builds the wall map on the GPU without a solver change. Report a second speaker score with the horn channel on its own EQ, because today's punishes loading? Which wrapped horn leads, short or long throat? [Plan](evidence/field_first_2026-12-29/PLAN.md), [page](evidence/field_first_2026-12-29/WRAPPED_HORN.md).
 2. Next step for spline handles: build and try the distance-scaled layout with the diagonal on the corner (L27, L28)? The new FAV-013 has a strongly waisted throat 37 to 65 mm from the driver: does it look right, and can it be built? Still open: handles on `wrap051`, which need a half-model version.
 3. Run nights on Boundary Lab's engine (WP6)? Measured equal ([E27](evidence/boundary_lab_integration_2026-12-25/README.md)). It needs a change to the frozen contracts.
 4. Let a night write its five Boundary Lab files as its last step?

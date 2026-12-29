@@ -70,15 +70,7 @@ A smoother B exists (`data/walls/wrap_b4_wall.npy`, horn alone solved): waves do
 
 ## Try it on the GPU
 
-Paste into a Claude session on the PC with the GPU:
-
-```text
-Fetch branch claude/eloquent-mendel-inyaoo. With no other GPU job running, from the repo root:
-1. .venv\Scripts\hornlab-search.exe run --config docs\evidence\field_first_2026-12-29\configs\wr_long_throat_dense.yaml --mode screen
-2. .venv\Scripts\python.exe -B docs\evidence\field_first_2026-12-29\scripts\wrap\pc_speaker.py wr_long_throat wr_short
-Write home score, H, V, lowest throat resistance and both speaker scores J into docs\evidence\field_first_2026-12-29\LEDGER.md.
-Also copy runs\wrap_speakers_2026-12-17\spec\wrap051.json into docs\evidence\field_first_2026-12-29\data\. Commit and push.
-```
+Both horns are the first jobs of the [GPU batch of 23 runs](../../handoffs/gpu_runs_2026-12-29/README.md). Follow that page; it replaces the two commands that stood here.
 
 Expected from the CPU: J 2.48 for the long throat, 1.80 for the short horn. Pass: within 0.1 of both, and throat resistance above 0.35 for the long throat.
 

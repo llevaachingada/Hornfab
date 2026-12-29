@@ -4,7 +4,9 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 
 ## 2026-12-29 06:45 ET - Wrapped speaker horn, ready for the GPU
 
-- OPEN: GPU check of both wrapped horns, alone and as complete speakers. Text to paste: [WRAPPED_HORN.md](evidence/field_first_2026-12-29/WRAPPED_HORN.md#try-it-on-the-gpu).
+- OPEN, for the session on the PC: run the [GPU batch of 23 jobs](handoffs/gpu_runs_2026-12-29/README.md). Its first two jobs are the GPU check of both wrapped horns.
+- OPEN: `speaker.py` and `gpu_map.py` in that batch have never run through a real GPU solve.
+- FOUND, not changed: `wrap_speakers.py` looks for solved horns only in `runs/2026*`, so it fails from 1 January 2027. The batch uses its own lookup.
 - OPEN, owner: which one leads, the short horn (1.80 by the December score, weak loading) or the long throat (resistance 0.39, December score 2.48)? Recommendation: the long throat.
 - OPEN, small: free-wall steps add up to waves of 0.5 to 0.8 mm along the top and bottom line. Halving them is free, removing them is not ([ledger L36](evidence/field_first_2026-12-29/LEDGER.md)).
 

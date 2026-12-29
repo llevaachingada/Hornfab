@@ -1,0 +1,56 @@
+# GPU batch from the wall maps. How to run: README.md in this folder. Jobs run one after the other, most useful first.
+night: gpu_runs_2026-12-29
+lane: gpu
+jobs:
+  # 1. Confirm the two finished horns. Read these two before trusting the rest
+  - {id: spk_long_throat, kind: command, timeout_s: 3600, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/speaker.py', spk_long_throat]}
+  - {id: spk_short, kind: command, timeout_s: 3600, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/speaker.py', spk_short]}
+  - {id: wr_long_throat_dense, kind: command, timeout_s: 2400, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\hornlab-search.exe', run, --config, 'runs/gpu_batch_2026-12-29/configs/wr_long_throat_dense.yaml', --mode, screen]}
+  - {id: wr_short_dense, kind: command, timeout_s: 2400, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\hornlab-search.exe', run, --config, 'runs/gpu_batch_2026-12-29/configs/wr_short_dense.yaml', --mode, screen]}
+  # 2. New horns from the wall maps, as complete speakers
+  - {id: spk_lt_vert, kind: command, timeout_s: 3600, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/speaker.py', spk_lt_vert]}
+  - {id: spk_lt_xo, kind: command, timeout_s: 3600, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/speaker.py', spk_lt_xo]}
+  - {id: spk_lt_load, kind: command, timeout_s: 3600, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/speaker.py', spk_lt_load]}
+  - {id: spk_lt_big, kind: command, timeout_s: 3600, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/speaker.py', spk_lt_big]}
+  - {id: spk_sh_score, kind: command, timeout_s: 3600, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/speaker.py', spk_sh_score]}
+  # 3. New horns from the wall maps, horn alone
+  - {id: lt_round, kind: command, timeout_s: 1500, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\hornlab-search.exe', run, --config, 'runs/gpu_batch_2026-12-29/configs/lt_round.yaml', --mode, screen]}
+  - {id: sh_beam, kind: command, timeout_s: 1500, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\hornlab-search.exe', run, --config, 'runs/gpu_batch_2026-12-29/configs/sh_beam.yaml', --mode, screen]}
+  - {id: fa_load, kind: command, timeout_s: 1500, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\hornlab-search.exe', run, --config, 'runs/gpu_batch_2026-12-29/configs/fa_load.yaml', --mode, screen]}
+  - {id: fa_beam, kind: command, timeout_s: 1500, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\hornlab-search.exe', run, --config, 'runs/gpu_batch_2026-12-29/configs/fa_beam.yaml', --mode, screen]}
+  # 4. Can the GPU build the wall map itself?
+  - {id: map_pilot, kind: command, timeout_s: 7200, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/gpu_map.py']}
+  # 5. Ladders: throat length and mouth height, horn alone
+  - {id: len_m15, kind: command, timeout_s: 1500, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\hornlab-search.exe', run, --config, 'runs/gpu_batch_2026-12-29/configs/len_m15.yaml', --mode, screen]}
+  - {id: len_p15, kind: command, timeout_s: 1500, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\hornlab-search.exe', run, --config, 'runs/gpu_batch_2026-12-29/configs/len_p15.yaml', --mode, screen]}
+  - {id: len_p30, kind: command, timeout_s: 1500, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\hornlab-search.exe', run, --config, 'runs/gpu_batch_2026-12-29/configs/len_p30.yaml', --mode, screen]}
+  - {id: top_p15, kind: command, timeout_s: 1500, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\hornlab-search.exe', run, --config, 'runs/gpu_batch_2026-12-29/configs/top_p15.yaml', --mode, screen]}
+  - {id: top_p30, kind: command, timeout_s: 1500, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\hornlab-search.exe', run, --config, 'runs/gpu_batch_2026-12-29/configs/top_p30.yaml', --mode, screen]}
+  # 6. Where should the long throat sit on the box?
+  - {id: spk_long_S230, kind: command, timeout_s: 3600, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/speaker.py', spk_long_S230]}
+  - {id: spk_long_S240, kind: command, timeout_s: 3600, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/speaker.py', spk_long_S240]}
+  - {id: spk_long_back10, kind: command, timeout_s: 3600, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/speaker.py', spk_long_back10]}
+  - {id: spk_long_fwd15, kind: command, timeout_s: 3600, env: {HORNLAB_GPU_LOCK: refuse},
+     argv: ['.venv\Scripts\python.exe', -B, 'docs/handoffs/gpu_runs_2026-12-29/speaker.py', spk_long_fwd15]}
