@@ -1,6 +1,6 @@
 # Six horns for a two-way with a 10- or 12-inch woofer
 
-**Status: steps 1 to 4 done 2026-12-29 16:12 ET. The three picks are tuned and solved as complete speakers; the owner decides on the shapes.** Written 2026-12-29. Owner's question: which 5 or 6 horns get the wall-tuning method next, and how are they chosen and solved?
+**Status 2026-12-29 18:30 ET: the ranking below is overtaken.** Everything here was compared near 833 Hz. With crossover, slopes and EQ free, every speaker is best at 400 to 600 Hz and two other horns win, **B1 and the long throat, over the 12-inch at 450 to 500 Hz**: [everything in the DSP free](../../evidence/free_dsp_2026-12-29/README.md). Use `system_best.py` and `place.py`. Steps 1 to 4 were done by 16:12 ET. Written 2026-12-29. Owner's question: which 5 or 6 horns get the wall-tuning method next, and how are they chosen and solved?
 **Parent integrator:** the agent thread that takes this over. It alone commits and pushes. Branch: `claude/eloquent-mendel-inyaoo`.
 Simulation only. Labels: **M** measured in our own solves, **P** predicted, not solved.
 

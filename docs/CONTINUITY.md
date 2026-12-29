@@ -2,6 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 18:30 ET - Everything in the DSP free: other horns win, no deep null left
+
+- **Owner:** crossover, slopes and EQ are easily changed; horn, woofer and position are the hard facts. Optimize it all together. In AGENTS.md as a note.
+- **Result:** every solved speaker is best with a crossover at 400 to 600 Hz. **B1 and the long throat over the 12-inch, 450 to 500 Hz,** are the finalists, checked on dense solves and with fine sweeps. Up and down at most 9 dB is lost, 60 degrees below the axis (W2 at 833 Hz: 23 dB at 35 degrees). Position not critical. [Page](evidence/free_dsp_2026-12-29/README.md).
+- **Needs a 1.4-inch coaxial driver** (B&C DCX464 or BMS 4594, rated from 300 Hz). With the HF1440 at 700 Hz the best score is about 3.0 instead of 2.3 to 2.4.
+- Overtaken: the ranking W2, W1, W3 at 833 Hz, the 185 mm horn proposal, the need for a cabinet that allows closer spacing.
+- No scoring, brief, queue, generator or solver change.
+
 ## 2026-12-29 17:30 ET - Null up and down: crossovers searched again, W3 solved closer, low horn proposed
 
 - **Crossover search with a 40 degree window** and on-axis limits: the hole in the map of W1 and W2 shrinks from 8 to 10 % to 2.0 %, ripple no worse. No solve. [Result](evidence/vertical_null_2026-12-29/README.md#checked-new-crossovers-and-two-solves), [maps](handoffs/two_way_six_2026-12-29/figures/crossover40_maps.png).

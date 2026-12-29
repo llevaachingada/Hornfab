@@ -21,7 +21,8 @@ Owner, 2026-12-29: consider this before ranking or tuning, and **ask the owner w
 
 | The horn is for | Look at | What that score does not see |
 |---|---|---|
-| A two-way, over a 10- or 12-inch, crossover about 800-1100 Hz | `two_way_match_r1` ([match.py](../handoffs/two_way_six_2026-12-29/scripts/match.py)): match with the woofer really used, H and V, 800-1500 Hz, one steady angle above | New on 2026-12-29, a report measure, not promoted. Weights are choices. Not wired to any search or tuning route |
+| **A complete two-way, best possible** | System score with the DSP free ([system_best.py](../handoffs/two_way_six_2026-12-29/scripts/system_best.py), [result](../evidence/free_dsp_2026-12-29/README.md)): every horn and woofer gets its own best crossover, then compare | Report measure, weights are choices. Real drivers and bass are not in it. Say which driver the crossover needs |
+| A two-way, over a 10- or 12-inch, crossover fixed at about 800-1100 Hz | `two_way_match_r1` ([match.py](../handoffs/two_way_six_2026-12-29/scripts/match.py)): match with the woofer really used, H and V, 800-1500 Hz, one steady angle above | New on 2026-12-29, a report measure, not promoted. Weights are choices. Not wired to any search or tuning route |
 | Same, inside a search | `home_handoff_12k7_r3v50` / `r3v60` ([handoff_cma.py](../evidence/reference_speaker_2026-12-14/scripts/handoff_cma.py)) | Up and down is not matched. The woofer is a mean of a 10- and a 12-inch |
 | One constant angle as low as possible, no woofer in mind | `home_w1_12k7_v1`, the J many `hornlab-search run` configs print | **Marks down a horn that opens toward the woofer:** H is held from 900 Hz, V from 1600 Hz |
 | A finished speaker: does the crossover work? | Speaker loss `L_spk` ([speaker_score.py](../../hornlab_search/system/speaker_score.py)) | No term for the match with the woofer. One shared EQ of +-6 dB counts good loading as an error |

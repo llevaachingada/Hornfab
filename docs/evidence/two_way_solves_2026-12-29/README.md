@@ -25,6 +25,7 @@ python -B docs/handoffs/two_way_six_2026-12-29/scripts/two_way_set.py check W1_1
 |---|---|
 | `step2/` | The eleven speakers of 2026-12-29. `W1_12w` = horn W1, 12-inch, `w` wrapped round the woofer, `p` plain. Speaker solve, horn alone to 12.7 kHz, shape, meshes, settings |
 | `tune/` | Tuning toward the 12-inch: eight tuned speakers (`w2_1`, `w1_3h`, `w3_2` are the results; `w3_2S220` is W3 220 mm above the 12-inch, `w3_2T190` W3 190 mm above the 10-inch; `w1_1` failed, `w1_2` closes at the top, `w3_1` pinches in the throat), and `shapes_w1`, `shapes_w2`, `shapes_w3` with every shape tried: `wall.npy`, `meta.json` (what was asked, prediction), `curves.npz` (horn alone, both cuts and throat impedance; `curves_fine.npz` with the fine sweep), and `map.npz`, the wall map, where one was made. A map lets you price new steps without a GPU: `tune12.py price w2L15 "mm=1,rel=.01,lip=1.5,wlead=6"`. [How to use them](../../handoffs/two_way_six_2026-12-29/scripts/tune12.py) |
+| `place/` | Finalists of [everything in the DSP free](../free_dsp_2026-12-29/README.md) on the dense grid: 51 frequencies from 40 Hz. The name says horn, woofer, spacing, mm further ahead |
 | `december/` | The seven older speakers they are compared with |
 | `step1/` | The 23-run GPU batch: 11 speakers (`spk_`) and 18 horn-alone solves (`horn_`). Wrapped 10-inch horns shaped for one angle from 900 Hz |
 | `horns/` | The six original horns W1, W2, W3, B1, A1, A2 as first solved |

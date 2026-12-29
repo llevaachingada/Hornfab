@@ -367,6 +367,7 @@ Sixteen folders present in the checkout but absent from this catalog; recorded h
 
 Titles as written in each folder, newest first. Open the folder for the outcome.
 
+- [free_dsp_2026-12-29](free_dsp_2026-12-29/README.md) - 2026-12-29 - Crossover, slopes, EQ, delay free for 41 solved speakers: best at 400 to 600 Hz, no deep null left, B1 and long throat over the 12-inch win, needs a coaxial 1.4-inch driver
 - [vertical_null_2026-12-29](vertical_null_2026-12-29/README.md) - 2026-12-29 - Null up and down at the crossover of W1, W2 and W3: 250 mm spacing is 0.61 wavelength, the crossover search looks at +-20 degrees only. New crossovers shrink the hole from 8 to 10 % of the map to 2 %; W3 solved at 220 and 190 mm: the null moves to 50 to 60 degrees below, it does not go away
 - [two_way_solves_2026-12-29](two_way_solves_2026-12-29/README.md) - 2026-12-29 - Solve data of 37 two-way speakers and their horns: fields, meshes, shapes, wall maps, checksummed, one command to restore
 - [field_first_2026-12-29](field_first_2026-12-29/README.md) - 2026-12-29 - Wave first, wall second: the literal version fails; the returned-wave wall map works. Working FAV-013 0.755 to 0.439 in 6 solves with a steady diagonal and shallower dents, confirmed on the GPU (0.463); wrapped speaker horn on its box: 1.80 by the December speaker score (`wrap051` 2.03) or three times its parent's loading (CPU); options and runbook

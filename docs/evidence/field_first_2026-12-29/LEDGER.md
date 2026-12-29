@@ -513,3 +513,12 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **Estimating a new speaker from a horn solved alone:** needs the horn's place relative to the microphone centre (offset fitted on five speakers, right within 20 mm). Even then it is too kind by 3 to 4 dB for W3 and useless for W1 and W2. Order only.
 - **Archive:** five clean low horns, 339 to 384 mm wide and 185 to 208 mm high, fit 185 to 195 mm from a 12-inch on today's box. [Proposal](../../handoffs/low_wide_horn_2026-12-29/README.md).
 - **Throat rule replaced by the owner:** a nearly straight section is allowed if a fine sweep shows the beam holds to the top of the band.
+
+## L45 - 2026-12-29 18:30 ET - I compared everything at the wrong crossover. With the DSP free, B1 and the long throat win
+- **Owner, 17:42 ET:** crossover, slopes and EQ are easily changed, geometry and woofer are the hard facts, optimize it all together.
+- **Free search over 41 speakers and places** ([page](../free_dsp_2026-12-29/README.md)): best crossover 380 to 640 Hz for all of them. Score of B1 with the 12-inch 2.2 at 400 to 450 Hz, 4.4 at 833 Hz. W2 2.8 at 600 Hz, 3.3 at 833.
+- **The null, the 185 mm spacing and the need for a horn that opens like a 12-inch were consequences of 833 Hz.** B1, left out in the morning, is a finalist.
+- **Position hardly matters then:** 2.13 to 2.20 from 250 to 340 mm.
+- **What decides now:** the compression driver. Coaxial 1.4-inch drivers are rated from 300 Hz, the HF1440 from 700 Hz.
+- **Mistake on the way:** the first score measured interference from 480 Hz only. Fixed to 300 Hz, the order stayed.
+- **Lesson:** never compare hardware at a fixed crossover. `home_w1_12k7_v1` was not a wrong score after all for a horn that crosses at 450 Hz: B1 has the best one.

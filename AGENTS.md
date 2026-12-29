@@ -65,6 +65,13 @@ Before you rank, tune or queue horns, say in one line what the horn is for and w
 
 Which score sees what: [Scoring reference, "Which score fits the job?"](docs/knowledge/SCORING_REFERENCE.md#which-score-fits-the-job).
 
+## Owner note 2026-12-29: the DSP is free, the hardware is the hard part
+
+Crossover frequency, slopes, EQ, delay and gain cost nothing to change. Horn shape, woofer, driver and position are the facts. So optimize them
+together for the best complete speaker: give every horn-plus-woofer combination its own best DSP first, then compare hardware. Comparing at one fixed
+crossover picked the wrong horns for a whole day ([what happened](docs/evidence/free_dsp_2026-12-29/README.md)). Tool: `system_best.py` of the
+[two-way handoff](docs/handoffs/two_way_six_2026-12-29/README.md). Say which compression driver a crossover needs, and what its maker rates it for.
+
 ## Owner amendment 2026-12-14: Home beamwidth screening
 
 For new Home shortlists, use **about 5° RMS per plane as a soft reference**. Report H and V separately in

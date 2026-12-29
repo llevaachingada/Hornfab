@@ -2,11 +2,18 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 18:30 ET - Everything in the DSP free
+
+- OPEN, owner: a 1.4-inch coaxial driver (rated from 300 Hz), or stay with the HF1440 and 700 Hz? It decides which horn wins ([page](evidence/free_dsp_2026-12-29/README.md)).
+- OPEN: the long throat's lower lip is shaped for a 10-inch. B1's last octave is 70 degrees. Finer mesh of both not run.
+- OPEN: the usual 28 frequencies have only four below 600 Hz. Solve with `place.py ...:full` when the crossover is below 700 Hz.
+- NOTE: conclusions from today that assume 833 Hz are overtaken: ranking W2, W1, W3, the 185 mm horn, spacing first.
+
 ## 2026-12-29 17:00 ET - Null up and down at the crossover
 
 - CLOSED 17:30 ET for the two-way work: `crossover40.py` looks out to 40 degrees and limits the axis too ([result](evidence/vertical_null_2026-12-29/README.md#checked-new-crossovers-and-two-solves)). OPEN: December's `final220` and `best220` still look at +-20 only, and `two_way_set.py` still uses them.
 - CLOSED 17:30 ET: tuned W3 solved with the 12-inch at 220 mm and the 10-inch at 190 mm. The null moves to 50 to 60 degrees below the axis, it does not go away.
-- OPEN, owner: go for the [low, wide horn](handoffs/low_wide_horn_2026-12-29/README.md) at 185 mm? Or the one-surface cabinet?
+- SET ASIDE 18:30 ET: the [low, wide horn](handoffs/low_wide_horn_2026-12-29/README.md) at 185 mm. Not needed with a crossover near 450 Hz.
 - OPEN: at 220 mm and closer the driver body needs a step in the cabinet top (15 to 20 mm for W3, about 50 mm for the low horn). The solves do not contain the driver body.
 - OPEN: a mouth in front of the cone makes the woofer spread wider and costs 1 to 2 dB of match.
 - NOTE: the 12-inch speakers of the two-way work kept 250 mm. The owner's spacing-first rule was not applied.

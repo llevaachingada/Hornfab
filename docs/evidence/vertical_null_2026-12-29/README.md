@@ -1,5 +1,7 @@
 # The up-and-down null: cause and fix
 
+> **Overtaken the same evening:** all of this assumes a crossover near 700 to 850 Hz. With the crossover free, every speaker is best at 400 to 600 Hz. What is left up and down is 8 to 9 dB, 60 degrees below the axis, instead of 23 dB at 35 degrees, and it hardly depends on spacing from 250 to 340 mm ([everything in the DSP free](../free_dsp_2026-12-29/README.md)). What stays true: spacing against wavelength decides.
+
 **2026-12-29. Answer: horn and woofer are too far apart for the crossover frequency, and the crossover search does not look where the null is. Tuning the horn wall cannot fix either.** Calculated from the [solved speakers](../two_way_solves_2026-12-29/README.md), CPU only.
 
 **Checked the same day, 17:30 ET: steps 1 and 2 below are done.** [Results](#checked-new-crossovers-and-two-solves). The predictions hold inside 40 degrees. Inside 60 they were far too kind: a deep, narrow null remains at 50 to 60 degrees below the axis.

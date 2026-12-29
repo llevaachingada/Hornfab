@@ -1,6 +1,6 @@
 # Proposal: a low, wide 1.4-inch horn that sits close to a 12-inch
 
-**Status: proposal, 2026-12-29. Nothing solved, nothing built. The owner decides.** Parent integrator: the lead session of the [two-way handoff](../two_way_six_2026-12-29/README.md).
+**Status: set aside, 2026-12-29 evening. Only useful if the crossover has to stay at 700 Hz or higher.** With a crossover near 450 Hz the horn does not need to sit close ([why](../../evidence/free_dsp_2026-12-29/README.md)). Nothing solved, nothing built. Parent integrator: the lead session of the [two-way handoff](../two_way_six_2026-12-29/README.md).
 Why: [the up-and-down null](../../evidence/vertical_null_2026-12-29/README.md) goes away with distance, not with wall tuning. A low mouth lets the horn sit closer.
 
 ![Slices and wall lines](../two_way_six_2026-12-29/figures/low_wide_shapes.png)

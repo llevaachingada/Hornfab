@@ -26,8 +26,9 @@
 **Horn shape and high frequencies**
 
 - [Wave first, wall second](evidence/field_first_2026-12-29/README.md) - send the wanted beam back into the horn and read where to push the wall; one solve for any number of handles, [findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md), [wrapped speaker horn](evidence/field_first_2026-12-29/WRAPPED_HORN.md). First horn confirmed on the GPU, wrapped horn on CPU
+- **[Everything in the DSP free](evidence/free_dsp_2026-12-29/README.md)** - best complete two-way: every speaker with its own best crossover. 400 to 600 Hz for all, B1 and the long throat over the 12-inch win. **Read this before ranking horns for a speaker**
 - [Null up and down at the crossover](evidence/vertical_null_2026-12-29/README.md) - lobing between horn and woofer: cause, spacing against crossover frequency, new crossover search, W3 solved at 220 and 190 mm
-- [Low, wide horn for the 12-inch](handoffs/low_wide_horn_2026-12-29/README.md) - **proposal, nothing solved**: 350 x 195 mm, 1.4-inch driver, 185 mm spacing, 750 Hz
+- [Low, wide horn for the 12-inch](handoffs/low_wide_horn_2026-12-29/README.md) - set aside: 350 x 195 mm, 1.4-inch driver, 185 mm spacing, 750 Hz
 - [Two-way speaker solve data](evidence/two_way_solves_2026-12-29/README.md) - fields, meshes and shapes of 37 speakers and their horns, wall maps of the tuned ones, checksummed, one command to restore. **Start here to work on the two-way without the owner's PC**
 - [Spline handles on finished horns](evidence/spline_handles_2026-12-26/README.md) - plan, ledger, findings. **CURRENT**
 - [Throat resonances](research/THROAT_RESONANCE_2026-12-24.md) - shown in the app, scoring proposed only; [numbers](evidence/throat_resonance_2026-12-24/README.md). **CURRENT**

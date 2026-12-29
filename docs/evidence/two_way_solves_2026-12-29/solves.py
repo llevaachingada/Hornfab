@@ -47,11 +47,14 @@ def contents():
     """group -> name -> files. Owner's PC only"""
     sys.path[:0] = [str(ROOT / "docs/handoffs/two_way_six_2026-12-29/scripts"), str(ROOT), str(ROOT / "docs/evidence/reference_speaker_2026-12-14/scripts")]; import two_way_set as T
     rel = lambda p: Path(re.split(r"hornlab-search[\\/]", str(p))[-1].replace("\\", "/")); pick = lambda d, *n: [d / x for x in n if (ROOT / d / x).is_file()]
-    case = lambda c: pick(rel(c), "case.json", "fields.npz", "mesh.msh", "mesh_meta.json"); horn = lambda s, *extra: pick(rel(s), "design.json", "response.npz", "metrics.json", *extra); cfg = lambda s: pick(rel(s).parents[1], "config.yaml", "brief.yaml"); G = {k: {} for k in ("step2", "tune", "december", "step1", "horns", "shared")}
+    case = lambda c: pick(rel(c), "case.json", "fields.npz", "mesh.msh", "mesh_meta.json"); horn = lambda s, *extra: pick(rel(s), "design.json", "response.npz", "metrics.json", *extra); cfg = lambda s: pick(rel(s).parents[1], "config.yaml", "brief.yaml"); G = {k: {} for k in ("step2", "tune", "place", "december", "step1", "horns", "shared")}
     for l in open(T.WORK / "results.ndjson"):
         e = json.loads(l)
         if e["name"] in T.CASES: r = Path("runs") / f"sloop_tw_{e['name']}"; G["step2"][e["name"]] = case(e["case"]) + horn(e["standalone"], "mesh.msh", "mesh_meta.json") + cfg(e["standalone"]) + pick(r, "config.yaml", "brief.yaml", "horn_full.msh") + pick(rel(T.WORK) / "spec", f"{e['name']}.auto.json", f"{e['name']}.auto.done.json")
         elif e["name"].startswith("tune_"): r = Path("runs") / f"sloop_{e['name']}"; G["tune"][e["name"][5:]] = case(e["case"]) + horn(e["standalone"], "mesh.msh", "mesh_meta.json") + cfg(e["standalone"]) + pick(r, "config.yaml", "brief.yaml", "horn_full.msh")
+    for l in open(T.WORK / "place.ndjson"):                                              # place.py: only the dense solves, the coarse ones are in the tables
+        e = json.loads(l)
+        if e["name"].endswith("/full"): G["place"]["".join(k if k.isalnum() else "_" for k in e["name"])] = case(e["case"]) + horn(e["standalone"]) + cfg(e["standalone"])
     for d in sorted((T.WORK / "tune").iterdir()):                                      # every tuning shape: wall, what was asked, prediction, both cuts of the horn alone; full answer and wall map only where a map was made
         import numpy as np; m = json.loads((d / "meta.json").read_text()); k = "shapes_" + d.name[:2]; G["tune"].setdefault(k, [])
         for q, n in (("standalone", "curves.npz"), ("fine", "curves_fine.npz")):
@@ -63,7 +66,7 @@ def contents():
     for k, v in json.loads((R / "results.json").read_text(encoding="utf8")).items():
         if "path" in v: G["step1"]["horn_" + k.replace(":", "_")] = horn(Path(v["path"]).parent)
     for h, (run, d, _) in T.HORNS.items(): s = Path("runs") / run / "designs" / d; G["horns"][h] = horn(s) + cfg(s)
-    G["shared"]["tables"] = pick(rel(T.WORK), "results.ndjson", "old_own_eq.json") + pick(Path("runs/pinched_cma_2026-12-16"), "positions.ndjson"); G["shared"]["cabinets"] = [Path("system_runs/two_way_library/cabinets") / b / "exterior.msh" for b in ("12in", "10in_28L")]; return G
+    G["shared"]["tables"] = pick(rel(T.WORK), "results.ndjson", "place.ndjson", "old_own_eq.json") + pick(Path("runs/pinched_cma_2026-12-16"), "positions.ndjson"); G["shared"]["cabinets"] = [Path("system_runs/two_way_library/cabinets") / b / "exterior.msh" for b in ("12in", "10in_28L")]; return G
 
 
 def one(a):
