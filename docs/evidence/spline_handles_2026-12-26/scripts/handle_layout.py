@@ -3,7 +3,7 @@
     .venv\\Scripts\\python.exe docs\\evidence\\spline_handles_2026-12-26\\scripts\\handle_layout.py [--effects] [--fold-test]
 
 CPU only, no solve. Host = the L24 horn, frozen in configs/h15_fav13_wide.yaml. Writes figures/handles_*.png and
-figures/handles_layout_3d.html. ``--effects`` reads the stored probe solves in runs/ again (not in git) and rewrites
+figures/handles_layout_3d.html. The proposed diagonal follows the corner (tools/handle_lines.py, ledger L28). ``--effects`` reads the stored probe solves in runs/ again (not in git) and rewrites
 data/handle_effects.json. ``--fold-test`` builds random shapes of the proposal and checks walls and owner shape rules.
 The proposal is a drawing with a fold test, not a generator: nothing here changes a recipe.
 """
@@ -14,10 +14,11 @@ ROOT = Path(__file__).resolve().parents[4]; EV = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from scipy.interpolate import BSpline
 from hornlab_search.design.generators import lame_shell, record_handles_family as W, record_handles_lip_family as L
+from tools import handle_lines as HL
 
 SHARE = 0.10                                                    # proposal: limit = this share of the distance to the driver centre
 KNOTS = (.018, .045, .085, .145, .24, .39, .59, .78, .93)       # five places, each about 1.5 x farther out than the last
-WALLS = (("h", "Side wall"), ("d", "45° corner wall"), ("v", "Top / bottom wall"))
+WALLS = (("h", "Side wall"), ("d", "Diagonal"), ("v", "Top / bottom wall"))
 BLUE, ORANGE, INK, MUTED = "#257de0", "#f47230", "#191919", "#666666"
 
 
@@ -32,31 +33,42 @@ def arc(P): return np.concatenate([np.zeros((len(P), 1)), np.cumsum(np.linalg.no
 def basis(u, kn): return np.stack([np.nan_to_num(BSpline.basis_element(np.asarray(kn[i:i + 5]), extrapolate=False)(u)) for i in range(len(kn) - 4)], -1)
 
 
-def nodes(P, kn):
+def mouth(P): tip = P[np.arange(len(P)), P[:, :, 2].argmax(1)]; return HL.mouth_corner(tip[0, 0], tip[-1, 1])
+
+
+def on_wall(P, q, u, deg):
+    """field ``q`` of the wall at share ``u`` of its length and ``deg`` degrees around the axis (row parameter)"""
+    s = arc(P); j = np.clip(deg / 90 * (len(P) - 1), 0, len(P) - 1); k = min(int(j), len(P) - 2); row = lambda i: np.array([np.interp(u * s[i, -1], s[i], q[i, :, c]) for c in range(3)]); return row(k) * (k + 1 - j) + row(k + 1) * (j - k)
+
+
+def nodes(P, kn, corner=45.0):
     """place, outward normal and straight-line distance to the centre of the driver exit, for every wall handle"""
-    u = np.linspace(0, 1, 20001); up = u[basis(u, kn).argmax(0)]; s = arc(P); unit = lame_shell.offset_quarter_surface(P, 1.0)[0] - P
+    u = np.linspace(0, 1, 20001); up = u[basis(u, kn).argmax(0)]; unit = lame_shell.offset_quarter_surface(P, 1.0)[0] - P
     O = np.array([0, 0, P[:, 0, 2].mean()]); out = []
-    for a, j in zip("hdv", (0, (len(P) - 1) // 2, len(P) - 1)):
-        for i, t in enumerate(up * s[j, -1]):
-            at = lambda q: np.array([np.interp(t, s[j], q[j, :, k]) for k in range(3)])
-            x, n = at(P), at(unit); out.append(dict(name=f"{a}{i + 1}", wall=a, i=i, x=x, n=n / np.linalg.norm(n), R=float(np.linalg.norm(x - O)), r=float(np.hypot(*x[:2])), s=float(t)))
+    for a in "hdv":
+        for i, t in enumerate(up):
+            g = {"h": 0.0, "v": 90.0}.get(a, float(HL.corner_along(t, corner))); x, n = on_wall(P, P, t, g), on_wall(P, unit, t, g)
+            out.append(dict(name=f"{a}{i + 1}", wall=a, i=i, x=x, n=n / np.linalg.norm(n), R=float(np.linalg.norm(x - O)), r=float(np.hypot(*x[:2])), deg=g))
     return out
 
 
-def edges(P):
-    O = np.array([0, 0, P[:, 0, 2].mean()]); tip = P[:, :, 2].argmax(1); out = []
-    for a, j, d in (("h", 0, (1, 0, 0)), ("d", (len(P) - 1) // 2, None), ("v", len(P) - 1, (0, 1, 0))):
-        x = P[j, tip[j]]; d = np.array(d, float) if d else np.array([x[0], x[1], 0]) / np.hypot(*x[:2]); out.append(dict(wall=a, x=x, radial=d, R=float(np.linalg.norm(x - O))))
+def diagonal(P, corner): return np.array([on_wall(P, P, t, float(HL.corner_along(t, corner))) for t in np.linspace(0, 1, 97)])
+
+
+def edges(P, corner=45.0):
+    O = np.array([0, 0, P[:, 0, 2].mean()]); out = []; l = diagonal(P, corner)
+    for a, l in (("h", P[0]), ("d", l), ("v", P[-1])):
+        x = l[l[:, 2].argmax()]; out.append(dict(wall=a, x=x, radial=np.array([x[0], x[1], 0]) / np.hypot(*x[:2]), R=float(np.linalg.norm(x - O))))
     return out
 
 
 def layouts():
-    P, kn, bd = host(); now = nodes(P, kn); new = nodes(P, KNOTS); e = edges(P)
+    P, kn, bd = host(); c = mouth(P); now, new = nodes(P, kn), nodes(P, KNOTS, c)
     for n in now: n["lim"] = float(bd["g_" + n["name"]]["hi"])
     for n in new: n["lim"] = SHARE * n["R"]
-    A = [dict(q, dir=np.array([0, 0, 1.0]), lim=float(bd["g_l" + q["wall"]]["hi"]), kind="forward / back") for q in e]
-    B = [dict(q, dir=d, lim=SHARE * q["R"], kind=k) for q in e for d, k in ((q["radial"], "in / out"), (np.array([0, 0, 1.0]), "forward / back"))]
-    return P, dict(today=(now, A), proposed=(new, B))
+    A = [dict(q, dir=np.array([0, 0, 1.0]), lim=float(bd["g_l" + q["wall"]]["hi"]), kind="forward / back") for q in edges(P)]
+    B = [dict(q, dir=d, lim=SHARE * q["R"], kind=k) for q in edges(P, c) for d, k in ((q["radial"], "in / out"), (np.array([0, 0, 1.0]), "forward / back"))]
+    return P, dict(today=(now, A, diagonal(P, 45.0)), proposed=(new, B, diagonal(P, c)))
 
 
 # ---------- picture ----------
@@ -64,7 +76,7 @@ def camera(az, el):
     a, e = np.radians(az), np.radians(el); c = np.array([np.cos(e) * np.sin(a), np.sin(e), np.cos(e) * np.cos(a)]); r = np.cross([0, 1, 0], c); r /= np.linalg.norm(r); return np.stack([r, np.cross(c, r), c])
 
 
-def draw3d(ax, P, wall, edge, cam):
+def draw3d(ax, P, wall, edge, diag, cam):
     from matplotlib.collections import PolyCollection
     import matplotlib.patheffects as pe
     M = np.array([1, -1, 1.0]); V = camera(*cam); pr = lambda q: (np.asarray(q) * M) @ V.T                        # bottom right quarter, seen from the axis side
@@ -81,7 +93,7 @@ def draw3d(ax, P, wall, edge, cam):
     ax.add_collection(PolyCollection(q2[o][..., :2], facecolors=np.clip(base * sh[o][:, None], 0, 1), edgecolors="none", alpha=.80, zorder=3, antialiaseds=False))
     for j in range(0, len(P), 8): l = pr(P[j]); ax.plot(l[:, 0], l[:, 1], color="#8a867d", lw=.5, alpha=.55, zorder=4)
     for k in range(0, P.shape[1], 8): l = pr(P[:, k]); ax.plot(l[:, 0], l[:, 1], color="#8a867d", lw=.5, alpha=.55, zorder=4)
-    for j in (0, (len(P) - 1) // 2, len(P) - 1): l = pr(P[j]); ax.plot(l[:, 0], l[:, 1], color=INK, lw=1.5, zorder=5)
+    for l in (P[0], diag, P[-1]): l = pr(l); ax.plot(l[:, 0], l[:, 1], color=INK, lw=1.5, zorder=5)
     ring = P[:, 0]; t = np.linspace(0, 2 * np.pi, 90); r = np.hypot(*ring[0, :2]); l = pr(np.c_[r * np.cos(t), r * np.sin(t), 0 * t + ring[:, 2].mean()]); ax.fill(l[:, 0], l[:, 1], color="#d9e8fb", zorder=1, lw=0); ax.plot(l[:, 0], l[:, 1], color=MUTED, lw=1.2, zorder=1)
     p = pr(np.array([0, 0, ring[:, 2].mean()])); ax.plot(*p[:2], "o", ms=8, color=INK, zorder=9)
     ax.annotate("centre of the\ndriver exit", p[:2], (p[0] - 4, p[1] + 62), fontsize=13, color=INK, ha="center", arrowprops=dict(arrowstyle="-", color=MUTED, lw=1), zorder=12, path_effects=halo)
@@ -94,11 +106,11 @@ def draw3d(ax, P, wall, edge, cam):
     ax.set_aspect("equal"); ax.axis("off"); return pr
 
 
-def thumbnail(ax, P):
+def thumbnail(ax, P, diag):
     """front view of the whole horn with the drawn quarter filled"""
     tip = P[np.arange(len(P)), P[:, :, 2].argmax(1)][:, :2]; q = np.vstack([tip, tip[::-1] * [-1, 1], tip * [-1, -1], tip[::-1] * [1, -1]]); ax.fill(q[:, 0], q[:, 1], color="#efede8", lw=0); ax.plot(q[:, 0], q[:, 1], color=MUTED, lw=1)
     f = np.vstack([[0, 0], tip * [1, -1]]); ax.fill(f[:, 0], f[:, 1], color="#cfccc4", lw=0)
-    for j in (0, (len(P) - 1) // 2, len(P) - 1): ax.plot([0, tip[j, 0]], [0, -tip[j, 1]], color=INK, lw=1.3)
+    for l in (P[0], diag, P[-1]): l = l[: l[:, 2].argmax() + 1]; ax.plot(l[:, 0], -l[:, 1], color=INK, lw=1.3)
     r = P[0, 0, 0]; t = np.linspace(0, 2 * np.pi, 60); ax.fill(r * np.cos(t), r * np.sin(t), color="#d9e8fb", ec=MUTED, lw=1, zorder=3); ax.set_aspect("equal"); ax.axis("off")
     ax.text(0, -tip[:, 1].max() - 16, "front view: the quarter shown", ha="center", va="top", fontsize=11, color=MUTED)
 
@@ -114,7 +126,7 @@ def ruler(ax, wall, edge, a, title, last, proposed):
         x = R + 10 * k; ax.plot([x] * 2, [-h["lim"], h["lim"]], color=ORANGE, lw=2.6, solid_capstyle="round", zorder=3)
     ax.plot(R, 0, "o", ms=8, color=ORANGE, mec="white", mew=1.3, zorder=4); ax.text(R + 5 * (len(e) - 1), e[0]["lim"] + 3, f"±{e[0]['lim']:.0f}", ha="center", va="bottom", fontsize=11, color=INK)
     if not proposed: ax.annotate("", (w[-1]["R"] + 6, -14), (R - 6, -14), arrowprops=dict(arrowstyle="<->", color=MUTED, lw=1)); ax.text((w[-1]["R"] + R) / 2, -17, "no wall handle", ha="center", va="top", fontsize=10.5, color=MUTED)
-    ax.set_xlim(-6, 322); ax.set_ylim(-41, 41); ax.set_aspect("equal"); ax.set_title(title, loc="left", fontsize=12.5, color=INK, pad=2)
+    ax.set_xlim(-6, 332); ax.set_ylim(-41, 41); ax.set_aspect("equal"); ax.set_title(title, loc="left", fontsize=12.5, color=INK, pad=2)
     ax.set_yticks([-20, 0, 20], ["20 in", "0", "20 out"]); ax.set_xticks(range(0, 301, 50), [str(x) for x in range(0, 301, 50)] if last else []); ax.tick_params(colors=MUTED, labelsize=10, length=0); ax.grid(axis="y", color="#e6e4df", lw=.8); ax.set_axisbelow(True)
     for s in ax.spines.values(): s.set_visible(False)
     if last: ax.set_xlabel("distance from the centre of the driver exit, mm", fontsize=11, color=MUTED)
@@ -122,26 +134,56 @@ def ruler(ax, wall, edge, a, title, last, proposed):
 
 def picture(P, lay, key, cam, out):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    plt.rcParams["font.family"] = ["Segoe UI", "DejaVu Sans"]; wall, edge = lay[key]; new = key == "proposed"
-    fig = plt.figure(figsize=(16, 9), facecolor="white"); ax = fig.add_axes([.01, .085, .60, .775]); V = camera(*cam); draw3d(ax, P, wall, edge, cam)
+    plt.rcParams["font.family"] = ["Segoe UI", "DejaVu Sans"]; wall, edge, diag = lay[key]; new = key == "proposed"
+    fig = plt.figure(figsize=(16, 9), facecolor="white"); ax = fig.add_axes([.01, .085, .60, .775]); V = camera(*cam); draw3d(ax, P, wall, edge, diag, cam)
     q = (P.reshape(-1, 3) * [1, -1, 1]) @ V.T; x0, y0, x1, y1 = *(q[:, :2].min(0) - [22, 30]), *(q[:, :2].max(0) + [44, 34]); ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)      # same frame for both pictures
     fig.text(.02, .945, "Proposed: movement grows with distance from the driver" if new else "Today: every wall handle gets the same ±10 mm", fontsize=23, color=INK, weight="bold", va="center")
     q = [h for h in wall if h["wall"] == "h"]
-    sub = (f"Limit = ±{SHARE:.0%} of the distance. Five places per wall plus the mouth edge, each about 1.5 times farther out than the last." if new else
+    sub = (f"Limit = ±{SHARE:.0%} of the distance. Five places per line plus the mouth edge, each about 1.5 times farther out. The diagonal follows the corner." if new else
            f"Four places per wall, already closer together near the driver ({q[0]['R']:.0f}, {q[1]['R']:.0f}, {q[2]['R']:.0f}, {q[3]['R']:.0f} mm on the side wall). The outer part has none.")
-    fig.text(.02, .895, sub, fontsize=14, color=MUTED, va="center"); thumbnail(fig.add_axes([.02, .13, .13, .17]), P)
-    for k, (a, t) in enumerate(WALLS): ruler(fig.add_axes([.635, .635 - .265 * k, .355, .225]), wall, edge, a, t, k == 2, new)
+    fig.text(.02, .895, sub, fontsize=14, color=MUTED, va="center"); thumbnail(fig.add_axes([.02, .13, .13, .17]), P, diag)
+    for k, (a, t) in enumerate(WALLS): ruler(fig.add_axes([.635, .635 - .265 * k, .355, .225]), wall, edge, a, t + ("" if a != "d" else f", follows the corner (45° at the driver to {mouth(P):.0f}°)" if new else ", fixed at 45° (misses the corner)"), k == 2, new)
     y = .055; fig.text(.02, y, "●", color=BLUE, fontsize=13, va="center"); fig.text(.034, y, "wall handle: pushes straight in or out of the wall", color=INK, fontsize=12.5, va="center")
     fig.text(.33, y, "●", color=ORANGE, fontsize=13, va="center"); fig.text(.344, y, "mouth edge: moves " + ("in / out and forward / back" if new else "forward / back only"), color=INK, fontsize=12.5, va="center")
     fig.text(.02, .02, "Arrows at true length, labels in mm. Working FAV-013 horn (3c0f5201c601), one quarter; the other three mirror it.", color=MUTED, fontsize=11, va="center")
     fig.savefig(out, dpi=110); plt.close(fig)
 
 
+def beam_by_angle(path, angles):
+    """mean and wobble (standard deviation over frequency, 1.6-12.7 kHz) of the -6 dB beam width at each angle around the axis"""
+    from scipy.spatial import Delaunay
+    z = np.load(path, allow_pickle=True); d = z["balloon_dirs"]; th = np.degrees(np.arccos(np.clip(d[:, 2], -1, 1))); ph = np.arctan2(d[:, 1], d[:, 0]); keep = np.flatnonzero(th <= 100); xy = np.c_[th * np.cos(ph), th * np.sin(ph)][keep]
+    _, u = np.unique(np.round(xy, 6), axis=0, return_index=True); keep, xy = keep[u], xy[u]; tri = Delaunay(xy); S = 20 * np.log10(np.abs(z["p_balloon"]) + 1e-12)[:, keep]; f = z["freqs_hz"]; S = S[(f >= 1590) & (f <= 12800)]; out = []
+    for A in np.radians(angles):
+        q = np.arange(91.0)[:, None] * [np.cos(A), np.sin(A)]; i = tri.find_simplex(q); T = tri.transform[i]; b = np.einsum("kij,kj->ki", T[:, :2], q - T[:, 2]); b = np.c_[b, 1 - b.sum(1)]; s = np.einsum("fkj,kj->fk", S[:, tri.simplices[i]], b); s = s - s[:, :1]; w = []
+        for r in s: k = np.flatnonzero(r < -6); w.append(180.0 if not len(k) else 2 * (k[0] - 1 + (r[k[0] - 1] + 6) / (r[k[0] - 1] - r[k[0]])))
+        out.append((float(np.mean(w)), float(np.std(w))))
+    return out
+
+
+def lines_picture(P, B, out):
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    from tools.horn_sections import as_half, section
+    plt.rcParams["font.family"] = ["Segoe UI", "DejaVu Sans"]; fig = plt.figure(figsize=(16, 8.2), facecolor="white"); c = mouth(P); ax = fig.add_axes([.03, .09, .50, .73]); h = as_half(P); tip = P[np.arange(len(P)), P[:, :, 2].argmax(1)]; z0 = min(tip[0, 2], tip[-1, 2])
+    for k, z in enumerate((3, 37, 65, 93, 121, 149, 175)): q = section(h, z); q = q[len(q) // 2:]; q = q[~np.isnan(q).any(1)]; ax.plot(q[:, 0], q[:, 1], color=("#b9b5ab", "#a5a197", "#918d83")[min(k // 3, 2)], lw=1.4, zorder=2)
+    ax.plot(tip[:, 0], tip[:, 1], color=INK, lw=2.2, zorder=3)
+    for l, col, w, lab, at, off in ((diagonal(P, 45.0), MUTED, 2.2, "today: fixed at 45°,\nends almost on the top edge", .80, (-97, 0)), (diagonal(P, c), BLUE, 3.4, f"proposed: follows the corner,\n45° at the driver, {c:.0f}° at the mouth", .62, (14, -40))):
+        l = l[: l[:, 2].argmax() + 1]; ax.plot(l[:, 0], l[:, 1], color=col, lw=w, ls="-" if col == BLUE else (0, (5, 3)), zorder=4); ax.plot(*l[-1, :2], "o", ms=11, color=col, mec="white", mew=1.6, zorder=5); q = l[int(at * len(l))]; ax.annotate(lab, q[:2], (q[0] + off[0], q[1] + off[1]), fontsize=13.5, color=INK, ha="left", va="center", bbox=dict(fc="white", ec="none", pad=3), arrowprops=dict(arrowstyle="-", color=col, lw=1), zorder=6)
+    ax.plot([0, tip[0, 0]], [0, 0], color=INK, lw=1.2, zorder=1); ax.plot([0, 0], [0, tip[-1, 1]], color=INK, lw=1.2, zorder=1); ax.text(tip[0, 0] + 5, 0, "side (H)", fontsize=12.5, color=MUTED, va="center"); ax.text(0, tip[-1, 1] + 5, "top (V)", fontsize=12.5, color=MUTED, ha="center"); ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-14, 238); ax.set_ylim(-8, 154)
+    bx = fig.add_axes([.60, .17, .375, .60]); x, y = B["angles_deg"], B["wobble_deg"]; bx.plot(x, y, color=BLUE, lw=2.6, zorder=3); 
+    for g, lab in ((0, "H"), (90, "V")): v = np.interp(g, x, y); bx.plot(g, v, "o", ms=11, color=ORANGE, mec="white", mew=1.6, zorder=4, clip_on=False)
+    k = int(np.argmax(y)); bx.annotate(f"worst: ±{y[k]:.1f}° at {x[k]:.0f}°", (x[k], y[k]), (x[k] - 4, y[k] + .5), ha="center", fontsize=13.5, color=INK); bx.annotate("the score looks only\nat these two ends", (3, y[0] - .05), (15, 1.0), fontsize=13, color=INK, va="center", arrowprops=dict(arrowstyle="-", color=ORANGE, lw=1)); bx.annotate("", (88, y[-1] - .08), (47, 1.0), arrowprops=dict(arrowstyle="-", color=ORANGE, lw=1)); bx.plot(45, np.interp(45, x, y), "o", ms=11, color="white", mec=ORANGE, mew=2.2, zorder=4); bx.annotate("search guard at 45°,\nallowed up to ±5°", (46.5, np.interp(45, x, y) + .05), (60, 5.35), fontsize=13, color=INK, va="center", arrowprops=dict(arrowstyle="-", color=ORANGE, lw=1))
+    bx.set_xlim(0, 90); bx.set_ylim(0, 6.4); bx.set_xticks([0, 15, 30, 45, 60, 75, 90], ["0\nside", "15", "30", "45", "60", "75", "90\ntop"]); bx.set_yticks([0, 2, 4, 6], ["0", "±2°", "±4°", "±6°"]); bx.grid(axis="y", color="#e6e4df", lw=.8); bx.set_axisbelow(True); bx.tick_params(colors=MUTED, length=0, labelsize=11.5); bx.set_xlabel("listening angle around the horn axis, degrees", color=MUTED, fontsize=12)
+    for q in bx.spines.values(): q.set_visible(False)
+    bx.set_title("Beam wobble around the axis, 1.6 to 12.7 kHz", loc="left", fontsize=14.5, color=INK, pad=12)
+    fig.text(.03, .935, "The diagonal belongs on the corner, and so does a listening angle", fontsize=23, color=INK, weight="bold", va="center"); fig.text(.03, .875, "One quarter of the working FAV-013 horn (3c0f5201c601), seen from the front. Thin lines are slices from driver to mouth, the dark line is the front edge.", fontsize=13, color=MUTED, va="center"); fig.savefig(out, dpi=110); plt.close(fig)
+
+
 def viewer(P, lay, out):
     """the same two layouts as one page that can be turned; data goes into handle_layout_3d.template.html"""
     v3 = lambda q, n=2: [round(float(t), n) for t in q]; D = dict(surf=[[v3(q, 1) for q in row] for row in P[::3, ::4]], r0=round(float(P[0, 0, 0]), 2), z0=round(float(P[:, 0, 2].mean()), 2), layouts={})
-    for k, (wall, edge) in lay.items():
-        D["layouts"][k] = dict(wall=[dict(w=h["wall"], p=h["i"] + 1, x=v3(h["x"]), n=v3(h["n"], 4), R=round(h["R"]), l=round(h["lim"], 2)) for h in wall],
+    for k, (wall, edge, diag) in lay.items():
+        D["layouts"][k] = dict(path=[v3(q, 1) for q in diag[::4]], wall=[dict(w=h["wall"], p=h["i"] + 1, x=v3(h["x"]), n=v3(h["n"], 4), R=round(h["R"]), l=round(h["lim"], 2)) for h in wall],
                                edge=[dict(w=h["wall"], x=v3(h["x"]), n=v3(h["dir"], 4), R=round(h["R"]), l=round(h["lim"], 2)) for h in edge])
     t = (Path(__file__).parent / "handle_layout_3d.template.html").read_text(encoding="utf8"); assert t.count("/*DATA*/null") == 1
     out.write_text(t.replace("/*DATA*/null", json.dumps(D, separators=(",", ":"))), encoding="utf8", newline="\n")
@@ -152,12 +194,14 @@ def fold_test(P, wall, count=40):
     """random proposed shapes: wall handles along the normal, mouth edge in/out and forward/back, 5 mm wall, shell mode grid"""
     from hornlab_search.design.generators.registry import GeneratorError
     from tools.horn_sections import check
-    R = np.array([[next(h["R"] for h in wall if h["name"] == f"{a}{i + 1}") for a in "hdv"] for i in range(5)]); E = np.array([e["R"] for e in edges(P)]); az = W.azimuth(np.linspace(0, np.pi / 2, len(P)))
+    R = np.array([[next(h["R"] for h in wall if h["name"] == f"{a}{i + 1}") for a in "hdv"] for i in range(5)]); E = np.array([e["R"] for e in edges(P, mouth(P))]); ph = np.linspace(0, np.pi / 2, len(P)); az = HL.weights(ph, 3, mouth(P))
     u = np.linspace(0, 1, 20001); pk = basis(u, KNOTS).max(0); tip = P[:, :, 2].argmax(1)
     def shape(C, out, fwd):
-        Q = L.move_front_edge(P, dict(zip(L.LIP_KNOBS, fwd))).copy(); s = arc(Q); t = np.clip((s / s[np.arange(len(P)), tip][:, None] - .35) / .65, 0, 1); d = (az @ out)[:, None] * t**3 * (10 - 15 * t + 6 * t * t)
+        z0 = P[:, :1, 2]; dp = P[np.arange(len(P)), tip, 2][:, None] - z0; sh, rate = L.shift_law(np.where(np.arange(P.shape[1]) >= tip[:, None], 1.0, np.clip((P[:, :, 2] - z0) / dp, 0, 1))); mv = (az @ fwd)[:, None]
+        if (1 + mv / dp * rate).min() < L.MIN_STRETCH: raise ValueError("front edge moved too far")
+        Q = P.copy(); Q[:, :, 2] += mv * sh; s = arc(Q); t = np.clip((s / s[np.arange(len(P)), tip][:, None] - .35) / .65, 0, 1); d = (az @ out)[:, None] * t**3 * (10 - 15 * t + 6 * t * t)
         phi = np.arctan2(P[:, -1, 1], P[:, -1, 0])[:, None]; Q[..., 0] += d * np.cos(phi); Q[..., 1] += d * np.sin(phi); Q[0, :, 1] = Q[-1, :, 0] = 0
-        s = arc(Q); d = np.einsum("psi,pj,ij->ps", basis(s / s[:, -1:], KNOTS) / pk, az, C); Q = Q + (lame_shell.offset_quarter_surface(Q, 1.0)[0] - Q) * d[..., None]; Q[0, :, 1] = Q[-1, :, 0] = 0; return Q
+        s = arc(Q); u_ = s / s[:, -1:]; d = np.einsum("psi,psj,ij->ps", basis(u_, KNOTS) / pk, HL.weights(np.broadcast_to(ph[:, None], u_.shape), 3, HL.corner_along(u_, mouth(P))), C); Q = Q + (lame_shell.offset_quarter_surface(Q, 1.0)[0] - Q) * d[..., None]; Q[0, :, 1] = Q[-1, :, 0] = 0; return Q
     def ok(Q):
         if np.any(W._turns(Q) > W._turns(P)): return False
         try: W._shell(Q, 5.0, "grid"); return True
@@ -215,6 +259,8 @@ if __name__ == "__main__":
     for key in ("today", "proposed"):
         picture(P, lay, key, a.cam, fig / f"handles_{key}.png")
         for w, _ in WALLS: print(key, w, " ".join(f"{h['R']:.0f}mm ±{h['lim']:.1f}" for h in lay[key][0] if h["wall"] == w), "| edge", " ".join(f"{h['R']:.0f}mm ±{h['lim']:.0f} {h['kind']}" for h in lay[key][1] if h["wall"] == w))
-    viewer(P, lay, fig / "handles_layout_3d.html")
+    viewer(P, lay, fig / "handles_layout_3d.html"); f = EV / "data/beam_by_angle_L24.json"; dense = ROOT / "runs/20261227T020256Z-screen-a3004d/designs/e3f715270e27/response.npz"
+    if a.effects or not f.exists(): g = list(range(0, 91, 5)); q = beam_by_angle(dense, g); f.write_text(json.dumps(dict(what=beam_by_angle.__doc__, design="3c0f5201c601, dense solve e3f715270e27", angles_deg=g, width_deg=[round(x[0], 1) for x in q], wobble_deg=[round(x[1], 2) for x in q])) + "\n")
+    lines_picture(P, json.loads(f.read_text()), fig / "handle_lines.png")
     if a.fold_test: fold_test(P, lay["proposed"][0])
     f = EV / "data/handle_effects.json"; E = effects() if a.effects or not f.exists() else json.loads(f.read_text()); effect_chart(E, fig / "handle_effect_vs_distance.png"); print("power", E["power"], "+-", E["power_se"], "rows", len(E["rows"]))

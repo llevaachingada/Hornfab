@@ -14,6 +14,8 @@ Owner's question: the movement limit should grow with a handle's distance from t
 
 Turn it yourself: [handles_layout_3d.html](../figures/handles_layout_3d.html).
 
+**Updated the same day:** the proposed diagonal now follows the corner of the horn instead of a fixed 45 degrees. How many lines and at which angles: [guide](../../../knowledge/typologies/handle_lines_guide.md), ledger L28.
+
 ## The rule
 
 `R` = straight-line distance from the centre of the driver exit to the handle.
@@ -65,7 +67,7 @@ Turn it yourself: [handles_layout_3d.html](../figures/handles_layout_3d.html).
 
 ## Checks and warnings
 
-- **It builds.** On the working horn, 5 mm wall, shell mode `grid`: 40 of 40 random shapes at ±10 %, 36 of 40 at ±15 %. All handles at zero return the host exactly. About half of the random shapes break an owner shape rule, as with today's handles (19 of 40), so the bulge and lead costs stay on.
+- **It builds.** On the working horn, 5 mm wall, shell mode `grid`: 40 of 40 random shapes at ±10 %, 35 of 40 at ±15 % (with the diagonal on the corner; 36 of 40 with it at 45). All handles at zero return the host exactly. About half of the random shapes break an owner shape rule, as with today's handles (19 of 40), so the bulge and lead costs stay on.
 - **±10 % can be too tight on a fresh horn.** The best FAV-013 used +7.5 mm at 51 mm and +9.9 mm at 81 mm on the 45-degree wall, 15 % and 12 %. Its follow-up run moved at most 2 %. From a raw horn use ±15 %, or freeze and restart halfway.
 - **The mouth edge would also move in and out.** That is new and changes the horn's width and height. The size cost has to stay on.
 - **What works without new code:** separate `bounds` per handle, and `rows.knots`, up to four places and ±12 mm. Five places, larger limits and the in/out edge need a new module. The two existing ones are tied to saved recipes.

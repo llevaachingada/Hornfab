@@ -2,6 +2,11 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 01:30 ET - Guide: how many handle lines a horn needs, and where the diagonal goes
+
+- Owner was right that 45 degrees is wrong: on FAV-013 the corner is at 34 and the 45 line ends almost on the top edge. New [guide](knowledge/typologies/handle_lines_guide.md) and `tools/handle_lines.py`; 1, 2, 3, 5 or 8 lines by symmetry, diagonal from 45 at the driver to the corner.
+- The working FAV-013 beam wobbles +-5.1 deg at 40 degrees around the axis against 2.4 and 2.0 in H and V. Pictures of L27 corrected (ledger L28). CPU only, no solve, no generator change.
+
 ## 2026-12-29 00:30 ET - Handle limits and spacing by distance from the driver: researched, drawn, not built
 
 - Owner's idea checked on 72 stored test solves: the effect of 1 mm falls as distance to the power 0.82, so equal +-10 mm limits are lopsided. Spacing is already graded about 1.5 x per step, but nothing sits near the driver or in the outer third of the wall.

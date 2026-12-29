@@ -2,6 +2,11 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 01:30 ET - Handle lines and the diagonal
+
+- OPEN: `record_handles_v1` and `record_handles_lip_v1` keep their diagonal at 45 degrees, so it misses the corner whenever H and V differ. Moving the point is not enough, the blend must be stretched ([guide](knowledge/typologies/handle_lines_guide.md)).
+- OPEN: `home_w1_12k7_v1` hears only H and V. The working FAV-013 wobbles +-5.1 deg at 40 degrees around the axis; the search guard listens at 45 and allows 5.
+
 ## 2026-12-29 00:30 ET - Handle limits and spacing
 
 - OPEN, owner: all wall handles share one limit in mm although those near the driver act 2 to 4 times as strongly, and no handle covers the first 47 mm or the outer third of the wall. Proposal in [ledger L27](evidence/spline_handles_2026-12-26/LEDGER.md); it needs a new module.

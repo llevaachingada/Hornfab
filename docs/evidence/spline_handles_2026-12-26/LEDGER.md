@@ -266,3 +266,13 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Sources:** the principle is supported (relative steps in ducts, scaling by measured effect, spacing growing with distance in wide-band antennas). No paper found gives a millimetre rule for loudspeaker horns; the 10 % and 1.5 are ours.
 - **Expect:** the new places may help. The new limits alone probably not, because L26 ended with no handle near a limit. From a raw horn use +-15 %: the L24 horn needed 12 and 15 % on two 45-degree handles.
 - **Next, needs the owner's word:** a new module (the two existing ones are bound to saved recipes) and one search on the L24 horn, at most 60 solves.
+
+## L28 - 2026-12-29 01:30 - How many lines, and where the diagonal goes: guide and calculator, no solve
+- **Why:** the owner asked how many lines a horn needs, and said the diagonal should not sit at 45 degrees but follow the H and V goals. Right on both counts.
+- **Result:** [guide](../../knowledge/typologies/handle_lines_guide.md) for every horn type, calculator `tools/handle_lines.py`, picture `figures/handle_lines.png`.
+- **Correction to L27:** its pictures called the 45 line the corner wall. It is not. On the L24 horn the corner is at 34 degrees, and the 45 line ends at 137 of 140 mm height, almost on the top edge. Pictures redrawn, diagonal now on the corner. 40 of 40 random shapes build at +-10 %, 35 of 40 at +-15 %.
+- **Rule:** diagonal at 45 at the driver, at the corner of the mouth (or of the coverage goal, 29 degrees for 80 x 50) from half the wall on. Three lines for our usual horns, five when top and bottom differ or the lines must draw a tight corner, never four.
+- **Trap for the next module:** moving the middle point inside today's round / oval / square law changes nothing. The blend has to be stretched. `tools.handle_lines.weights` does it, and gives today's law exactly at 45.
+- **Found on the way:** the L24 beam holds +-2.4 deg in H and +-2.0 in V but +-5.1 at 40 degrees around the axis. The guard listened at 45 and allowed 5; the horn used all of it.
+- **How:** existing solves and shapes only (72 test nudges, 8 dense or search-grid balloons, 5 frozen horns). Beam numbers per angle in `data/beam_by_angle_L24.json`.
+- **Next, needs the owner's word:** the new module from L27 with this diagonal, listening at the corner angle with a limit below 5 degrees.

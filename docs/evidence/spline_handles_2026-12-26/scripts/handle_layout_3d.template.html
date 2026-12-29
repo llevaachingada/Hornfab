@@ -46,10 +46,10 @@
 </main>
 <script>
 const D = /*DATA*/null;
-const WALL = {h: "Side wall", d: "45° corner wall", v: "Top / bottom wall"};
+const WALL = {h: "Side wall", d: "Diagonal", v: "Top / bottom wall"};
 const SAY = {
-  today: "Every wall handle gets the same ±10 mm, whether it is 47 or 186 mm from the driver. The outer part of the wall has no handle.",
-  proposed: "Each limit is 10% of the distance from the centre of the driver exit. Each place is about 1.5 times farther out than the last, and the mouth edge can also move in and out."
+  today: "Every wall handle gets the same ±10 mm, whether it is 47 or 186 mm from the driver. The outer part of the wall has no handle, and the diagonal is fixed at 45°, so it misses the corner.",
+  proposed: "Each limit is 10% of the distance from the centre of the driver exit. Each place is about 1.5 times farther out than the last, the mouth edge can also move in and out, and the diagonal follows the corner."
 };
 const cv = document.getElementById("c"), g = cv.getContext("2d"), tip = document.getElementById("tip");
 let key = "proposed", az = -92, el = 30, zoom = 1, dots = [], W = 0, H = 0;
@@ -78,7 +78,7 @@ function draw() {
     }
   }
   const seg = (p, q, col, w, bias) => { const a = v.P(p), b = v.P(q); items.push([(a[2] + b[2]) / 2 + bias, () => { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.strokeStyle = col; g.lineWidth = w; g.stroke(); }]); };
-  for (const i of [0, (S.length - 1) / 2, S.length - 1]) for (let j = 0; j + 1 < S[0].length; j++) seg(S[i][j], S[i][j + 1], ink, 1.6, 8);
+  for (const line of [S[0], D.layouts[key].path.map(flip), S[S.length - 1]]) for (let j = 0; j + 1 < line.length; j++) seg(line[j], line[j + 1], ink, 1.6, 8);
   for (let t = 0; t < 40; t++) { const a = t * Math.PI / 20, b = a + Math.PI / 20; seg([D.r0 * Math.cos(a), D.r0 * Math.sin(a), D.z0], [D.r0 * Math.cos(b), D.r0 * Math.sin(b), D.z0], css("--muted"), 1.3, 0); }
   const labels = [], arrow = (x, d, mm, col) => { const a = v.P(x), b = v.P(add(x, d, mm)); items.push([(a[2] + b[2]) / 2 + 2, () => { const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy); if (n < 1) return; const h = Math.min(9, n * .6), ux = dx / n, uy = dy / n;
       g.strokeStyle = g.fillStyle = col; g.lineWidth = 2.4; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0] - ux * h * .8, b[1] - uy * h * .8); g.stroke(); g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[0] - ux * h - uy * h * .45, b[1] - uy * h + ux * h * .45); g.lineTo(b[0] - ux * h + uy * h * .45, b[1] - uy * h - ux * h * .45); g.fill(); }]); return [a, b]; };

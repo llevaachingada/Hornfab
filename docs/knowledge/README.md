@@ -53,6 +53,7 @@ not evidence and not an authorization.
 | Klangfilm-Lamé | [Family card](typologies/klangfilm_lame.md) |
 | Wide 80 x 50-60 horns: design rules learned from our solved horns (provisional) | [Rules](typologies/wide_horn_design_rules.md) |
 | Fewer knobs, each with a measured job (provisional) | [Lean parameters](typologies/lean_parameters.md) |
+| How many lines a horn needs for handles, and where the diagonal goes (provisional) | [Guide](typologies/handle_lines_guide.md) |
 | Throat constriction: correct build, known wrong builds, evidence (provisional) | [Guide](typologies/throat_constriction.md) |
 | Throat sculpting | [Family card](typologies/throat_sculpt.md) |
 
