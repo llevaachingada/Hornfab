@@ -2,7 +2,7 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
-## 2026-12-29 06:45 ET - Wrapped speaker horn, ready for the GPU
+## 2026-12-29 06:45 ET, updated 09:45 ET - Wrapped speaker horn, ready for the GPU
 
 - OPEN, for the session on the PC: run the [GPU batch of 23 jobs](handoffs/gpu_runs_2026-12-29/README.md). Its first two jobs are the GPU check of both wrapped horns.
 - OPEN: `speaker.py` and `gpu_map.py` in that batch have never run through a real GPU solve.
