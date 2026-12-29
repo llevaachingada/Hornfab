@@ -414,3 +414,9 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 | A, short horn (`a1`) | **1.82** | 1.97 | 0.12 | 4.2 |
 | B, long throat (`b2`) | 2.24 | **1.98** | **0.38** | 3.5 |
 
+## L34 - 2026-12-29 05:39 ET - Long throat, second step solved: home score 1.085, predicted 1.075
+- **Real solve:** H 75.9 +-1.7, V 54.2 +-3.5, resistance at 826 Hz 0.38, highest 1.61. H 75 to 79 from 1.2 to 11.3 kHz, 66 at 12.7. V 51 to 54 from 2.3 kHz up. Every direction around the axis within +-3.4 degrees. Largest move of the step 2.4 mm.
+- **What is left:** 76 % of the V wobble comes from 1.76 kHz alone (64 degrees; a 290 mm mouth). 47 % of the H wobble comes from 12.7 kHz.
+- **More height by the wall fields does not help** (allowing the top edge 8 or 16 mm changes nothing, the fields fade out before the lip). A taller mouth would need its own start, like the longer throat.
+- **Step 3 is queued automatically** with a little more weight on V: predicted home score about 0.90, V +-2.8.
+

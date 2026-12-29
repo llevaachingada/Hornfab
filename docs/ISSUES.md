@@ -9,7 +9,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 ## 2026-12-29 05:10 ET - Wrapped speaker horn with the wall map
 
 - OPEN: the exact shape of `wrap051` is only in `runs/wrap_speakers_2026-12-17/spec/wrap051.json` on the owner's PC. Work goes on with its rebuilt parent.
-- OPEN: loading of the wrapped horn. A 1-inch exit in a 190 mm deep body cannot exceed about 0.17 at 826 Hz. A 40 mm longer throat gives 0.375 (CPU solve, [ledger L30](evidence/field_first_2026-12-29/LEDGER.md)).
+- OPEN: loading of the wrapped horn. A 1-inch exit in a 190 mm deep body cannot exceed about 0.17 at 826 Hz. A 40 mm longer throat gives 0.375 (CPU solve, [ledger L30](evidence/field_first_2026-12-29/LEDGER.md)). After two wall steps it keeps 0.38 with a steadier beam than the parent ([L34](evidence/field_first_2026-12-29/LEDGER.md)); GPU check still to come.
 
 ## 2026-12-29 03:00 ET - Corner handles WIP
 

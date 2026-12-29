@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 06:00 ET - Wrapped speaker horn, long throat: second wall step solved (WORK IN PROGRESS, CPU)
+
+- Home score 1.085 (predicted 1.075), parent 2.42. H 75.9 +-1.7, V 54.2 +-3.5, resistance at 826 Hz 0.38, every direction around the axis within +-3.4 degrees ([ledger L34](evidence/field_first_2026-12-29/LEDGER.md)).
+- 76 % of the leftover V wobble is 1.76 kHz, set by the 290 mm mouth height. 47 % of the H wobble is 12.7 kHz (66 degrees).
+- Running: the short horn for the archive score, both complete speakers, a third step with a fine check. No project code, scoring or queue change.
+
 ## 2026-12-29 05:45 ET - Wrapped speaker horn: a longer throat triples the loading, and the speaker score punishes it (WORK IN PROGRESS, CPU)
 
 - A throat 40 mm longer lifts resistance at 826 Hz from 0.13 to 0.37 but closes the top octave (H 78 -> 52 at 12.7 kHz). One free-wall step brings the beam back and keeps the loading: home score 4.75 -> 1.43, parent 2.42, `wrap051` 2.43 ([ledger L31, L32](evidence/field_first_2026-12-29/LEDGER.md)). Mouth and place on the box unchanged. At the same diaphragm motion it is 5 to 7 dB louder from 850 Hz to 1.4 kHz.
