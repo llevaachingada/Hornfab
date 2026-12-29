@@ -460,3 +460,9 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **Place on the box:** nothing beats 220 mm spacing by more than 0.05 (own EQ 1.918 to 2.138). 15 mm further forward is worst.
 - **Which score:** all of these horns were shaped for one H angle from 900 Hz. Against their own 10-inch they are about 4 dB too narrow from 800 to 1500 Hz, H and V ([match table](../../handoffs/two_way_six_2026-12-29/data/match.md)). They confirm the method, not the target.
 - `wrap051.json` and `wrap051.done.json` are now in `data/`.
+
+## L40 - 2026-12-29 12:55 ET - Correction to my own rule: extra throat length does not always cost the top octave
+- **What I expected** in the batch handoff (from L31): a longer throat narrows H by about 0.6 degrees per mm at 12.7 kHz.
+- **What the GPU says** (L39 runs `len_`): H at 12.7 kHz 67 / 69 / 71 / 68 degrees for 15 mm shorter / as is / 15 longer / 30 longer. No such loss. The price is elsewhere: mean H 77.9 / 76.2 / 74.5 / 72.8 and wobble 2.3 / 1.3 / 2.1 / 3.7.
+- **Reading:** the 0.6 came from one step, parent horn to 40 mm longer, before any refit. Do not use it as a rule. KH-049 and the geometry log carry the correction.
+- **Lead:** 15 mm more length plus a wall refit. Resistance 0.88 at 826 Hz is the best loading of this horn without the ringing of 30 mm (predicted from nothing, solved once).

@@ -2,6 +2,10 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 12:55 ET - Correction after the GPU batch: extra throat length did not cost the top octave
+
+- The rule "about 0.6 degrees per mm at 12.7 kHz" came from one step and fails on the refitted horn. 15 mm more throat: resistance 0.88 instead of 0.40, H at 12.7 kHz 71 instead of 69; price: mean H 74.5 and more wobble. Corrected in KH-049, the geometry log and the batch page ([ledger L40](evidence/field_first_2026-12-29/LEDGER.md)). Text only.
+
 ## 2026-12-29 12:35 ET - GPU batch finished, 23 of 23. The wall map runs on the PC. Eleven speakers being solved
 
 - 103 minutes, no failure, peak 2923 MiB ([results](handoffs/gpu_runs_2026-12-29/results/RESULTS.md), [ledger L39](evidence/field_first_2026-12-29/LEDGER.md)). Gate and `map_pilot` passed. All nine horns and five speakers that were only predicted came out within 0.05 of the prediction.

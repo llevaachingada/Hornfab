@@ -27,6 +27,7 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 ### 2026-12-29 Throat 40 mm longer on the wrapped horn - LOADING WORKED, beam needed a refit (CPU)
 - Result: resistance at 826 Hz 0.13 to 0.37, but H at 12.7 kHz 78 to 52 degrees, about 0.6 degrees per mm. Three adjoint steps brought it back to 70 and kept 0.39.
 - Learned: length buys loading; do not judge a longer throat before the wall is refitted. This limits KH-049. [Ledger L31, L36](../evidence/field_first_2026-12-29/LEDGER.md).
+- **Correction 2026-12-29, GPU:** 0.6 degrees per mm holds for that one step only. From the refitted horn, 15 mm more length gave resistance 0.88 instead of 0.40 and H 71 at 12.7 kHz (69 before); the price was a lower mean H (74.5) and more wobble (2.1). 30 mm more rings near 900 Hz ([L39, L40](../evidence/field_first_2026-12-29/LEDGER.md)).
 
 ### 2026-12-27 Front-edge handles on FAV-013, more room - SMALL GAIN, do not repeat
 - Expected 0.60 to 0.70; got 0.71 from 0.76 (dense check, 33 solves). No handle near a limit. H at 12.7 kHz and loading unchanged, throat pinch 39 -> 44 %.

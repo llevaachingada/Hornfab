@@ -112,7 +112,7 @@ All values are in `plan.json`; `report.py` prints them next to the results. **CP
 | `fa_beam` | 0.37 | 0.51 |  |  | map |
 | `fa_load` | 0.48 | 0.62 |  |  | map |
 
-The ladders and positions have no prediction. Expect more loading and a narrower top octave with a longer throat (about 0.6 degrees per mm at 12.7 kHz, [ledger L31](../../evidence/field_first_2026-12-29/LEDGER.md)). They are raw: the wall was not refitted, so their beam scores will be worse on purpose.
+The ladders and positions have no prediction. Expect more loading and a narrower top octave with a longer throat (about 0.6 degrees per mm at 12.7 kHz, [ledger L31](../../evidence/field_first_2026-12-29/LEDGER.md)). **That did not come true, see [L40](../../evidence/field_first_2026-12-29/LEDGER.md).** They are raw: the wall was not refitted, so their beam scores will be worse on purpose.
 
 ## Checked here, without a GPU
 
