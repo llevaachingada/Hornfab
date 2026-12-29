@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horn handle layout, today and proposed</title>
+<style>
+  :root { color-scheme: light; --surface: #ffffff; --ink: #191919; --muted: #666666; --line: #dddad3; --wall: 236 233 227; --wall-handle: #257de0; --edge-handle: #f47230; --active: #191919; --active-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --surface: #191919; --ink: #efefef; --muted: #a3a3a3; --line: #3a3a38; --wall: 104 102 97; --wall-handle: #338ced; --edge-handle: #e76624; --active: #efefef; --active-ink: #191919; } }
+  :root[data-theme="dark"] { color-scheme: dark; --surface: #191919; --ink: #efefef; --muted: #a3a3a3; --line: #3a3a38; --wall: 104 102 97; --wall-handle: #338ced; --edge-handle: #e76624; --active: #efefef; --active-ink: #191919; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 32px; }
+  h1 { font-size: 22px; line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { font: inherit; border: 0; background: transparent; color: var(--ink); padding: 8px 16px; min-height: 40px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--active); color: var(--active-ink); }
+  button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid var(--wall-handle); outline-offset: 2px; }
+  label { display: inline-flex; gap: 8px; align-items: center; min-height: 40px; cursor: pointer; }
+  #say { margin: 12px 0 4px; min-height: 2.9em; }
+  .stage { position: relative; }
+  canvas { display: block; width: 100%; height: min(64vh, 620px, 96vw); min-height: 280px; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  #tip { position: absolute; pointer-events: none; background: var(--active); color: var(--active-ink); font-size: 14px; line-height: 1.35; padding: 6px 10px; border-radius: 6px; max-width: 230px; display: none; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--muted); font-size: 14px; margin: 6px 0 16px; }
+  .key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: 600; } td span { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Where the horn handles sit and how far each may move</h1>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Layout"><button id="b-today" aria-pressed="false">Today</button><button id="b-proposed" aria-pressed="true">Proposed</button></div>
+    <label><input type="checkbox" id="whole"> Show the whole horn</label>
+  </div>
+  <p id="say"></p>
+  <div class="stage"><canvas id="c" tabindex="0" role="img" aria-label="Horn quarter with handle arrows. The table below lists every number."></canvas><div id="tip"></div></div>
+  <div class="key"><span><i style="background:var(--wall-handle)"></i>wall handle, straight in or out of the wall</span><span><i style="background:var(--edge-handle)"></i>mouth edge</span><span>Drag to turn, scroll or pinch to zoom, point at a handle for its numbers. Arrows are true length.</span></div>
+  <div class="scroll"><table id="t"></table></div>
+</main>
+<script>
+const D = /*DATA*/null;
+const WALL = {h: "Side wall", d: "45° corner wall", v: "Top / bottom wall"};
+const SAY = {
+  today: "Every wall handle gets the same ±10 mm, whether it is 47 or 186 mm from the driver. The outer part of the wall has no handle.",
+  proposed: "Each limit is 10% of the distance from the centre of the driver exit. Each place is about 1.5 times farther out than the last, and the mouth edge can also move in and out."
+};
+const cv = document.getElementById("c"), g = cv.getContext("2d"), tip = document.getElementById("tip");
+let key = "proposed", az = -92, el = 30, zoom = 1, dots = [], W = 0, H = 0;
+const flip = p => [p[0], -p[1], p[2]], add = (p, d, k) => [p[0] + d[0] * k, p[1] + d[1] * k, p[2] + d[2] * k];
+const S = D.surf.map(row => row.map(flip));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function view() {
+  const a = az * Math.PI / 180, e = el * Math.PI / 180, c = [Math.cos(e) * Math.sin(a), Math.sin(e), Math.cos(e) * Math.cos(a)];
+  const r = [Math.cos(a), 0, -Math.sin(a)], u = [c[1] * r[2] - c[2] * r[1], c[2] * r[0] - c[0] * r[2], c[0] * r[1] - c[1] * r[0]];
+  const whole = document.getElementById("whole").checked, mid = whole ? [0, 0, 105] : [104, -58, 120], rad = whole ? 285 : 150;
+  const k = Math.min(W / 1.18, H) / (2 * rad) * zoom * (whole ? 1.1 : 1.0), dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+  return {whole, k, P: p => { const q = add(p, mid, -1); return [W / 2 + k * dot(q, r), H / 2 - k * dot(q, u), dot(q, c)]; }, c, u, r};
+}
+
+function draw() {
+  const v = view(), ink = css("--ink"), surf = css("--surface"), wall = css("--wall").split(" ").map(Number), blue = css("--wall-handle"), orange = css("--edge-handle"), items = [];
+  g.clearRect(0, 0, W, H); dots = [];
+  const quarters = v.whole ? [[1, 1, 1], [-1, 1, .45], [1, -1, .45], [-1, -1, .45]] : [[1, 1, 1]], L = add(add([0, 0, 0], v.c, .55), v.u, .75).map((x, i) => x - .35 * v.r[i]), ll = Math.hypot(...L);
+  for (const [sx, sy, al] of quarters) {
+    const Q = S.map(row => row.map(p => { const w = [p[0] * sx, p[1] * sy, p[2]]; return {w, s: v.P(w)}; }));
+    for (let i = 0; i + 1 < Q.length; i++) for (let j = 0; j + 1 < Q[0].length; j++) {
+      const q = [Q[i][j], Q[i + 1][j], Q[i + 1][j + 1], Q[i][j + 1]], a = add(q[2].w, q[0].w, -1), b = add(q[3].w, q[1].w, -1), n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], m = Math.hypot(...n) || 1;
+      const sh = .68 + .32 * Math.abs((n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / m / ll);
+      items.push([(q[0].s[2] + q[1].s[2] + q[2].s[2] + q[3].s[2]) / 4, () => { g.beginPath(); q.forEach((p, t) => t ? g.lineTo(p.s[0], p.s[1]) : g.moveTo(p.s[0], p.s[1])); g.closePath(); g.fillStyle = `rgba(${wall.map(x => Math.round(x * sh)).join(",")},${.86 * al})`; g.fill(); g.strokeStyle = `rgba(90,86,78,${.16 * al})`; g.lineWidth = .7; g.stroke(); }]);
+    }
+  }
+  const seg = (p, q, col, w, bias) => { const a = v.P(p), b = v.P(q); items.push([(a[2] + b[2]) / 2 + bias, () => { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.strokeStyle = col; g.lineWidth = w; g.stroke(); }]); };
+  for (const i of [0, (S.length - 1) / 2, S.length - 1]) for (let j = 0; j + 1 < S[0].length; j++) seg(S[i][j], S[i][j + 1], ink, 1.6, 8);
+  for (let t = 0; t < 40; t++) { const a = t * Math.PI / 20, b = a + Math.PI / 20; seg([D.r0 * Math.cos(a), D.r0 * Math.sin(a), D.z0], [D.r0 * Math.cos(b), D.r0 * Math.sin(b), D.z0], css("--muted"), 1.3, 0); }
+  const labels = [], arrow = (x, d, mm, col) => { const a = v.P(x), b = v.P(add(x, d, mm)); items.push([(a[2] + b[2]) / 2 + 2, () => { const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy); if (n < 1) return; const h = Math.min(9, n * .6), ux = dx / n, uy = dy / n;
+      g.strokeStyle = g.fillStyle = col; g.lineWidth = 2.4; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0] - ux * h * .8, b[1] - uy * h * .8); g.stroke(); g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[0] - ux * h - uy * h * .45, b[1] - uy * h + ux * h * .45); g.lineTo(b[0] - ux * h + uy * h * .45, b[1] - uy * h - ux * h * .45); g.fill(); }]); return [a, b]; };
+  const lay = D.layouts[key], put = (h, d, col, side, text) => { const x = flip(h.x), n = flip(d), A = [arrow(x, n, h.l, col), arrow(x, n, -h.l, col)], [a, b] = A[side > 0 ? 0 : 1], m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    items.push([a[2] + 16, () => { g.beginPath(); g.arc(a[0], a[1], 5.5, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = surf; g.lineWidth = 1.6; g.stroke(); }]);
+    const o = Math.max(m + 15, 20); labels.push([a[0] + (b[0] - a[0]) / m * o, a[1] + (b[1] - a[1]) / m * o, "±" + Math.round(h.l), h.l]); dots.push([a[0], a[1], text]); };
+  for (const h of lay.wall) put(h, h.n, blue, h.w === "d" ? -1 : 1, `${WALL[h.w]}, place ${h.p}: ${h.R} mm from the driver, may move ±${h.l.toFixed(1)} mm in or out`);
+  for (const h of lay.edge) put(h, h.n, orange, 1, `${WALL[h.w]}, mouth edge: ${h.R} mm from the driver, may move ±${h.l.toFixed(1)} mm ${key === "proposed" ? "in or out, and as much forward or back" : "forward or back"}`);
+  items.sort((a, b) => a[0] - b[0]).forEach(i => i[1]());
+  const o = v.P([0, 0, D.z0]); g.beginPath(); g.arc(o[0], o[1], 5, 0, 7); g.fillStyle = ink; g.fill();
+  g.font = "600 14px system-ui, 'Segoe UI', sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; const used = [];
+  const text = (x, y, s, col) => { const w = g.measureText(s).width / 2 + 2; if (used.some(u => Math.abs(u[0] - x) < u[2] + w && Math.abs(u[1] - y) < 15)) return; used.push([x, y, w]); g.strokeStyle = surf; g.lineWidth = 4; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); };
+  labels.sort((a, b) => b[3] - a[3]).forEach(l => text(l[0], l[1], l[2], ink));
+  text(Math.max(44, o[0]), o[1] - 30 * v.k - 18, "driver exit", css("--muted"));
+}
+
+function table() {
+  const lay = D.layouts[key], n = Math.max(...lay.wall.map(h => h.p)); let s = "<thead><tr><th scope=col>Distance from driver, limit</th>";
+  for (let p = 1; p <= n; p++) s += `<th scope=col>Place ${p}</th>`; s += "<th scope=col>Mouth edge</th></tr></thead><tbody>";
+  for (const w in WALL) { s += `<tr><td>${WALL[w]}</td>`; for (const h of lay.wall.filter(h => h.w === w)) s += `<td><span>${h.R} mm</span> ±${h.l.toFixed(1)}</td>`; const e = lay.edge.find(h => h.w === w); s += `<td><span>${e.R} mm</span> ±${e.l.toFixed(1)}</td></tr>`; }
+  document.getElementById("t").innerHTML = s + "</tbody>"; document.getElementById("say").textContent = SAY[key];
+}
+function pick(k) { key = k; for (const b of ["today", "proposed"]) document.getElementById("b-" + b).setAttribute("aria-pressed", b === k); tip.style.display = "none"; table(); draw(); }
+function size() { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw(); }
+function hover(x, y) { let b = null, m = 22; for (const d of dots) { const q = Math.hypot(d[0] - x, d[1] - y); if (q < m) { m = q; b = d; } } if (!b) { tip.style.display = "none"; return; } tip.textContent = b[2]; tip.style.display = "block"; const w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - w, b[0] - w / 2)) + "px"; tip.style.top = Math.max(0, b[1] - tip.offsetHeight - 14) + "px"; }
+const pts = new Map(); let gap = 0;
+cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); gap = 0; const r = cv.getBoundingClientRect(); hover(e.clientX - r.left, e.clientY - r.top); });
+cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(), p = pts.get(e.pointerId); if (!p) { hover(e.clientX - r.left, e.clientY - r.top); return; } const q = [e.clientX, e.clientY]; pts.set(e.pointerId, q);
+  if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom = Math.max(.5, Math.min(8, zoom * d / gap)); gap = d; } else if (Math.hypot(q[0] - p[0], q[1] - p[1]) > 0) { az -= (q[0] - p[0]) * .4; el = Math.max(-89, Math.min(89, el + (q[1] - p[1]) * .4)); tip.style.display = "none"; } draw(); });
+for (const t of ["pointerup", "pointercancel"]) cv.addEventListener(t, e => { pts.delete(e.pointerId); gap = 0; });
+cv.addEventListener("pointerleave", () => { if (!pts.size) tip.style.display = "none"; });
+cv.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.max(.5, Math.min(8, zoom * Math.exp(-e.deltaY * .0012))); draw(); }, {passive: false});
+cv.addEventListener("keydown", e => { const k = {ArrowLeft: [8, 0], ArrowRight: [-8, 0], ArrowUp: [0, 8], ArrowDown: [0, -8]}[e.key]; if (k) { az += k[0]; el = Math.max(-89, Math.min(89, el + k[1])); } else if (e.key === "+" || e.key === "=") zoom *= 1.15; else if (e.key === "-") zoom /= 1.15; else return; e.preventDefault(); draw(); });
+document.getElementById("b-today").onclick = () => pick("today"); document.getElementById("b-proposed").onclick = () => pick("proposed"); document.getElementById("whole").onchange = draw;
+window.addEventListener("resize", size); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+table(); size();
+</script>
+</body>
+</html>

@@ -2,6 +2,11 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 00:30 ET - Handle limits and spacing by distance from the driver: researched, drawn, not built
+
+- Owner's idea checked on 72 stored test solves: the effect of 1 mm falls as distance to the power 0.82, so equal +-10 mm limits are lopsided. Spacing is already graded about 1.5 x per step, but nothing sits near the driver or in the outer third of the wall.
+- Proposal: +-10 % of the distance, five places per wall plus the mouth edge ([note, sources, pictures](evidence/spline_handles_2026-12-26/research/handle_scaling.md), ledger L27). CPU only, no solve, no generator change. Building it waits for the owner.
+
 ## 2026-12-28 23:30 ET (Lane A check-in) - 24 h gap; still idle
 
 - Coverage gap: last check-in 2026-12-27 23:15; the 05:15/11:15/17:15 slots were missed (~24 h).

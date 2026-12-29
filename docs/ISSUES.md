@@ -2,6 +2,10 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 00:30 ET - Handle limits and spacing
+
+- OPEN, owner: all wall handles share one limit in mm although those near the driver act 2 to 4 times as strongly, and no handle covers the first 47 mm or the outer third of the wall. Proposal in [ledger L27](evidence/spline_handles_2026-12-26/LEDGER.md); it needs a new module.
+
 ## 2026-12-27 03:05 ET - FAV-013 handles, wider limits
 
 - CLOSED: two handles at their search limits (L24). More room gave 0.76 -> 0.71 and no handle ends near a limit ([ledger L26](evidence/spline_handles_2026-12-26/LEDGER.md)).
