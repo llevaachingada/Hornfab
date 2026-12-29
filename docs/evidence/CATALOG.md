@@ -367,7 +367,7 @@ Sixteen folders present in the checkout but absent from this catalog; recorded h
 
 Titles as written in each folder, newest first. Open the folder for the outcome.
 
-- [field_first_2026-12-29](field_first_2026-12-29/README.md) - 2026-12-29 - **WORK IN PROGRESS**: choose the wave first, then the wall. Literal version fails; joint fit works at one frequency; the returned-wave wall map is exact on round horns, 3D open
+- [field_first_2026-12-29](field_first_2026-12-29/README.md) - 2026-12-29 - **WORK IN PROGRESS**: choose the wave first, then the wall. Literal version fails; joint fit works at one frequency; the returned-wave wall map predicts 12 archived FAV-013 handle probes from one solve
 - [spline_handles_2026-12-26](spline_handles_2026-12-26/README.md) - Spline handles on finished horns (started 2026-12-26)
 - [gui_refresh_2026-12-24](gui_refresh_2026-12-24/README.md) - GUI refresh, 2026-12-24
 - [throat_resonance_2026-12-24](throat_resonance_2026-12-24/README.md) - Throat-load swing: archive numbers, 2026-12-24

@@ -1,4 +1,4 @@
-# Outside research report (one Sonnet agent, web only, 2026-12-29)
+# Outside research report (one agent, web only, 2026-12-29)
 
 Verbatim result of the one outside-research agent the owner allowed. Labels are the agent's own. "Page summary" means it read the page through a summarizer, so check exact numbers before use. The parent session's own checks are in [../FINDINGS.md](../FINDINGS.md) and win where they differ.
 

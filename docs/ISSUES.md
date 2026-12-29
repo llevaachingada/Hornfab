@@ -2,6 +2,13 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 00:55 ET - Wave first, wall second, 3D
+
+- CLOSED: the returned-wave wall map holds on FAV-013 (the first question below). [Ledger L11, L12](evidence/field_first_2026-12-29/LEDGER.md).
+- NOTE for anyone who builds it: with 6 elements per wavelength the plain formula is 7 to 40 % off at 8 kHz. Use the sharper reading in `scripts/three_d/map3.py`.
+- OPEN: does a free wall (50 or more handles) beat the 15-handle FAV-013 (0.762) on a real solve, with the shape rules met?
+- OPEN: GPU confirmation. The owner's PC does not offer `Hrns` to cloud sessions, so it has to run there.
+
 ## 2026-12-29 00:25 ET - Wave first, wall second
 
 - OPEN: does the returned-wave wall map hold on a real 3D horn (FAV-013) with the check solver? [Ledger, next steps](evidence/field_first_2026-12-29/LEDGER.md). If yes, a handle search needs far fewer solves to learn its handles.

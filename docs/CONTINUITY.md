@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 00:55 ET - Wave first, wall second: the wall map holds in 3D and replaces the probing solves (WORK IN PROGRESS)
+
+- On FAV-013 one CPU solve predicts all 12 archived GPU handle probes: correlation 0.999, slope 0.98, typical miss 0.012 on changes of 0.27 ([ledger L11, L12](evidence/field_first_2026-12-29/LEDGER.md)). Against really moved walls the map misses 1 to 2.4 % at 8 kHz.
+- It needs a sharper reading of the wall pressure at 6 elements per wavelength; the plain one is 7 to 40 % off there.
+- A free wall with 50 handles is being solved now. Scratch code only, no project code, scoring or queue change, no GPU. The owner allowed GPU use, but the owner's PC does not offer the project folder to cloud sessions.
+
 ## 2026-12-29 00:25 ET - Wave first, wall second: research started, first round-horn tests (WORK IN PROGRESS)
 
 - Owner's idea: choose a wave that already has the beam, then find the wall. [Findings](evidence/field_first_2026-12-29/FINDINGS.md), [ledger](evidence/field_first_2026-12-29/LEDGER.md). Research and CPU tests only, no code, scoring or queue change, no GPU.

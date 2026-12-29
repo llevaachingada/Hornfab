@@ -11,7 +11,7 @@ Question (owner): every search so far changes a wall and asks what sound comes o
 | [research/outside_report.md](research/outside_report.md) | Report of the one outside-research agent, with its read levels |
 | `scripts/`, `data/` | The throwaway test code and its results. Not solver code for the project |
 
-Parent integrator: the cloud Claude Code session that started this lane (Opus 5.6), branch `claude/eloquent-mendel-inyaoo`. If it stops, the next agent that reads the ledger takes over and says so in the ledger.
+Parent integrator: the cloud Claude Code session that started this lane, branch `claude/eloquent-mendel-inyaoo`. If it stops, the next agent that reads the ledger takes over and says so in the ledger.
 
 ## Rules that apply here
 

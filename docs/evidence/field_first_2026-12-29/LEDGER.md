@@ -8,7 +8,7 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Landing place for a new shape:** a point grid in `canonical_record_v2`, then handles (`record_handles_v1`, `record_handles_lip_v1`). End scores follow the start: 0.80 and 1.43 from good parents, 1.95 from a poor one (spline ledger L18). New starts are what is missing.
 
 ## L2 - 2026-12-29 00:08 ET - Outside research
-- One Sonnet agent, web only: [research/outside_report.md](research/outside_report.md). The parent's own search added objective-first photonics, seismic wavefield reconstruction and the adjoint formula papers.
+- One agent, web only: [research/outside_report.md](research/outside_report.md). The parent's own search added objective-first photonics, seismic wavefield reconstruction and the adjoint formula papers.
 
 ## L3 - 2026-12-29 00:10 ET - Test solver for round horns
 - **What:** NGSolve finite elements inside, exact outgoing spherical waves outside. `scripts/axi2.py`.
@@ -79,3 +79,25 @@ Target 80 deg. The two upper runs stopped early; not tuned further.
 - **Best so far:** `random13`, 79.8 +-2.3, 80 at 12.7 kHz, depth 128 mm, narrowest 34 mm.
 - **Correction to L8:** "two end families only" was wrong. Eight starts were too few to see the rest.
 - **Meaning:** shapes with the same beam differ a lot in depth, waist and loading. Loading has to be in the score, or it is left to luck.
+
+## L10 - 2026-12-29 00:50 ET - Round tests closed: final counts, and a correction to L9
+- **Correction to L9:** its counts were wrong. Of the 23 starts seen then, 12 (not 13) ended at 5.5 to 5.9 and 5 (not 4) in the family without a waist.
+- **Final, 28 random starts for 80 deg** (`data/land_80_random.txt`): 13 end at 5.50 to 5.91 (76 to 80 deg at 12.7 kHz), two at 6.2 and 6.4, seven without a waist at 7.02 to 7.04 (72 deg), two deep ones at 7.25 and 8.61, four stuck with a small mouth.
+- **50 deg target** (`data/land_50_named.txt`, `land_50_random.txt`, 24 starts, mouth at most 380 mm): 17 starts end at the same cost (88.9 to 89.9) with the same beam, 44 +-6 deg: 34 deg at 3 to 3.6 kHz, 48 at 12.7 kHz. Two more end within 2 % of it, five end worse.
+- **Why:** I asked for 50 deg from 1.26 kHz, but a flat 380 mm mouth can hold 50 deg only from about 1.5 kHz (C). The fit trades the middle for the low end. The 50 deg runs say nothing about the method; they say the target must respect the mouth size.
+
+## L11 - 2026-12-29 00:52 ET - 3D: the wall map holds on FAV-013
+- **Horn:** the FAV-013 grid from `spline_handles_2026-12-26/configs/h12_fav13.yaml`, project mesher, quarter model, 6 elements per wavelength.
+- **How:** `scripts/three_d/solve3.py` uses the pinned Bempp check solver's own operators with one more right-hand side: a point source at the listening position. 14 returned waves cost under 0.1 s after the one solve.
+- **Checks:** same answer as the package's own solve within 0.004 %. Driver-to-listener against listener-to-driver: 0.1 % at 1 kHz, 1 to 3 % of the loudest angle at the top.
+- **Speed:** a scratch assembly (`fast3.py`, CPU, not project code) replaces the slow part. Against the pinned solver at its finest setting it is within 0.04 dB; the default setting itself is 0.1 to 0.2 dB off, because the wall is only 5 mm thick (`data/fast_vs_bempp.txt`).
+- **Map against really moved walls** (inner wall and outer shell together, same mesh, solved again): 0.5 to 0.8 % at 1 kHz, 1 to 6 % at 4 kHz.
+- **Problem found:** at 8 kHz the plain map was 7 to 9 % off for strong handles and up to 40 % for weak ones. Cause: at 6 elements per wavelength the solver's corner values overshoot by about (k h)^2/16 and slopes are too coarse.
+- **Fix:** `map2.py`, `map3.py`: average the overshoot away, smooth the slopes around each corner, use a curved field on each triangle. No extra solve. Miss at 6 kHz 15.4 -> 1.1 % and 4.0 -> 0.8 %; at 8 kHz 6.6 -> 2.0 % and 8.3 -> 1.1 %.
+
+## L12 - 2026-12-29 00:55 ET - Blind test against the archive: one solve predicts 12 GPU probes
+- **Test:** `h12_fav13` spent 12 GPU solves on +2 mm handle probes. Predict all 12 scores from one CPU solve of the host on the other solver (`testA.py`, `data/blind_test_12_handles.txt`).
+- **Result:** correlation 0.999, slope 0.98, typical miss 0.012 where the probes changed the score by 0.27. With the plain map 0.989, 0.90 and 0.047.
+- **First optimizer step of the archive** (handles to 4 mm): solved change -1.375, predicted -1.305. Later steps (to 6 mm): about 88 % of the real change.
+- **Host score:** 2.784 here against 2.924 in the archive. Two solvers, two meshes. Changes agree far better than absolute values.
+- **Verdict:** the probing solves are not needed. Option B works on a real 80 x 50 horn of ours.

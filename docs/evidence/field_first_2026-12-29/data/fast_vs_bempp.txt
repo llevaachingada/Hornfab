@@ -1,0 +1,5 @@
+ref_2000_2000_4_4.npy                vs ref_2000_2000_8_4.npy: worst 0.232 dB, worst within 30 dB of axis 0.102 dB
+ref_2000_2000_6_4.npy                vs ref_2000_2000_8_4.npy: worst 0.089 dB, worst within 30 dB of axis 0.085 dB
+ref_2000_2000_8_4.npy                vs ref_2000_2000_8_4.npy: worst 0.000 dB, worst within 30 dB of axis 0.000 dB
+fast_2000_2000_2.2.npy direct        vs ref_2000_2000_8_4.npy: worst 0.041 dB, worst within 30 dB of axis 0.041 dB
+fast_2000_2000_2.2.npy reciprocal    vs ref_2000_2000_8_4.npy: worst 0.186 dB, worst within 30 dB of axis 0.186 dB
