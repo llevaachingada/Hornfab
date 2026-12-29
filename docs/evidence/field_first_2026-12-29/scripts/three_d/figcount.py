@@ -1,0 +1,8 @@
+"""Predicted score against the number of handles, from one solve of the working horn (data/handle_count_w24.txt)."""
+from figs import *
+fig, a = plt.subplots(figsize=(8.2, 5.0)); fig.subplots_adjust(left=.09, right=.80, bottom=.12, top=.80); grid(a, 'y')
+A3, A5 = [(15, .692), (21, .670), (27, .621)], [(33, .563), (43, .513), (63, .491), (83, .466), (123, .444)]
+a.axhline(.755, color=INK2, lw=1.5, dashes=(4, 2.7), zorder=1); a.text(124, .762, 'start: 0.755', fontsize=9, color=INK2, ha='right', va='bottom'); a.axhline(.71, color=INK2, lw=1.5, dashes=(4, 2.7), zorder=1); a.text(124, .703, 'old search, 15 handles, 33 more GPU solves: 0.71', fontsize=9, color=INK2, ha='right', va='top')
+for S, c, l in ((A3, ORANGE, '3 functions around the horn'), (A5, BLUE, '5 or 6 functions around the horn')): x, y = zip(*S); a.plot(x, y, color=c, lw=2, marker='o', ms=9, mec=SURF, mew=2, label=l, zorder=3)
+a.annotate('15 handles\n0.69', (15, .692), xytext=(-9, 0), textcoords='offset points', fontsize=9, ha='right', va='center'); a.annotate('63 handles\n0.49', (63, .491), xytext=(0, 10), textcoords='offset points', fontsize=9, ha='center'); a.annotate('123 handles: 0.44', (123, .444), xytext=(10, 0), textcoords='offset points', fontsize=9, va='center', annotation_clip=False)
+a.set_xlim(0, 126); a.set_ylim(.40, .80); a.set_xlabel('number of handles (wall + 3 at the front edge)'); a.set_ylabel('predicted score after one step, lower is better'); a.legend(loc='lower left', frameon=False, fontsize=9); head(fig, 'Handles are free now, so use more of them', 'One solve of the working horn, same rules, one step of at most 3 mm. Predictions from the wall map.', x=.03, dy=.075); fig.savefig(FIG / 'handle_count.png', dpi=170)

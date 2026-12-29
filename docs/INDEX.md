@@ -25,7 +25,7 @@
 
 **Horn shape and high frequencies**
 
-- [Wave first, wall second](evidence/field_first_2026-12-29/README.md) - research and tests of field-first horn design; a wall map that needs one solve instead of one per handle. **WORK IN PROGRESS**
+- [Wave first, wall second](evidence/field_first_2026-12-29/README.md) - send the wanted beam back into the horn and read where to push the wall; one solve for any number of handles, [findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md). CPU simulation, GPU check pending
 - [Spline handles on finished horns](evidence/spline_handles_2026-12-26/README.md) - plan, ledger, findings. **CURRENT**
 - [Throat resonances](research/THROAT_RESONANCE_2026-12-24.md) - shown in the app, scoring proposed only; [numbers](evidence/throat_resonance_2026-12-24/README.md). **CURRENT**
 - [Directional throat expansion](evidence/throat_archive_learning_2026-12-16/README.md) - 2,217 stored horns. **REFERENCE**

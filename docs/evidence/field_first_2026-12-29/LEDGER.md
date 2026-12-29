@@ -101,3 +101,102 @@ Target 80 deg. The two upper runs stopped early; not tuned further.
 - **First optimizer step of the archive** (handles to 4 mm): solved change -1.375, predicted -1.305. Later steps (to 6 mm): about 88 % of the real change.
 - **Host score:** 2.784 here against 2.924 in the archive. Two solvers, two meshes. Changes agree far better than absolute values.
 - **Verdict:** the probing solves are not needed. Option B works on a real 80 x 50 horn of ours.
+- **Later the same night, with the sharper map** (`data/map_vs_moved_wall_4k.txt`, `_8k.txt`): miss 0.3 to 0.7 % at 4 kHz and 1.1 to 2.4 % at 8 kHz for five wall movements.
+
+## L13 - 2026-12-29 01:00 ET - First free-wall step on FAV-013: 2.78 -> 0.63 in one step (real solve)
+- **What:** 50 smooth handles (10 places along the wall x 5 around it) instead of 12, wall movement limited to about 3 mm, front edge fixed. The step is computed from the one base solve (`step.py`), then the new wall is meshed again by the project's mesher and solved (`sweep3.py`).
+- **Result** (score `home_w1_12k7_v1`, 23 frequencies, Bempp operators on CPU):
+
+| Horn | solves used | score | H | V | H at 8 / 9 / 10 / 11.3 / 12.7 kHz | lowest Re z, 0.8-5.6 kHz |
+|---|---:|---:|---|---|---|---:|
+| FAV-013 | 1 | 2.784 | 73.0 +-8.18 | 48.2 +-4.41 | 71 63 53 51 48 | 0.63 |
+| predicted | | 0.578 | 75.3 +-1.53 | 48.4 +-1.80 | | 0.53 |
+| **`ff1`, solved** | 2 | **0.628** | 75.3 +-1.92 | 48.7 +-1.77 | 76 78 73 74 66 | 0.53 |
+
+- **For scale:** the archived 12-handle search on the same horn (GPU, `h12_fav13`) went 2.924 -> 1.549 after 14 solves and stopped at 1.049 after 31. The two solvers differ by 0.14 on the host, so compare the drops, not the last digit.
+- **Not fair in one point:** 50 handles against 12. That is the point of the method: a handle costs nothing.
+- **Against it:** the horn keeps FAV-013's front edge (corners 73 mm ahead) and trench (36 %), which break the owner's shape rules. Next run starts from the working horn that meets them.
+- Not yet checked between the 23 frequencies.
+- **12.7 kHz, finished 01:02 ET** (`data/map_vs_moved_wall_12k7.txt`): plain map 24 to 67 % off, sharper map 3.2 to 5.3 %. So at the very top the map is a good compass, not a ruler: always solve the new horn again.
+
+## L14 - 2026-12-29 01:05 ET - The working horn (spline ledger L24): 0.755 -> 0.523 in one step (real solve)
+- **Start:** `w24`, the project's best FAV-013 (`h15_fav13`, solve 40, archive score 0.762 after 41 GPU solves). Rebuilt from its stored handles (`scripts/three_d/w24.py`), solved here: 0.755. The archive called its 15 handles used up on this horn: 33 more solves with wider limits gave 0.71 (spline ledger L26).
+- **Step:** 60 wall fields and 3 front-edge fields, at most 3 mm (4.5 mm where two add up), owner's shape rules in the fit (`scripts/three_d/step4.py`). Loading asked up to 0.7 from 826 Hz.
+
+| Horn | score | H | V | H at 8 / 9 / 10 / 11.3 / 12.7 kHz | lowest Re z (at 826 Hz) | 45 deg wobble | corner ahead of top | worst bulge |
+|---|---:|---|---|---|---:|---:|---:|---:|
+| `w24` solved | 0.755 | 76.9 +-2.27 | 53.6 +-2.25 | 79 80 78 78 67 | 0.39 | 4.8 | 2.0 mm | 0 % |
+| `w25` predicted | 0.526 | 76.4 +-1.53 | 53.5 +-1.59 | 77 77 76 79 70 | 0.45 | 5.4 | 1.6 | 1 % |
+| **`w25` solved** | **0.523** | 76.4 +-1.50 | 53.6 +-1.59 | 77 77 76 79 70 | **0.46** | **5.4** | 1.6 | 1 % |
+
+- **Verdict:** beam steadier and loading up at the same time, with two solves. The prediction was right to 0.003.
+- **Miss:** the 45 degree wobble is 5.4, over the owner's limit of 5. The guard in the fit was too soft. Next step uses a firm one.
+- Not yet: check between the 23 frequencies, GPU solver, woofer, box, real driver.
+
+## L15 - 2026-12-29 01:12 ET - Why the old search got stuck: too few handles, not too little room
+- **Test** (`scripts/three_d/count.py`, `data/handle_count_w24.txt`): the one solve of the working horn, the same rules, one step of at most 3 mm, only the number of handles changes. Predictions, not solves.
+
+| Wall handles (+ 3 at the front edge) | places x around | predicted score |
+|---:|---|---:|
+| 12 | 4 x 3 | 0.692 |
+| 18 | 6 x 3 | 0.670 |
+| 24 | 8 x 3 | 0.621 |
+| 30 | 6 x 5 | 0.563 |
+| 40 | 8 x 5 | 0.513 |
+| 60 | 12 x 5 | 0.491 |
+| 80 | 16 x 5 | 0.466 |
+| 120 | 20 x 6 | 0.444 |
+
+- **Fits the archive:** with 15 handles and wider limits the GPU search found 0.71 in 33 solves (spline ledger L26). The map says 0.69 from one.
+- **More functions around the horn help more than more places along it:** 18 -> 30 handles by going from 3 to 5 around gives -0.107, 18 -> 24 by adding places gives -0.049.
+- **For the handle guide on main** (`docs/knowledge/typologies/handle_lines_guide.md`): its rule "start with 3 lines, go to 5 only when stalled" saves solves. With the wall map there are no solves to save, so start with 5.
+- Gains flatten after about 60. More handles also make finer ripples, which are harder to build.
+
+## L16 - 2026-12-29 01:13 ET - Working horn, second step: 0.441, loading back over 0.5, all shape rules met (real solve)
+- **Step from `w25`:** same 63 fields, firm guard on the 45 degree wobble, loading asked up to 0.7 from 826 Hz with medium weight. Third solve on this horn.
+
+| Horn | score | H | V | H at 8 / 9 / 10 / 11.3 / 12.7 kHz | lowest Re z (at 826 Hz) | 45 deg | 35 deg | corner ahead of top | worst bulge |
+|---|---:|---|---|---|---:|---:|---:|---:|---:|
+| `w24`, start | 0.755 | 76.9 +-2.27 | 53.6 +-2.25 | 79 80 78 78 67 | 0.39 | +-4.8 | | 2.0 mm | 0 % |
+| `w25` | 0.523 | 76.4 +-1.50 | 53.6 +-1.59 | 77 77 76 79 70 | 0.46 | +-5.4 | | 1.6 | 1 % |
+| `w26` predicted | 0.454 | 76.5 +-1.27 | 53.9 +-1.39 | 77 77 76 79 72 | 0.51 | +-4.6 | | 1.4 | 2 % |
+| **`w26` solved** | **0.441** | 76.5 +-1.20 | 53.9 +-1.36 | 76 77 76 79 72 | **0.52** | **+-4.6** | +-4.7 | 1.4 | 2 % |
+
+- 35 degrees around the axis is the horn's real corner direction (new handle guide on main), so it is listened to from now on. It costs no extra solve.
+- **The price of loading**, read from the solve of `w25` (predictions, `trade2.py`):
+
+| Lowest Re z at 826 Hz | 0.43 | 0.51 | 0.58 | 0.60 |
+|---|---:|---:|---:|---:|
+| score | 0.430 | 0.454 | 0.521 | 0.570 |
+| H / V wobble | 1.11 / 1.34 | 1.27 / 1.39 | 1.58 / 1.50 | 1.76 / 1.54 |
+
+- **Running:** dense check of `w26` (22 frequencies between the search points, 8 elements per wavelength above 9.1 kHz, 12 directions around the axis).
+
+## L17 - 2026-12-29 01:18 ET - The strong waist is not needed (predictions from the solve of `w26`)
+- **Why:** the waist near the driver (top and bottom centre, 66 mm from the driver) was 39 % in L24, 44 % in the archive's L26 and 47 % in `w26`. The owner has not said yes to it (ACTIVE_STATE, question 1).
+- **Test:** the same next step with a limit on the waist (`step4.py --pinch`).
+
+| Waist limit asked | waist reached | predicted score | H at 12.7 kHz | lowest Re z |
+|---:|---:|---:|---:|---:|
+| none | 51 % | 0.424 | 74 | 0.58 |
+| 40 % | 40 % | 0.420 | 74 | 0.58 |
+| 30 % | 30 % | 0.418 | 74 | 0.57 |
+| **20 %** | **22 %** | **0.415** | 74 | 0.56 |
+| 10 % | 16 % | 0.447 | 73 | 0.55 |
+| 0 % | 15 % | 0.617 | 72 | 0.56 |
+
+- **Verdict:** down to about 20 % the waist costs nothing. It was a side effect of having few handles. The 20 % version is `w27`, being solved for real now.
+- `ff_w26.yaml` passes the project's dry run, size policy, shape check and section check (no warning).
+
+## L18 - 2026-12-29 01:20 ET - Textbook start: one good step, one bad step
+- **Start `os1`:** in no archive. Side and top walls are hyperbolas with 40 and 25 degree ends (the flow lines of a round disc, the oblate spheroidal waveguide), roll of 60 mm at the mouth, 466 x 311 mm, 181 mm deep, flush front edge (`start3d.py`).
+
+| Horn | score | predicted | H | V | H at 8 / 10 / 12.7 kHz | lowest Re z |
+|---|---:|---:|---|---|---|---:|
+| `os1` | 6.457 | | 72.6 +-5.7 | 53.3 +-20.3 | 69 66 56 | 0.36 |
+| `os2`, moves to 8 mm | 2.714 | 2.429 | 76.6 +-3.2 | 56.3 +-8.8 | 78 76 67 | 0.39 |
+| `os3`, moves to 6 mm on top | **3.733** | 1.966 | 75.7 +-7.8 | 58.5 +-8.5 | 78 81 **40** | 0.47 |
+
+- **What went wrong in `os3`:** the beam at 12.7 kHz fell to 40 degrees, predicted 75. Two causes: 6 mm is nearly a quarter of a wavelength at 12.7 kHz (27 mm), and to save time only 2 frequencies above 8 kHz were solved.
+- **Rule from now on:** all 23 frequencies in every step. Move limit 2.5 mm near the driver, growing with distance (6 % of it), as the new handle-scaling note on main proposes. A step that comes out worse is rejected.
+- **What the step was trying to do:** V is 77 degrees at 1.8 kHz. The fit answers by pulling the top edge forward, from 183 to 205 mm. The working horn has 229. The method finds the same cure by itself.

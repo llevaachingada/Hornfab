@@ -1,7 +1,7 @@
 """Free wall: any number of smooth fields, each a 3D movement of the inner grid (mm per unit). New wall = old wall + sum x_i D_i. The skin follows by the project's own rule."""
 from walls import *; from model3 import score, widths, SW, DEG; from hornlab_search.design.generators import record_handles_lip_family as LIP, grid as GR; from tools.horn_sections import check, as_half, section, DEPTHS
-def width45(p):                                            # -6 dB width on the 45 degree line, columns 74..110, against the axis
-    s_ = 20 * np.log10(np.abs(p[:, 74:111] / p[:, 74:75]) + 1e-12); w = []
+def width45(p, c=74):                                      # -6 dB width on the 45 degree line, columns 74..110, against the axis (c=111: the 35 degree line)
+    s_ = 20 * np.log10(np.abs(p[:, c:c + 37] / p[:, c:c + 1]) + 1e-12); w = []
     for row in s_: i = np.flatnonzero(row < -6); w.append(180. if not len(i) else 2 * (DEG[i[0] - 1] + 2.5 * (row[i[0] - 1] + 6) / (row[i[0] - 1] - row[i[0]])))
     return np.array(w)
 def bulges(P): c = check(P); e = c['edge_mm']; return np.nan_to_num(np.r_[c['bulge_pct']['top'], c['bulge_pct']['side'], e['corner'] - e['top'], e['side'] - e['top']])   # as handle_search.py

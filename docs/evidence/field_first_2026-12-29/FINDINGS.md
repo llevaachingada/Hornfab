@@ -1,91 +1,185 @@
-# Findings so far (2026-12-29, work in progress)
+# Design the wave first, then find the wall: what we found, and how to use it
 
-Labels: **M** measured in our own test (simulation, round horns), **C** calculated, **P** published, **I** inferred, **?** not checked yet.
+2026-12-29. Simulation only, flat 36 mm source, no print, no measurement. Labels: **M** measured in our own tests, **C** calculated, **P** published, **I** inferred. Step-by-step record: [LEDGER.md](LEDGER.md). How to build it in: [PLAN.md](PLAN.md).
 
-## Answer so far
+## Answer
 
-1. **The literal version does not work.** A chosen beam continued back toward the driver has no surface that a rigid wall can sit on, except near the mouth at the top of the band. (M, C)
-2. **Fitting the wave and the wall together does work** for one frequency, in about 5 seconds and without a solver, and an independent solver confirms it. With one wall for seven frequencies it gets part of the way. (M)
-3. **The strongest form of the idea is to send the wanted beam back through the real horn.** The wave going out and the wave sent back, both read on the wall, tell how the sound changes for a move of every wall point. Checked against real wall moves: 0.01 % error for a smooth bump. (M)
-4. **It removes the reason gradients were put off.** The HF18K plan (C4) said they need BEAT shape derivatives with singular terms. For rigid walls they do not: two surface pressures are enough. (M on round horns, ? in 3D)
-5. So far the field-first start did **not** find a horn family that ordinary starts miss. It cut the number of solves in some runs. The start shape decides the family. (M)
+1. **As asked, it does not work.** Pick a beam, trace it back, put the wall where no air crosses: that wall does not exist, except roughly in the outer horn at the top of the band. (C, M)
+2. **Turned around once more, it works very well.** Send the wanted beam *back into the real horn*. Where the outgoing and the returned wave meet on the wall, you can read what every spot of the wall does to the beam and to the loading. One solve shows all spots at once. (M)
+3. **It beats our best search on our best horn.** Working horn (FAV-013 L24): score **0.755 to 0.441 in 3 solves**, loading back above 0.5, all shape rules met. The handle search needed 41 solves to find that horn, then 33 more only brought it to 0.71. (M)
+4. **Recommendation: option B below.** Use it now as it is, confirm on the GPU solver, then build it into the project.
 
-## Why the literal version fails
+![Where to push the wall](figures/wall_map_w24.png)
 
-A rigid wall must stop the air at every moment of the cycle, not only on average. In plain words, **two sets of lines must meet the wall at a right angle at the same time: the wavefronts, and the lines of equal loudness.**
+*This is the idea as a picture. Close to the driver a patch of wall steers the top octave. The middle of the horn sets the loading.*
 
-- The energy flow lines give the first for free. They exist everywhere.
-- The second fails wherever the beam gets quieter across the wall. A beam that is 6 dB down at its edge always does.
-- Count of conditions: a wall is one free curve (or surface). A rigid wall asks for two conditions per frequency. So a picked field has almost never a wall, and every extra frequency adds two more. (C)
-- The leak that is left on the best energy line is about (loudness slope across the wall) / (k r). It falls with frequency and with distance from the driver. (C, M)
+## Results with real 3D solves (M)
 
-80 degree beam, waves up to order 6, share of the air speed that would cross the wall (M, `scripts/e1.py`):
+Score `home_w1_12k7_v1`, lower is better, 23 frequencies, CPU check solver. Every "after" is a new mesh and a new solve, not a prediction.
 
-| Frequency | 25 mm from the source point | 50 mm | 100 mm | 150 mm | 250 mm |
-|---|---:|---:|---:|---:|---:|
-| 1.0 kHz | 49 % | 49 % | 22 % | 38 % | 33 % |
-| 2.0 kHz | 49 % | 22 % | 37 % | 30 % | 20 % |
-| 4.0 kHz | 22 % | 37 % | 24 % | 17 % | 11 % |
-| 8.0 kHz | 37 % | 24 % | 13 % | 9 % | 5 % |
-| 12.7 kHz | 29 % | 16 % | 8 % | 6 % | 3 % |
+| Horn | before | after | solves here | for comparison |
+|---|---:|---:|---:|---|
+| FAV-013, original | 2.784 | **0.628** | 2 | GPU handle search: 1.049 after 31 |
+| **Working horn** (`w24` to `w26`) | 0.755 | **0.441** | 3 | GPU handle search, wider limits: 0.71 after 33 more |
+| Textbook 80 x 50 horn, in no archive (`os1`, `os2`) | 6.457 | **2.714** so far | 2 | level with the original FAV-013 after one step. A second step that was too big failed (ledger L18), the next is running |
 
-At 1 kHz the field continued back to 25 mm is also about 2,000 times stronger than a plain spherical wave: the "amplifies small errors" problem in numbers.
+| Working horn | before | after | your rule |
+|---|---|---|---|
+| Side to side | 76.9 ± 2.3 | **76.5 ± 1.2** | one angle in 75 to 85 |
+| Up and down | 53.6 ± 2.3 | **53.9 ± 1.4** | one angle in 45 to 55 |
+| At 12.7 kHz | 67 | **72** | |
+| 45 degree wobble | 4.8 | **4.6** | 5 or less |
+| Lowest throat resistance, 0.8 to 5.6 kHz | 0.39 | **0.52** | |
+| Corners ahead of the top | 2.0 mm | 1.4 mm | 2 mm or less |
+| Centre bulge | 0 % | 2 % | 8 % or less |
+| Largest wall move | | 6.5 mm | |
+| Waist near the driver (top centre) | 39 % | 47 % | you have not decided |
 
-**Exact exceptions (P, Putland 1993):** only flat, cylindrical and spherical waves keep the same rigid walls at all frequencies. That means tubes, wedges and cones. Everything else is a compromise over frequency. So an 80 x 50 cone is already the perfect field-first answer in the middle of the horn. What is left to design is the two ends: the throat at high frequency and the mouth at low frequency. (I)
+![Before and after](figures/working_horn_before_after.png)
+![What moved](figures/working_horn_wall_change.png)
 
-**Where simple pictures hold (C):** below k r of about 1 the air moves like slow flow and any flow line can be a wall (wind-tunnel contractions are designed that way). Above k r of about 10 rays hold. For the 36 mm throat (r = 18 mm) those limits are 3 kHz and 30 kHz, so the throat is in neither zone in the top two octaves. For a 300 mm mouth they are 0.36 and 3.6 kHz.
+The check between the search frequencies, on a finer mesh, is running.
 
-**Throat waves (C):** in a 36 mm round throat only a flat wave travels below 5.6 kHz. With left-right and up-down symmetry the next pattern starts at 9.3 kHz and the ring pattern at 11.6 kHz. So the throat has very few degrees of freedom. A bare 36 mm piston in a baffle is 64 degrees wide at 12.7 kHz.
+## Can we trust the map? (M)
 
-## The method that works: send the wave back
+| Check | Result |
+|---|---|
+| Blind test: predict 12 old GPU handle probes from one CPU solve | correlation 0.999, typical miss 0.012 where the score moved 0.27 |
+| Five wall movements really made and solved again | misses 0.5-0.8 % at 1 kHz, 0.3-0.7 % at 4 kHz, 1-2.4 % at 8 kHz, 3-5 % at 12.7 kHz |
+| Prediction of the three horns above | 0.578 / 0.526 / 0.454, solved 0.628 / 0.523 / 0.441 |
+| Driver to listener against listener to driver | equal within 0.1 % (1 kHz) to 3 % (12.7 kHz) of the loudest angle |
 
-For a rigid wall, moving a wall patch outward by d changes the sound at a listening angle by
+![Blind test](figures/blind_test.png)
 
-`change = sum over the wall of d x (k^2 p q - slope(p) . slope(q))`
+**The waist you were not sure about is not needed.** From the solve of `w26`, a version with half the waist (22 % instead of 47 %) is predicted to be as good or better: 0.415, 74 degrees at 12.7 kHz, resistance 0.56. Below about 15 % it starts to cost. It was a side effect of having few handles. The real solve is running.
 
-- `p` is the wall pressure when the driver plays. BEAT already returns it (`surface_traces=True`).
-- `q` is the wall pressure when a small source at the listening position plays into the silent horn. By reciprocity it is the wanted beam travelling back to the driver.
-- `slope` is the change of pressure along the wall. No solver derivative and no new mesh are needed.
-- One factorization per frequency serves all listening angles.
-- **For throat resistance `q` is `p` itself.** So a map "where to move the wall for more loading at 841 Hz" costs nothing beyond one ordinary solve. (C, M on round horns)
+**Why the old search got stuck:** too few handles, not too little room. From the same solve, 15 handles can reach about 0.69, 63 handles 0.49, 123 handles 0.44 (predictions, ledger L15). Every handle used to cost a solve. Now they are free.
 
-Accuracy (M, `scripts/t3.py`, `t6b.py`): smooth 0.2 mm bumps, 0.01 % at 1 and 4 kHz and 0.2 to 0.3 % at 12.7 kHz away from the driver edge; whole chain from wall knobs to beam in dB, 0.1 to 1 % per knob on most knobs.
+![How many handles](figures/handle_count.png)
 
-This is known mathematics (P): shape gradients for sound-hard walls, used for horns by Bangtsson, Noreland and Berggren since 2003 and by Schmidt, Wadbro and Berggren 2016. New for us is that it fits our present tools.
+## How it works, in plain words
 
-**What it could change here (I, not tested):** `handle_search.py` spends one solve per handle to learn what each handle does (13 to 16 solves per horn, again when it stalls). The wave sent back gives the same table for all handles, or for hundreds of wall points, from one horn.
+- **Wave 1:** the driver plays. Note the pressure everywhere on the wall, `p`.
+- **Wave 2:** the driver is silent. A small source stands where the listener is and plays into the horn. Note the wall pressure again, `q`. By reciprocity this is the wanted direction, travelling back to the driver.
+- **Multiply them on the wall:** `change at the listener = sum over the wall of push x (k² p q - slope(p) . slope(q))`.
+- For throat loading wave 2 is wave 1 itself. That map costs nothing.
+- All listening angles share one solve, because only the source changes, not the horn. Any number of handles then costs a multiplication.
+- It is a compass, not a map of the whole country: true for a few millimetres. Step, solve again, step.
+
+This is why the gradient idea was put off in December (HF18K plan, C4: "needs BEAT shape derivatives with singular terms"). For rigid walls it does not need them. Two wall pressures are enough. (M)
 
 ## Options
 
-| # | Option | What it is | Evidence so far | Main risk | Needs |
-|---|---|---|---|---|---|
-| 0 | **Limit map** | For a given mouth and throat size, the best constant beam any wave could make, before any wall | C, not run | Tells what is impossible, gives no shape | CPU, no solver |
-| A | **Wave and wall together** (joint fit) | Sum of simple waves plus one wall, least leak over all frequencies | Works at 1.5 and 4 kHz, partly at 8 and 12.7; one wall for seven frequencies gives +-7 to 11 degrees | Stops in the family of its start; 3D needs a new tool | Owner's word on hard rule 2 |
-| B | **Send the wave back** (reciprocity) | Outgoing and returned wave on the wall say where to push it | Best of the test: 79 +-3 degrees, 80 at 12.7 kHz, 11 to 29 solves | Local method, 3D not proven | Returned-wave solves in BEAT or Bempp |
-| C | **Flow lines and rays** | Mouth from rays, throat from slow flow; hyperbola = oblate spheroidal waveguide | Used as start "hyperbola" in the test | Known shapes only; wrong in the throat | Nothing new |
-| D | **Split at a hand-over surface** | Throat designed with its two or three wave patterns, mouth designed separately | Not run | Reflection between the two halves | CPU tool |
-| E | **Optimal transport** | Map driver energy to the 80 x 50 target as lens designers do | No acoustic use found (P search) | One bounce and point source only | Skip unless a reflector or lens is added |
+| | Option | Your idea in it | What you get | Evidence | Cost | Verdict |
+|---|---|---|---|---|---|---|
+| **B** | **Send the wave back** | The wanted beam goes back to the driver, through the real horn | A finished horn in 3 to 6 solves, any number of handles, loading and shape rules included | 3D, real solves (M) | One new kind of source in the GPU solver, one map module | **Do this** |
+| **B-lite** | The same, as it stands today | | The same horns, slower: 4.5 minutes per solve on 4 CPU cores | (M) | Nothing. Scratch code, cloud session | **Start here** |
+| **C** | Textbook waves as starts | Rays near the mouth, slow flow in the throat: horn = hyperbola | New starting shapes, not finished horns | Round and 3D (M) | Nothing new | Use with B |
+| **0** | Limit map | What could *any* wave from this mouth do? | Says in seconds which goals are impossible | Formula (C) | Nothing new | Use before every goal |
+| **A** | Fit wave and wall together | Closest to your first idea | Rough starts without a solver | One frequency works, seven partly, no new families found (M, round) | A new 3D tool, and your word on hard rule 2 | Keep in reserve |
+| **D** | Hand-over surface | Choose the wave on a cap 80 to 100 mm out, design the throat for it, let a plain cone do the rest | Two small problems instead of one | Not run. Leak numbers say it can only work above about 4 kHz (I) | A study | Only if the throat becomes the bottleneck, or for a phase plug |
+| **E** | Optimal transport | Map driver energy to the target | Lens and reflector shapes | No acoustic use found (P). Needs one bounce and a point source | A study | Skip for horns |
 
-**Leaning (I):** B as the working method, with starts from A, C and the archive to reach different families; option 0 first because it is cheap and settles arguments such as "can a 36 mm exit hold 80 degrees at 12.7 kHz". On the round test it can: 80 degrees with a mild waist.
+### B in detail: send the wave back
 
-## Precedents
+- **Do:** solve once with the driver and the listening sources. Read the table for 60 smooth wall fields and 3 front-edge fields. Let the optimizer pick the best step of at most 3 mm (8 mm from a raw start) with the rules in it. Mesh, solve, repeat.
+- **Stops when:** the real gain is under half of the predicted gain twice, or under 0.02.
+- **Risk:** it walks downhill from its start. It will not jump to another family. That is what C and the archive are for.
+- **Needs in the GPU solver:** a point source at a listening position as one more right-hand side. The fork already solves several sources with one factorization ([TOOLCHAIN](../../../TOOLCHAIN.md), 2026-11-03), so the extra cost should be small (I).
 
-| Field | Same idea | What happened | Read |
+### C in detail: textbook waves as starts
+
+- The start `os1` is drawn from textbook waves only: the flow lines of a round disc are hyperbolas, so the side wall is a hyperbola that ends at 40 degrees and the top wall one that ends at 25. Rounded-rectangle sections between them, a 60 mm roll at the mouth.
+- It is not a good horn: score 6.46, V only 30 to 35 degrees above 8 kHz. One step of option B brought it to 2.71.
+- Its value is that it comes from no earlier design of ours. Other cheap starts of this kind: two apex lines at different depths (the old constant-directivity recipe), or a mild waist, which was the best family in the round test.
+
+### 0 in detail: the limit map
+
+Lowest frequency at which a flat mouth can hold a beam, textbook formula `sin(half angle) = 3.79 / (k x mouth size)` (C):
+
+| Mouth 466 x 311 mm | holds from about |
+|---|---:|
+| 80 degrees across 466 mm | 690 Hz |
+| 50 degrees across 311 mm | 1,570 Hz |
+
+So V cannot hold 50 below about 1.6 kHz on this mouth, whatever the wall does. That is exactly where the score starts to count V. For 50 from 900 Hz the mouth would have to be about 540 mm high.
+
+### A in detail: wave and wall together
+
+- One frequency, no solver, 5 seconds: 93 to 79 degrees at 1.5 kHz, 56 to 78 at 4 kHz, checked by an independent solver. One wall for seven frequencies: ± 7 to 11 degrees. (M, round horns)
+- It is your idea in its working form: do not demand the exact beam *and* a perfect wall. Allow a little of both errors and shrink them together. Photonics came to the same point ("objective-first", 2012) and then finished with option B's method.
+- As a start for B it saved about half the solves in one case of four, and led to no shape that ordinary starts miss.
+
+## Why the literal version fails
+
+A rigid wall must stop the air at every moment, not on average. In plain words, **the wavefronts and the lines of equal loudness must both meet the wall at a right angle.** The first is free: energy flow lines do it. The second fails wherever the beam gets quieter toward its edge, and a beam that is 6 dB down at the edge always does.
+
+![Leak through the no-flow wall](figures/literal_idea_leak.png)
+
+- **Counting:** a wall is one free surface. Every frequency asks for two conditions on it. One picked beam already asks too much, 23 frequencies hopelessly so. (C)
+- **Errors blow up:** traced back to 25 mm at 1 kHz, the field is about 2,000 times stronger than a plain wave. (C)
+- **The exceptions prove it:** only flat, cylindrical and spherical waves keep the same rigid walls at all frequencies (Putland 1993, P). That means tubes, wedges and cones. An 80 x 50 cone *is* the field-first answer for the middle of the horn. What is left to design is the throat at the top and the mouth at the bottom of the band. (I)
+- **Your zones were right:** slow flow below about 3 kHz and rays above about 30 kHz for a 36 mm throat, 0.4 and 4 kHz for a 300 mm mouth. The throat is in neither zone in the top two octaves. (C)
+
+## What this could change
+
+| Where | Change | Label |
+|---|---|---|
+| Handle searches | No probing solves. 22 solves before the first step (the new three-line, five-place layout) become 1 | M |
+| Handle guide on main | "Start with 3 lines, go to 5 only when stalled" saves solves that are now free. Start with 5 | M, one horn |
+| Loading | The price is visible: resistance at 826 Hz of 0.43 / 0.51 / 0.58 / 0.60 costs score 0.430 / 0.454 / 0.521 / 0.570 on this horn | M, predictions |
+| **One-surface speaker** | Its kickoff leaves gradients out as "a solver project". They are not one for rigid walls. Horn, cabinet front and edges could carry hundreds of handles for the price of one solve | I, same math, not tested on a cabinet |
+
+## Not proven
+
+- **Second solver.** These scores come from the CPU check solver with a faster scratch assembly (within 0.04 dB of the pinned solver at 2 kHz). The GPU solver should confirm them. Ready config: `configs/ff_w26.yaml`, commands in [PLAN.md](PLAN.md). The two solvers gave 0.762 and 0.755 for the same start horn.
+- **Real driver, woofer, box, print.** The source is a flat 36 mm cap. At 12.7 kHz the result depends on the driver's exit wave.
+- **Buildability.** The top wall stays at the driver's height (18 to 19 mm) for the first 50 mm, before it was 30. The tightest bend along the side and top wall is 55 mm in radius, before it was 58, so 63 handles did not make finer ripples here.
+- **Other goals.** Two horn families and one goal (80 x 50) tested.
+- Round-horn results do not carry over by themselves.
+
+## Who did this before
+
+| Field | What they did | What it tells us | Read |
 |---|---|---|---|
-| Nanophotonics, Lu and Vuckovic, "objective-first design", 2012-13 | Choose the wanted light field first, let the physics be violated, then find the structure with the least violation | Works for many devices; the group later moved to gradient methods | abstract and search, full text downloaded, ? |
-| Seismic imaging, van Leeuwen and Herrmann 2013 | Fit the wave to the data first and relax the wave equation, to escape wrong local answers | Fewer local traps, one tuning weight is the hard part | search, ? |
-| Inverse scattering, Kirsch and Kress | Fit the wave, then find where the wall condition holds | Works, but less accurate than step-by-step methods; needs the joint form | outside report, verified there |
-| Gyrotron launchers, KIT | Correct the wall until the returned and outgoing waves match | Built and measured, 96 % of the wanted beam | outside report, verified there |
-| Optical waveguides, wavefront matching, NTT | Forward and backward wave set the edge of the guide, seven wavelengths at once | Built and measured, 1250 to 1650 nm with under 0.2 dB loss for one device | search |
-| Nonimaging optics, Winston and Welford 1979; US4237332 | Mirror on a line of energy flow | Gives the hyperbola, the same curve as the Geddes oblate spheroidal waveguide (I) | search, patent downloaded, ? |
-| Constant-beam sonar and CBT arrays, Rogers and Van Buren 1978 | Spherical cap, quieter toward the edge | Beam nearly the same at all frequencies above a cutoff | search |
+| Photonics, Lu and Vuckovic 2012, 2013 | Asked your exact question: give the solver the field, get the structure. The plain way "would inevitably run into many problems". Fix: keep the field, shrink the physics error, then finish with steepest descent | A first, then B. Two materials only (our air or wall) is the hard case | at the source |
+| Inverse scattering, Kirsch, Kress, Colton | Find the wave, then the surface where the wall condition holds | Only stable as a joint fit. "Less popular", less accurate than stepping the wall | at the source |
+| Seismics, van Leeuwen, Herrmann; Aghamiry 2018 | Relax the wave equation to get out of wrong local answers | Helps from poor starts. The weight is the hard part | at the source (2018) |
+| Horns, Schmidt, Wadbro, Berggren 2016 | Same kind of wall map, 1,762 wall points, 1,789 steps, for efficiency only | Beam was left for the future | at the source |
+| Horns, Hipperson, Hargreaves, Cox 2026 (JAX-BEM) | 70 x 50 horn, 4 to 18 kHz, gradients through the whole solver, about 100 GB | Closest to us. We need two wall pressures instead | at the source |
+| Sound-hard objects, Takahashi 2021 | The same formula, 3D, with a point source as wave 2 | Confirms our formula | at the source |
+| Gyrotron launchers (170 GHz tubes), KIT 2019 | Correct the wall until both waves match. Built and measured | 96 % of the wanted beam. Smoothing the ripples from 1.5 to 29 mm radius cost 0.3 % | at the source |
+| Lamps and solar, Winston, US4237332 (1980) | A mirror along the lines of energy flow leaves the flow undisturbed | For a round disc the answer is a turned hyperbola, the same curve as the oblate spheroidal waveguide (I). Walls that are not round are possible if they are made of flow lines. That is your idea for rays, and our start `os1` | patent at the source |
+| Low to high frequency, Borges and Greengard 2014 | Fit the low end first, add wall detail as frequency rises | Good rule for raw starts | at the source |
+
+Outside agent's full report: [research/outside_report.md](research/outside_report.md). Where it differs, this page wins.
 
 ## Ideas to keep
 
-1. **Loading map now.** Existing solve plus `surface_traces=True` gives the wall map for throat resistance. Could answer how to win back FAV-013's 0.43 at 841 Hz.
-2. **Returned wave without touching the solver:** the fork already takes several vibrating tags at once (`velocity_sources`, up to 8). A small vibrating patch a few metres away in the mesh is a source at a listening position.
-3. **Cleaner:** an incoming-wave right-hand side in the BEAT fork. Same matrix, new right-hand side only.
-4. **Free phase.** The beam target is loudness only. The phase of the far field is free and is a large freedom that a field-first fit should use.
-5. **Loading as part of the field.** Ask the field at the throat to be a flat wave without reflection. Then beam and loading are one target.
-6. **CBT cap as a target for the wave across the mouth**, stretched to 80 x 50. No published 80 x 50 version was found.
-7. **A field-first score:** compare the complex wave across the mouth with the wanted one. It carries more information than the -6 dB angle.
+1. **Hear all directions.** Extra listening angles are free. Ask for a steady beam in 12 directions around the axis, not in 2.
+2. **Free phase.** The target is loudness only. The phase of the far wave is free, and any field-first fit should use that freedom.
+3. **Breathing wall.** Ask for the exact beam, let the wall leak as little as possible, then replace the leak by a wall move. This is option A without a new solver.
+4. **Two focal lines.** 80 x 50 in ray terms is one apex line for H and another for V at different depths. That is the old constant-directivity horn, and a good start for C.
+5. **Driver exit and phase plug.** The same map works on any rigid surface, also inside the driver.
+6. **CBT cap** as the wanted wave across the mouth, stretched to 80 x 50. No published version found.
+
+## Sources
+
+All opened on 2026-12-28 or 2026-12-29. Only from this lane's own research.
+
+- Lu and Vuckovic 2012, objective-first design: https://arxiv.org/pdf/1207.2499
+- Lu and Vuckovic 2013, nanophotonic computational design: https://arxiv.org/pdf/1303.5823
+- Colton and Kress, Looking back on inverse scattering theory: https://num.math.uni-goettingen.de/kress/looking-back.pdf
+- Serranho, thesis on the hybrid method: https://d-nb.info/988952734/34
+- Borges and Greengard 2014, from low to high frequency: https://arxiv.org/pdf/1408.5436
+- Aghamiry et al. 2018, relaxed wave equation: https://arxiv.org/pdf/1809.00891
+- Takahashi et al. 2021, shape sensitivity for hard objects: https://arxiv.org/pdf/2105.04456
+- Bao et al. 2025, higher-order shape derivatives: https://arxiv.org/pdf/2501.03719
+- Schmidt, Wadbro, Berggren 2016, 3D horn optimization: https://people.cs.umu.se/martinb/downloads/Papers/ScWaBe16.pdf
+- Kasolis, Wadbro, Berggren 2012, curvature control: https://people.cs.umu.se/martinb/downloads/Papers/KaWaBe12M.pdf
+- Hipperson, Hargreaves, Cox 2026, JAX-BEM: https://arxiv.org/html/2604.21431
+- Jin et al. 2019, smoothed gyrotron launcher: https://publikationen.bibliothek.kit.edu/1000092676/24865289
+- Winston 1980, US4237332: https://patentimages.storage.googleapis.com/b6/61/72/f98a5498df9884/US4237332.pdf
+- Putland 1993, one-parameter waves (abstract only): https://www.aes.org/e-lib/browse.cfm?elib=6999
+- de Castro, Merigot, Thibert, reflectors by optimal transport: https://arxiv.org/pdf/1403.0062
+- Barnett and Betcke 2008, error growth in wave fits: https://arxiv.org/pdf/0708.3533

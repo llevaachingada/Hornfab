@@ -2,6 +2,14 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 01:25 ET - Wave first, wall second: results on the working horn
+
+- CLOSED: a free wall beats the 15-handle FAV-013 on a real solve with the shape rules met, 0.755 -> 0.441 ([ledger L16](evidence/field_first_2026-12-29/LEDGER.md)). CPU check solver.
+- CLOSED for this solver: "H at 12.7 kHz stays at 65-66 deg, needs the driver ring or exit size" (2026-12-27). 72 solved with the same driver ring.
+- OPEN: GPU confirmation, `configs/ff_w26.yaml` is ready and passes the dry run ([plan, stage 0](evidence/field_first_2026-12-29/PLAN.md)).
+- OPEN, owner: allow a listening-point source in the solver fork (plan, stage 1).
+- NOTE for the one-surface speaker: its kickoff leaves gradients out as "a solver project". For rigid walls two wall pressures are enough.
+
 ## 2026-12-29 01:30 ET - Handle lines and the diagonal
 
 - OPEN: `record_handles_v1` and `record_handles_lip_v1` keep their diagonal at 45 degrees, so it misses the corner whenever H and V differ. Moving the point is not enough, the blend must be stretched ([guide](knowledge/typologies/handle_lines_guide.md)).

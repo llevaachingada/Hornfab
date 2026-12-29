@@ -2,6 +2,13 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 01:25 ET - Wave first, wall second: the working FAV-013 goes 0.755 -> 0.441 in 3 solves (CPU solver, GPU check pending)
+
+- The wanted beam is sent back into the real horn. Outgoing and returned wave on the wall say what every push of the wall does to beam and loading. One solve serves any number of handles, so 63 were used instead of 15. H 76.5 +-1.2, V 53.9 +-1.4, 72 at 12.7 kHz, lowest resistance 0.39 -> 0.52, 45 degrees +-4.6, shape rules met ([ledger L13 to L18](evidence/field_first_2026-12-29/LEDGER.md)).
+- The old search was short of handles, not of room: from the same solve 15 handles reach 0.69, 63 reach 0.49 (predicted). The strong waist near the driver is not needed (predicted, being solved).
+- From a textbook start in no archive: 6.46 -> 2.71 in one step, then a too large step failed (3.73) and was rejected.
+- [Findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md). Scratch code only, no project code, scoring or queue change, no GPU. Still running: fine-mesh check, half-waist version.
+
 ## 2026-12-29 01:30 ET - Guide: how many handle lines a horn needs, and where the diagonal goes
 
 - Owner was right that 45 degrees is wrong: on FAV-013 the corner is at 34 and the 45 line ends almost on the top edge. New [guide](knowledge/typologies/handle_lines_guide.md) and `tools/handle_lines.py`; 1, 2, 3, 5 or 8 lines by symmetry, diagonal from 45 at the driver to the corner.
