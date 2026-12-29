@@ -50,18 +50,23 @@ def references(speakers):
 
 
 def alone(d, ref, w):
-    """horn alone: r3v50, home_w1 (the wrong one, for comparison) and two_way_match_r1"""
+    """horn alone, from a solved design folder"""
+    z = np.load(Path(d) / "response.npz"); return judge(types.SimpleNamespace(**{k: z[k] for k in ("freqs_hz", "h_angles_deg", "v_angles_deg", "spl_h_db", "spl_v_db", "z_throat")}), ref, w)
+
+
+def judge(r, ref, w):
+    """r3v50, home_w1 (the wrong one, for comparison) and two_way_match_r1 of one response. tune12.py scores its predictions with this too"""
     import handoff_cma as HC
-    z = np.load(Path(d) / "response.npz"); r = types.SimpleNamespace(**{k: z[k] for k in ("freqs_hz", "h_angles_deg", "v_angles_deg", "spl_h_db", "spl_v_db", "z_throat")}); r3, t = HC.fitness(r, 0., fitness_id="home_handoff_12k7_r3v50"); old, _ = HC._orig(r, fitness_id=HC.BASE); f = np.asarray(r.freqs_hz, float)
-    q = {p: fold(levels(f, a, S)) - ref[p + w] for p, a, S in (("H", r.h_angles_deg, r.spl_h_db), ("V", r.v_angles_deg, r.spl_v_db))}; m, b = {p: rms(x) for p, x in q.items()}, {p: float(x.mean()) for p, x in q.items()}; ok = "handoff_rms_db" in t
-    return dict(home_w1=old, r3v50=r3, match=r3 - t["handoff_rms_db"] / 2 + (m["H"] + m["V"]) / 2 if ok else float("nan"), refH=m["H"], refV=m["V"], refbiasH=b["H"], refbiasV=b["V"], H=t.get("w1_h_mean_deg"), H_rms=t.get("w1_h_rms_deg"), V=t.get("w1_v_mean_deg"), V_rms=t.get("w1_v_rms_deg"), R830=t.get("rez_830"), top_hz=float(f[-1]))
+    r3, t = HC.fitness(r, 0., fitness_id="home_handoff_12k7_r3v50"); old, _ = HC._orig(r, fitness_id=HC.BASE); f = np.asarray(r.freqs_hz, float); cuts = (("H", r.h_angles_deg, r.spl_h_db), ("V", r.v_angles_deg, r.spl_v_db))
+    q = {p: fold(levels(f, a, S)) - ref[p + w] for p, a, S in cuts}; m, b = {p: rms(x) for p, x in q.items()}, {p: float(x.mean()) for p, x in q.items()}; ok = "handoff_rms_db" in t; top = {p: float(HC.width(f, np.asarray(a, float), S)[-1]) for p, a, S in cuts}
+    return dict(home_w1=old, r3v50=r3, match=r3 - t["handoff_rms_db"] / 2 + (m["H"] + m["V"]) / 2 if ok else float("nan"), refH=m["H"], refV=m["V"], refbiasH=b["H"], refbiasV=b["V"], H=t.get("w1_h_mean_deg"), H_rms=t.get("w1_h_rms_deg"), V=t.get("w1_v_mean_deg"), V_rms=t.get("w1_v_rms_deg"), R830=t.get("rez_830"), H_top=top["H"], V_top=top["V"], top_hz=float(f[-1]))
 
 
 def main():
     import two_way_set as T
     S = {}
     for lab, n in T.OLD.items(): c, st, _ = T.old_case(n); S[lab] = dict(case=c, standalone=st or R / "runs" / T.ALONE[n], given=st, woofer="12" if "_12" in lab else "10", plain_dec=lab[:2] in ("W1", "W2"))
-    for l in (open(T.WORK / "results.ndjson") if (T.WORK / "results.ndjson").exists() else []): e = json.loads(l); S[e["name"]] = dict(case=e["case"], standalone=e["standalone"], given=e["standalone"], woofer=T.CASES[e["name"]]["woofer"] if e["name"] in T.CASES else "10", plain_dec=False)
+    for l in (open(T.WORK / "results.ndjson") if (T.WORK / "results.ndjson").exists() else []): e = json.loads(l); S[e["name"]] = dict(case=e["case"], standalone=e["standalone"], given=e["standalone"], woofer=e.get("woofer", "10"), plain_dec=False)
     for f in sorted((R / "docs/handoffs/gpu_runs_2026-12-29/results").glob("spk_*.json")): e = json.loads(f.read_text(encoding="utf8")); S.setdefault(f.stem, dict(case=here(e["case"]), standalone=here(e["standalone"]), given=here(e["standalone"]), woofer="10", plain_dec=False))
     for v in S.values(): v["lev"] = fields(v["case"], v["given"])
     ref = references(S); np.savez(H / "data/woofer_hv_ref.npz", freqs_hz=F, angles_deg=A, **ref); out = {}

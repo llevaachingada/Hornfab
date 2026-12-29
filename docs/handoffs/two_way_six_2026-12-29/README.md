@@ -138,11 +138,13 @@ These guide, they do not block. Show the owner the beam plots before tuning.
 
 | `map_pilot` | Route | Solves per horn |
 |---|---|---:|
-| Pass | Wall map: solve, read the map, one step of 3 mm at most, solve again | 3 to 6 |
+| Pass | Wall map: solve, read the map, one step of 1 mm near the driver, solve again (3 mm failed on W1) | 3 to 6 |
 | Fail, symmetric horn | [Corner handles](../../knowledge/typologies/handle_lines_guide.md), `record_handles_corner_v1` | about 45 |
 | Fail, wrapped horn | No route on this PC. The cloud session has the half model on its CPU | 3 to 6 |
 
-Three things are **not ready** and belong to this step:
+**Update 2026-12-29 14:28 ET:** all three are built into `scripts/tune12.py` and proven on W1 ([ledger L41](../../evidence/field_first_2026-12-29/LEDGER.md)). Keep steps at 1 mm near the driver.
+
+Three things were **not ready** and belong to this step:
 
 - **The target.** Both routes aim at 80 deg from 900 Hz, which would *close* W1, W2 and W3 again. Aim at the woofer below 1.5 kHz. The target exists as `home_handoff_12k7_r3v50` in `docs/evidence/reference_speaker_2026-12-14/scripts/handoff_cma.py`; neither route is wired to it.
 - **The listening angles.** `gpu_map.py` listens at 35 to 40 deg to the side. A horn that is 110 deg wide needs points at 50 to 60 as well.
