@@ -4,7 +4,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 
 ## 2026-12-29 05:45 ET - The complete-speaker score punishes throat loading
 
-- OPEN, owner: `speaker_score` flattens the whole speaker with one shared EQ limited to +-6 dB and an ideal driver. A horn with three times the throat resistance is 5 to 7 dB louder from 850 Hz to 1.4 kHz at the same diaphragm motion, runs into that limit and loses 0.4 points. All 60 December speakers were ranked that way. Suggestion: report a second number with the horn channel flattened first ([ledger L33](evidence/field_first_2026-12-29/LEDGER.md)). Nothing changed.
+- OPEN, owner: `speaker_score` flattens the whole speaker with one shared EQ limited to +-6 dB and an ideal driver. A horn with three times the throat resistance is 5 to 7 dB louder from 850 Hz to 1.4 kHz at the same diaphragm motion, runs into that limit and loses 0.4 points. All 60 December speakers were ranked that way. Suggestion: report a second number with the horn channel flattened first ([ledger L33](evidence/field_first_2026-12-29/LEDGER.md)). Nothing changed. The long throat scores 2.46 one way and 1.97 the other, its parent 2.21 and 2.30 ([L35](evidence/field_first_2026-12-29/LEDGER.md)).
 
 ## 2026-12-29 05:10 ET - Wrapped speaker horn with the wall map
 

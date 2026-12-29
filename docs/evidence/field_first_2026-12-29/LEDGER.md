@@ -420,3 +420,9 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **More height by the wall fields does not help** (allowing the top edge 8 or 16 mm changes nothing, the fields fade out before the lip). A taller mouth would need its own start, like the longer throat.
 - **Step 3 is queued automatically** with a little more weight on V: predicted home score about 0.90, V +-2.8.
 
+## L35 - 2026-12-29 06:01 ET - The whole-speaker map predicts a real speaker solve
+- **Long throat, step 2, as a complete speaker:** with the horn channel flat **1.967** (losses 1.52 / 1.70 / 2.34). Predicted from the map of step 1, crossover refit included: 1.978 (1.53 / 1.72 / 2.36). Parent the same way: 2.301. Archive score 2.455 (2.00 / 2.20 / 2.80), predicted 2.49.
+- **So the returned wave also works for the woofer and the crossover**, not only for a horn alone: 28 frequencies, 2,194 listening points, 131 wall movements, one factorization per frequency.
+- **Short horn, step 1 solved:** home score 1.806 (predicted 1.702), H 77.5 +-1.5, V 54.7 +-4.4, resistance 0.12. Its second step and its speaker score are running.
+- **Slip in my queue:** the second scoring ran before the first had finished and failed; step 3 waited 7 minutes for nothing. Order fixed.
+

@@ -2,6 +2,11 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 06:05 ET - The wall map predicts a complete speaker, crossover included (CPU)
+
+- Long throat, step 2, on the 10-inch box with the horn channel flat: 1.967, predicted 1.978, parent 2.301. Archive score 2.455, parent 2.205, for the reason in [ledger L33](evidence/field_first_2026-12-29/LEDGER.md) ([L35](evidence/field_first_2026-12-29/LEDGER.md)).
+- Short horn, step 1: home score 1.806, parent 2.42. Last steps, speaker scores and fine checks of both are running. No project code, scoring or queue change.
+
 ## 2026-12-29 06:00 ET - Wrapped speaker horn, long throat: second wall step solved (WORK IN PROGRESS, CPU)
 
 - Home score 1.085 (predicted 1.075), parent 2.42. H 75.9 +-1.7, V 54.2 +-3.5, resistance at 826 Hz 0.38, every direction around the axis within +-3.4 degrees ([ledger L34](evidence/field_first_2026-12-29/LEDGER.md)).
