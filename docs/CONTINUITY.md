@@ -2,6 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 05:10 ET - Wave first, wall second: second horn is the wrapped speaker horn (WORK IN PROGRESS, CPU)
+
+- Owner: "Start wrap051". That horn's numbers exist only on the owner's PC, so its parent was rebuilt exactly from `wrap_speakers.py` (60 % wrap, 15 % top and bottom pinch). Solved here as horn plus box plus woofer: speaker score 2.205, archive 2.22; beam and loading match the archive ([ledger L29](evidence/field_first_2026-12-29/LEDGER.md)).
+- First direct comparison of the CPU solver with the GPU solver on one identical speaker mesh: horn within 0.15 dB, woofer within 0.55 dB.
+- One solve now also says how the horn wall changes the complete-speaker score, crossover refit included. Predicted 2.21 to 1.82 in one step (`wrap051` 2.03). Not solved yet.
+- Loading: a throat 40 mm longer lifts resistance at 826 Hz from 0.127 to 0.375 (solved). Its beam is being worked on.
+- Scratch code only, no project code, scoring or queue change.
+
 ## 2026-12-29 03:00 ET - Corner handles (`record_handles_corner_v1`) published as WIP
 
 - Preserved the owner-authorized work left uncommitted from [spline ledger L29](evidence/spline_handles_2026-12-26/LEDGER.md): new `record_handles_corner_family.py` (21 handles, diagonal on the corner, 1 unit = 1 real mm), registry/FAMILY_MAP/FAMILY_LAWS/CODE_MAP/typology and guide updates, `handle_search.py --diag-at`, `corner_config.py`, `configs/c21_fav13.yaml`, tests, and the updated handle-scaling evidence and figures.

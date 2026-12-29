@@ -1,6 +1,6 @@
 # Plan: put "send the wave back" to work
 
-**Status: proposal, 2026-12-29. Stage 0 is ready to run. Stages 1 to 4 wait for the owner's yes.** Why: [FINDINGS.md](FINDINGS.md). What was done: [LEDGER.md](LEDGER.md).
+**Status, 2026-12-29: stage 0 done, PASS (0.463 on the GPU, [ledger L28](LEDGER.md)). Stages 1 to 4 wait for the owner's yes.** Why: [FINDINGS.md](FINDINGS.md). What was done: [LEDGER.md](LEDGER.md).
 
 **Parent integrator:** the cloud Claude Code session that started this lane, branch `claude/eloquent-mendel-inyaoo`, draft PR 97. If it stops, the next agent that reads the ledger takes over and says so there. Only the parent integrator commits and pushes.
 
@@ -16,7 +16,7 @@
 
 **Simplest way to use it before stages 1 to 3 exist:** this cloud session runs the scratch code, 4.5 minutes per solve on 4 CPU cores, and hands finished horns to stage 0. Nothing in the project changes.
 
-## Stage 0: confirm on the GPU (ready)
+## Stage 0: confirm on the GPU (done, PASS)
 
 **Easiest:** paste this into a Claude session on the PC that has the GPU.
 

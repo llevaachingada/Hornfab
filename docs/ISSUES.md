@@ -2,6 +2,11 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 05:10 ET - Wrapped speaker horn with the wall map
+
+- OPEN: the exact shape of `wrap051` is only in `runs/wrap_speakers_2026-12-17/spec/wrap051.json` on the owner's PC. Work goes on with its rebuilt parent.
+- OPEN: loading of the wrapped horn. A 1-inch exit in a 190 mm deep body cannot exceed about 0.17 at 826 Hz. A 40 mm longer throat gives 0.375 (CPU solve, [ledger L30](evidence/field_first_2026-12-29/LEDGER.md)).
+
 ## 2026-12-29 03:00 ET - Corner handles WIP
 
 - OPEN: finish or restart the `c21_fav13` search (config `configs/c21_fav13.yaml`, up to 60 solves) and record its result in [spline ledger L29](evidence/spline_handles_2026-12-26/LEDGER.md). The code and docs are committed as WIP; no GPU solve completed.

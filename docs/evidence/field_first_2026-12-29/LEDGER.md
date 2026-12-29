@@ -342,3 +342,33 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **Against the stage-0 gate in PLAN.md:** score 0.463 is 0.024 from the scratch fine check 0.439 (limit 0.15), clearly better than L24's 0.762, and the 45° wobble 1.9 is under 3. **PASS.** Loading also improved from 0.43 to 0.56; the low-frequency reflection is lower (`|reflection|` mean 0.20 against 0.22 in `field_check.py`). On `field_check.py`'s wider band (700–13000 Hz) the lowest Re z is 0.26 for `ff_w29_dense` and 0.22 for L24, both at 707 Hz.
 - **`field_check.py` comparison** (`runs\stage0_field_check.log`, host = L24 dense, best = `ff_w29_dense`): H mean/sd 76.4/2.4 -> 75.9/1.6, V 53.3/2.2 -> 53.1/1.1, 45° 60.1/5.0 -> 60.7/1.9; 12.7 kHz H 66 -> 70, 45° 54 -> 57; DI stays 11–13 dB. The diagonal wobble improvement seen on the scratch solver holds on the GPU.
 - **After:** `hornlab-search gpu-clean` killed 2 project Julia/BEAT hosts, VRAM 1538 MiB (baseline 1516 MiB), no `runs/.gpu.lock` left. Peak VRAM during the solves was not sampled.
+
+# Second horn: the wrapped speaker horn (owner, 2026-12-29: "Start wrap051")
+
+## L29 - 2026-12-29 02:18 ET - The horn rebuilt as a half model, and my solvers checked against the archive and the GPU
+- **Which horn:** `wrap051` itself exists only on the owner's PC (`runs/wrap_speakers_2026-12-17/`). The PC did not offer its folder to this session. Rebuilt instead, from the recipe in `wrap_speakers.py`: its **parent**, X08 body, lower lip wrapped 60 % round the 10-inch woofer, top and bottom centreline pinched 15 %, spacing 220 mm. 475 x 290 x 188 mm, 70 mm in front of the box (`wrap051`: 466 x 293 x 186).
+- **Why a half model:** top and bottom differ, so only left and right mirror each other.
+
+| Check | This session, CPU | Archive or GPU |
+|---|---|---|
+| Parent, H mean and wobble from 1.6 kHz | 80.3 +-2.9 | 80 +-3.0 |
+| Parent, V mean and wobble | 55.1 +-6.3 | 55 +-6.3 |
+| Parent, throat resistance near 830 Hz | 0.13 | 0.13 |
+| Parent, home score | 2.42 | not stored (`wrap051` 2.43) |
+| **Complete speaker** `40a696512195` with the 10-inch box, same mesh, 504 / 898 / 2,016 / 4,032 Hz | horn within 0.15 dB, woofer within 0.55 dB, everywhere down to 20 dB below the peak; phase within 0.5 degrees | GPU solver, test fixture |
+| Speaker score chain (`final220.py`), same speaker at 850 and 900 Hz | 2.530773 and 2.877947 | 2.530773 and 2.877947 |
+
+- **The fourth row is new and matters beyond this horn:** it is the first direct comparison of my CPU solver with the GPU solver on one identical mesh.
+- **What the speaker score is made of** (`wrap051`, 2.03): crossover loss 1.64, beam penalty 0.40. Loading is not in it. V too wide (56, limit 53) and too unsteady (5.0, limit 2.5) is the whole beam penalty.
+- **Complete speaker with the parent, solved here on CPU: J 2.205,** losses 1.434 / 1.634 / 2.013 at 833 / 882 / 980 Hz. Archive, GPU, 2026-12-17: 2.22 and 1.44 / 1.63 / 2.01. So the whole chain (horn, box, woofer, crossover search, score) reproduces December.
+- **Does the box bend the horn's beam?** Little: 0 to 4 degrees above 1.5 kHz, up to 8 degrees in V at 1.2 kHz.
+
+## L30 - 2026-12-29 05:05 ET - What one solve of the wrapped horn says (predictions), and two routes
+- **New tools** (scratch, `scripts/wrap/`): half model with one mirror plane, 126 wall fields plus 5 front-edge fields (top and bottom free of each other), 13 listening directions, woofer and box clearance inside the fit, exact slopes, so a what-if takes seconds. The wall map also covers the **woofer's** sound and the complete-speaker score with its crossover refit.
+- **Side to side is easy:** +-2.9 to about +-0.5 in one step.
+- **Up and down is held by the height:** half of the leftover wobble sits at 1.76 and 2 kHz. A 290 mm mouth can hold 50 degrees only from about 1.7 kHz.
+- **The crossover loss barely reacts to the horn wall:** 1.45 / 1.65 / 2.02 to about 1.36 / 1.62 / 1.94 for moves of a few millimetres.
+- **Speaker score, one step, predicted: 2.21 to 1.82** (`wrap051`: 2.03). Most of it comes from the beam.
+- **Loading cannot be found in this body.** One step can gain at most 0.05 (0.13 to 0.17), at a price in beam. A 1-inch exit in a 190 mm deep horn is short.
+- **So two routes:** A, same length, beam and speaker first. B, a longer throat: the first 120 mm pulled apart by 40 mm, every slice keeps its shape, mouth and place on the box stay, only the driver moves back above the box.
+- **B, first solve: throat resistance at 826 Hz 0.375 instead of 0.127.**

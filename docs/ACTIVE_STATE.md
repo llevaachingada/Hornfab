@@ -16,7 +16,7 @@ One page. **Written 2026-12-29.** A pointer, not proof: check with the commands 
 |---|---|---|
 | **One-surface speaker**: horn, cabinet and woofer as one shape | Owner's new direction. Kickoff written, plan is next, nothing built | [Kickoff](handoffs/one_surface_speaker_2026-12-27/README.md) |
 | **Spline handles**: tune a finished horn with smooth wall and front-edge handles | Best result: FAV-013, 2.92 to 0.76, shape rules met. Its throat load fell to 0.43 at 841 Hz (was 0.69). Not yet solved with a woofer, a box or a real driver. Wider limits gave only 0.71 (L26), so the handles are used up on this horn. New layout proposed, not built: limits and spacing grow with distance from the driver, diagonal on the corner ([pictures](evidence/spline_handles_2026-12-26/research/handle_scaling.md), [line guide](knowledge/typologies/handle_lines_guide.md)) | [Ledger L24, L26](evidence/spline_handles_2026-12-26/LEDGER.md) |
-| **Wave first, wall second**: send the wanted beam back into the horn, read where to push the wall | **Works in simulation.** Working FAV-013 0.755 to 0.439 in 6 solves, diagonal +-4.8 to +-1.9, loading back over 0.5, dents near the driver half as deep, shape rules met. One solve serves any number of handles. CPU check solver only; the GPU has to confirm it (config ready). Scratch code | [Findings](evidence/field_first_2026-12-29/FINDINGS.md), [plan](evidence/field_first_2026-12-29/PLAN.md) |
+| **Wave first, wall second**: send the wanted beam back into the horn, read where to push the wall | **Works in simulation.** Working FAV-013 0.755 to 0.439 in 6 solves, diagonal +-4.8 to +-1.9, loading back over 0.5, dents near the driver half as deep, shape rules met. One solve serves any number of handles. **Confirmed on the GPU:** 0.463 against 0.762. Next horn in work: the wrapped speaker horn. Scratch code | [Findings](evidence/field_first_2026-12-29/FINDINGS.md), [plan](evidence/field_first_2026-12-29/PLAN.md) |
 | **Boundary Lab link** | Built and merged. Final gate 87 of 87 | [Guide](guides/BOUNDARY_LAB_LINK.md) |
 | **Browser app refresh** | Built and merged | [What changed](evidence/gui_refresh_2026-12-24/README.md) |
 | **Rev 6.2 campaign, Lane A** | Idle on the campaign queue; waits for Lane B (a wider `g_k` range for `spk12h`, a decision on `spk12l`). HF audit complete: distance 10 vs 23 m PASS (max |dH| 0.5 deg, |dV| 0.3 deg). No pending Lane A GPU work | [Plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |
@@ -25,7 +25,7 @@ One page. **Written 2026-12-29.** A pointer, not proof: check with the commands 
 
 ## Waiting for the owner
 
-1. Wave first: run `ff_w29` on the GPU (one command), and allow one new source type in the solver fork? [Plan](evidence/field_first_2026-12-29/PLAN.md).
+1. Wave first (GPU check passed): allow one new source type in the solver fork, so the wall map runs on the GPU? [Plan](evidence/field_first_2026-12-29/PLAN.md).
 2. Next step for spline handles: build and try the distance-scaled layout with the diagonal on the corner (L27, L28)? The new FAV-013 has a strongly waisted throat 37 to 65 mm from the driver: does it look right, and can it be built? Still open: handles on `wrap051`, which need a half-model version.
 3. Run nights on Boundary Lab's engine (WP6)? Measured equal ([E27](evidence/boundary_lab_integration_2026-12-25/README.md)). It needs a change to the frozen contracts.
 4. Let a night write its five Boundary Lab files as its last step?

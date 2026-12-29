@@ -7,7 +7,8 @@
 1. **As asked, it does not work.** Pick a beam, trace it back, put the wall where no air crosses: that wall does not exist, except roughly in the outer horn at the top of the band. (C, M)
 2. **Turned around once more, it works very well.** Send the wanted beam *back into the real horn*. Where the outgoing and the returned wave meet on the wall, you can read what every spot of the wall does to the beam and to the loading. One solve shows all spots at once. (M)
 3. **It beats our best search on our best horn.** The working horn (FAV-013, spline ledger L24) goes from score **0.755 to 0.439**. The diagonal beam steadies from ± 4.8 to ± 1.9 degrees, loading at the bottom of the band goes up by a third, and the pinch near the driver is half as deep. (M) The handle search needed 41 solves to find that horn, and 33 more only brought it to 0.71.
-4. **Recommendation: option B below.** Use it now as it is, confirm on the GPU solver, then build it into the project.
+4. **The GPU solver confirms it** (owner's PC, 2026-12-29, [ledger L28](LEDGER.md)): fine check **0.463** against 0.762 for the working horn, diagonal ± 5.0 to ± 1.9, lowest throat resistance 0.43 to 0.56. (M)
+5. **Recommendation: option B below.** Use it now as it is, then build it into the project.
 
 ![Where to push the wall](figures/wall_map_w24.png)
 
@@ -53,7 +54,9 @@ The two versions of the working horn (files `w27` and `w29` in `data/walls/`):
 
 **Fine check** (frequencies halfway between the search points, finer mesh): **passes.** 0.439 on all 45 frequencies, the same as on the 23 used for tuning. The finer mesh changes the beam by 0.7 degrees at most, at 12.7 kHz ([numbers](data/dense_w29.txt)).
 
-**Independent check** (the project's own `run` command and its pinned Bempp solver on the same config file, none of my scratch code): **agrees** within 0.4 degrees and 0.01 in throat resistance at 826 Hz, 2, 3.3, 4.8 and 6.2 kHz, and within 1.1 degrees at 8 kHz ([numbers](data/independent_check_w29.txt)). So the loading gain is real for this solver. The GPU solver is still the true second opinion, because this check uses the same solver library.
+**Independent check** (the project's own `run` command and its pinned Bempp solver on the same config file, none of my scratch code): **agrees** within 0.4 degrees and 0.01 in throat resistance at 826 Hz, 2, 3.3, 4.8 and 6.2 kHz, and within 1.1 degrees at 8 kHz ([numbers](data/independent_check_w29.txt)). So the loading gain is real for this solver. 
+
+**GPU check** (owner's PC, ledger L28): **passes.** 0.454 on 28 frequencies, 0.463 on 55. H 76.2 ± 1.4, V 53.3 ± 1.3, 45 degrees ± 1.9.
 
 ## The part that changes how you work: wishes have a visible price
 
@@ -158,7 +161,7 @@ A rigid wall must stop the air at every moment, not on average. In plain words, 
 
 ## Not proven
 
-- **Second solver.** These scores come from the CPU check solver with a faster scratch assembly (within 0.04 dB of the pinned solver at 2 kHz). The GPU solver should confirm them. Ready config: `configs/ff_w29.yaml`, commands in [PLAN.md](PLAN.md). The two solvers gave 0.762 and 0.755 for the same start horn.
+- **Second solver: done** for the hand-over horn (above). The other horns in the first table (original FAV-013, beam first, textbook) were solved on the CPU only.
 - **Real driver, woofer, box, print.** The source is a flat 36 mm cap. At 12.7 kHz the result depends on the driver's exit wave.
 - **Buildability.** Slices near the driver are still a rounded X, not an oval. Bends along the wall are about as before: tightest 24 mm (26 before), front edge 12 mm (12 before). No print was made.
 - **A free wall finds every hole in a rule.** It did so once here: a limit on the centre dent moved the pinch 30 degrees to the side (ledger L21). Shape rules must cover the whole surface.

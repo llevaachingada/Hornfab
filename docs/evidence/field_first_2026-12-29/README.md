@@ -1,6 +1,6 @@
 # Wave first, wall second (started 2026-12-29)
 
-**Status, 2026-12-29: the idea works in a turned-around form, in simulation.** Send the wanted beam back into the real horn; the two waves on the wall say where to push it. The working FAV-013 goes from score 0.755 to 0.439 in six solves, with a steadier diagonal, more loading and dents half as deep near the driver; shape rules met. CPU check solver only: the GPU solver has not confirmed it yet, and there is no print and no measurement. Scratch code. No change to project code, scoring or queue.
+**Status, 2026-12-29: the idea works in a turned-around form, in simulation.** Send the wanted beam back into the real horn; the two waves on the wall say where to push it. The working FAV-013 goes from score 0.755 to 0.439 in six solves, with a steadier diagonal, more loading and dents half as deep near the driver; shape rules met. The GPU solver confirms it (0.463 against 0.762, fine check). No print and no measurement. Scratch code. No change to project code, scoring or queue.
 
 Question (owner): every search so far changes a wall and asks what sound comes out. Can we turn it around: choose a sound field that already has the 80 x 50 degree beam, continue it back toward the driver, and put the wall where no air crosses?
 
@@ -12,7 +12,7 @@ Question (owner): every search so far changes a wall and asks what sound comes o
 | [research/outside_report.md](research/outside_report.md) | Report of the one outside-research agent, with its read levels |
 | `configs/` | `ff_w29.yaml` and `ff_w29_dense.yaml`: the hand-over horn, ready for the GPU solver |
 | `figures/` | The pictures used in FINDINGS |
-| `scripts/`, `scripts/three_d/` | Throwaway test code for round horns and for 3D. Not solver code for the project. Paths point to the cloud session's scratch folder |
+| `scripts/`, `scripts/three_d/`, `scripts/wrap/` | Throwaway test code for round horns, for 3D, and for the wrapped speaker horn with box and woofer. Not solver code for the project. Paths point to the cloud session's scratch folder |
 | `data/` | Results of the tests, walls and predictions of the new horns |
 
 Parent integrator: the cloud Claude Code session that started this lane, branch `claude/eloquent-mendel-inyaoo`. If it stops, the next agent that reads the ledger takes over and says so in the ledger.

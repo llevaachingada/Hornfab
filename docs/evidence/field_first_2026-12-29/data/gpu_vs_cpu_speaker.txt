@@ -1,0 +1,14 @@
+
+fixture 504 Hz 67.5 s
+fixture 898 Hz 31.0 s
+fixture 2016 Hz 33.9 s
+fixture 4032 Hz 36.5 s
+fixture: 10223 triangles, 5264 unknowns, 169 s total
+504 Hz horn   level difference on axis +0.07 dB, worst within 20 dB of the peak 0.09 dB, phase on axis -0.2 deg, whole sphere rms 0.8 %
+504 Hz woofer level difference on axis +0.05 dB, worst within 20 dB of the peak 0.05 dB, phase on axis +0.0 deg, whole sphere rms 0.4 %
+898 Hz horn   level difference on axis +0.08 dB, worst within 20 dB of the peak 0.08 dB, phase on axis -0.1 deg, whole sphere rms 0.9 %
+898 Hz woofer level difference on axis +0.06 dB, worst within 20 dB of the peak 0.14 dB, phase on axis +0.1 deg, whole sphere rms 0.8 %
+2016 Hz horn   level difference on axis +0.07 dB, worst within 20 dB of the peak 0.10 dB, phase on axis -0.3 deg, whole sphere rms 0.8 %
+2016 Hz woofer level difference on axis +0.03 dB, worst within 20 dB of the peak 0.13 dB, phase on axis -0.0 deg, whole sphere rms 0.4 %
+4032 Hz horn   level difference on axis +0.13 dB, worst within 20 dB of the peak 0.15 dB, phase on axis -0.5 deg, whole sphere rms 1.5 %
+4032 Hz woofer level difference on axis +0.07 dB, worst within 20 dB of the peak 0.55 dB, phase on axis -0.0 deg, whole sphere rms 1.1 %
