@@ -434,3 +434,11 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **Waves:** three smooth steps add up. The top centre line lies up to 0.76 mm off its own 60 mm curve, the bottom 0.64, the parent 0.1. Ironing them out completely would cost the beam (home score above 1.4, predicted), halving them costs nothing. A last polishing step (`b4`) is queued: predicted home score 0.98, waves 0.50 and 0.37 mm.
 - **GPU files:** `configs/wr_long_throat.yaml` and `_dense.yaml` (now step 3). Dry run 21,599 triangles, 10,950 unknowns, size, sections and shape check pass, no warning.
 
+## L37 - 2026-12-29 07:10 ET - Short horn, second step: 1.796 by December's score. The polished long throat is a trade, not a gain
+- **Short horn, step 2 (`a2`), complete speaker: December score 1.796** (losses 1.40 / 1.56 / 1.92, beam penalty 0.23; predicted 1.809). `wrap051` 2.03. Horn channel flat 1.981.
+- **Horn alone:** home score 1.599, H 76.6 +-0.8, V 54.6 +-3.8, 78 at 12.7 kHz, resistance 0.12, every direction within +-3.5. **Fine check, 45 frequencies: PASS,** 1.567, H 75 to 79 from 1.6 kHz.
+- **Polished long throat (`b4`), horn alone:** waves 0.76 to 0.50 mm at the top and 0.64 to 0.37 at the bottom, but home score 1.030 instead of 0.983 (predicted 0.980), V 48 instead of 53 at 12.7 kHz. Its speaker solve was stopped. Step 3 (`b3`) stays the hand-over horn, `b4` is kept as the smoother alternative.
+- **Predictions against solves, complete speaker:** 1.978 / 1.967, 1.927 / 1.915, 1.809 / 1.796 for steps up to 3 mm. 1.818 / 1.879 for the short horn's first step of 7 mm.
+- **PC script:** checks the real clearances instead of the 5 mm grid of the December pose rule. Long throat 18.3 mm to the box and 43.6 mm in front of the cone, short horn 12.7 and 34.4 (limits 11.5 and 31.5).
+- **Slip:** my job queue reached its two-hour limit and was stopped once; one job was lost and restarted.
+- **Finer mesh at 12.7 kHz, long throat** (7 instead of 6 elements per wavelength): H 69.9 against 69.8, V 53.5 against 53.5.

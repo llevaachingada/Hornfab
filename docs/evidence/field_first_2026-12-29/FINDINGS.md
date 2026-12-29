@@ -8,7 +8,8 @@
 2. **Turned around once more, it works very well.** Send the wanted beam *back into the real horn*. Where the outgoing and the returned wave meet on the wall, you can read what every spot of the wall does to the beam and to the loading. One solve shows all spots at once. (M)
 3. **It beats our best search on our best horn.** The working horn (FAV-013, spline ledger L24) goes from score **0.755 to 0.439**. The diagonal beam steadies from ± 4.8 to ± 1.9 degrees, loading at the bottom of the band goes up by a third, and the pinch near the driver is half as deep. (M) The handle search needed 41 solves to find that horn, and 33 more only brought it to 0.71.
 4. **The GPU solver confirms it** (owner's PC, 2026-12-29, [ledger L28](LEDGER.md)): fine check **0.463** against 0.762 for the working horn, diagonal ± 5.0 to ± 1.9, lowest throat resistance 0.43 to 0.56. (M)
-5. **Recommendation: option B below.** Use it now as it is, then build it into the project.
+5. **Second horn: the wrapped speaker horn.** Complete speaker 1.80 by December's score against 2.03 for `wrap051`, or a long-throat version with more than twice the loading and a home score of 0.98 against 2.43. [Own page](WRAPPED_HORN.md). (M, CPU, GPU check to come)
+6. **Recommendation: option B below.** Use it now as it is, then build it into the project.
 
 ![Where to push the wall](figures/wall_map_w24.png)
 
@@ -157,7 +158,9 @@ A rigid wall must stop the air at every moment, not on average. In plain words, 
 | Handle searches | No probing solves. 22 solves before the first step (the new three-line, five-place layout) become 1 | M |
 | Handle guide on main | "Start with 3 lines, go to 5 only when stalled" saves solves that are now free. Start with 5 | M, one horn |
 | Loading | The price is visible: resistance at 826 Hz of 0.43 / 0.51 / 0.58 / 0.60 costs score 0.430 / 0.454 / 0.521 / 0.570 on this horn | M, predictions |
-| **One-surface speaker** | Its kickoff leaves gradients out as "a solver project". They are not one for rigid walls. Horn, cabinet front and edges could carry hundreds of handles for the price of one solve | I, same math, not tested on a cabinet |
+| **One-surface speaker** | Its kickoff leaves gradients out as "a solver project". They are not one for rigid walls. On the wrapped speaker horn one map already covers horn, box, woofer and crossover, and predicts the complete-speaker score within 0.02 for steps up to 3 mm, 0.06 for one of 7 mm ([page](WRAPPED_HORN.md)). Cabinet edges are only more wall | M for the horn on its box. I for moving the cabinet itself |
+| **Throat loading** | It needs length, not a cleverer wall. A throat 40 mm longer tripled it, and the free wall brought the beam back ([page](WRAPPED_HORN.md)) | M, one horn |
+| **Speaker score** | One shared EQ of at most +-6 dB punishes a well-loaded horn ([ledger L33](LEDGER.md)) | M |
 
 ## Not proven
 
@@ -165,7 +168,7 @@ A rigid wall must stop the air at every moment, not on average. In plain words, 
 - **Real driver, woofer, box, print.** The source is a flat 36 mm cap. At 12.7 kHz the result depends on the driver's exit wave.
 - **Buildability.** Slices near the driver are still a rounded X, not an oval. Bends along the wall are about as before: tightest 24 mm (26 before), front edge 12 mm (12 before). No print was made.
 - **A free wall finds every hole in a rule.** It did so once here: a limit on the centre dent moved the pinch 30 degrees to the side (ledger L21). Shape rules must cover the whole surface.
-- **Other goals.** Two horn families and one goal (80 x 50) tested.
+- **Other goals.** Three horn families and one goal (80 x 50) tested.
 - Round-horn results do not carry over by themselves.
 
 ## Who did this before

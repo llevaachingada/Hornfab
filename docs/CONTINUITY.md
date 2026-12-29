@@ -2,6 +2,13 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 07:15 ET - Wrapped speaker horn finished: 1.80 by the December score, or three times its parent's loading (CPU, GPU check to come)
+
+- **Short horn, two wall steps:** complete speaker 1.796, `wrap051` 2.03, parent 2.21. H 76.6 +-0.8, V 54.6 +-3.8, 78 at 12.7 kHz. Loading unchanged (0.12).
+- **Long throat, three wall steps (recommended):** resistance at 826 Hz 0.39 against 0.16, 5.5 to 7.2 dB more output from 850 Hz to 1 kHz at the same diaphragm motion, H 76.2 +-1.2, V 54.1 +-3.2. December score 2.48, with the horn channel flat 1.91 (parent 2.30).
+- [Page with pictures, checks and the text for the GPU session](evidence/field_first_2026-12-29/WRAPPED_HORN.md), configs `wr_short`, `wr_long_throat`, [ledger L37](evidence/field_first_2026-12-29/LEDGER.md). Both pass the fine check on 45 frequencies and all project checks.
+- The wall map predicts the complete speaker, crossover included, within 0.02 for steps up to 3 mm. No project code, scoring or queue change.
+
 ## 2026-12-29 06:45 ET - Wrapped speaker horn: two results (CPU, GPU check to come)
 
 - **Short horn, one wall step:** complete speaker 1.88 by December's own score, `wrap051` 2.03, parent 2.21.

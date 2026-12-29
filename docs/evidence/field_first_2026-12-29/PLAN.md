@@ -84,8 +84,8 @@ If "GPU busy" and exit code 3 appears: stop and wait, do not retry in a loop.
 ## Stage 4: where it pays most
 
 1. **New families overnight.** Ten textbook or archive starts x 6 solves = 60 solves, about 50 minutes at the 45 to 50 seconds per solve measured on the owner's PC. More than 60 in one search needs the owner.
-2. **`wrap051`,** the horn in the best complete speaker. Needs the half model, because top and bottom differ.
-3. **One-surface speaker.** Same map on horn, baffle and edges. Test it on one cabinet edge first: 3 moved walls, same gates as stage 2.
+2. **`wrap051`,** the horn in the best complete speaker. **Done on its parent, on CPU** ([WRAPPED_HORN.md](WRAPPED_HORN.md)): two versions, GPU check to come.
+3. **One-surface speaker.** The map already covers a horn on its box with the woofer and the crossover. Next test: let the cabinet edge move too, 3 moved walls, same gates as stage 2.
 
 ## Decisions for the owner
 
@@ -93,7 +93,8 @@ If "GPU busy" and exit code 3 appears: stop and wait, do not retry in a loop.
 |---|---|---|
 | 1 | Allow the listening source in the solver fork (stage 1)? | Yes |
 | 2 | How much loading is worth how much beam? | Hold resistance at 0.5 or more from 826 Hz. It cost 0.02 in score on this horn |
-| 3 | Which horn next? | `wrap051` |
+| 3 | Which wrapped horn leads: A (short, best December score) or B (long throat, loaded)? | B |
+| 5 | Report a second speaker score with the horn channel on its own EQ? | Yes, next to the December number |
 | 4 | Is the look of the slices right ([picture](figures/working_horn_sections.png))? The pinch is half as deep, but from 80 to 150 mm there are more shallow dips | Confirm the sound first. If the look bothers you, limit the number of dips in the next step. The price is not known yet |
 
 ## Before handing back

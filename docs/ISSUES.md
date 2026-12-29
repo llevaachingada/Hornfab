@@ -4,7 +4,8 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 
 ## 2026-12-29 06:45 ET - Wrapped speaker horn, ready for the GPU
 
-- OPEN: GPU check of the long throat, horn alone (`configs/wr_long_throat_dense.yaml`) and as a complete speaker (`scripts/wrap/pc_speaker.py`), in [the evidence folder](evidence/field_first_2026-12-29/README.md).
+- OPEN: GPU check of both wrapped horns, alone and as complete speakers. Text to paste: [WRAPPED_HORN.md](evidence/field_first_2026-12-29/WRAPPED_HORN.md#try-it-on-the-gpu).
+- OPEN, owner: which one leads, the short horn (1.80 by the December score, weak loading) or the long throat (resistance 0.39, December score 2.48)? Recommendation: the long throat.
 - OPEN, small: free-wall steps add up to waves of 0.5 to 0.8 mm along the top and bottom line. Halving them is free, removing them is not ([ledger L36](evidence/field_first_2026-12-29/LEDGER.md)).
 
 ## 2026-12-29 05:45 ET - The complete-speaker score punishes throat loading

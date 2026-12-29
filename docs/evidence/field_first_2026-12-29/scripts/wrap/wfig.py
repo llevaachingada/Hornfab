@@ -28,10 +28,10 @@ def beam_(items, title, sub, out):
         a.set_ylim(*lim); a.set_xscale('log'); a.set_xlim(800, 12900); a.set_xticks([1000, 2000, 4000, 8000, 12699], ['1 kHz', '2', '4', '8', '12.7']); a.minorticks_off(); a.set_title(nm, loc='left', fontsize=11, fontweight='bold', pad=6); a.set_ylabel(yl, fontsize=9)
     ax[0].legend(loc='upper center', ncols=3, frameon=False, fontsize=9); head(fig, title, sub, dy=.035); fig.savefig(FIG / out, dpi=170)
 def slices(items, title, sub, out):
-    Z = (30, 60, 90, 120, 150, 180); ramp = ['#0e3d7e', '#1757ac', '#257de0', '#519ced', '#f5a873', '#f47230']; fig, ax = plt.subplots(1, 2, figsize=(12, 5.0)); fig.subplots_adjust(left=.05, right=.99, bottom=.075, top=.74, wspace=.09)
+    Z = (180, 150, 120, 90, 60, 30); ramp = ['#0e3d7e', '#1757ac', '#257de0', '#519ced', '#f5a873', '#f47230']; fig, ax = plt.subplots(1, 2, figsize=(12, 5.0)); fig.subplots_adjust(left=.05, right=.99, bottom=.075, top=.74, wspace=.09)
     for a, (n, lb) in zip(ax, items):
         P = np.load(W / f'{n}_wall.npy'); grid(a); a.set_aspect('equal')
-        for i, z in enumerate(Z): s = section(P, z); s = s[~np.isnan(s).any(1)]; a.plot(np.r_[s[:, 0], -s[::-1, 0]], np.r_[s[:, 1], s[::-1, 1]], color=ramp[i], lw=2, label=f'{z} mm')
+        for i, z in enumerate(Z): s = section(P, P[..., 2].max() - z); s = s[~np.isnan(s).any(1)]; a.plot(np.r_[s[:, 0], -s[::-1, 0]], np.r_[s[:, 1], s[::-1, 1]], color=ramp[i], lw=2, label=f'{z} mm')
         a.set_title(lb, loc='left', fontsize=11, fontweight='bold', pad=6); a.set_xlim(-200, 200); a.set_ylim(-130, 130)
     h_, l_ = ax[0].get_legend_handles_labels(); fig.legend(h_, l_, loc='upper left', bbox_to_anchor=(.045, .87), ncols=6, frameon=False, fontsize=9); head(fig, title, sub, y=.97, dy=.062); fig.savefig(FIG / out, dpi=170)
 if __name__ == "__main__":

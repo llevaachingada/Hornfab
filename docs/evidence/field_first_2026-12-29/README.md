@@ -7,10 +7,11 @@ Question (owner): every search so far changes a wall and asks what sound comes o
 | Read | For |
 |---|---|
 | [FINDINGS.md](FINDINGS.md) | **Start here.** Answer, results, pictures, options, sources |
+| [WRAPPED_HORN.md](WRAPPED_HORN.md) | Second horn: the wrapped speaker horn on its box and woofer, two better versions, files for the GPU |
 | [PLAN.md](PLAN.md) | Runbook: stages, gates, exact commands, decisions for the owner |
 | [LEDGER.md](LEDGER.md) | What was done, how, what came out, newest entry last. Mistakes and corrections included |
 | [research/outside_report.md](research/outside_report.md) | Report of the one outside-research agent, with its read levels |
-| `configs/` | `ff_w29.yaml` and `ff_w29_dense.yaml`: the hand-over horn, ready for the GPU solver |
+| `configs/` | `ff_w29*.yaml`: the first horn, confirmed on the GPU. `wr_long_throat*.yaml`, `wr_short*.yaml`: the wrapped speaker horn, ready for the GPU. `wr_poses.json`: where they sit on the box |
 | `figures/` | The pictures used in FINDINGS |
 | `scripts/`, `scripts/three_d/`, `scripts/wrap/` | Throwaway test code for round horns, for 3D, and for the wrapped speaker horn with box and woofer. Not solver code for the project. Paths point to the cloud session's scratch folder |
 | `data/` | Results of the tests, walls and predictions of the new horns |
