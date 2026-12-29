@@ -295,3 +295,24 @@ Target 80 deg. The two upper runs stopped early; not tuned further.
 - **So** the config file, the wall in it, the mesh and the solver chain are right. The loading gain is confirmed (0.51 at 826 Hz).
 - **Limit:** same solver library underneath (Bempp kernels), so this checks my assembly, mesh and reading, not the physics model. The GPU solver is the second opinion.
 - **An earlier try** on `w28` with the full 12.7 kHz mesh (42,000 triangles) got through none of its frequencies in 13 minutes and was stopped.
+
+- **Second run, 6.2 and 8 kHz:** H 75.9 / 76.2 and 75.3 / 76.4, V 52.7 / 52.5 and 52.3 / 52.8, throat resistance within 0.004. So 0.4 degrees or better up to 6.2 kHz and 1.1 at 8 kHz ([numbers](data/independent_check_w29.txt)).
+
+## L27 - 2026-12-29 01:58 ET - Fine check of the hand-over horn: PASS, 0.439 on all 45 frequencies
+- **How:** as in L19 (`dense4.py`, `denseread.py`, [numbers](data/dense_w29.txt)).
+
+| | score | H | V | lowest Re z |
+|---|---:|---|---|---:|
+| 23 search points | 0.439 | 76.5 +-1.34 | 53.4 +-1.26 | 0.51 |
+| all 45 points | **0.439** | 76.3 +-1.33 | 53.3 +-1.29 | 0.51 |
+
+- **Finer mesh** (8 instead of 6 elements per wavelength): at most 0.7 degrees different, at 12.7 kHz (70.4 against 71.1).
+- **Nothing hides between the points:** worst new point is 72 at 12 kHz in H and 58 at 1.65 kHz in V.
+- **Around the axis, 1.6 kHz up:**
+
+| Degrees from horizontal | 0 | 10 | 20 | 30 | 35 | 40 | 45 | 50 | 60 | 70 | 80 | 90 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Wobble | 1.9 | 3.0 | **4.0** | 3.3 | 2.7 | 2.3 | 2.1 | 2.3 | 3.0 | 2.6 | 1.7 | 1.4 |
+
+- **The wobble moved to where I did not listen.** I asked for steady beams at 35 and 45 degrees, so the worst direction is now 20. It is inside the limit of 5, and better than the working horn (5.1 at 40, spline ledger L28). Same lesson as L21: cover the whole circle. Extra directions cost nothing.
+- **Where this lane stops:** the method question is answered. Next is the GPU (plan, stage 0).

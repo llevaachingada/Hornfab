@@ -75,7 +75,7 @@ If "GPU busy" and exit code 3 appears: stop and wait, do not retry in a loop.
 ## Stage 3: free-wall search
 
 - **Each step:** solve, read the table, choose the best step with the rules inside, freeze the new wall as a point grid with all handles at zero (`gpu_config.py` does this), mesh, solve.
-- **Settings that worked:** 12 places x 5 around + 3 front edge. At most 3 to 4 mm per step. From a raw start 2.5 mm at the driver, growing to 10 % of the distance from it. Loading asked up to 0.7 from 826 Hz, weight 1.5. Listen at H, V, 45 and the corner direction (35).
+- **Settings that worked:** 12 places x 5 around + 3 front edge. At most 3 to 4 mm per step. From a raw start 2.5 mm at the driver, growing to 10 % of the distance from it. Loading asked up to 0.7 from 826 Hz, weight 1.5. Listen at H, V, 45 and the corner direction (35). **Better: every 10 degrees around the axis.** With only these four the wobble moved to 20 degrees (ledger L27).
 - **Rules inside:** centre bulge at most 8 %, corners at most 1 mm ahead in the fit (2 mm is the limit), wobble at 45 and 35 degrees at most 2.5, no dent deeper than 3 mm anywhere in a slice (string rule, `step4.py --hull`), H 75 to 85, V 45 to 55, smooth wall.
 - **All 23 frequencies in every step.** Fewer let the top octave slip (ledger L18).
 - **Stop when:** the real gain is under half of the predicted gain twice in a row, or under 0.02.

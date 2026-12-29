@@ -3,3 +3,6 @@ Hand-over horn (w29), 2026-12-29. "project": hornlab_search.cli run --mode scree
    2000 Hz | H project  77.1, mine  77.0 | V project  53.1, mine  53.0 | throat z project 1.275+0.144j, mine 1.277+0.152j
    3311 Hz | H project  76.5, mine  76.7 | V project  53.2, mine  53.1 | throat z project 1.046+0.142j, mine 1.038+0.149j
    4832 Hz | H project  75.5, mine  75.9 | V project  52.2, mine  52.5 | throat z project 0.924+0.032j, mine 0.915+0.018j
+Second run, 6.2 and 8 kHz, mesh 4,943 triangles for the quarter:
+   6218 Hz | H project  75.9, mine  76.2 | V project  52.7, mine  52.5 | throat z project 0.948-0.069j, mine 0.952-0.070j
+   8000 Hz | H project  75.3, mine  76.4 | V project  52.3, mine  52.8 | throat z project 1.021-0.024j, mine 1.019-0.026j

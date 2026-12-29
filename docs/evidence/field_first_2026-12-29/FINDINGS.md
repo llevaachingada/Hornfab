@@ -32,6 +32,7 @@ The two versions of the working horn (files `w27` and `w29` in `data/walls/`):
 | Up and down | 53.6 ± 2.3 | 53.9 ± 1.3 | **53.4 ± 1.3** | one angle in 45 to 55 |
 | Side to side at 12.7 kHz | 67 | 72 | **71** | |
 | Diagonal, 45 degrees | ± 4.8 | ± 4.6 | **± 1.9** | 5 or less |
+| Worst direction around the axis | ± 5.1 (at 40 degrees) | not checked | **± 4.0** (at 20 degrees) | 5 or less |
 | Throat resistance at 826 Hz, the lowest point | 0.39 | 0.56 | **0.51** | |
 | Deepest dent in any slice | 6.3 mm | 8.1 mm | **3.0 mm** | your open question: does the waist look right? |
 | Corners ahead of the top | 2.0 mm | 1.0 mm | **1.1 mm** | 2 mm or less |
@@ -48,10 +49,11 @@ The two versions of the working horn (files `w27` and `w29` in `data/walls/`):
 - The loading hump at 1.4 to 1.6 kHz grows from 1.7 to 1.95.
 - From 80 to 150 mm the slices have more, shallower dips (4 to 6, before 2 to 4), and at 150 mm a soft hump in the middle of the top. It is not an oval horn.
 - At 12.7 kHz the beam is still 5 degrees narrower than its average (before: 10).
+- The largest wobble moved to 20 degrees from horizontal, a direction I did not listen to. Next time listen there too, it is free.
 
-**Fine check** (frequencies halfway between the search points, finer mesh): still running when this was committed. The version two steps earlier passed it (0.441 on the search points, 0.432 on all points, ledger L19).
+**Fine check** (frequencies halfway between the search points, finer mesh): **passes.** 0.439 on all 45 frequencies, the same as on the 23 used for tuning. The finer mesh changes the beam by 0.7 degrees at most, at 12.7 kHz ([numbers](data/dense_w29.txt)).
 
-**Independent check** (the project's own `run` command and its pinned Bempp solver on the same config file, none of my scratch code): **agrees** within 0.4 degrees and 0.01 in throat resistance at 826 Hz, 2, 3.3 and 4.8 kHz ([numbers](data/independent_check_w29.txt)). So the loading gain is real for this solver. The GPU solver is still the true second opinion, because this check uses the same solver library.
+**Independent check** (the project's own `run` command and its pinned Bempp solver on the same config file, none of my scratch code): **agrees** within 0.4 degrees and 0.01 in throat resistance at 826 Hz, 2, 3.3, 4.8 and 6.2 kHz, and within 1.1 degrees at 8 kHz ([numbers](data/independent_check_w29.txt)). So the loading gain is real for this solver. The GPU solver is still the true second opinion, because this check uses the same solver library.
 
 ## The part that changes how you work: wishes have a visible price
 
@@ -181,7 +183,7 @@ Outside agent's full report: [research/outside_report.md](research/outside_repor
 
 ## Ideas to keep
 
-1. **Hear all directions.** Extra listening angles are free. Ask for a steady beam in 12 directions around the axis, not in 2.
+1. **Hear all directions.** Extra listening angles are free. Ask for a steady beam in 12 directions around the axis, not in 2. With 4 directions the wobble moved to a fifth one (ledger L27).
 2. **Free phase.** The target is loudness only. The phase of the far wave is free, and any field-first fit should use that freedom.
 3. **Breathing wall.** Ask for the exact beam, let the wall leak as little as possible, then replace the leak by a wall move. This is option A without a new solver.
 4. **Two focal lines.** 80 x 50 in ray terms is one apex line for H and another for V at different depths. That is the old constant-directivity horn, and a good start for C.

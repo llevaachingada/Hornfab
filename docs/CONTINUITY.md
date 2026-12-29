@@ -4,11 +4,11 @@ Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTI
 
 ## 2026-12-29 02:05 ET - Wave first, wall second: hand-over horn at 0.439, steady diagonal, dents half as deep (CPU solver, GPU check pending)
 
-- Working FAV-013 0.755 -> 0.439 in 6 solves. H 76.5 +-1.3, V 53.4 +-1.3, 71 at 12.7 kHz, 45 degrees +-4.8 -> +-1.9, lowest resistance 0.39 -> 0.51. Beam only: 0.424 in 4 solves ([ledger L19 to L23](evidence/field_first_2026-12-29/LEDGER.md)).
+- Working FAV-013 0.755 -> 0.439 in 6 solves. H 76.5 +-1.3, V 53.4 +-1.3, 71 at 12.7 kHz, 45 degrees +-4.8 -> +-1.9, lowest resistance 0.39 -> 0.51. Beam only: 0.424 in 4 solves ([ledger L19 to L27](evidence/field_first_2026-12-29/LEDGER.md)).
 - **Correction to 01:25:** the pinch near the driver was not halved in that version. I had read the bulge percentage as the pinch; the real dent was 7.6 mm against 6.3 mm in the working horn. The new version really has 3.0 mm, but more, shallower dips from 80 to 150 mm.
 - Costs: the loading hump at 1.5 kHz grows from 1.7 to 1.95.
 - Textbook start: 6.46 -> 1.33 in five solves (one thrown away) with all 23 frequencies watched, 77 degrees at 12.7 kHz.
-- The project's own `run` command (pinned Bempp solver) agrees within 0.4 degrees and 0.01 in throat resistance up to 4.8 kHz. Fine-frequency check of the top octave still running.
+- The project's own `run` command (pinned Bempp solver) agrees within 0.4 degrees and 0.01 in throat resistance up to 6.2 kHz, 1.1 degrees at 8 kHz. Fine check passes: 0.439 on all 45 frequencies. Worst direction around the axis +-4.0 at 20 degrees, before +-5.1 at 40.
 - [Findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md). Scratch code only, no project code, scoring or queue change, no GPU.
 
 ## 2026-12-29 01:25 ET - Wave first, wall second: the working FAV-013 goes 0.755 -> 0.441 in 3 solves (CPU solver, GPU check pending)

@@ -7,7 +7,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN: GPU confirmation, now `configs/ff_w29.yaml` (replaces `ff_w26`). Passes dry run, size, shape and section checks ([plan, stage 0](evidence/field_first_2026-12-29/PLAN.md)).
 - OPEN, owner: the look. The pinch near the driver is 3.0 mm deep instead of 6.3, but the slices from 80 to 150 mm have more, shallower dips ([picture](evidence/field_first_2026-12-29/figures/working_horn_sections.png)).
 - OPEN, small: `tools/horn_sections.py` warns when a centre stands out. A pinch at the centre is allowed on purpose and only printed; a pinch beside the centre is not measured at all. A string stretched around the whole slice shows both in mm ([ledger L21](evidence/field_first_2026-12-29/LEDGER.md)).
-- CLOSED in simulation: the working FAV-013 wobbles at the diagonal. +-1.9 at 45 and +-2.5 at 35 degrees.
+- CLOSED in simulation: the working FAV-013 wobbles at the diagonal. Now +-1.9 at 45 and +-2.5 at 35 degrees; worst direction +-4.0 at 20.
 
 ## 2026-12-29 01:25 ET - Wave first, wall second: results on the working horn
 
