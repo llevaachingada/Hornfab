@@ -2,6 +2,18 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-28 23:30 ET (Lane A check-in) - 24 h gap; still idle
+
+- Coverage gap: last check-in 2026-12-27 23:15; the 05:15/11:15/17:15 slots were missed (~24 h).
+  Lane A 0 GPU-h; GPU free (lock absent; 1017 MiB residual, no night); disk 97.9 GB. `main` ahead
+  2 (the last two check-ins; this commit makes 3, no push).
+- No new acoustic work. The HF audit is complete (distance/far-field PASS: 10 vs 23 m, max |dH|
+  0.5 deg, |dV| 0.3 deg); the v4 `wrap220` verify 2.99452 (-5.1 % vs seed) remains the best
+  candidate. No pending Lane A GPU work.
+- Campaign queue empty; B's `g_k`/`spk12l` artifacts absent for a twenty-third cycle; no bound
+  invented; the 24 h section 7.1 test remains unmet. No Home segment, A.9 unchanged (g4 STOP delta
+  0.11; e_v2_compact REFUSED). [check-in 23:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-28_2330.md).
+
 ## 2026-12-27 23:15 ET (Lane A check-in) - distance/far-field PASS; HF audit complete
 
 - The v4 `wrap220` was re-run at **23 m** (2 D^2/lambda for the 0.5 m mouth at 16 kHz):
