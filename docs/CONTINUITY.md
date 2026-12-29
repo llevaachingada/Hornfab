@@ -2,6 +2,13 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 12:15 ET - Horns are now ranked on their match with the woofer, and agents are asked to check that a score fits the job (WORK IN PROGRESS)
+
+- **Owner stopped the ranking:** horns for a 12-inch were judged without a look at how well they match its spread. Right: the J printed by the runs (`home_w1_12k7_v1`) holds one side-to-side angle from 900 Hz, and the speaker loss has no term for the match. Solves are not affected, only their reading.
+- New report measure `two_way_match_r1` ([match.py](handoffs/two_way_six_2026-12-29/scripts/match.py)): `home_handoff_12k7_r3v50` of 16 December, matched to the woofer really used, side to side and up and down. With the 12-inch: W2 2.77, W1 2.85, B1 alone 3.93, `wrap027` 4.75. The old score had B1 first and W1 last. Not promoted, no change to scoring code, queues or briefs.
+- **Soft owner note** in `AGENTS.md`, `CLAUDE.md`, START_HERE, three skills and [Which score fits the job?](knowledge/SCORING_REFERENCE.md#which-score-fits-the-job): consider whether the score fits what the horn is for, or ask the owner. A prompt, not a gate.
+- GPU batch of 23: gate passed. Long throat 2.498 / 1.919, resistance 0.402; short horn 1.806 / 1.992, 0.122 (December score / own EQ). 17 of 23 done at 12:08, no failures. `map_pilot` PASS: this PC can build the wall map (1.0 to 4.0 % from the CPU map). Results follow when the batch ends.
+
 ## 2026-12-29 09:54 ET - Six horns chosen for a two-way with a 10- or 12-inch woofer (CPU only, nothing solved)
 
 - Owner asked how to pick 5 or 6 horns for the wall-tuning method, asymmetric ones included, none dropped for missing 12 kHz data. [Handoff](handoffs/two_way_six_2026-12-29/README.md): six horns, 11 speakers ready to solve after the GPU batch.

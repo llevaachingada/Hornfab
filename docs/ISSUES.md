@@ -2,6 +2,13 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 12:15 ET - Scores and the woofer match
+
+- OPEN: neither tuning route aims at the woofer yet. Before tuning: target the 10- or 12-inch really used from 800 to 1500 Hz in both planes, add listening points at 50 to 60 degrees, prove it on one horn with a real solve.
+- OPEN: `two_way_match_r1` weights (dB / 2, both planes equal) are choices, not validated. The speaker loss does not react to the match, so it cannot confirm them.
+- OPEN: W1 and W2 are too wide up and down below 1 kHz, B1 and the wrapped horns too narrow. Outside sources disagree on the vertical: JBL goes wide with the woofer, Parham and Meyer Sound stay near 40 to 50 degrees because of the driver spacing. The owner's rule is followed: match the woofer.
+- NOTE: runs still print `home_w1_12k7_v1`. Do not read it as a ranking for horns over a woofer.
+
 ## 2026-12-29 09:54 ET - Six horns for a two-way
 
 - OPEN: 11 speakers to solve after the GPU batch ([handoff](handoffs/two_way_six_2026-12-29/README.md)). `7e305d5ec4c2` first: it opens up and loads well, but was never solved with a woofer or above 8 kHz.

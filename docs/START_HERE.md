@@ -17,6 +17,7 @@ or heuristic across typologies.
 |---|---|
 | Start a session / find current work | [ACTIVE_STATE.md](ACTIVE_STATE.md), one page |
 | Know whether a plan or handoff still counts | [handoffs/README.md](handoffs/README.md): every one with its status |
+| **Choose a score that fits the horn's job** (over a woofer, alone, finished speaker); unsure: ask the owner | [SCORING_REFERENCE: which score fits the job](knowledge/SCORING_REFERENCE.md#which-score-fits-the-job) |
 | Understand scoring v1–v11 and score identities | [SCORING_REFERENCE.md](knowledge/SCORING_REFERENCE.md) |
 | Set coverage and avoid the corridor trap | [SCORING_REFERENCE §2](knowledge/SCORING_REFERENCE.md#2-coverage-modes) |
 | Author or change a brief | [SCORING_REFERENCE §2–§6](knowledge/SCORING_REFERENCE.md#2-coverage-modes) (the old brief guide is historical) |

@@ -37,6 +37,7 @@ One page. **Written 2026-12-29.** A pointer, not proof: check with the commands 
 
 ## Rules that catch people out
 
+- **Does the score fit the horn's job?** Consider it, or ask the owner ([table](knowledge/SCORING_REFERENCE.md#which-score-fits-the-job)). A horn over a 12-inch should match it near the crossover, H and V.
 - A horn holds **one** constant angle. "Within 5 degrees" is where that angle may sit.
 - Never compare `J` between goals or score versions. A Boundary Lab speaker score includes box air, HornFab's does not. Never rank one against the other.
 - New v11+ searches need the [size policy](knowledge/SIZE_POLICY.md). Mesh: `rear_res_factor` 3 and a 5, 4 or 3 mm wall, whichever does not fold.

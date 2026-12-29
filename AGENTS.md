@@ -47,6 +47,19 @@ Implementation is not complete until the integrator publishes the actual policy 
 - The old corridor rule is allowed only when the owner asks for it in the current conversation. Older briefs, plans and scores are not permission.
 - Full goal: `docs/evidence/home_goal_2026-12-08/README.md`.
 
+## Owner note 2026-12-29: does this score fit this horn's job? (a prompt to think, not a gate)
+
+Before you rank, tune or queue horns, say in one line what the horn is for and which score you are using, and consider whether the two fit.
+**If they might not, or you are unsure, ask the owner which score to use.** A handoff, a queue or the J that a run prints does not settle it.
+
+- A horn that sits over a woofer should normally open toward that woofer near the crossover, **side to side and up and down**. Look at a score that sees this,
+  against the woofer really used (10- or 12-inch), and show the owner horn and woofer on one plot in both planes.
+- The one-constant-angle rule above applies above the hand-over. `home_w1_12k7_v1` holds one H angle from 900 Hz, so it marks such horns down.
+- What happened: on 2026-12-29 horns for a 12-inch were about to be ranked without any look at the woofer match, while the runs printed that score. It put the best
+  matching horns last. The owner had asked for the match on 8 and 16 December; nobody checked.
+
+Which score sees what: [Scoring reference, "Which score fits the job?"](docs/knowledge/SCORING_REFERENCE.md#which-score-fits-the-job).
+
 ## Owner amendment 2026-12-14: Home beamwidth screening
 
 For new Home shortlists, use **about 5° RMS per plane as a soft reference**. Report H and V separately in

@@ -15,6 +15,8 @@ all three from the config and the prior runs; run it before writing the night fi
 
 ## Are you searching the right thing? (owner, 2026-12-17)
 
+**Does the score fit the horn's job? (owner, 2026-12-29)** Consider it before ranking, tuning or queueing, and ask the owner when unsure. A horn over a woofer should match that woofer's spread near the crossover, H and V; `home_w1_12k7_v1` marks that down. Table: `docs/knowledge/SCORING_REFERENCE.md`, "Which score fits the job?".
+
 Before GPU time: (1) slice the start and the corners of the box with `tools/horn_sections.py`; the score does not see shape. (2) Compare with the best horns
 already solved, on the same plot: plain X08 already held 75-79 degrees H to 12.7 kHz while two searches chased that on weaker bodies. (3) Prefer single-change
 tests against a control, then a search of at most 60 solves.

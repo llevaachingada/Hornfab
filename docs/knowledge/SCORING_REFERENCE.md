@@ -15,6 +15,20 @@ Status: **planned research, not implemented/promoted**. [Senior handoff](../hand
 > [Rev 6 replay](../../tools/analysis/rev6_w1_replay.py) labels belong to that campaign. Preserve both
 > when replaying earlier work. Apply the [owner amendment](../../AGENTS.md) to new shortlists.
 
+## Which score fits the job?
+
+Owner, 2026-12-29: consider this before ranking or tuning, and **ask the owner when it is not clear**. Guidance, not a gate; no score identity or default changes here.
+
+| The horn is for | Look at | What that score does not see |
+|---|---|---|
+| A two-way, over a 10- or 12-inch, crossover about 800-1100 Hz | `two_way_match_r1` ([match.py](../handoffs/two_way_six_2026-12-29/scripts/match.py)): match with the woofer really used, H and V, 800-1500 Hz, one steady angle above | New on 2026-12-29, a report measure, not promoted. Weights are choices. Not wired to any search or tuning route |
+| Same, inside a search | `home_handoff_12k7_r3v50` / `r3v60` ([handoff_cma.py](../evidence/reference_speaker_2026-12-14/scripts/handoff_cma.py)) | Up and down is not matched. The woofer is a mean of a 10- and a 12-inch |
+| One constant angle as low as possible, no woofer in mind | `home_w1_12k7_v1`, the J many `hornlab-search run` configs print | **Marks down a horn that opens toward the woofer:** H is held from 900 Hz, V from 1600 Hz |
+| A finished speaker: does the crossover work? | Speaker loss `L_spk` ([speaker_score.py](../../hornlab_search/system/speaker_score.py)) | No term for the match with the woofer. One shared EQ of +-6 dB counts good loading as an error |
+| Not constant directivity on purpose | Its own brief | Constant-angle scores do not apply |
+
+Example, 12-inch, lower is better, never compare across columns: horn W1 `home_w1` 4.31, match 2.85. Horn B1 `home_w1` 0.45, match 3.93. The two scores pick opposite horns.
+
 Queryable reference for the scalar objective. **Source of truth for versions is
 `hornlab_search/objective/versions.py`**, not `AGENTS.md` (its one-line version list predates
 v9–v11 and is stale). Lower J is better.

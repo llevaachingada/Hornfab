@@ -4,6 +4,11 @@
 **Parent integrator:** the agent thread that takes this over. It alone commits and pushes. Branch: `claude/eloquent-mendel-inyaoo`.
 Simulation only. Labels: **M** measured in our own solves, **P** predicted, not solved.
 
+> **Correction, owner, 2026-12-29 11:57 ET: judge a horn by how well it matches the spread of the woofer it is used with, side to side and up and down.**
+> The loss columns below cannot see that, and `home_w1_12k7_v1` (the J that `hornlab-search run` prints) works against it: it holds one side-to-side angle from 900 Hz.
+> Rank with `scripts/match.py` (`two_way_match_r1`): `home_handoff_12k7_r3v50` of 16 December, with the match taken against the woofer actually used and in both planes.
+> Report measure of this handoff, not project scoring. Never rank it against J, F, L or r3v50.
+
 ## Answer
 
 1. **Solve these six as complete speakers first, tune the best three after.** Tuning moves the wall a few millimetres. It cannot turn a horn that stays narrow into one that opens up toward the woofer; mouth width decides that.
@@ -102,7 +107,7 @@ Look at that first one before going on: a sane loss and a horn response up to 12
 .venv\Scripts\python.exe -B docs/handoffs/two_way_six_2026-12-29/scripts/two_way_set.py table
 ```
 
-**Step 3. Pick three to tune.** At least one opens up, at least one is wrapped. Rank by loss with the horn on its own EQ, and use these to decide between horns within 0.10:
+**Step 3. Pick three to tune.** At least one opens up, at least one is wrapped. **Rank by the match score** (`scripts/match.py`, then `scripts/step2.py` for table and plots), 12-inch speakers first. The loss with the horn on its own EQ only shows that the crossover works. Between horns that are close:
 
 - step in the hand-over 5 deg or less
 - throat resistance at 830 Hz, higher is better, 0.35 is good
@@ -165,5 +170,7 @@ Three things are **not ready** and belong to this step:
 | `scripts/two_way_set.py` | the six horns and 11 new speakers: list, check, solve, adopt, table |
 | `scripts/archive_map.py` | the choice from the archive, CPU only |
 | `scripts/menu_cma_me.py` | the CMA-ME menu |
+| `scripts/match.py` | match with the 10- or 12-inch in both planes, for every solved speaker |
+| `scripts/step2.py` | result table and hand-over plots, both planes |
 | `scripts/figure.py` | the picture above |
 | `data/` | archive map and hand-over curves |

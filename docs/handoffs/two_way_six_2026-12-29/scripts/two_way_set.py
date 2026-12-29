@@ -70,16 +70,27 @@ def child(i, mode):
     t = L.read_text(encoding="utf8", errors="replace").strip().splitlines(); return i, r.returncode, (t or ["no output"])[-1][:400]
 
 
-def solve(i):
-    """GPU: the installed speaker, then the same horn alone to 12.7 kHz, then the crossover search on the CPU"""
+def solve(ids):
+    """GPU jobs one after the other. The crossover search of a finished speaker runs on the CPU while the next one solves"""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(1) as cpu:
+        q = []
+        for i in ids:
+            e = gpu(i)
+            if e: q.append((i, cpu.submit(store, e, i)))
+        for i, f in q: f.result(); print(i, "scored", flush=True)
+
+
+def gpu(i):
+    """GPU: the installed speaker, then the same horn alone to 12.7 kHz"""
     import speaker_loop as SL
     if SL.busy(): raise SystemExit("GPU busy: stop and wait")
     out = WORK / "spec" / f"{i}.auto.done.json"; n, rc, last = child(i, "auto")
-    if rc: return print(i, "failed:", last)
+    if rc: return print(i, "failed:", last, flush=True)
     e = json.loads(out.read_text()); d = ROOT / "runs" / f"sloop_tw_{i}"; h = next((d / "designs").iterdir()).name
     r = subprocess.run([SL.HS, "run", "--config", str(d / "config.yaml"), "--mode", "screen"], capture_output=True, text=True, timeout=900, cwd=str(ROOT)); (d / "run.log").write_text(r.stdout[-8000:] + r.stderr[-4000:], encoding="utf8")
     D = sorted((ROOT / "runs").glob(f"2026*/designs/{h}/response.npz")); assert D, "horn alone left no response: " + (r.stdout + r.stderr).strip()[-300:]
-    e["standalone"] = str(D[-1].parent); store(e, i); print(i, "solved")
+    e["standalone"] = str(D[-1].parent); print(i, "solved", time.strftime("%H:%M:%S"), flush=True); return e
 
 
 def store(e, name):
@@ -152,7 +163,7 @@ if __name__ == "__main__":
     if a[0] == "--one": one(a[1], a[2])
     elif a[0] == "check":
         with ProcessPoolExecutor(6) as ex: [print(i, "OK  " if not rc else "FAIL", last) for i, rc, last in ex.map(child, a[1:] or list(CASES), ["build"] * 99)]
-    elif a[0] == "solve": [solve(i) for i in a[1:]]
+    elif a[0] == "solve": solve(a[1:])
     elif a[0] == "adopt": [adopt(n) for n in a[1:]]
     elif a[0] == "table": table()
     else:
