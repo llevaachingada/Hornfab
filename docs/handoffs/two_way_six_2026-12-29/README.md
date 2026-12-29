@@ -1,6 +1,6 @@
 # Six horns for a two-way with a 10- or 12-inch woofer
 
-**Status: steps 1 to 3 done 2026-12-29 13:15 ET, waiting for the owner's word on the three picks. Nothing tuned.** Written 2026-12-29. Owner's question: which 5 or 6 horns get the wall-tuning method next, and how are they chosen and solved?
+**Status: steps 1 to 4 done 2026-12-29 16:12 ET. The three picks are tuned and solved as complete speakers; the owner decides on the shapes.** Written 2026-12-29. Owner's question: which 5 or 6 horns get the wall-tuning method next, and how are they chosen and solved?
 **Parent integrator:** the agent thread that takes this over. It alone commits and pushes. Branch: `claude/eloquent-mendel-inyaoo`.
 Simulation only. Labels: **M** measured in our own solves, **P** predicted, not solved.
 
@@ -10,6 +10,21 @@ Simulation only. Labels: **M** measured in our own solves, **P** predicted, not 
 > Report measure of this handoff, not project scoring. Never rank it against J, F, L or r3v50.
 
 **No access to the owner's PC?** All solve data is in the repo: [restore it with one command](../../evidence/two_way_solves_2026-12-29/README.md).
+
+## Result of step 4: the three picks tuned toward the 12-inch
+
+![Before and after](figures/tune_maps.png)
+
+| | Match score, before and after | At 12.7 kHz | Throat resistance at 830 Hz | Look at |
+|---|---|---|---|---|
+| **W2** (`tune_w2_1`) | 2.74 to **1.96** | 70 x 48 to 75 x 54 deg | 0.28 to 0.43 | Best of the three. Corners repaired. Two soft folds in the lower half |
+| **W1** (`tune_w1_3h`) | 2.92 to **2.17** | 73 x 49 to 73 x 53 deg | 0.26 to 0.41 | Smoothest shape |
+| **W3** (`tune_w3_2`) | 4.26 to **2.63** | 52 x 39 to 67 x 51 deg | 0.38 to 0.39 | Still 1.4 dB too narrow side to side near the crossover, set by its mouth |
+
+- Hand-over in both planes: [before and after](figures/tune_pairs.png). How it was done, and what failed: [ledger L41 to L43](../../evidence/field_first_2026-12-29/LEDGER.md).
+- W2 was also solved on a finer mesh: every width within 1 degree.
+- **Not improved:** up and down all three still miss their woofer by about 3 dB below 1 kHz.
+- **Open, owner:** is a nearly straight throat of 20 mm acceptable? W1 and W2 get their loading from it. Without it W1 (`w1_a`) holds 77 to 79 deg to the top, with resistance 0.27.
 
 ## Result of step 2: eleven speakers solved, three picks
 
@@ -142,7 +157,7 @@ These guide, they do not block. Show the owner the beam plots before tuning.
 | Fail, symmetric horn | [Corner handles](../../knowledge/typologies/handle_lines_guide.md), `record_handles_corner_v1` | about 45 |
 | Fail, wrapped horn | No route on this PC. The cloud session has the half model on its CPU | 3 to 6 |
 
-**Update 2026-12-29 14:55 ET:** all three are built into `scripts/tune12.py` and proven on W1 ([ledger L41](../../evidence/field_first_2026-12-29/LEDGER.md)). Keep steps at 1 mm near the driver, solve half and full step, and check the winner with `sweep` ([ledger L42](../../evidence/field_first_2026-12-29/LEDGER.md)).
+**Update 2026-12-29 16:12 ET, step 4 is done, see the result at the top:** all three are built into `scripts/tune12.py` and proven on W1 ([ledger L41](../../evidence/field_first_2026-12-29/LEDGER.md)). Keep steps at 1 mm near the driver, solve half and full step, and check the winner with `sweep` ([ledger L42](../../evidence/field_first_2026-12-29/LEDGER.md)).
 
 Three things were **not ready** and belong to this step:
 

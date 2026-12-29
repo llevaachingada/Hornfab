@@ -485,3 +485,22 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **Even stretch instead** (15 mm over the first 110 mm, `w1aU15`): no closing at the top, but the whole beam gets narrower: H 72.5, score 3.210. 22 mm: 4.291. In between (`w1aM15`, pull falls off faster): 2.748.
 - **Best start for the next map:** `w1_2h`. Resistance 0.42 at 830 Hz, H 76.4 +-2.91, V 55.4 +-2.86, 71 x 53 at 12.7 kHz, steady in the fine sweep. The short-throat `w1_a` stays 77 to 79 all the way up, with resistance 0.27.
 - **Working rule:** after every wall step solve the horn alone at half and at full step, keep the better one. Two solves, about 40 s each.
+
+## L43 - 2026-12-29 16:12 ET - W1, W2 and W3 tuned toward the 12-inch and solved as complete speakers
+- **Same routine for all three:** wall map (37 solves, 13 to 21 minutes), one step of 1 mm near the driver, solve half and full step. Every prediction within 0.05.
+
+| Horn | Version | Match score before / predicted / solved | H, V wobble | At 12.7 kHz | Resistance at 830 Hz | Loss, own EQ |
+|---|---|---|---|---|---|---|
+| **W2** | `w2_1` | 2.74 / 1.92 / **1.96** | 1.5, 2.6 (was 2.3, 3.8) | 75 x 54 (70 x 48) | 0.43 (0.28) | 1.57 (1.54) |
+| W1 | `w1_3h` | 2.92 / 2.16 / **2.17** | 2.4, 2.8 (2.9, 3.7) | 73 x 53 (73 x 49) | 0.41 (0.26) | 1.48 (1.46) |
+| W3 | `w3_2` | 4.26 / 2.58 / **2.63** | 2.5, 2.7 (7.5, 6.9) | 67 x 51 (52 x 39) | 0.39 (0.38) | 1.53 (1.51) |
+
+- **W2's front edge first:** corners back 10 mm, top and bottom forward 8 mm, outer 60 % of the wall only (`edge`). Score 2.739 to 2.721, so the 18 mm lead of the corners bought nothing.
+- **Then 15 mm more throat,** W1 and W2 only. The wall step wins back what that costs at the top. The full step of W1 scores 2.123 but puts the corners 2 mm ahead of the bottom, so the half step is kept.
+- **Pinch in the throat:** W3's first step narrowed the top of the throat from 18.3 to 17.5 mm (`w3_1`). New rule in the chooser (`wpinch`), same map, no loss: `w3_2`.
+- **Fine sweep, 10 more frequencies from 9.5 to 12.6 kHz:** W2 75 to 77 degrees, W1 73 to 76, no hole. W3 has a narrow wide spot, 85 degrees at 9.5 kHz, and closes from 76 to 67 above 11 kHz.
+- **Finer mesh, W2 alone (9 instead of 6 elements per wave length):** every width within 1 degree. W1 and W3 were not checked this way.
+- **Not solved by tuning:** up and down every horn still misses its own woofer in the box by 2.9 to 3.1 dB, all of it below 1 kHz. Side to side 0.4 to 0.5 dB (W1, W2) and 1.4 dB (W3).
+- **Crossover:** 830 to 880 Hz as before. At 980 Hz the longer throats lose more than before (3.2 and 3.6 against 2.5, December's way).
+- **For the owner's eye:** W1 and W2 now have a nearly straight throat for 20 mm (13 mm before), and W2 has two soft folds in the lower half. Neither trips a rule.
+- **Effort:** 23 shapes solved (W1 14, W2 6, W3 3) plus five wall maps. One map of W2 was stopped after three surfaces because its throat was about to change; it was made again later.

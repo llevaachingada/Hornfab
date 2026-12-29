@@ -9,13 +9,14 @@
     .venv\\Scripts\\python.exe -B $S compare w1_1          # CPU: predicted against solved
     .venv\\Scripts\\python.exe -B $S longer w1_1 w1L25 25 110 1.3   # CPU: 25 mm longer, the first 110 mm pulled apart evenly, every slice keeps its shape
     .venv\\Scripts\\python.exe -B $S sweep w1_2          # GPU: horn alone with 10 more frequencies from 9.5 to 12.6 kHz
+    .venv\\Scripts\\python.exe -B $S mesh w2_1 9         # GPU: horn alone on a finer mesh
     .venv\\Scripts\\python.exe -B $S part w1_2 w1_2h .5   # CPU: the step that made w1_2, only half of it
     .venv\\Scripts\\python.exe -B $S edge w2_0 w2e191 191 .4   # CPU: front edge no further than 191 mm, top and bottom lead, only the outer 60 % of the wall moves
     .venv\\Scripts\\python.exe -B $S alone w1L25           # GPU: only the horn alone, about a minute
 
 Target = two_way_match_r1 (match.py): 800-1500 Hz like the 12-inch in H and V; one steady angle above, H from 1.5 kHz in 75-85, V from 2 kHz in 45-55, to 12.7 kHz; loading.
 The prediction is scored by the same code as a solve. Old routes (sstep.py, hstep.py) aim at one H angle from 900 Hz and would close these horns.
-Map math, listening balls and wall movements: gpu_map.py (pilot passed 2026-12-29). Shape rules as in hstep.py: front edge, trench, dents, outline, woofer and box clearance."""
+Map math, listening balls and wall movements: gpu_map.py (pilot passed 2026-12-29). Shape rules as in hstep.py: front edge, trench, dents, outline, woofer and box clearance; plus no pinch in the throat."""
 import dataclasses, json, subprocess, sys, time, types, warnings
 from pathlib import Path
 import numpy as np
@@ -101,19 +102,24 @@ def dents(P, hz):
 def edges(P): from tools.horn_sections import check; c = check(P); e, q = c["edge_mm"], c["bulge_pct"]; m = min(e["top"], e["bottom"]); return np.nan_to_num(np.r_[q["top"], q["bottom"], q["side"], e["corner"] - m, e["side"] - m])
 
 
+def pinch(P):
+    """mm the throat gets narrower again on its way out, within 60 mm of the driver, at any angle (owner: one gradual curve)"""
+    k = int((P[len(P) // 2, :, 2] < 60).sum()); r = np.hypot(P[:, :k, 0], P[:, :k, 1]); return float((np.maximum.accumulate(r, 1) - r).max())
+
+
 class Shape:
     """clearances with the driver held where it is, outline, edges, dents, smoothness, step length; everything first order in the movements"""
     def __init__(s, h, a):
         import speaker_loop as SL; from pull_fit import dense; from hornlab_search.design.generators import grid; P, D, b = h.P, h.D, SL.BX[h.w]; s.a, s.b, s.h = a, b, h; s.wl = np.arange(len(D)) < 126; sh = lambda X: np.vstack([dense(X, 2), dense(grid.grid_outer_points(X, 3., half=True, check=False), 2)]); Q0 = sh(P); s.z0 = P[..., 2].max(); off = [0, b["y"] + h.m["S"], h.m["pose"] - s.z0]; Q = Q0 + off; dQ = np.array([(sh(P + .05 * d) - Q0) / .05 for d in D]); rr = np.hypot(Q[:, 0], Q[:, 1] - b["y"]); k = (s.gap(Q) < 25) | ((rr < b["r"] + 12) & (Q[:, 2] < 55)); s.Q, s.dQ = Q[k], dQ[:, k]
-        lo, hi = P.reshape(-1, 3).min(0), P.reshape(-1, 3).max(0); F, dF = P.reshape(-1, 3), D.reshape(len(D), -1, 3); s.o = [(F[m, ax] * g - lim * g, dF[:, m, ax] * g) for ax, g, lim in ((0, 1, hi[0]), (1, 1, hi[1]), (1, -1, lo[1])) for m in [F[:, ax] * g > lim * g - 12]]; N = G.normals(P); s.far = np.linalg.norm(P[::6, ::4], axis=-1).ravel(); s.dn = np.einsum("nijc,ijc->nij", D[s.wl], N)[:, ::6, ::4].reshape(s.wl.sum(), -1).T; A = np.diff(D[s.wl], 2, axis=2)[:, ::8, ::2]; B = np.diff(D[s.wl][:, ::2], 2, axis=1)[:, ::2, ::4]; s.R = np.linalg.qr(np.concatenate([A.reshape(s.wl.sum(), -1), B.reshape(s.wl.sum(), -1)], 1).T, mode="r"); s.hz = slices(P); s.dents0 = dents(P[::2], s.hz); s.e00 = edges(P[::2]); s.at(np.zeros(len(D)))
+        lo, hi = P.reshape(-1, 3).min(0), P.reshape(-1, 3).max(0); F, dF = P.reshape(-1, 3), D.reshape(len(D), -1, 3); s.o = [(F[m, ax] * g - lim * g, dF[:, m, ax] * g) for ax, g, lim in ((0, 1, hi[0]), (1, 1, hi[1]), (1, -1, lo[1])) for m in [F[:, ax] * g > lim * g - 12]]; N = G.normals(P); s.far = np.linalg.norm(P[::6, ::4], axis=-1).ravel(); s.dn = np.einsum("nijc,ijc->nij", D[s.wl], N)[:, ::6, ::4].reshape(s.wl.sum(), -1).T; A = np.diff(D[s.wl], 2, axis=2)[:, ::8, ::2]; B = np.diff(D[s.wl][:, ::2], 2, axis=1)[:, ::2, ::4]; s.R = np.linalg.qr(np.concatenate([A.reshape(s.wl.sum(), -1), B.reshape(s.wl.sum(), -1)], 1).T, mode="r"); k6 = int((P[len(P) // 2, :, 2] < 60).sum()); rad = np.hypot(P[::4, :k6:2, 0], P[::4, :k6:2, 1]); e6 = np.where(rad[..., None] > 0, P[::4, :k6:2, :2] / rad[..., None], 0); s.g0 = np.diff(rad, axis=1).ravel(); s.dg = np.diff(np.einsum('nijc,ijc->nij', D[:, ::4, :k6:2, :2], e6), axis=2).reshape(len(D), -1).T; s.hz = slices(P); s.dents0 = dents(P[::2], s.hz); s.e00 = edges(P[::2]); s.at(np.zeros(len(D)))
     def gap(s, Q): b = s.b; return np.sqrt((np.maximum(np.c_[abs(Q[:, 0]) - b["w"] / 2, abs(Q[:, 1]) - b["h"] / 2, np.maximum(Q[:, 2], -b["d"] - Q[:, 2])], 0) ** 2).sum(1))
     def at(s, x, e=.5): P = s.h.moved(x)[::2]; D = s.h.D[:, ::2]; s.x0 = x.copy(); s.e0, s.d0 = edges(P), dents(P, s.hz); s.ej = np.array([edges(P + e * d) - edges(P - e * d) for d in D]).T; s.dj = np.array([dents(P + e * d, s.hz) - dents(P - e * d, s.hz) for d in D]).T
     def res(s, x):
         a, y, hinge = s.a, x - s.x0, lambda v: np.clip(v, 0, None); Q = s.Q + np.tensordot(x, s.dQ, 1); rr = np.hypot(Q[:, 0], Q[:, 1] - s.b["y"]); g, c = hinge(11.8 - s.gap(Q)), hinge(31.8 - Q[:, 2]) * np.clip((s.b["r"] + 1 - rr) / 2, 0, 1); cap = np.r_[np.maximum(np.full(len(s.e0) - 2, a.bulge), s.e00[:-2]), a.lead, 0.]
-        return np.concatenate([1.5 * np.r_[np.sqrt((g ** 2).sum() + 1e-12), np.sqrt((c ** 2).sum() + 1e-12)], [.7 * np.sqrt((hinge(v + x @ d - a.grow) ** 2).sum() + 1e-12) for v, d in s.o], .2 * hinge(s.e0 + s.ej @ y - cap)[:-2], a.wlead * hinge(s.e0 + s.ej @ y - cap)[-2:], a.wdent * hinge(s.d0 + s.dj @ y - np.maximum(a.dent, s.dents0)), a.reg * s.R @ x[s.wl], 3 * hinge(np.abs(s.dn @ x[s.wl]) - np.maximum(a.mm, a.rel * s.far)), hinge(np.abs(x[~s.wl]) - a.lip)])
+        return np.concatenate([1.5 * np.r_[np.sqrt((g ** 2).sum() + 1e-12), np.sqrt((c ** 2).sum() + 1e-12)], [.7 * np.sqrt((hinge(v + x @ d - a.grow) ** 2).sum() + 1e-12) for v, d in s.o], .2 * hinge(s.e0 + s.ej @ y - cap)[:-2], a.wlead * hinge(s.e0 + s.ej @ y - cap)[-2:], a.wdent * hinge(s.d0 + s.dj @ y - np.maximum(a.dent, s.dents0)), a.reg * s.R @ x[s.wl], a.wpinch * hinge(-(s.g0 + s.dg @ x)), 3 * hinge(np.abs(s.dn @ x[s.wl]) - np.maximum(a.mm, a.rel * s.far)), hinge(np.abs(x[~s.wl]) - a.lip)])
 
 
-ARGS = dict(mm=1., rel=.01, load=.5, wload=1.2, wmatch=1., wv=1., wall=.6, dent=2.5, wdent=1., reg=.5, bulge=8., lead=0., wlead=3., lip=3., grow=.3, zmax=1.5)     # mm near the driver, rel x distance further out. mm=3 with reg=.15 failed above 9 kHz (w1_1)
+ARGS = dict(mm=1., rel=.01, load=.5, wload=1.2, wmatch=1., wv=1., wall=.6, dent=2.5, wdent=1., reg=.5, bulge=8., lead=0., wlead=3., lip=3., grow=.3, zmax=1.5, wpinch=10.)     # mm near the driver, rel x distance further out. mm=3 with reg=.15 failed above 9 kHz (w1_1)
 
 
 def choose(h, a, rounds=3):
@@ -134,7 +140,7 @@ def say(t, q): return f"{t:26s} match {q['match']:.3f} | H {q['H']:.1f} +-{q['H_
 
 
 def look(h, x):
-    from tools.horn_sections import check; import speaker_loop as SL; P = h.moved(x); c = check(P); hz = slices(h.P); return dict(edge={k: round(float(v), 1) for k, v in c["edge_mm"].items()}, warnings=c["warnings"], dent=[round(float(dents(q, hz).max()), 1) for q in (h.P, P)], largest_move=round(float(np.linalg.norm(P - h.P, axis=-1).max()), 1), clear=[round(v, 1) for v in clearance(P, h.m["S"], h.m["pose"] + P[..., 2].max() - h.P[..., 2].max(), h.w)])
+    from tools.horn_sections import check; import speaker_loop as SL; P = h.moved(x); c = check(P); hz = slices(h.P); return dict(edge={k: round(float(v), 1) for k, v in c["edge_mm"].items()}, warnings=c["warnings"], dent=[round(float(dents(q, hz).max()), 1) for q in (h.P, P)], pinch=[round(pinch(q), 1) for q in (h.P, P)], largest_move=round(float(np.linalg.norm(P - h.P, axis=-1).max()), 1), clear=[round(v, 1) for v in clearance(P, h.m["S"], h.m["pose"] + P[..., 2].max() - h.P[..., 2].max(), h.w)])
 
 
 def clearance(P, S, pose, w):
@@ -189,11 +195,11 @@ def edge(a, b, top, u0):
 FINE = (9500., 10600., 11000., 11600., 11900., 12100., 12250., 12400., 12500., 12600.)     # the config refuses points above the 12.7 kHz band edge
 
 
-def run_horn(n, extra=()):
+def run_horn(n, extra=(), epw=None):
     """the horn alone, same config as the speaker solve writes (speaker_loop.one). Returns the folder with the answer"""
     import speaker_loop as SL, yaml; from hornlab_search.config import load_config; from hornlab_search.design.space import DesignSpace; from hornlab_search.design.generators import record_body as rb; from hornlab_search.geometry.record import SurfaceRecord
     if SL.busy(): raise SystemExit("GPU busy: stop and wait")
-    P, d, C = wall(n), TUNE / n / ("fine" if extra else "."), ROOT / "docs/evidence/crowex_1in_loading_2026-12-14/configs"; d.mkdir(exist_ok=True); br = yaml.safe_load((C / "brief_r12p7_a2.yaml").read_text(encoding="utf8")); br["driver"] = dict(br["driver"], exit_radius_mm=round(float(np.hypot(*P[len(P) // 2, 0, :2])), 3), exit_angle_deg=2.0); (d / "brief.yaml").write_text(yaml.safe_dump(br, sort_keys=False)); sp = rb.spec_from_record(SurfaceRecord(inner=P, arc_length_mm=np.zeros(P.shape[:2]), route="loop", meta={"edit": "tune_" + n}), wall_thickness_mm=3., source_auto_angle_deg=2.0, row_span="half"); y = yaml.safe_load((C / "X08_kv1_ah39p6_av25_L190.yaml").read_text(encoding="utf8")); y.update(name="tune_" + n, brief_file="brief.yaml", description="tune12.py " + n, generator=dict(sp, seed_policy="explicit"), seed_params={}, bounds={}); y["mesh"]["quadrants"] = "14"; y["solve"]["screen_grid"]["freqs_hz"] = sorted({*y["solve"]["screen_grid"]["freqs_hz"], *extra}); (d / "config.yaml").write_text(yaml.safe_dump(y, sort_keys=False)); t0 = time.time(); hh = DesignSpace.from_config(load_config(d / "config.yaml")).seed.hash()
+    P, d, C = wall(n), TUNE / n / ("mesh" if epw else "fine" if extra else "."), ROOT / "docs/evidence/crowex_1in_loading_2026-12-14/configs"; d.mkdir(exist_ok=True); br = yaml.safe_load((C / "brief_r12p7_a2.yaml").read_text(encoding="utf8")); br["driver"] = dict(br["driver"], exit_radius_mm=round(float(np.hypot(*P[len(P) // 2, 0, :2])), 3), exit_angle_deg=2.0); (d / "brief.yaml").write_text(yaml.safe_dump(br, sort_keys=False)); sp = rb.spec_from_record(SurfaceRecord(inner=P, arc_length_mm=np.zeros(P.shape[:2]), route="loop", meta={"edit": "tune_" + n}), wall_thickness_mm=3., source_auto_angle_deg=2.0, row_span="half"); y = yaml.safe_load((C / "X08_kv1_ah39p6_av25_L190.yaml").read_text(encoding="utf8")); y.update(name="tune_" + n, brief_file="brief.yaml", description="tune12.py " + n, generator=dict(sp, seed_policy="explicit"), seed_params={}, bounds={}); y["mesh"]["quadrants"] = "14"; epw and y["mesh"].update(epw=float(epw)); y["solve"]["screen_grid"]["freqs_hz"] = sorted({*y["solve"]["screen_grid"]["freqs_hz"], *extra}); (d / "config.yaml").write_text(yaml.safe_dump(y, sort_keys=False)); t0 = time.time(); hh = DesignSpace.from_config(load_config(d / "config.yaml")).seed.hash()
     r = subprocess.run([SL.HS, "run", "--config", str(d / "config.yaml"), "--mode", "screen"], capture_output=True, text=True, timeout=900, cwd=str(ROOT)); D = [q for q in sorted((ROOT / "runs").glob(f"20*/designs/{hh}/response.npz"), key=lambda q: q.stat().st_mtime) if q.stat().st_mtime > t0]; assert D, (r.stdout + r.stderr)[-500:]; return str(D[-1].parent)
 
 
@@ -206,6 +212,11 @@ def widths_of(r): on = lambda S, b: S - S[:, [int(np.argmin(abs(b)))]]; H, V = o
 def sweep(n):
     """the horn alone with 10 more frequencies from 9.5 to 12.6 kHz: is the top octave steady or is there a hole between the usual points?"""
     q = run_horn(n, FINE); m = meta(n); m["fine"] = q; (TUNE / n / "meta.json").write_text(json.dumps(m, default=float, indent=1)); r = response(q); k = r.freqs_hz > 7500; H, V = widths_of(r); print(n + " fine\n   Hz", *[f"{v:5.0f}" for v in r.freqs_hz[k]], "\n    H", *[f"{v:5.0f}" for v in H[k]], "\n    V", *[f"{v:5.0f}" for v in V[k]], flush=True)
+
+
+def mesh(n, epw=9):
+    """the horn alone on a finer mesh (usual: 6 elements per wave length), scored like every other solve"""
+    q = run_horn(n, (), epw); f = refs(); m = meta(n); m["finer_mesh"] = q; (TUNE / n / "meta.json").write_text(json.dumps(m, default=float, indent=1)); print(say(n + " solved", M.alone(m["standalone"], f, m["woofer"]))); print(say(f"{n} mesh {epw}", M.alone(q, f, m["woofer"]))); a, b = response(m["standalone"]), response(q); k = a.freqs_hz > 800; [print(t, *[f"{v:5.0f}" for v in w[k]]) for t, w in (("   Hz", a.freqs_hz), ("    H", widths_of(a)[0]), ("finer", widths_of(b)[0]), ("    V", widths_of(a)[1]), ("finer", widths_of(b)[1]))]
 
 
 def part(a, b, t):
@@ -231,3 +242,4 @@ if __name__ == "__main__":
     elif a[0] == "alone": [alone(n) for n in a[1:]]
     elif a[0] == "sweep": [sweep(n) for n in a[1:]]
     elif a[0] == "part": part(*a[1:4])
+    elif a[0] == "mesh": mesh(*a[1:3])

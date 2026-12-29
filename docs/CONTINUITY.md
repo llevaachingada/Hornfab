@@ -2,6 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 16:12 ET - W1, W2 and W3 tuned toward the 12-inch, solved as complete speakers
+
+- Match score, lower is better: **W2 2.74 to 1.96**, W1 2.92 to 2.17, W3 4.26 to 2.63. Every prediction within 0.05. [Result and plots](handoffs/two_way_six_2026-12-29/README.md), [ledger L43](evidence/field_first_2026-12-29/LEDGER.md).
+- W1 and W2 load about 55 % better (0.41 and 0.43) and hold 73 and 75 degrees at 12.7 kHz. Up and down the 3 dB miss below 1 kHz stays.
+- Open for the owner: the nearly straight 20 mm throat of W1 and W2, and two soft folds in W2.
+- Tuning data is in the [solve bundle](evidence/two_way_solves_2026-12-29/README.md) (`tune/`, 37 MB): a cloud agent can price new steps from the stored maps without a GPU. Tested in a clean copy.
+- No scoring, brief, queue, generator or solver change.
+
 ## 2026-12-29 14:24 ET - Tuning toward the 12-inch works on W1, after one failed step (WORK IN PROGRESS)
 
 - New target built into [tune12.py](handoffs/two_way_six_2026-12-29/scripts/tune12.py). First step too big: predicted 2.399, solved 3.801. Smaller steps hold: predicted 2.537 / 2.522, solved 2.540 / 2.522, start 2.915 ([ledger L41](evidence/field_first_2026-12-29/LEDGER.md)).

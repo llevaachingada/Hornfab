@@ -3,6 +3,7 @@
     .venv\\Scripts\\python.exe -B docs/handoffs/two_way_six_2026-12-29/scripts/two_way_set.py table     (first, writes data/handover.json)
     .venv\\Scripts\\python.exe -B docs/handoffs/two_way_six_2026-12-29/scripts/match.py                 (second, writes data/match.json)
     .venv\\Scripts\\python.exe -B docs/handoffs/two_way_six_2026-12-29/scripts/step2.py [NAME ...]      (NAME = picks, marked in the picture)
+    before and after tuning:  step2.py --only tune_pairs W2_12w tune_w2_1 ...   (writes figures/tune_pairs.png in the order given, two columns per pair)
 
 Order of judgement (owner, 2026-12-29): first how well the horn spreads like the woofer it is used with, in H and V, together with one steady angle above
 (match.py); the loss L only says whether the crossover itself works, it cannot see the match. Crossover shown = lowest loss with the horn on its own EQ, up to 1 kHz.
@@ -56,9 +57,9 @@ def table(D):
     return "\n".join(L)
 
 
-def picture(D, w, picks, c=5):
+def picture(D, w, picks, c=5, only=None, out=None):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    N = sorted((n for n in D if D[n]["woofer"] == w), key=lambda n: D[n]["match"] if D[n]["match"] == D[n]["match"] else 99); lines = -(-len(N) // c); c = min(c, len(N)); fig, ax = plt.subplots(2 * lines, c, figsize=(3.9 * c, 5.6 * lines + .9), sharex=True, sharey=True, facecolor="white", squeeze=False); X = [600, 1000, 2000, 4000, 8000, 12700]
+    N = only or sorted((n for n in D if D[n]["woofer"] == w and not n.startswith("tune_")), key=lambda n: D[n]["match"] if D[n]["match"] == D[n]["match"] else 99); lines = -(-len(N) // c); c = min(c, len(N)); fig, ax = plt.subplots(2 * lines, c, figsize=(3.9 * c, 5.6 * lines + .9), sharex=True, sharey=True, facecolor="white", squeeze=False); X = [600, 1000, 2000, 4000, 8000, 12700]
     [a.axis("off") for a in ax.flat]
     for i, n in enumerate(N):
         q, col = D[n], GREEN if n in picks else INK
@@ -68,8 +69,10 @@ def picture(D, w, picks, c=5):
             if j == 0: a.set_title(("PICK  " if n in picks else "") + f"{n}   {q['match']:.2f}", loc="left", fontsize=11, color=col, fontweight="bold" if n in picks else "normal")
             if n in picks: [a.spines[k].set(color=GREEN, linewidth=2.4) for k in ("left", "bottom")]
             if i % c == 0: a.set_ylabel("beam width, degrees", color=SUB, fontsize=9)
-    fig.legend(*ax[0, 0].get_legend_handles_labels(), loc="upper left", ncol=4, frameon=False, fontsize=10, bbox_to_anchor=(.005, 1 - .45 / fig.get_figheight())); fig.suptitle(f"{w}-inch: the black line should lie on the orange one inside the shaded crossover band. Best match first", x=.01, y=1 - .12 / fig.get_figheight(), va="top", ha="left", fontsize=13, color=INK); fig.tight_layout(rect=(0, 0, 1, 1 - .85 / fig.get_figheight())); (H / "figures").mkdir(exist_ok=True); fig.savefig(H / f"figures/step2_{w}inch.png", dpi=95); plt.close(fig)
+    fig.legend(*ax[0, 0].get_legend_handles_labels(), loc="upper left", ncol=4, frameon=False, fontsize=10, bbox_to_anchor=(.005, 1 - .45 / fig.get_figheight())); fig.suptitle(f"{w}-inch: the black line should lie on the orange one inside the shaded crossover band. " + ("Before and after tuning" if only else "Best match first"), x=.01, y=1 - .12 / fig.get_figheight(), va="top", ha="left", fontsize=13, color=INK); fig.tight_layout(rect=(0, 0, 1, 1 - .85 / fig.get_figheight())); (H / "figures").mkdir(exist_ok=True); fig.savefig(H / f"figures/{out or f'step2_{w}inch'}.png", dpi=95); plt.close(fig)
 
 
 if __name__ == "__main__":
-    D = rows(); (H / "data/step2.json").write_text(json.dumps(D, default=float) + "\n"); t = table(D); (H / "data/step2.md").write_text(t + "\n", encoding="utf8"); print(t); [picture(D, w, set(sys.argv[1:])) for w in ("12", "10")]
+    D = rows(); (H / "data/step2.json").write_text(json.dumps(D, default=float) + "\n"); t = table(D); (H / "data/step2.md").write_text(t + "\n", encoding="utf8"); print(t); a = sys.argv[1:]
+    if a and a[0] == "--only": picture(D, D[a[2]]["woofer"], set(), 2 if len(a) < 6 else len(a) - 2, a[2:], a[1])
+    else: [picture(D, w, set(a)) for w in ("12", "10")]

@@ -24,6 +24,7 @@ python -B docs/handoffs/two_way_six_2026-12-29/scripts/two_way_set.py check W1_1
 | Folder | Contents |
 |---|---|
 | `step2/` | The eleven speakers of 2026-12-29. `W1_12w` = horn W1, 12-inch, `w` wrapped round the woofer, `p` plain. Speaker solve, horn alone to 12.7 kHz, shape, meshes, settings |
+| `tune/` | Tuning toward the 12-inch: six tuned speakers (`w2_1`, `w1_3h`, `w3_2` are the results; `w1_1` failed, `w1_2` closes at the top, `w3_1` pinches in the throat), and `shapes_w1`, `shapes_w2`, `shapes_w3` with every shape tried: `wall.npy`, `meta.json` (what was asked, prediction), `curves.npz` (horn alone, both cuts and throat impedance; `curves_fine.npz` with the fine sweep), and `map.npz`, the wall map, where one was made. A map lets you price new steps without a GPU: `tune12.py price w2L15 "mm=1,rel=.01,lip=1.5,wlead=6"`. [How to use them](../../handoffs/two_way_six_2026-12-29/scripts/tune12.py) |
 | `december/` | The seven older speakers they are compared with |
 | `step1/` | The 23-run GPU batch: 11 speakers (`spk_`) and 18 horn-alone solves (`horn_`). Wrapped 10-inch horns shaped for one angle from 900 Hz |
 | `horns/` | The six original horns W1, W2, W3, B1, A1, A2 as first solved |
@@ -40,6 +41,8 @@ python -B docs/handoffs/two_way_six_2026-12-29/scripts/two_way_set.py check W1_1
 ## Checked on 2026-12-29
 
 Unpacked into a clean copy without the PC's folders: 351 of 351 files match, all scores and hand-over numbers identical to the PC, nothing read from outside the copy, solver input builds for four speakers, one crossover search gives the stored loss (1.99982). **Not checked:** Linux. The scripts are plain Python, but this ran on Windows.
+
+**Added 16:10 ET:** the `tune/` folder.
 
 ## Not included
 
