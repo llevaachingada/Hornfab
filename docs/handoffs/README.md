@@ -19,6 +19,7 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
+| [two_way_six_2026-12-29](two_way_six_2026-12-29/README.md) | **Six horns for a two-way with a 10- or 12-inch woofer**: how they were chosen, 11 speakers ready to solve, what to tune after. Runs after the GPU batch |
 | [gpu_runs_2026-12-29](gpu_runs_2026-12-29/README.md) | **Ready to run on the PC.** 23 GPU jobs from the wall maps: confirm both wrapped horns, five new complete speakers, throat and mouth ladders, box positions, and a pilot that builds the wall map on the GPU |
 | [one_surface_speaker_2026-12-27](one_surface_speaker_2026-12-27/README.md) | **Kickoff for the next plan**: horn, cabinet and woofer as one surface, and a loading score in dB. Plan only, nothing built. With [loading evidence](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) and [research](one_surface_speaker_2026-12-27/02_ONE_SURFACE_RESEARCH.md) |
 | [plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11](../plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) | The governing plan, Rev 6.2: whole loudspeaker first. Lane A idle since mid December |

@@ -2,6 +2,13 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 09:54 ET - Six horns chosen for a two-way with a 10- or 12-inch woofer (CPU only, nothing solved)
+
+- Owner asked how to pick 5 or 6 horns for the wall-tuning method, asymmetric ones included, none dropped for missing 12 kHz data. [Handoff](handoffs/two_way_six_2026-12-29/README.md): six horns, 11 speakers ready to solve after the GPU batch.
+- Finished speakers rescored with the horn channel on its own EQ: small horns that open up toward the woofer 1.34 to 1.50 near 850 Hz, `wrap051` 1.57, `wrap027` 1.77. Their beam meets the woofer within 2 to 5 degrees of one smooth curve; `wrap051` strays 16 to 21. Loading stays their weak spot. Scratch measures, no scoring change.
+- CMA-ME tested on the linear handle model: 47 of 64 cells from 16 stored solves in 43 s. On FAV-013 the handles move the beam at 1 kHz only between 72 and 76 degrees (predicted).
+- Checked: solver input and dry run for all 11, scoring gives back known numbers. Not checked: the solve command on the GPU. No project code, scoring or queue change.
+
 ## 2026-12-29 09:45 ET - 23 GPU runs handed to the session on the PC (nothing run yet)
 
 - Owner asked for more runs from the wall-map results, executed on the local GPU. [Handoff with commands, gates and predictions](handoffs/gpu_runs_2026-12-29/README.md); parent integrator is the session on the PC.
