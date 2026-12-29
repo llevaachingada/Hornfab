@@ -316,3 +316,29 @@ Target 80 deg. The two upper runs stopped early; not tuned further.
 
 - **The wobble moved to where I did not listen.** I asked for steady beams at 35 and 45 degrees, so the worst direction is now 20. It is inside the limit of 5, and better than the working horn (5.1 at 40, spline ledger L28). Same lesson as L21: cover the whole circle. Extra directions cost nothing.
 - **Where this lane stops:** the method question is answered. Next is the GPU (plan, stage 0).
+
+## L28 - 2026-12-29 02:53 ET - Stage 0 on the owner's GPU: PASS
+- **Before starting:** `runs/.gpu.lock` held by dead PID 36520 (`handle_search c21_fav13`, 01:43:14); `Get-Process -Id 36520` returned nothing and no Julia/BEAT host was alive, so no GPU job was running. `hornlab-search gpu-clean` reported `no project Julia/BEAT processes found`, VRAM baseline 1516 MiB. `HORNLAB_GPU_LOCK=refuse` on both solves. Branch `claude/eloquent-mendel-inyaoo` fetched (`6c2fb2df`) and checked out.
+- **Commands and real output:**
+
+```text
+.venv\Scripts\hornlab-search.exe run --config docs\evidence\field_first_2026-12-29\configs\ff_w29.yaml --mode screen
+  terms (raw): cov=0  rip=0.2573  di=0  dislope=0.4944  flat=0.7902  load=0.3238  penalty=0  total J=0.454298  n_nan=0  DI source=balloon
+run OK: seed J=0.454298, 5409 dofs, solve 46.2 s; output C:\Users\hunte\Hrns\hornlab-search\runs\20261229T074646Z-screen-d111b8
+
+.venv\Scripts\hornlab-search.exe run --config docs\evidence\field_first_2026-12-29\configs\ff_w29_dense.yaml --mode screen
+  terms (raw): cov=0  rip=0.2547  di=0  dislope=0.5017  flat=0.737  load=0.147  penalty=0  total J=0.46316  n_nan=0  DI source=balloon
+run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hornlab-search\runs\20261229T074801Z-screen-5d7849
+```
+
+- **Reading:** score is `home_w1_12k7_v1` `fit_raw` (the lane's score, not `J_v11`); H and V are `w1_*_mean_deg +- w1_*_rms_deg`; 45 degrees is the −6 dB full width on the interpolated balloon 45° azimuth, mean +- sd over 1.6–12.8 kHz (`field_check.py` cut); lowest throat resistance is `min(Re z_throat)` over 800–5600 Hz (this ledger's band). Both new solves share design hash `5e0c072158b8`.
+
+| Horn | points / dofs | score | H | V | 45 deg | lowest Re z (800–5600 Hz) |
+|---|---:|---:|---|---|---|---:|
+| Working horn `L24`, dense `e3f715270e27` | 55 / 10101 | 0.762 | 76.6 +-2.25 | 53.4 +-2.30 | 60.1 +-5.0 | 0.43 at 841 Hz |
+| `ff_w29`, GPU screen | 28 / 5409 | **0.454** | 76.3 +-1.40 | 53.3 +-1.26 | 60.5 +-1.9 | 0.52 at 826 Hz |
+| **`ff_w29_dense`, GPU fine** | **55 / 8804** | **0.463** | **76.2 +-1.42** | **53.3 +-1.31** | **60.7 +-1.9** | **0.56 at 841 Hz** |
+
+- **Against the stage-0 gate in PLAN.md:** score 0.463 is 0.024 from the scratch fine check 0.439 (limit 0.15), clearly better than L24's 0.762, and the 45° wobble 1.9 is under 3. **PASS.** Loading also improved from 0.43 to 0.56; the low-frequency reflection is lower (`|reflection|` mean 0.20 against 0.22 in `field_check.py`). On `field_check.py`'s wider band (700–13000 Hz) the lowest Re z is 0.26 for `ff_w29_dense` and 0.22 for L24, both at 707 Hz.
+- **`field_check.py` comparison** (`runs\stage0_field_check.log`, host = L24 dense, best = `ff_w29_dense`): H mean/sd 76.4/2.4 -> 75.9/1.6, V 53.3/2.2 -> 53.1/1.1, 45° 60.1/5.0 -> 60.7/1.9; 12.7 kHz H 66 -> 70, 45° 54 -> 57; DI stays 11–13 dB. The diagonal wobble improvement seen on the scratch solver holds on the GPU.
+- **After:** `hornlab-search gpu-clean` killed 2 project Julia/BEAT hosts, VRAM 1538 MiB (baseline 1516 MiB), no `runs/.gpu.lock` left. Peak VRAM during the solves was not sampled.

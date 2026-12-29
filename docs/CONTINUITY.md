@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 02:55 ET - Stage 0 GPU confirmation PASS: hand-over horn 0.463 on 55 frequencies
+
+- On branch `claude/eloquent-mendel-inyaoo` (`6c2fb2df`), after checking no live GPU job (dead lock PID 36520, `gpu-clean` found no hosts, VRAM baseline 1516 MiB): `ff_w29` 0.454 on 28 points / 5409 dofs / 46.2 s, `ff_w29_dense` 0.463 on 55 points / 8804 dofs / 216.1 s, both `HORNLAB_GPU_LOCK=refuse` ([ledger L28](evidence/field_first_2026-12-29/LEDGER.md)).
+- Against the dense GPU solve of the working horn L24 (0.762): H 76.2 +-1.42, V 53.3 +-1.31, 45 degrees 60.7 +-1.9 (from +-5.0), lowest Re z 0.56 (from 0.43). Stage-0 gate passes: 0.024 from the scratch 0.439, well under 0.15, and 45-degree wobble under 3.
+- `gpu-clean` after: 2 hosts killed, VRAM 1538 MiB, lock absent. Status: GPU free; stages 1 to 4 still wait for the owner's yes. No solver, scoring, geometry or queue change. Unrelated dirty files carried over from `main` remain untouched; unpushed local `main` commit `d041a0fe` is preserved on `main`.
+
 ## 2026-12-29 02:05 ET - Wave first, wall second: hand-over horn at 0.439, steady diagonal, dents half as deep (CPU solver, GPU check pending)
 
 - Working FAV-013 0.755 -> 0.439 in 6 solves. H 76.5 +-1.3, V 53.4 +-1.3, 71 at 12.7 kHz, 45 degrees +-4.8 -> +-1.9, lowest resistance 0.39 -> 0.51. Beam only: 0.424 in 4 solves ([ledger L19 to L27](evidence/field_first_2026-12-29/LEDGER.md)).

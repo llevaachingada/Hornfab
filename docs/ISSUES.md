@@ -2,6 +2,11 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 02:55 ET - Stage 0 GPU confirmation
+
+- CLOSED: GPU confirmation of `ff_w29` on the owner's PC. 0.454 (28 points) and 0.463 (55 points) against 0.762 for the working horn L24; 45 degrees +-1.9, lowest Re z 0.56 ([ledger L28](evidence/field_first_2026-12-29/LEDGER.md)).
+- OPEN, owner: stages 1 to 4 of [PLAN.md](evidence/field_first_2026-12-29/PLAN.md), and the look of the slices (see 02:05 entry).
+
 ## 2026-12-29 02:05 ET - Wave first, wall second: hand-over horn
 
 - OPEN: GPU confirmation, now `configs/ff_w29.yaml` (replaces `ff_w26`). Passes dry run, size, shape and section checks ([plan, stage 0](evidence/field_first_2026-12-29/PLAN.md)).
