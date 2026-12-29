@@ -367,6 +367,7 @@ Sixteen folders present in the checkout but absent from this catalog; recorded h
 
 Titles as written in each folder, newest first. Open the folder for the outcome.
 
+- [two_way_solves_2026-12-29](two_way_solves_2026-12-29/README.md) - 2026-12-29 - Solve data of 29 two-way speakers and their horns: fields, meshes, shapes, checksummed, one command to restore
 - [field_first_2026-12-29](field_first_2026-12-29/README.md) - 2026-12-29 - Wave first, wall second: the literal version fails; the returned-wave wall map works. Working FAV-013 0.755 to 0.439 in 6 solves with a steady diagonal and shallower dents, confirmed on the GPU (0.463); wrapped speaker horn on its box: 1.80 by the December speaker score (`wrap051` 2.03) or three times its parent's loading (CPU); options and runbook
 - [spline_handles_2026-12-26](spline_handles_2026-12-26/README.md) - Spline handles on finished horns (started 2026-12-26)
 - [gui_refresh_2026-12-24](gui_refresh_2026-12-24/README.md) - GUI refresh, 2026-12-24

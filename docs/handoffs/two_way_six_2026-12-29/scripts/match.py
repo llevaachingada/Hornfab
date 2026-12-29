@@ -20,6 +20,11 @@ F, A = np.geomspace(800, 1500, 24), np.array([20., 30., 40., 50., 60.])
 CASES = R / "system_runs/campaign_home_2026-12-11_epw8/cases"
 
 
+def here(p):
+    """a path written on the owner's PC, in this checkout"""
+    s = str(p).replace("\\", "/"); i = next((s.rfind(k) for k in ("/system_runs/", "/runs/") if k in s), -1); return R / s[i + 1:] if i >= 0 else Path(p)
+
+
 def levels(f, a, L):
     """dB re axis at F x (+A, -A)"""
     k = np.argsort(a); a, L = np.asarray(a, float)[k], np.asarray(L, float)[:, k]; L = L - np.array([np.interp(0., a, r) for r in L])[:, None]; g = np.array([np.interp(np.r_[A, -A], a, r) for r in L]); return np.array([np.interp(np.log(F), np.log(f), c) for c in g.T]).T
@@ -57,7 +62,7 @@ def main():
     S = {}
     for lab, n in T.OLD.items(): c, st, _ = T.old_case(n); S[lab] = dict(case=c, standalone=st or R / "runs" / T.ALONE[n], given=st, woofer="12" if "_12" in lab else "10", plain_dec=lab[:2] in ("W1", "W2"))
     for l in (open(T.WORK / "results.ndjson") if (T.WORK / "results.ndjson").exists() else []): e = json.loads(l); S[e["name"]] = dict(case=e["case"], standalone=e["standalone"], given=e["standalone"], woofer=T.CASES[e["name"]]["woofer"] if e["name"] in T.CASES else "10", plain_dec=False)
-    for f in sorted((R / "docs/handoffs/gpu_runs_2026-12-29/results").glob("spk_*.json")): e = json.loads(f.read_text(encoding="utf8")); S.setdefault(f.stem, dict(case=e["case"], standalone=e["standalone"], given=e["standalone"], woofer="10", plain_dec=False))
+    for f in sorted((R / "docs/handoffs/gpu_runs_2026-12-29/results").glob("spk_*.json")): e = json.loads(f.read_text(encoding="utf8")); S.setdefault(f.stem, dict(case=here(e["case"]), standalone=here(e["standalone"]), given=here(e["standalone"]), woofer="10", plain_dec=False))
     for v in S.values(): v["lev"] = fields(v["case"], v["given"])
     ref = references(S); np.savez(H / "data/woofer_hv_ref.npz", freqs_hz=F, angles_deg=A, **ref); out = {}
     for n, v in S.items(): L = v["lev"]; out[n] = dict(woofer=v["woofer"], ownH=rms(L["hH"] - L["wH"]), ownV=rms(L["hV"] - L["wV"]), biasH=float((L["hH"] - L["wH"]).mean()), biasV=float((L["hV"] - L["wV"]).mean()), **alone(v["standalone"], ref, v["woofer"]))

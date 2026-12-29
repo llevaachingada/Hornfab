@@ -26,6 +26,7 @@
 **Horn shape and high frequencies**
 
 - [Wave first, wall second](evidence/field_first_2026-12-29/README.md) - send the wanted beam back into the horn and read where to push the wall; one solve for any number of handles, [findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md), [wrapped speaker horn](evidence/field_first_2026-12-29/WRAPPED_HORN.md). First horn confirmed on the GPU, wrapped horn on CPU
+- [Two-way speaker solve data](evidence/two_way_solves_2026-12-29/README.md) - fields, meshes and shapes of 29 speakers and their horns, checksummed, one command to restore. **Start here to work on the two-way without the owner's PC**
 - [Spline handles on finished horns](evidence/spline_handles_2026-12-26/README.md) - plan, ledger, findings. **CURRENT**
 - [Throat resonances](research/THROAT_RESONANCE_2026-12-24.md) - shown in the app, scoring proposed only; [numbers](evidence/throat_resonance_2026-12-24/README.md). **CURRENT**
 - [Directional throat expansion](evidence/throat_archive_learning_2026-12-16/README.md) - 2,217 stored horns. **REFERENCE**

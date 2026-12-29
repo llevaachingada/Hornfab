@@ -9,6 +9,8 @@ Simulation only. Labels: **M** measured in our own solves, **P** predicted, not 
 > Rank with `scripts/match.py` (`two_way_match_r1`): `home_handoff_12k7_r3v50` of 16 December, with the match taken against the woofer actually used and in both planes.
 > Report measure of this handoff, not project scoring. Never rank it against J, F, L or r3v50.
 
+**No access to the owner's PC?** All solve data is in the repo: [restore it with one command](../../evidence/two_way_solves_2026-12-29/README.md).
+
 ## Result of step 2: eleven speakers solved, three picks
 
 ![The three picks](figures/step2_picks.png)

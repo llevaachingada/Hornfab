@@ -2,6 +2,11 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 14:10 ET - Solve data of all two-way speakers is in the repo; tuning of W1 may start
+
+- Owner asked for everything a cloud agent needs, solve data included. [Bundle](evidence/two_way_solves_2026-12-29/README.md): 55 zips, 106 MB, checksums, one restore command. In a clean copy all scores come out identical, nothing read from the PC's folders. Not tried on Linux.
+- Owner's go for the picks: the tuning target gets rebuilt to aim at the 12-inch, W1 proves it first.
+
 ## 2026-12-29 13:15 ET - Eleven speakers solved, three picks for the 12-inch, nothing tuned
 
 - All eleven solved on the GPU, 12:28 to 13:00 ET, no failure (VRAM 1473 MiB before). [Result and plots](handoffs/two_way_six_2026-12-29/README.md).
