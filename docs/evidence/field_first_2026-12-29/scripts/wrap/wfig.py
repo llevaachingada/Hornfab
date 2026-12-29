@@ -37,5 +37,5 @@ def slices(items, title, sub, out):
 if __name__ == "__main__":
     kind, *r, title, sub, out = sys.argv[1:]; it = [x.split(':') for x in r]
     if kind == 'side': side([(n, l, float(p)) for n, l, p in it], title, sub, out)
-    if kind == 'beam': beam_(it, title, sub, out)
-    if kind == 'slices': slices(it, title, sub, out)
+    if kind == 'beam': beam_([x[:2] for x in it], title, sub, out)
+    if kind == 'slices': slices([x[:2] for x in it], title, sub, out)

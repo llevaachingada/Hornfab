@@ -14,7 +14,7 @@ class Speaker:
         c = s.c; dd, dg = F2.DD[F2.N9], F2.DG[F2.N9]; y = np.log2(c.f); h, w = c.filt(p, c.f); r = 20 * np.log10(abs(c.H[:, c.on] * h) / abs(c.W[:, c.on] * w)); k = np.flatnonzero((r[:-1] * r[1:] <= 0) & (c.f[:-1] > 300) & (c.f[:-1] < 3000))
         if not len(k): return 60.
         z = y[k] - r[k] * (y[k + 1] - y[k]) / (r[k + 1] - r[k]); e = max(abs(z - np.log2(fx)).min(), abs(z - np.log2(fx)).max() * .3); return float(c.L(p, dd, dg)[1].mean()) + 60 * max(0, e - .0286) + 2 * max(0, -float(c.dips(p, fx, dd, dg)[0][..., c.sym].min()) - 6)
-def settings(name): r = json.load(open(inst.CS / name / 'speaker_score.json')); rows = r['rows']; o = {}; return {int(k): {a: next(q[a] for q in rows if 'error' not in q and q['fx_target'] == int(k) and abs(q['L_mean'] - v['L_mean']) < 1e-9) for a in ('fh', 'fw', 'sh', 'sw', 'pol', 'fref', 'delay', 'gain')} for k, v in r['best'].items()}
+def settings(name, file='speaker_score.json'): r = json.load(open(inst.CS / name / file)); rows = r['rows']; o = {}; return {int(k): {a: next(q[a] for q in rows if 'error' not in q and q['fx_target'] == int(k) and abs(q['L_mean'] - v['L_mean']) < 1e-9) for a in ('fh', 'fw', 'sh', 'sw', 'pol', 'fref', 'delay', 'gain')} for k, v in r['best'].items()}
 WT = {850: .4, 900: .4, 1000: .2}
 if __name__ == "__main__":
     s = Speaker(sys.argv[1]); st = settings(sys.argv[1]); import time; t = time.time(); s.put(np.zeros(len(s.m.D))); print({k: round(s.cost(p, float(k)), 4) for k, p in st.items()}, f'{time.time() - t:.2f} s for one full evaluation')

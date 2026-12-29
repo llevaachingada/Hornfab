@@ -1,6 +1,6 @@
 """Complete speaker (horn + 10-inch woofer + box) as one half model: joined by the project's own builder, solved with my half solver, stored in the project's own case format.
    inst.py fixture | inst.py build NAME | inst.py solve NAME PART (0..3)"""
-import sys, time, json; from hsweep2 import *; from hornlab_search.system import speaker_solve as ss
+import sys, os, time, json; from hsweep2 import *; from hornlab_search.system import speaker_solve as ss
 FIX = Path('/home/user/Hornfab/tests/fixtures/runs_minimal/system_runs'); CAB = FIX / 'two_way_library/cabinets/10in_28L/exterior.msh'; CS = W / 'cases'; CS.mkdir(exist_ok=True); GPU = FIX / 'campaign_home_2026-12-11_epw8/cases/40a696512195__10in_28L__spacing220_p80/case'
 ANG = np.arange(-90, 90.1, 2.5); _a = np.radians(ANG); ARC = np.r_[np.c_[np.sin(_a), 0 * _a, np.cos(_a)], np.c_[0 * _a, np.sin(_a), np.cos(_a)]]; BAL = np.load(GPU / 'fields.npz')['balloon_dirs']; OBS = np.r_[ARC, BAL]; GRID = ss.installed_frequencies()
 class Multi(Fast):                                                                     # several sources, each a surface moving along z with unit acceleration
@@ -28,7 +28,8 @@ def solve_map(name, freqs, tag):                                                
     from hmap3 import fieldmap; from hback import back
     c = json.load(open(CS / name / 'case.json')); P, T, g = ss.read_mesh(CS / name / 'mesh.msh'); q = Multi(P, T, g); H = np.load(W / f'{name}_wall.npy'); o = np.asarray(c['frame_origin_m']); X = o + 10. * OBS; Xu = X[UX]; D, _ = fields(H); ca = Carry(q.V - np.asarray(c['horn_translation_m']), H); DN = np.array([np.einsum('tic,tc->ti', ca(d)[T], q.n) for d in D]); out = dict(f=[], p=[], J=[], rec=[])
     for f in freqs:
-        t1 = time.time(); q.factor(f); p = q.field(X); back(q, Xu); J = []
+        t1 = time.time(); q.factor(f); quick = os.environ.get('RECIP') == '1'; p = None if quick else q.field(X); back(q, Xu); J = []
+        if quick: p = np.stack([-np.einsum('t,tij,t->j', q.A[e], q.q[q.dof[e]] / 3, g_[:len(e)])[UI] for _, g_, e in q.srcs])      # in-between steps only: sound at the listener read from the returned wave
         for i, (_, g_, e) in enumerate(q.srcs): r = -np.einsum('t,tij,t->j', q.A[e], q.q[q.dof[e]] / 3, g_[:len(e)]); out['rec'].append(np.abs(r[UI] - p[i]).max() / np.abs(p[i]).max()); q.p = q.pp[:, i]; J.append(fieldmap(q, DN, [q.q])[0][UI].astype(np.complex64))
         out['f'].append(f); out['p'].append(p); out['J'].append(np.stack(J)); print(f'{tag} {f:.0f} Hz {time.time() - t1:.1f} s, driver-to-listener against listener-to-driver: horn {out["rec"][-2]:.1e} woofer {out["rec"][-1]:.1e}', flush=True)
     return {k: np.array(v) for k, v in out.items()}

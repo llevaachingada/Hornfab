@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 05:45 ET - Wrapped speaker horn: a longer throat triples the loading, and the speaker score punishes it (WORK IN PROGRESS, CPU)
+
+- A throat 40 mm longer lifts resistance at 826 Hz from 0.13 to 0.37 but closes the top octave (H 78 -> 52 at 12.7 kHz). One free-wall step brings the beam back and keeps the loading: home score 4.75 -> 1.43, parent 2.42, `wrap051` 2.43 ([ledger L31, L32](evidence/field_first_2026-12-29/LEDGER.md)). Mouth and place on the box unchanged. At the same diaphragm motion it is 5 to 7 dB louder from 850 Hz to 1.4 kHz.
+- As a complete speaker it scores 2.64 against the parent's 2.21. Cause: the score uses one ideal driver and one shared EQ of at most +-6 dB, so a better-loaded horn looks tilted. With the horn channel flattened first both score 2.30 ([L33](evidence/field_first_2026-12-29/LEDGER.md)).
+- Being solved now: the short horn for the archive score (predicted 1.82) and the long throat's second step. No scoring change, no project code change.
+
 ## 2026-12-29 05:10 ET - Wave first, wall second: second horn is the wrapped speaker horn (WORK IN PROGRESS, CPU)
 
 - Owner: "Start wrap051". That horn's numbers exist only on the owner's PC, so its parent was rebuilt exactly from `wrap_speakers.py` (60 % wrap, 15 % top and bottom pinch). Solved here as horn plus box plus woofer: speaker score 2.205, archive 2.22; beam and loading match the archive ([ledger L29](evidence/field_first_2026-12-29/LEDGER.md)).

@@ -372,3 +372,45 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **Loading cannot be found in this body.** One step can gain at most 0.05 (0.13 to 0.17), at a price in beam. A 1-inch exit in a 190 mm deep horn is short.
 - **So two routes:** A, same length, beam and speaker first. B, a longer throat: the first 120 mm pulled apart by 40 mm, every slice keeps its shape, mouth and place on the box stay, only the driver moves back above the box.
 - **B, first solve: throat resistance at 826 Hz 0.375 instead of 0.127.**
+
+## L31 - 2026-12-29 05:10 ET - A longer throat: what it buys, what it costs, and that the wall can pay it back
+- **Solved, throat 40 mm longer, nothing else changed:** resistance at 826 / 900 / 1,200 Hz 0.37 / 0.55 / 0.96, before 0.13 / 0.16 / 0.35. No sharp peak (highest 1.28). The beam below 2 kHz does not change by more than 1 degree.
+- **Price, solved:** the top octave closes. H at 10 / 11.3 / 12.7 kHz 55 / 54 / 52, before 77 / 77 / 78. V 42 / 40 / 40, before 50 / 50 / 49. Home score 4.75.
+- **Where to put the extra length does not matter for the price** (from the parent's stored wall map, per extra mm):
+
+| Zone that is stretched, mm from the driver | R at 826 Hz | H at 12.7 kHz | V at 12.7 kHz |
+|---|---:|---:|---:|
+| 0 to 15 | +0.0021 | -0.55 | -0.20 |
+| 0 to 40 | +0.0023 | -0.64 | +0.25 |
+| 0 to 80 | +0.0027 | -0.69 | -0.15 |
+| 0 to 120 | +0.0027 | -0.60 | -0.22 |
+
+- **But the free wall can pay it back** (one step from the long throat, predicted): home score 1.03, H 75.9 +-1.0, V 54.0 +-3.4, resistance 0.37. The same length as today only reaches 1.66 with 0.12.
+- **So loading and beam are not enemies here.** Length gives the loading, the wall gives the beam. A search with few handles would have seen only the price.
+- **Rule fixed on the way:** the dent rule bends on big moves (it promised 4 mm and drew 6.6). It is now measured again on the moved wall, three rounds per step.
+
+## L32 - 2026-12-29 05:15 ET - Long throat, first wall step solved: home score 4.75 to 1.43, loading 0.37
+- **Real solve, 23 frequencies** (predicted 1.03): H 76.9 +-2.7, V 55.3 +-4.1, resistance at 826 Hz 0.37 (predicted 0.37), highest 1.66. H at 8 / 9 / 10 / 11.3 / 12.7 kHz 73, 75, 79, 85, 63. V has one bump, 65 at 7 kHz.
+- **The start had 52 to 58 degrees up there.** One step with moves up to 11 mm brought it back. The miss against the prediction sits at 7, 11.3 and 12.7 kHz, where big moves are no longer small against the wavelength.
+- **Against the parent of `wrap051`:** home score 2.42 to 1.43, resistance 0.13 to 0.37, 37 mm deeper behind the mouth, same mouth, same place.
+- **Next step, predicted, moves of 1 to 1.5 mm:** 0.99. Price of extra wishes on this horn: loading hump at most 1.5 instead of 1.9 costs 0.04, every direction around the axis within 3.4 degrees instead of 4.5 costs 0.02, dents 2.5 mm nothing.
+
+## L33 - 2026-12-29 05:40 ET - Setback and cause: the speaker score punishes a well-loaded horn
+- **Long throat after step 1, as a complete speaker: 2.638** (losses 2.06 / 2.22 / 2.86), parent 2.205. The beam penalty fell from 0.58 to 0.35, the crossover loss rose by 0.6 to 0.8.
+- **Why** (`scripts/wrap/why.py`): the score drives the horn with an ideal driver (constant acceleration) and allows **one shared EQ of at most +-6 dB** for the whole speaker (`speaker_score.py`, `equalise_curves`). On axis the parent stays within +4 / -4 dB from 800 Hz to 9 kHz. The loaded horn runs from +4.6 dB at 1.1 kHz to -6.6 dB at 9 kHz. That tilt is the gain we want: at the same diaphragm motion the long throat is louder by 4.4 dB at 800 Hz, 5.2 at 850, 6.0 at 900, 7.1 at 1.0 to 1.1 kHz, 5.2 at 1.5 kHz, and equal above 2 kHz. For the same loudness the diaphragm moves about half as far at the crossover. The EQ hits its limit above 7 kHz and the rest counts as ripple and tilt. The crossover search also runs into its gain limit of 10 dB.
+- **Test** (`spk_eq.py`): same code, same limits, but the horn channel first gets its own EQ, flat on axis, minimum phase, as in any active speaker. The decision record of 2026-12-14 allows EQ per way.
+
+| Complete speaker | archive score | with the horn channel flat |
+|---|---:|---:|
+| Parent of `wrap051` | 2.205 | 2.301 |
+| Long throat, step 1 | 2.638 | 2.301 |
+
+- **So more than half of the penalty is the rule, not the horn.** The other part is real: this horn still had beam bumps at 7, 11 and 12.7 kHz.
+- **What it means for the archive:** the 60 speakers of December were ranked with a hidden cost on throat loading. The issue "the speaker score has no loading term" is worse than written. No scoring was changed here.
+- **Decision:** solve both routes to the end. A: short horn, archive score. B: long throat, horn channel flat.
+
+| Next steps, predicted | archive score | horn channel flat | resistance at 826 Hz | V wobble |
+|---|---:|---:|---:|---:|
+| A, short horn (`a1`) | **1.82** | 1.97 | 0.12 | 4.2 |
+| B, long throat (`b2`) | 2.24 | **1.98** | **0.38** | 3.5 |
+

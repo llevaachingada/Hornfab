@@ -2,6 +2,10 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 05:45 ET - The complete-speaker score punishes throat loading
+
+- OPEN, owner: `speaker_score` flattens the whole speaker with one shared EQ limited to +-6 dB and an ideal driver. A horn with three times the throat resistance is 5 to 7 dB louder from 850 Hz to 1.4 kHz at the same diaphragm motion, runs into that limit and loses 0.4 points. All 60 December speakers were ranked that way. Suggestion: report a second number with the horn channel flattened first ([ledger L33](evidence/field_first_2026-12-29/LEDGER.md)). Nothing changed.
+
 ## 2026-12-29 05:10 ET - Wrapped speaker horn with the wall map
 
 - OPEN: the exact shape of `wrap051` is only in `runs/wrap_speakers_2026-12-17/spec/wrap051.json` on the owner's PC. Work goes on with its rebuilt parent.
