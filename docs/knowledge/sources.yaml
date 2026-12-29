@@ -968,11 +968,16 @@
     doi: 10.1137/15M1021131
     authors: Schmidt, Wadbro, Berggren
     landing_url: https://doi.org/10.1137/15M1021131
-  access_status: abstract_seen
+  access_status: relevant_sections_read
   rights: unknown
-  access_observations: [{level: abstract_seen, on: 2026-11-30, note: "abstract"}]
+  access_observations:
+    - {level: abstract_seen, 'on': '2026-11-30', note: "abstract"}
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "read as text: problem, sensitivity, results", proof: "public URL https://people.cs.umu.se/martinb/downloads/Papers/ScWaBe16.pdf fetched 2026-12-29, sha256 0609ee5d8b4a5264ec7c1997ee52e00d80551f23770fb227411c31994e5a4842"}
   dossier_refs:
     - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L44
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "Time-domain 3D adjoint shape optimisation of a midrange horn with 1,762 design variables for transmission efficiency."
+  what_it_does_not_establish: "No beam-width target; directivity is left for later work."
 
 - id: SRC-COMSOL-HORNSHAPE
   type: vendor_documentation
@@ -987,15 +992,22 @@
 
 - id: SRC-CAD-2021103126
   type: journal_article
-  title: "Morph/rollback geometry DOI lead (Takahashi et al.)"
+  title: "A shape optimisation with the isogeometric boundary element method and adjoint variable method for the three-dimensional Helmholtz equation"
   identity:
     doi: 10.1016/j.cad.2021.103126
+    arxiv: '2105.04456'
     authors: Takahashi et al.
     landing_url: https://doi.org/10.1016/j.cad.2021.103126
-  access_status: metadata_only
+  access_status: relevant_sections_read
   rights: unknown
-  access_observations: [{level: metadata_only, on: 2026-11-30, note: "title supplied by a local handoff; scope not freshly verified - may be a geometry method, not horn physics"}]
+  access_observations:
+    - {level: metadata_only, 'on': '2026-11-30', note: "title supplied by a local handoff; scope not freshly verified"}
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "arXiv preprint read as text: problem, shape derivative, adjoint field", proof: "public URL https://arxiv.org/pdf/2105.04456 fetched 2026-12-29, sha256 704eb4ec2cfbc076c1851c8ded6ace27c4d24cd03251b816a5c6d867481891ba"}
+  corrections: ["Listed until 2026-12-29 as a morph/rollback geometry lead. It is adjoint shape optimisation of acoustically hard objects."]
+  what_source_actually_establishes: "Shape derivative and adjoint field for acoustically hard objects in open 3D space with boundary elements."
+  what_it_does_not_establish: "No horn and no throat loading."
   dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
     - docs/research/typologies/klangfilm_lame_handoff_2026-11-16/01_IMPLEMENTATION_HANDOFF.md#L632
 
 - id: SRC-CADG-2020101881
@@ -1504,3 +1516,99 @@
   what_source_actually_establishes: "Above cut-off the throat impedance of a finite horn oscillates around the infinite-horn curve because the mouth reflects part of the wave, and the ripple depends strongly on the mouth model."
   what_it_does_not_establish: "One 0.8 m exponential horn, analytic models only; no relation between ripple spacing and horn length is given."
   verified_on: 2026-12-24
+
+- id: SRC-HIPPERSON-260421431
+  type: preprint
+  title: "JAX-BEM: Gradient-Based Acoustic Shape Optimisation via a Differentiable Boundary Element Method"
+  year: 2026
+  identity:
+    arxiv: '2604.21431'
+    authors: Hipperson, Hargreaves, Cox
+    landing_url: https://arxiv.org/abs/2604.21431
+  aliases: ["JAX-BEM"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "read as text: method, horn example, memory", proof: "public URL https://arxiv.org/pdf/2604.21431 fetched 2026-12-29, sha256 29fbef8388011db6022026d8981045f886c36ffb5319fa3d1ecffc79ecee0d3c"}
+  dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "A boundary element solver made differentiable by automatic differentiation (an automated adjoint) can optimise the directivity of a loudspeaker horn."
+  what_it_does_not_establish: "No throat loading target, no shape rules, no woofer or crossover, no built horn."
+  verified_on: 2026-12-29
+
+- id: SRC-BERNLAND-18M1175768
+  type: journal_article
+  title: "Shape Optimization of a Compression Driver Phase Plug"
+  year: 2019
+  identity:
+    doi: 10.1137/18M1175768
+    authors: Anders Bernland, Eddie Wadbro, Martin Berggren
+    venue: "SIAM J. Sci. Comput. 41(1):B181-B204"
+    landing_url: https://people.cs.umu.se/martinb/downloads/Papers/BeWaBe19.pdf
+  aliases: ["Bernland et al. 2019"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "read as text: abstract, introduction, adjoint section", proof: "public URL https://people.cs.umu.se/martinb/downloads/Papers/BeWaBe19.pdf fetched 2026-12-29, sha256 72df1486c28f57ba4bbc4cb753887c070f12cfd720be34913a477f1cef7d3c40"}
+  dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "Level-set shape optimisation with adjoint sensitivities smooths the output of a generic compression driver. The adjoint solve is needed because output and excitation are not at the same place."
+  what_it_does_not_establish: "Computed only, generic annular driver; no horn beam and no measured prototype in the parts read."
+  verified_on: 2026-12-29
+
+- id: SRC-YEDEG-UMU-2016-012
+  type: technical_report
+  title: "On the use of thin structures to control the far-field properties of an acoustic device"
+  year: 2016
+  identity:
+    authors: Esubalewe Lakie Yedeg
+    venue: "Department of Computing Science, Umea University, report 2016/012"
+    landing_url: https://webapps.cs.umu.se/uminf/reports/2016/012/part1.pdf
+  aliases: ["Yedeg 2016"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "read as text: abstract, introduction, gradient check", proof: "public URL https://webapps.cs.umu.se/uminf/reports/2016/012/part1.pdf fetched 2026-12-29, sha256 21a0f793b3886cbc20d0b932f20ccec1e4cba2e21ede19a04f91892d3764e892"}
+  dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "Adjoint gradient of the far-field directivity for thin structures inside a horn, verified against finite differences."
+  what_it_does_not_establish: "It is preparation for an optimisation study: no optimised horn and no improved directivity is shown."
+  verified_on: 2026-12-29
+
+- id: SRC-LU-12072499
+  type: preprint
+  title: "Objective-first design in nanophotonics (Lu and Vuckovic 2012)"
+  year: 2012
+  identity:
+    arxiv: '1207.2499'
+    authors: Jesse Lu, Jelena Vuckovic
+    landing_url: https://arxiv.org/abs/1207.2499
+  aliases: ["objective-first design", "Lu & Vuckovic 2012"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "read as text: introduction and method", proof: "public URL https://arxiv.org/pdf/1207.2499 fetched 2026-12-29, sha256 d055343eaaa02dc7a5326d712d29cb09a565236651159623fd807725079da906"}
+  dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "Prescribing the field and solving for the structure runs into problems directly; keeping the field and shrinking the physics error works better."
+  what_it_does_not_establish: "Optics with continuous materials, not a rigid-wall horn."
+  verified_on: 2026-12-29
+
+- id: SRC-PUTLAND-AES-6999
+  type: journal_article
+  title: "One-parameter waves and horns (Putland 1993)"
+  year: 1993
+  identity:
+    aes_elibrary_id: '6999'
+    authors: G. R. Putland
+    landing_url: https://www.aes.org/e-lib/browse.cfm?elib=6999
+  aliases: ["Putland 1993"]
+  access_status: abstract_seen
+  rights: restricted
+  access_observations:
+    - {level: abstract_seen, 'on': '2026-12-29', note: "AES e-library abstract only"}
+  dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "Only plane, cylindrical and spherical waves are true one-parameter waves in fixed rigid walls."
+  what_it_does_not_establish: "Full derivation not read."
+  verified_on: 2026-12-29

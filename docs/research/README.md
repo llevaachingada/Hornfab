@@ -24,6 +24,7 @@ research, start at [`docs/evidence/CATALOG.md`](../evidence/CATALOG.md); for que
 
 ## Search math, optimizers and refusals
 
+- [docs/knowledge/ADJOINT_METHOD.md](../knowledge/ADJOINT_METHOD.md) — 2026-12-29 — For rigid walls two wall pressures show the effect of every wall push; use it to finish a good horn, a search to find one. Drawing the wall from a chosen wave does not work.
 - [docs/research/optimizer_audit_2026-11-21/README.md](optimizer_audit_2026-11-21/README.md) — 2026-11-21 — Make the optimizer decision-capable first: fix CMA-MAE result-archive semantics, stop-rule identity and v10/v11 BO compatibility.
 - [docs/research/S8_DISCOVERY_RESOLUTION_2026-11-13.md](S8_DISCOVERY_RESOLUTION_2026-11-13.md) — 2026-11-13 — Geometry coordinates come only from Design; scores cannot enter novelty; QD and Pareto answer different questions.
 - [docs/research/REFUSALS_AND_OPTIMIZER_HANDOFF_2026-11-12.md](REFUSALS_AND_OPTIMIZER_HANDOFF_2026-11-12.md) — 2026-11-12 — Yes for plain CMA via resample plus valid budget; no simple config drop exists for CMA-ME.

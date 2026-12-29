@@ -20,6 +20,13 @@ Before GPU time: (1) slice the start and the corners of the box with `tools/horn
 already solved, on the same plot: plain X08 already held 75-79 degrees H to 12.7 kHz while two searches chased that on weaker bodies. (3) Prefer single-change
 tests against a control, then a search of at most 60 solves.
 
+## Is a search the right tool at all? (2026-12-29)
+
+If the start is a good horn that has stopped improving, or the plan needs one solve per handle, walk the decision tree in
+`docs/knowledge/ADJOINT_METHOD.md` first. On FAV-013, 33 more handle solves brought 0.76 to 0.71; six solves with the wall map
+brought 0.755 to 0.439 (CPU). Use a search to find a horn, the adjoint to finish it. It is scratch code: say so, and do not plan a night on it
+without the owner.
+
 ## The gate
 
 ```powershell

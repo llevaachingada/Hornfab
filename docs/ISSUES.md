@@ -9,6 +9,13 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN: W1 and W2 are too wide up and down below 1 kHz, B1 and the wrapped horns too narrow. Outside sources disagree on the vertical: JBL goes wide with the woofer, Parham and Meyer Sound stay near 40 to 50 degrees because of the driver spacing. The owner's rule is followed: match the woofer.
 - NOTE: runs still print `home_w1_12k7_v1`. Do not read it as a ranking for horns over a woofer.
 
+## 2026-12-29 12:10 ET - Adjoint method in the knowledge base
+
+- FIXED: three plans said adjoint gradients need changes inside the solver. Not for rigid walls (KH-052).
+- FIXED: `SRC-CAD-2021103126` was listed as a geometry lead. It is an adjoint paper.
+- OPEN, owner: build the wall map into the project as a module? Today it is scratch code. Decide after job `map_pilot` of the [GPU batch](handoffs/gpu_runs_2026-12-29/README.md).
+- OPEN, small: Udawalpola and Berggren 2008, the closest older work on beam and loading together, is read as abstract only.
+
 ## 2026-12-29 09:54 ET - Six horns for a two-way
 
 - OPEN: 11 speakers to solve after the GPU batch ([handoff](handoffs/two_way_six_2026-12-29/README.md)). `7e305d5ec4c2` first: it opens up and loads well, but was never solved with a woofer or above 8 kHz.

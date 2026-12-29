@@ -351,6 +351,36 @@ routes:
       identity, so an "optimiser A beat optimiser B" claim has no local anchor.
     authorization: none
 
+  - id: adjoint_shape_optimization
+    question: >
+      Should this horn be improved by a search, by handles, or by sending the wanted beam back into it (adjoint), and what is
+      proven about that method here?
+    triggers:
+      terms: ["adjoint", "gradient", "shape derivative", "sensitivity map", "returned wave", "send the wave back", "wall map", "wave first", "field first", "inverse design", "differentiable BEM", "stalled search", "handle probing", "gradients", "stopped improving", "another search", "stalled", "beam first", "choose the beam", "find the wall", "where to push the wall", "more handles", "longer throat", "losing the beam"]
+      symptoms: ["a good horn has stopped improving", "too many free parts for a search", "beam, loading and shape rules must be traded"]
+    required_evidence:
+      - "the decision tree in docs/knowledge/ADJOINT_METHOD.md"
+      - "a solved start horn and its score identity"
+      - "a real solve after every step; a prediction is never reported as a result"
+    required_source_ids: [SRC-UDAWALPOLA-NME2132, SRC-WADBRO-10113715M1021131, SRC-CAD-2021103126, SRC-HIPPERSON-260421431]
+    contrary_source_ids: [SRC-PUTLAND-AES-6999, SRC-LU-12072499]
+    historical_source_ids: [SRC-NORELAND-UMINF-10-1, SRC-BERNLAND-18M1175768, SRC-YEDEG-UMU-2016-012, SRC-CMA-200605005]
+    code_anchors:
+      - {path: hornlab_search/solve/beat.py, symbol: solve_traced}
+      - {path: hornlab_search/solve/traces.py, symbol: package_traces}
+    forbidden_equivalences:
+      - "adjoint == topology optimization"
+      - "returned wave alone == push direction (KH-052)"
+      - "field-first wall == a horn (KH-053)"
+      - "predicted from the map == solved"
+      - "scratch scripts == a project module"
+    next_step: "Walk the decision tree first. If it says adjoint, start from a solved horn, move at most 3 to 4 mm, solve again."
+    coverage: covered
+    coverage_note: >
+      Local evidence: one horn confirmed on the GPU, two more on the CPU. PARTIAL as implementation: scratch scripts only, no
+      project module, and the pilot that builds the map on the GPU has not run yet.
+    authorization: none
+
   - id: bem_validity
     question: "Does a BEM result show behaviour, or does it show the mesh?"
     triggers:

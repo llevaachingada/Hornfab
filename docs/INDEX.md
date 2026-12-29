@@ -67,6 +67,7 @@
 ## Acoustic knowledge
 
 - [knowledge/README.md](knowledge/README.md) — canonical navigation and applicability guidance for acoustic, geometry, scoring and optimization decisions. **CURRENT**
+- [knowledge/ADJOINT_METHOD.md](knowledge/ADJOINT_METHOD.md) - adjoint shape optimization ("send the wave back"): decision tree against search and handles, math, rules, limits, sources. **CURRENT**, scratch code
 - [knowledge/typologies/handle_lines_guide.md](knowledge/typologies/handle_lines_guide.md) - how many lines a horn needs for shape handles and at which angles, for every symmetry; calculator `tools/handle_lines.py`. **PROVISIONAL**
 - [knowledge/typologies/throat_constriction.md](knowledge/typologies/throat_constriction.md) - how to build a true throat constriction, known wrong builds, evidence so far. **PROVISIONAL**
 - [knowledge/typologies/wide_horn_design_rules.md](knowledge/typologies/wide_horn_design_rules.md) - wide 80 x 50-60 horns: rules learned from 755 solved horns and Keele. **PROVISIONAL**

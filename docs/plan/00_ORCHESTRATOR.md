@@ -188,7 +188,7 @@ Build these later, each as its own phase, each with a named seam in the code tod
 | MEH ports and chambers | mesher tags 8 to 11 exist | Needs coupled interior modeling. The geometry path is already there. |
 | Metamaterial / graded-admittance termination | none | **Blocked on a real capability gap:** non-rigid impedance boundary conditions. Task 02 checks whether either solver supports them. |
 | Multicell septa, aperiodic tiling | none | **Settled.** The earlier study measured 0.12 dB across six tilings against a 2.63 dB floor. Do not reopen. |
-| Differentiable BEM / adjoint | none | Requires modifying BEAT. Rule 1. A trained surrogate is differentiable by construction and is the tractable substitute. |
+| Differentiable BEM / adjoint | none | Requires modifying BEAT. Rule 1. A trained surrogate is differentiable by construction and is the tractable substitute. **[corrected 2026-12-29]** For rigid walls it does not: two wall pressures from today's solver are enough ([adjoint method](../knowledge/ADJOINT_METHOD.md), KH-052). Works as scratch code; a project module still needs the owner's yes. |
 | Any GUI | none | The CLI plus the HTML report is the interface. Collin's GUI is the GUI. |
 | Concurrent GPU solves | `evaluate()` is a pure function | One card. |
 

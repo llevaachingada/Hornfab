@@ -3096,3 +3096,11 @@ the case directory and the verified request. No further decision is needed on th
    an A/B on the GPU and the owner's approval; nothing of it is in the code.
 4. `tools/analysis/throat_swing_report.py` borrows `load_match.py` from the 2026-12-14 evidence folder for the experimental loading
    cost L. If that script is promoted into the package, point the tool at the promoted version.
+
+## 2026-12-29 - Adjoint gradients do not need solver changes for rigid walls
+
+1. `00_ORCHESTRATOR.md` ("Differentiable BEM / adjoint: requires modifying BEAT") and `12_RESEARCH_BASIS.md` (Method D) now carry a dated
+   correction. For rigid walls the gradient needs two wall pressures, which `surface_traces` already returns. Claim KH-052, evidence in
+   docs/evidence/field_first_2026-12-29. No contract, scoring or code change.
+2. Still for the owner: a project module for the wall map. Nothing of it is in `hornlab_search/`; the scratch scripts hold their own
+   assembly code and must not be copied in (hard rule 2).

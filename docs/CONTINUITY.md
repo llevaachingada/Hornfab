@@ -9,6 +9,12 @@ Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTI
 - **Soft owner note** in `AGENTS.md`, `CLAUDE.md`, START_HERE, three skills and [Which score fits the job?](knowledge/SCORING_REFERENCE.md#which-score-fits-the-job): consider whether the score fits what the horn is for, or ask the owner. A prompt, not a gate.
 - GPU batch of 23: gate passed. Long throat 2.498 / 1.919, resistance 0.402; short horn 1.806 / 1.992, 0.122 (December score / own EQ). 17 of 23 done at 12:08, no failures. `map_pilot` PASS: this PC can build the wall map (1.0 to 4.0 % from the CPU map). Results follow when the batch ends.
 
+## 2026-12-29 12:10 ET - The adjoint method is now part of the knowledge base
+
+- Owner asked for all of this research to be findable by every agent. New page with decision tree, terms, math, rules, limits and sources: [ADJOINT_METHOD.md](knowledge/ADJOINT_METHOD.md). It is named in AGENTS, START_HERE, the knowledge hub, family map, tools, research index, three skills, two agent files and the OpenCode optimizer prompt.
+- Registry: claims KH-052 (two wall pressures are enough) and KH-053 (no wall from a chosen wave), five new sources, two updated, one concept, one route. KH-049 got contrary evidence of our own.
+- Corrected: the orchestrator plan, the research basis and the HF18K plan said adjoints need solver changes. For rigid walls they do not. No code, scoring or queue change.
+
 ## 2026-12-29 09:54 ET - Six horns chosen for a two-way with a 10- or 12-inch woofer (CPU only, nothing solved)
 
 - Owner asked how to pick 5 or 6 horns for the wall-tuning method, asymmetric ones included, none dropped for missing 12 kHz data. [Handoff](handoffs/two_way_six_2026-12-29/README.md): six horns, 11 speakers ready to solve after the GPU batch.

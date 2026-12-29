@@ -718,6 +718,9 @@ HELIOS 5060 Ti figure) plus voxelization; 15 PPW ≈ 25 s; 20 PPW ≈ 80 s.
 
 ### 13.5 What stays out, and why
 
+> **Correction 2026-12-29:** the first two of these builds are not needed for rigid walls. Two wall pressures give the
+> gradient, and the mesh is simply rebuilt after each step ([adjoint method](../knowledge/ADJOINT_METHOD.md), KH-052).
+
 Adjoint gradients (C4) are the largest lever for 18-knob local convergence, but need three
 research builds (BEAT shape derivatives with singular terms, fixed-topology morphing in every
 generator, a smooth W1 surrogate). JAX-BEM, the only open horn example, is at 948 elements and
