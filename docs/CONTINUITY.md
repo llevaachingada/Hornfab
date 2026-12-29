@@ -2,6 +2,16 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 01:30 ET (Lane A delta) - no change; main up to date (another lane pushed)
+
+- Requested 2 h after the 23:30 check-in, not a 6 h boundary. Lane A 0 GPU-h; GPU free (lock
+  absent; 1669 MiB residual, no night); disk 88.9 GB. B's `g_k`/`spk12l` still absent; 24 h section
+  7.1 unmet; A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- `main` is clean and up to date with origin: the 23:30 Lane A check-in (`171792ba`) is in HEAD and
+  was pushed by another lane, not by Lane A. HF audit complete; v4 `wrap220` verify 2.99452 remains
+  the best candidate.
+- Next true 6 h boundary ~2026-12-29 05:30 ET.
+
 ## 2026-12-29 01:30 ET - Guide: how many handle lines a horn needs, and where the diagonal goes
 
 - Owner was right that 45 degrees is wrong: on FAV-013 the corner is at 34 and the 45 line ends almost on the top edge. New [guide](knowledge/typologies/handle_lines_guide.md) and `tools/handle_lines.py`; 1, 2, 3, 5 or 8 lines by symmetry, diagonal from 45 at the driver to the corner.
