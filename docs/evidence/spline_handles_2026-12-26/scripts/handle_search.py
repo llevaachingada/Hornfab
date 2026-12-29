@@ -19,13 +19,13 @@ from hornlab_search.search.home_fitness import home_w1_fitness
 FID = "home_w1_12k7_v1"
 
 
-def diagonal(z):
-    """(columns, weights): dB at 0-90 degrees off axis on the 45-degree line = weights @ dB(balloon[columns])"""
+def diagonal(z, at=45.0):
+    """(columns, weights): dB at 0-90 degrees off axis, ``at`` degrees around the axis (0 = H, 90 = V) = weights @ dB(balloon[columns])"""
     from scipy.spatial import Delaunay
     d = z["balloon_dirs"]; th = np.degrees(np.arccos(np.clip(d[:, 2], -1, 1))); ph = np.arctan2(np.abs(d[:, 1]), np.abs(d[:, 0]))
     keep = np.flatnonzero(th <= 100); xy = np.c_[th * np.cos(ph), th * np.sin(ph)][keep]
     _, u = np.unique(np.round(xy, 6), axis=0, return_index=True); keep, xy = keep[u], xy[u]
-    q = np.arange(0, 91) * np.sqrt(0.5); q = np.c_[q, q]; tri = Delaunay(xy); i = tri.find_simplex(q); T = tri.transform[i]
+    q = np.arange(0, 91); q = np.c_[q * np.sqrt(0.5), q * np.sqrt(0.5)] if at == 45 else np.c_[q * np.cos(np.radians(at)), q * np.sin(np.radians(at))]; tri = Delaunay(xy); i = tri.find_simplex(q); T = tri.transform[i]
     b = np.einsum("kij,kj->ki", T[:, :2], q - T[:, 2]); b = np.c_[b, 1 - b.sum(1)]; v = tri.simplices[i]
     cols = np.unique(v); W = np.zeros((len(q), len(cols)))
     for k in range(len(q)): np.add.at(W[k], np.searchsorted(cols, v[k]), b[k])
@@ -33,7 +33,7 @@ def diagonal(z):
 
 
 def wobble45(y, m, dg, lo=1600.0):
-    """rms of the 45-degree beam width about its own mean, 1.6 kHz up"""
+    """rms of the beam width on the diagonal line of ``dg`` about its own mean, 1.6 kHz up"""
     n = len(m.f); k0 = n * (len(m.h) + len(m.v)) + n
     s = 20 * np.log10(np.abs(y[k0:].reshape(n, -1)) + 1e-12) @ dg[1].T; s = s - s[:, :1]; w = []
     for row in s[m.f >= lo]:
@@ -59,10 +59,11 @@ def fitness(y, m, size=0.0, fid=FID):
 
 def minimise(fun, x0, lo, hi, seed, seconds=25.0):
     import cma
+    seconds = seconds if len(x0) <= 15 else 2 * seconds
     best, t0 = (fun(x0), np.array(x0)), time.time()
     for k in range(3):
         es = cma.CMAEvolutionStrategy(np.clip(x0, lo + 1e-6, hi - 1e-6), 0.3 * float((hi - lo).max()) / 2 ** k,
-                                      {"bounds": [lo, hi], "seed": seed + k + 1, "verbose": -9, "maxfevals": 1200})
+                                      {"bounds": [lo, hi], "seed": seed + k + 1, "verbose": -9, "maxfevals": 1200 if len(x0) <= 15 else 4000})
         while not es.stop() and time.time() - t0 < seconds:
             X = es.ask(); F = [fun(x) for x in X]; es.tell(X, F)
             i = int(np.argmin(F))
@@ -77,6 +78,7 @@ def main():
     ap.add_argument("--diag", action="store_true", help="cost for 45-degree beam-width wobble above the host's own")
     ap.add_argument("--bulge", type=float, help="handles only: centreline bulge limit in percent, or the host's own bulge where that is larger (tools/horn_sections.py); a cost, not a refusal")
     ap.add_argument("--diag-max", type=float, help="with --diag: 45-degree wobble target in degrees when the host is worse than this")
+    ap.add_argument("--diag-at", type=float, default=45.0, help="with --diag: angle around the axis to listen at; use the corner (tools/handle_lines.py)")
     ap.add_argument("--lead", type=float, help="with --bulge: mm by which the corners or sides may stand ahead of the top (owner's front-edge rule); a cost")
     a = ap.parse_args()
     from hornlab_search.dataset.store import DatasetStore
@@ -102,9 +104,10 @@ def main():
         from tools.horn_sections import check
         R = next(f for f in family_registry.mesh_build_families() if f.is_family_spec(cfg.generator))
         P = np.asarray(cfg.generator["rows"]["points"], float); kn = cfg.generator["rows"]["knots"]
+        extra = {"corner_deg": cfg.generator["rows"]["corner_deg"]} if "corner_deg" in cfg.generator["rows"] else {}
 
         def bulges(x):
-            c = check(R.deform(P, dict(zip(keys, np.asarray(x) * S)), kn)); e = c["edge_mm"]
+            c = check(R.deform(P, dict(zip(keys, np.asarray(x) * S)), kn, **extra)); e = c["edge_mm"]
             return np.nan_to_num(np.r_[c["bulge_pct"]["top"], c["bulge_pct"]["side"], e["corner"] - e["top"], e["side"] - e["top"]])
         memo, limit = {}, np.maximum(a.bulge, bulges(x_host)); limit[-2:] = np.inf if a.lead is None else a.lead
 
@@ -139,9 +142,9 @@ def main():
         z = load(host); m = types.SimpleNamespace(f=z["freqs_hz"], h=z["h_angles_deg"], v=z["v_angles_deg"])
         chk, _ = fitness(features(z), m, host["fit_size"] or 0.0); print("rescore check", chk, host["F"]); assert abs(chk - host["F"]) < 1e-6
         # one state machine for live solves and for replaying the ledger, so a resumed run continues where it stopped
-        dg = diagonal(z) if a.diag else None; w0 = wobble45(features(z, dg), m, dg) if a.diag else 0.0
+        dg = diagonal(z, a.diag_at) if a.diag else None; w0 = wobble45(features(z, dg), m, dg) if a.diag else 0.0
         def diag_cost(y): return max(0.0, wobble45(y, m, dg) - w0) / 3.0 if a.diag else 0.0
-        if a.diag: print(f"host 45-degree wobble {w0:.2f}")
+        if a.diag: print(f"host wobble at {a.diag_at:.0f} degrees {w0:.2f}")
         if a.diag and a.diag_max is not None: w0 = min(w0, a.diag_max)
         X, Y, J = {}, {}, np.zeros((len(keys), len(features(z, dg))), complex)
         st = {"best": 0, "radius": a.radius, "new": [], "again": False}

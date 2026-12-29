@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 03:00 ET - Corner handles (`record_handles_corner_v1`) published as WIP
+
+- Preserved the owner-authorized work left uncommitted from [spline ledger L29](evidence/spline_handles_2026-12-26/LEDGER.md): new `record_handles_corner_family.py` (21 handles, diagonal on the corner, 1 unit = 1 real mm), registry/FAMILY_MAP/FAMILY_LAWS/CODE_MAP/typology and guide updates, `handle_search.py --diag-at`, `corner_config.py`, `configs/c21_fav13.yaml`, tests, and the updated handle-scaling evidence and figures.
+- Validation: 39 passed in `test_family_map.py`, `test_family_registry_and_directional_throat.py`, `test_record_handles_corner_family.py`; `tools/agent/docs_health.py` 0 problems. No GPU solve completed: the `c21_fav13` search was interrupted, so L29's forecast stays a forecast.
+- Status: WIP on `claude/eloquent-mendel-inyaoo`, not release-ready; GPU free, no live lock. Unrelated untracked `PR_BODY.md` left alone.
+
 ## 2026-12-29 02:55 ET - Stage 0 GPU confirmation PASS: hand-over horn 0.463 on 55 frequencies
 
 - On branch `claude/eloquent-mendel-inyaoo` (`6c2fb2df`), after checking no live GPU job (dead lock PID 36520, `gpu-clean` found no hosts, VRAM baseline 1516 MiB): `ff_w29` 0.454 on 28 points / 5409 dofs / 46.2 s, `ff_w29_dense` 0.463 on 55 points / 8804 dofs / 216.1 s, both `HORNLAB_GPU_LOCK=refuse` ([ledger L28](evidence/field_first_2026-12-29/LEDGER.md)).

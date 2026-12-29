@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Horn handle layout, today and proposed</title>
+<title>Horn handle layout, before and new</title>
 <style>
   :root { color-scheme: light; --surface: #ffffff; --ink: #191919; --muted: #666666; --line: #dddad3; --wall: 236 233 227; --wall-handle: #257de0; --edge-handle: #f47230; --active: #191919; --active-ink: #ffffff; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --surface: #191919; --ink: #efefef; --muted: #a3a3a3; --line: #3a3a38; --wall: 104 102 97; --wall-handle: #338ced; --edge-handle: #e76624; --active: #efefef; --active-ink: #191919; } }
@@ -36,7 +36,7 @@
 <main>
   <h1>Where the horn handles sit and how far each may move</h1>
   <div class="bar">
-    <div class="seg" role="group" aria-label="Layout"><button id="b-today" aria-pressed="false">Today</button><button id="b-proposed" aria-pressed="true">Proposed</button></div>
+    <div class="seg" role="group" aria-label="Layout"><button id="b-today" aria-pressed="false">Before</button><button id="b-proposed" aria-pressed="true">New</button></div>
     <label><input type="checkbox" id="whole"> Show the whole horn</label>
   </div>
   <p id="say"></p>
@@ -48,7 +48,7 @@
 const D = /*DATA*/null;
 const WALL = {h: "Side wall", d: "Diagonal", v: "Top / bottom wall"};
 const SAY = {
-  today: "Every wall handle gets the same ±10 mm, whether it is 47 or 186 mm from the driver. The outer part of the wall has no handle, and the diagonal is fixed at 45°, so it misses the corner.",
+  today: "Every wall handle got the same limit, about ±6.6 mm of real movement, whether it was 47 or 186 mm from the driver. The outer part of the wall had no handle, and the diagonal was fixed at 45°, so it missed the corner.",
   proposed: "Each limit is 10% of the distance from the centre of the driver exit. Each place is about 1.5 times farther out than the last, the mouth edge can also move in and out, and the diagonal follows the corner."
 };
 const cv = document.getElementById("c"), g = cv.getContext("2d"), tip = document.getElementById("tip");

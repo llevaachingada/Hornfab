@@ -2,6 +2,11 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 03:00 ET - Corner handles WIP
+
+- OPEN: finish or restart the `c21_fav13` search (config `configs/c21_fav13.yaml`, up to 60 solves) and record its result in [spline ledger L29](evidence/spline_handles_2026-12-26/LEDGER.md). The code and docs are committed as WIP; no GPU solve completed.
+- NOTE: `PR_BODY.md` is an unrelated untracked leftover from `task/rev55-sci-2026-12-11`, not part of this lane.
+
 ## 2026-12-29 02:55 ET - Stage 0 GPU confirmation
 
 - CLOSED: GPU confirmation of `ff_w29` on the owner's PC. 0.454 (28 points) and 0.463 (55 points) against 0.762 for the working horn L24; 45 degrees +-1.9, lowest Re z 0.56 ([ledger L28](evidence/field_first_2026-12-29/LEDGER.md)).
