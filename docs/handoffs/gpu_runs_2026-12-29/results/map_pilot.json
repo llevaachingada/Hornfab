@@ -1,0 +1,22 @@
+{
+ "seconds": 1031,
+ "solves": 11,
+ "passed": true,
+ "against_cpu_map": {
+  "below 2.5 kHz": {
+   "difference_pct": 1.0,
+   "correlation": 1.0
+  },
+  "2.5 to 7 kHz": {
+   "difference_pct": 3.2,
+   "correlation": 0.9996
+  },
+  "8 to 12.7 kHz": {
+   "difference_pct": 4.0,
+   "correlation": 0.9992
+  },
+  "loading slope below 4 kHz": {
+   "difference_pct": 3.1
+  }
+ }
+}

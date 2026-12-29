@@ -1,6 +1,6 @@
 # GPU batch: 23 runs from the wall maps
 
-**Status: LIVE, ready to run.** Written 2026-12-29 for the Claude session on the owner's PC. The owner asked for these runs to be executed on the GPU.
+**Status: DONE 2026-12-29 12:28 ET.** 23 of 23 solved, gate and `map_pilot` passed: [results](results/RESULTS.md), [ledger L39](../../evidence/field_first_2026-12-29/LEDGER.md). These horns were shaped for one angle from 900 Hz, not for the woofer match ([why that matters](../../knowledge/SCORING_REFERENCE.md#which-score-fits-the-job)). Written 2026-12-29 for the Claude session on the owner's PC. The owner asked for these runs to be executed on the GPU.
 **Parent integrator:** the session on the PC that runs this batch. It is the only one that commits results. Branch: `claude/eloquent-mendel-inyaoo`, pull request [97](https://github.com/llevaachingada/Hornfab/pull/97).
 
 ![New shapes](shapes.png)
@@ -75,11 +75,11 @@ A single failed job does not stop the others. Read its log in `runs\nights\gpu_r
 
 ## Hand back
 
-- [ ] `results/` (`RESULTS.md`, `results.json`, one file per speaker, `map_pilot.json` and `.npz`)
-- [ ] `runs\wrap_speakers_2026-12-17\spec\wrap051.json` copied to `docs/evidence/field_first_2026-12-29/data/`, plus `wrap051.done.json` if it is there. That horn is not in the repo yet
-- [ ] One new entry in the [ledger](../../evidence/field_first_2026-12-29/LEDGER.md) (next free number), one in `docs/CONTINUITY.md`, `docs/ISSUES.md` updated, status here and in the [register](../README.md)
-- [ ] `python tools/agent/docs_health.py` clean, commit, push to the same branch, check the remote SHA, no leftover files of yours
-- [ ] Baseline and peak VRAM from the night summary next to the times
+- [x] `results/` (`RESULTS.md`, `results.json`, one file per speaker, `map_pilot.json` and `.npz`)
+- [x] `runs\wrap_speakers_2026-12-17\spec\wrap051.json` copied to `docs/evidence/field_first_2026-12-29/data/`, plus `wrap051.done.json` if it is there. That horn is not in the repo yet
+- [x] One new entry in the [ledger](../../evidence/field_first_2026-12-29/LEDGER.md) (next free number), one in `docs/CONTINUITY.md`, `docs/ISSUES.md` updated, status here and in the [register](../README.md)
+- [x] `python tools/agent/docs_health.py` clean, commit, push to the same branch, check the remote SHA, no leftover files of yours
+- [x] Baseline and peak VRAM from the night summary next to the times
 
 Do not change scoring, queues, briefs or project code for this batch. Do not merge the pull request.
 

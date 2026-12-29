@@ -2,6 +2,13 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-29 12:35 ET - GPU batch finished, 23 of 23. The wall map runs on the PC. Eleven speakers being solved
+
+- 103 minutes, no failure, peak 2923 MiB ([results](handoffs/gpu_runs_2026-12-29/results/RESULTS.md), [ledger L39](evidence/field_first_2026-12-29/LEDGER.md)). Gate and `map_pilot` passed. All nine horns and five speakers that were only predicted came out within 0.05 of the prediction.
+- Throat length is the loading knob: 15 mm more gives 0.88 at 826 Hz instead of 0.40, 30 mm more rings near 900 Hz. A higher mouth or another place on the box gained nothing.
+- These horns were shaped for one angle from 900 Hz. Against their 10-inch they are about 4 dB too narrow. They prove the method, not the target.
+- Step 2 of the [six horns](handoffs/two_way_six_2026-12-29/README.md) is running. First result: W3 with the 12-inch works, but its beam closes to 50 x 44 degrees at 12.7 kHz.
+
 ## 2026-12-29 12:15 ET - Horns are now ranked on their match with the woofer, and agents are asked to check that a score fits the job (WORK IN PROGRESS)
 
 - **Owner stopped the ranking:** horns for a 12-inch were judged without a look at how well they match its spread. Right: the J printed by the runs (`home_w1_12k7_v1`) holds one side-to-side angle from 900 Hz, and the speaker loss has no term for the match. Solves are not affected, only their reading.

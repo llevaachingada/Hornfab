@@ -449,3 +449,14 @@ run OK: seed J=0.46316, 8804 dofs, solve 216.1 s; output C:\Users\hunte\Hrns\hor
 - **Whole route tested with the CPU solver in place of the GPU,** long throat, 9 listening directions, 131 wall movements: level slopes within 0.5 % of the known map at 900 Hz, 2.3 and 4.8 kHz; 2.0 % at 10 kHz.
 - **New horns, predicted from the maps, not solved.** Long throat: home score 0.87 with a steadier vertical, resistance 0.48 when loading is asked for, 1.88 as a speaker with the horn on its own EQ. Short horn: December score 1.73. FAV-013: resistance 0.62 at home score 0.48, or home score 0.37 for beam only.
 - **Limit:** single precision on the GPU and its near-field rule are the open risk of the pilot. That is what it tests.
+
+## L39 - 2026-12-29 12:28 ET - GPU batch finished: 23 of 23 solved, every prediction holds, the wall map runs on this PC
+- **Run:** owner's PC, 10:44 to 12:28 ET, 103 minutes, no failure. VRAM before each job 1435 to 1604 MiB, highest peak 2923 MiB. [Table](../../handoffs/gpu_runs_2026-12-29/results/RESULTS.md).
+- **Gate:** long throat December score 2.498 / own EQ 1.919 / resistance 0.402 (expected 2.48 / 1.92 / 0.39). Short horn 1.806 / 1.992 / 0.122 (1.80 / 1.98 / 0.12). PASS.
+- **Predictions from the wall map, not solved before:** horn alone within 0.05 of the home score on all nine, resistance within 0.03. Complete speaker on its own EQ within 0.05 on all five. One wall step of up to 3 mm can be trusted without a solve in between.
+- **`map_pilot`: PASS.** 11 solves in 1031 s. Against the CPU map 1.0 % below 2.5 kHz, 3.2 % to 7 kHz, 4.0 % from 8 kHz, loading 3.1 %. No solver change needed.
+- **Throat length, wall not refitted:** 15 mm shorter / as is / 15 longer / 30 longer gives resistance at 826 Hz 0.23 / 0.40 / 0.88 / 2.40, highest value 1.44 / 1.60 / 2.00 / 3.03. The longest one rings near 900 Hz, do not read 2.40 as good loading. H wobble 2.3 / 1.3 / 2.1 / 3.7.
+- **Mouth 15 and 30 mm higher:** no gain in loading (0.41, 0.42), V 57 and 59 instead of 54, more wobble.
+- **Place on the box:** nothing beats 220 mm spacing by more than 0.05 (own EQ 1.918 to 2.138). 15 mm further forward is worst.
+- **Which score:** all of these horns were shaped for one H angle from 900 Hz. Against their own 10-inch they are about 4 dB too narrow from 800 to 1500 Hz, H and V ([match table](../../handoffs/two_way_six_2026-12-29/data/match.md)). They confirm the method, not the target.
+- `wrap051.json` and `wrap051.done.json` are now in `data/`.

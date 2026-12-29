@@ -83,7 +83,7 @@ A rigid wall must stop the air at every instant, so loudness **and** timing must
 |---|---|
 | Quarter horns (symmetric), CPU | `docs/evidence/field_first_2026-12-29/scripts/three_d/` |
 | Half horns and complete speakers, CPU | `docs/evidence/field_first_2026-12-29/scripts/wrap/` |
-| Wall map on the GPU with **today's** solver | Pilot `gpu_map.py`, job `map_pilot` in the [GPU batch](../handoffs/gpu_runs_2026-12-29/README.md). A 20 mm pulsating ball at 10 m stands in for the listener. **Not yet run on a GPU** |
+| Wall map on the GPU with **today's** solver | Pilot `gpu_map.py`, job `map_pilot` in the [GPU batch](../handoffs/gpu_runs_2026-12-29/README.md). A 20 mm pulsating ball at 10 m stands in for the listener. **Passed on the owner's GPU** 2026-12-29, 1 to 4 % from the CPU map ([ledger L39](../evidence/field_first_2026-12-29/LEDGER.md)) |
 | Freeze a finished wall as a project config | `gpu_config.py` and `wrap_config.py` in the two script folders |
 
 The scripts are the record of the tests: paths point to the cloud session that wrote them, and they need edits to run elsewhere. They contain their own scratch assembly code. **Hard rule 2 still holds: do not copy that into `hornlab_search/`.** A project module would use the solver's wall pressure output (`surface_traces`) and only multiply two pressures. That step waits for the owner ([plan](../evidence/field_first_2026-12-29/PLAN.md)).

@@ -13,7 +13,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 
 - FIXED: three plans said adjoint gradients need changes inside the solver. Not for rigid walls (KH-052).
 - FIXED: `SRC-CAD-2021103126` was listed as a geometry lead. It is an adjoint paper.
-- OPEN, owner: build the wall map into the project as a module? Today it is scratch code. Decide after job `map_pilot` of the [GPU batch](handoffs/gpu_runs_2026-12-29/README.md).
+- OPEN, owner: build the wall map into the project as a module? Today it is scratch code. Job `map_pilot` of the [GPU batch](handoffs/gpu_runs_2026-12-29/README.md) passed, so it can now be decided.
 - OPEN, small: Udawalpola and Berggren 2008, the closest older work on beam and loading together, is read as abstract only.
 
 ## 2026-12-29 09:54 ET - Six horns for a two-way
@@ -24,8 +24,8 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 
 ## 2026-12-29 06:45 ET, updated 09:45 ET - Wrapped speaker horn, ready for the GPU
 
-- OPEN, for the session on the PC: run the [GPU batch of 23 jobs](handoffs/gpu_runs_2026-12-29/README.md). Its first two jobs are the GPU check of both wrapped horns.
-- OPEN: `speaker.py` and `gpu_map.py` in that batch have never run through a real GPU solve.
+- CLOSED 12:28 ET: the [GPU batch of 23 jobs](handoffs/gpu_runs_2026-12-29/README.md) ran without a failure and confirms both wrapped horns ([ledger L39](evidence/field_first_2026-12-29/LEDGER.md)).
+- CLOSED: `speaker.py` and `gpu_map.py` have now run through real GPU solves. `map_pilot` passed.
 - FOUND, not changed: `wrap_speakers.py` looks for solved horns only in `runs/2026*`, so it fails from 1 January 2027. The batch uses its own lookup.
 - OPEN, owner: which one leads, the short horn (1.80 by the December score, weak loading) or the long throat (resistance 0.39, December score 2.48)? Recommendation: the long throat.
 - OPEN, small: free-wall steps add up to waves of 0.5 to 0.8 mm along the top and bottom line. Halving them is free, removing them is not ([ledger L36](evidence/field_first_2026-12-29/LEDGER.md)).
