@@ -15,6 +15,7 @@ This page is an index. It proves nothing about acoustics, and a card for a group
 | Choose which knobs to search | [lean parameters](typologies/lean_parameters.md): what each knob does, from 1,873 solved horns; limits are score costs, not refusals |
 | Design a wide 80 x 50-60 horn | [design rules from solved horns](typologies/wide_horn_design_rules.md): working mouth, top and bottom lead, side flare |
 | Change a throat, or make a hybrid | [throat constriction guide](typologies/throat_constriction.md) → [geometry log](GEOMETRY_LOG.md) (what was tried, what happened) → shape checks and renders → **add your own log entry**, and update it when the solve returns |
+| Improve a solved horn of any type | [adjoint method](ADJOINT_METHOD.md): decision tree first. It keeps the type and moves the whole wall a few millimetres |
 | Choose search seeds | `hornlab-archive-selection`; score alone is not a reason |
 
 **OpenCode:** `horn-geometry` builds, `horn-research` finds sources, `horn-verifier` checks. **Claude Code:** agents with the same names in `.claude/agents/`.

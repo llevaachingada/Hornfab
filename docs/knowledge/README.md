@@ -56,6 +56,7 @@ not evidence and not an authorization.
 | How many lines a horn needs for handles, and where the diagonal goes (provisional) | [Guide](typologies/handle_lines_guide.md) |
 | Throat constriction: correct build, known wrong builds, evidence (provisional) | [Guide](typologies/throat_constriction.md) |
 | Throat sculpting | [Family card](typologies/throat_sculpt.md) |
+| **Method, any horn with rigid walls:** search, handles or adjoint ("send the wave back")? Decision tree, math, limits, sources | [Adjoint method](ADJOINT_METHOD.md) |
 
 **Queueing a horn?** Slice it with `tools/horn_sections.py` and look: corners never ahead of the top, centrelines never bulging out (owner, 2026-12-17).
 

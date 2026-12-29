@@ -18,6 +18,11 @@ intentionally non-CD horns. New construction/objective priorities: `hornlab-typo
 source and the skills to use in order. Check it for settled negatives before proposing a shape. A new or changed type
 is not done until its map row, card entry and laws are updated; `tests/test_family_map.py` enforces the row.
 
+**Improving a horn that already works (stalled search, many free parts, beam against loading, horn with woofer):** walk the
+decision tree in [`docs/knowledge/ADJOINT_METHOD.md`](docs/knowledge/ADJOINT_METHOD.md) before you queue a search or probe handles
+one solve at a time. One solve can show what every spot of the wall does. It is scratch code, not a project module; hard rule 2
+and all scoring, size and GPU rules still apply, and it authorizes no solve.
+
 ## Owner amendment 2026-12-16: Throat-loading scoring transition
 
 **Mandatory before any new horn optimization, scoring, BO/CMA campaign, seed selection or ranking:** read [the throat-loading handoff](docs/handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) and [the scoring reference](docs/knowledge/SCORING_REFERENCE.md). The new continuous broadband complex-impedance loading objective is a planned, opt-in research implementation, not yet an approved production scorer. Until validated and explicitly promoted in the scoring reference and active state, use the currently sanctioned scorer for the applicable task and identify its exact policy; do not silently change existing runs.

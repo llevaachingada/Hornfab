@@ -179,6 +179,7 @@ A rigid wall must stop the air at every moment, not on average. In plain words, 
 | Inverse scattering, Kirsch, Kress, Colton | Find the wave, then the surface where the wall condition holds | Only stable as a joint fit. "Less popular", less accurate than stepping the wall | at the source |
 | Seismics, van Leeuwen, Herrmann; Aghamiry 2018 | Relax the wave equation to get out of wrong local answers | Helps from poor starts. The weight is the hard part | at the source (2018) |
 | Horns, Schmidt, Wadbro, Berggren 2016 | Same kind of wall map, 1,762 wall points, 1,789 steps, for efficiency only | Beam was left for the future | at the source |
+| Horns, Udawalpola, Berggren 2008 | Same method for efficiency **and** directivity, in 2D. Forcing directivity cost much efficiency | The beam goal is not new. Added 2026-12-29 | abstract |
 | Horns, Hipperson, Hargreaves, Cox 2026 (JAX-BEM) | 70 x 50 horn, 4 to 18 kHz, gradients through the whole solver, about 100 GB | Closest to us. We need two wall pressures instead | at the source |
 | Sound-hard objects, Takahashi 2021 | The same formula, 3D, with a point source as wave 2 | Confirms our formula | at the source |
 | Gyrotron launchers (170 GHz tubes), KIT 2019 | Correct the wall until both waves match. Built and measured | 96 % of the wanted beam. Smoothing the ripples from 1.5 to 29 mm radius cost 0.3 % | at the source |
@@ -195,6 +196,8 @@ Outside agent's full report: [research/outside_report.md](research/outside_repor
 4. **Two focal lines.** 80 x 50 in ray terms is one apex line for H and another for V at different depths. That is the old constant-directivity horn, and a good start for C.
 5. **Driver exit and phase plug.** The same map works on any rigid surface, also inside the driver.
 6. **CBT cap** as the wanted wave across the mouth, stretched to 80 x 50. No published version found.
+
+**Name of the method:** adjoint shape optimization. Decision tree, terms and sources for daily use: [ADJOINT_METHOD.md](../../knowledge/ADJOINT_METHOD.md).
 
 ## Sources
 

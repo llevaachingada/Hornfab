@@ -38,6 +38,9 @@ rg -n -i "constancy|corridor|relief|rolling|throat" docs\knowledge\*.md docs\kno
 Get-Content docs\knowledge\README.md -TotalCount 60
 ```
 
+Choosing between a search, handles and the adjoint ("send the wave back", wall map, gradient, inverse design):
+`docs/knowledge/ADJOINT_METHOD.md`, decision tree first.
+
 ## 4. Research by topic
 
 `docs/research/README.md` — topic → current dossier → superseded ones. Use it before opening the ~525

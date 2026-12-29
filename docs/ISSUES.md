@@ -2,6 +2,13 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 12:10 ET - Adjoint method in the knowledge base
+
+- FIXED: three plans said adjoint gradients need changes inside the solver. Not for rigid walls (KH-052).
+- FIXED: `SRC-CAD-2021103126` was listed as a geometry lead. It is an adjoint paper.
+- OPEN, owner: build the wall map into the project as a module? Today it is scratch code. Decide after job `map_pilot` of the [GPU batch](handoffs/gpu_runs_2026-12-29/README.md).
+- OPEN, small: Udawalpola and Berggren 2008, the closest older work on beam and loading together, is read as abstract only.
+
 ## 2026-12-29 09:54 ET - Six horns for a two-way
 
 - OPEN: 11 speakers to solve after the GPU batch ([handoff](handoffs/two_way_six_2026-12-29/README.md)). `7e305d5ec4c2` first: it opens up and loads well, but was never solved with a woofer or above 8 kHz.
