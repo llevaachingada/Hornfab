@@ -2,6 +2,11 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 12:55 ET - Throat length rule
+
+- FIXED: the 0.6 degrees per mm rule for longer throats was too general ([ledger L40](evidence/field_first_2026-12-29/LEDGER.md)).
+- OPEN: 15 mm more throat on the long-throat horn, then a wall refit. Only worth it after the target is settled (match with the woofer).
+
 ## 2026-12-29 12:15 ET - Scores and the woofer match
 
 - OPEN: neither tuning route aims at the woofer yet. Before tuning: target the 10- or 12-inch really used from 800 to 1500 Hz in both planes, add listening points at 50 to 60 degrees, prove it on one horn with a real solve.
