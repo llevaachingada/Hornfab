@@ -2,6 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-30 16:20 ET - Lensguide and one-parameter waves: research, CPU checks, four claims
+
+- Owner asked for a senior dossier on Celestion's Lensguide that other agents can use. [Start here](research/typologies/lensguide_1p_2026-12-30/README.md): science, what it means for our problems, test ladder, rules for agents.
+- **Principle holds.** Thin corrugated channels cut the level error across the front from 12.3 to 0.8 dB in calculation. Patent text and Putland's thesis read; the AES, Salford and IOA papers refused automated reading and are at abstract level.
+- **R5 explained.** A second method gives 63 / 49 / 71 / 60 degrees where R5 gave 63 / 48 / 72 / 58. A curved front must be carried 20 to 30 mm into the horn; bending it at the driver narrows the beam at 12.7 kHz.
+- **Negative, kept:** path debt and a round-horn model do not rank our open horns; plates in the throat do not raise loading at 900 Hz.
+- Claims KH-060 to KH-063, ten source records added, four updated. PR 95 and PR 97 read, not merged. No GPU, no code, no score change. [Checks](evidence/lensguide_checks_2026-12-30/README.md).
+
 ## 2026-12-29 01:30 ET - Guide: how many handle lines a horn needs, and where the diagonal goes
 
 - Owner was right that 45 degrees is wrong: on FAV-013 the corner is at 34 and the 45 line ends almost on the top edge. New [guide](knowledge/typologies/handle_lines_guide.md) and `tools/handle_lines.py`; 1, 2, 3, 5 or 8 lines by symmetry, diagonal from 45 at the driver to the corner.

@@ -1,6 +1,6 @@
 # ACTIVE_STATE: what is true now
 
-One page. **Written 2026-12-29.** A pointer, not proof: check with the commands below. History: [CONTINUITY](CONTINUITY.md).
+One page. **Written 2026-12-30.** A pointer, not proof: check with the commands below. History: [CONTINUITY](CONTINUITY.md).
 
 ## In one minute
 
@@ -16,6 +16,7 @@ One page. **Written 2026-12-29.** A pointer, not proof: check with the commands 
 |---|---|---|
 | **One-surface speaker**: horn, cabinet and woofer as one shape | Owner's new direction. Kickoff written, plan is next, nothing built | [Kickoff](handoffs/one_surface_speaker_2026-12-27/README.md) |
 | **Spline handles**: tune a finished horn with smooth wall and front-edge handles | Best result: FAV-013, 2.92 to 0.76, shape rules met. Its throat load fell to 0.43 at 841 Hz (was 0.69). Not yet solved with a woofer, a box or a real driver. Wider limits gave only 0.71 (L26), so the handles are used up on this horn. New layout proposed, not built: limits and spacing grow with distance from the driver, diagonal on the corner ([pictures](evidence/spline_handles_2026-12-26/research/handle_scaling.md), [line guide](knowledge/typologies/handle_lines_guide.md)) | [Ledger L24, L26](evidence/spline_handles_2026-12-26/LEDGER.md) |
+| **Lensguide and thin-channel research** | Done, CPU checks only. Not needed up to 12.7 kHz; a printed throat insert is a candidate above that. Nothing built | [Start](research/typologies/lensguide_1p_2026-12-30/README.md) |
 | **Boundary Lab link** | Built and merged. Final gate 87 of 87 | [Guide](guides/BOUNDARY_LAB_LINK.md) |
 | **Browser app refresh** | Built and merged | [What changed](evidence/gui_refresh_2026-12-24/README.md) |
 | **Rev 6.2 campaign, Lane A** | Idle on the campaign queue; waits for Lane B (a wider `g_k` range for `spk12h`, a decision on `spk12l`). HF audit complete: distance 10 vs 23 m PASS (max |dH| 0.5 deg, |dV| 0.3 deg). No pending Lane A GPU work | [Plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |
@@ -31,6 +32,7 @@ One page. **Written 2026-12-29.** A pointer, not proof: check with the commands 
 5. Three questions on [throat resonances](research/THROAT_RESONANCE_2026-12-24.md): fine sweeps, a soft score term, two extra frequencies in new goals.
 6. QD v2: review the shortlist, and allow the priced check solves or not.
 7. Lane A checks in every 6 hours and has had nothing to report since 2026-12-24. Pause it?
+8. Throat insert ([test ladder](research/typologies/lensguide_1p_2026-12-30/02_REPO_INTEGRATION.md#test-ladder)): run the ceiling solve, print one, or leave it?
 
 ## Rules that catch people out
 

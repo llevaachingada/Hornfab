@@ -26,6 +26,7 @@
 **Horn shape and high frequencies**
 
 - [Spline handles on finished horns](evidence/spline_handles_2026-12-26/README.md) - plan, ledger, findings. **CURRENT**
+- [Lensguide and thin-channel wave shaping](research/typologies/lensguide_1p_2026-12-30/README.md) - why the top octave narrows, what corrugated channels do, what fits us; [checks](evidence/lensguide_checks_2026-12-30/README.md). **CURRENT**
 - [Throat resonances](research/THROAT_RESONANCE_2026-12-24.md) - shown in the app, scoring proposed only; [numbers](evidence/throat_resonance_2026-12-24/README.md). **CURRENT**
 - [Directional throat expansion](evidence/throat_archive_learning_2026-12-16/README.md) - 2,217 stored horns. **REFERENCE**
 - [HF speed lane A](evidence/hf_speed_2026-12-11/laneA/A10_STATUS.md), [lane B](evidence/hf_speed_2026-12-11/laneB/CLOSEOUT_2026-12-12.md), [HELIOS study](research/HELIOS_SENIOR_STUDY_2026-12-11.md). **REFERENCE**

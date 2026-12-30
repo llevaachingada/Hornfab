@@ -1,0 +1,6 @@
+{"N": 0, "pitch_mm": null, "crest_mm": 0.0, "worst_dB": 12.31, "at_Hz": 20000, "median_dB": 6.0}
+{"N": 3, "pitch_mm": 87.0, "crest_mm": 13.8, "worst_dB": 4.2, "at_Hz": 9000, "median_dB": 2.13}
+{"N": 4, "pitch_mm": 65.3, "crest_mm": 10.5, "worst_dB": 3.42, "at_Hz": 7000, "median_dB": 1.34}
+{"N": 6, "pitch_mm": 43.5, "crest_mm": 7.1, "worst_dB": 1.96, "at_Hz": 18500, "median_dB": 0.8}
+{"N": 9, "pitch_mm": 29.0, "crest_mm": 4.8, "worst_dB": 1.28, "at_Hz": 14500, "median_dB": 0.52}
+{"N": 14, "pitch_mm": 18.7, "crest_mm": 3.1, "worst_dB": 0.76, "at_Hz": 17000, "median_dB": 0.35}

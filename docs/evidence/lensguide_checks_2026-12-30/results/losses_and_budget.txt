@@ -1,0 +1,22 @@
+wall loss, dB per 100 mm of channel (straight, smooth, rigid)
+  gap mm         1 kHz        4 kHz       10 kHz       16 kHz       20 kHz
+      1           0.89         1.70         2.64         3.32         3.70
+      2           0.42         0.83         1.30         1.64         1.83
+      3           0.28         0.55         0.86         1.09         1.22
+      5           0.17         0.33         0.52         0.65         0.73
+      7           0.12         0.23         0.37         0.47         0.52
+     10           0.08         0.16         0.26         0.33         0.36
+first cross mode of the gap, kHz (c/2h): {5: 34.3, 7: 24.5, 8.5: 20.2, 10: 17.2, 12: 14.3}
+path debt at the driver exit b*tan(theta/2), mm, and the frequency where it is a quarter wave
+  1 in   50 deg: 2.82 mm 30.5 kHz | 80 deg: 4.62 mm 18.6 kHz | 90 deg: 5.26 mm 16.3 kHz | 100 deg: 5.92 mm 14.5 kHz | 180 deg: 12.70 mm 6.8 kHz
+  36 mm  50 deg: 3.99 mm 21.5 kHz | 80 deg: 6.55 mm 13.1 kHz | 90 deg: 7.46 mm 11.5 kHz | 100 deg: 8.39 mm 10.2 kHz | 180 deg: 18.00 mm 4.8 kHz
+  1.5 in 50 deg: 4.22 mm 20.3 kHz | 80 deg: 6.93 mm 12.4 kHz | 90 deg: 7.89 mm 10.9 kHz | 100 deg: 8.88 mm 9.7 kHz | 180 deg: 19.05 mm 4.5 kHz
+  2 in   50 deg: 5.63 mm 15.2 kHz | 80 deg: 9.24 mm 9.3 kHz | 90 deg: 10.52 mm 8.2 kHz | 100 deg: 11.84 mm 7.2 kHz | 180 deg: 25.40 mm 3.4 kHz
+wall-side stretch of the gentle flat-to-cylinder horn = 1/cos(theta/2): {50: '1.024, slope 12.5 deg', 80: '1.064, slope 20 deg', 100: '1.103, slope 25 deg', 120: '1.155, slope 30 deg', 180: '1.414, slope 45 deg'}
+second harmonic of a plane wave, % after 100 mm at 10 kHz fundamental, by rms level: {120: 0.22, 130: 0.69, 140: 2.19, 150: 6.93}
+vertical -6 dB beam of a flat 165 mm tall front, deg: {2000: 77.7, 4000: 36.5, 8000: 18.0, 12700: 11.3, 16000: 9.0}
+path debt formula int (b/2) sec^2(theta/2) dtheta against the exact flat paths of the conformal horn z = w + e^{bw}/b
+  half inlet 18 mm, half angle 40: exact 10.19 mm, formula 10.57 mm
+  half inlet 18 mm, half angle 46: exact 13.89 mm, formula 14.53 mm
+  half inlet 10 mm, half angle 50: exact 9.58 mm, formula 10.07 mm
+  half inlet 10 mm, half angle 90: exact 19.61 mm, formula 22.91 mm

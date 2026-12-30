@@ -76,6 +76,7 @@ Superseded:
 
 ## Drivers and source modelling
 
+- [docs/research/typologies/lensguide_1p_2026-12-30/README.md](typologies/lensguide_1p_2026-12-30/README.md) - 2026-12-30 - Lensguide and one-parameter waves: the principle holds, a curved front must be carried 20 to 30 mm into the horn, bending it at the driver is not enough; no use below 12.7 kHz at 80 x 50; test ladder waits for the owner.
 - [docs/research/COMPRESSION_DRIVER_LIBRARY_2026-10-28.md](COMPRESSION_DRIVER_LIBRARY_2026-10-28.md) — 2026-10-28 — Catalogue only; no overall driver recommendation is stated (unclear).
 - [docs/research/HANDOFF_CONE_DRIVER_MODEL_2026-10-28.md](HANDOFF_CONE_DRIVER_MODEL_2026-10-28.md) — 2026-10-28 — Funktion-One publishes no mid-driver T/S; the driver must be measured, and the cone needs `source_motion: axial`.
 - [docs/research/MEASUREMENT_CONE_DRIVER_2026-10-28.md](MEASUREMENT_CONE_DRIVER_2026-10-28.md) — 2026-10-28 — Protocol written, nothing measured yet; do not put an unmeasured number into a driver YAML.

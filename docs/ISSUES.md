@@ -2,6 +2,14 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-30 16:20 ET - Lensguide research
+
+- OPEN, owner: throat insert. Run one ceiling solve, print one, or leave it ([ladder](research/typologies/lensguide_1p_2026-12-30/02_REPO_INTEGRATION.md#test-ladder)).
+- OPEN, owner: four papers could not be read by an agent (AES 21894 and 22300, Salford thesis, IOA 2024). A download would settle Celestion's own error limits.
+- OPEN, owner: the GP Acoustics patent is live in the US, UK, Japan and China, and Europe announced a grant on 2026-12-04. Ask a patent lawyer before an insert of this kind is shared or sold.
+- OPEN: when PR 97 merges, add to its KH-053 that it holds for one open surface, not for thin channels ([KH-060](knowledge/claims/KH-060_two_wall_fields_give_1p_in_thin_channels.md)).
+- CLOSED: was the R5 cap result a sign mistake? No ([KH-061](knowledge/claims/KH-061_convex_exit_front_narrows_in_slow_throat.md)).
+
 ## 2026-12-29 01:30 ET - Handle lines and the diagonal
 
 - OPEN: `record_handles_v1` and `record_handles_lip_v1` keep their diagonal at 45 degrees, so it misses the corner whenever H and V differ. Moving the point is not enough, the blend must be stretched ([guide](knowledge/typologies/handle_lines_guide.md)).

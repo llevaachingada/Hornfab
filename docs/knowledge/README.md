@@ -42,6 +42,7 @@ not evidence and not an authorization.
 | Conical / exponential / tractrix | [Family card](typologies/classical.md) |
 | Salmon / X-shape | [Family card](typologies/salmon.md) |
 | Multicell | [Family card](typologies/multicell.md) |
+| Thin corrugated channels, waveshapers, Lensguide, 1P waves (not a horn type here) | [Research](../research/typologies/lensguide_1p_2026-12-30/README.md), claims KH-010 and KH-060 to KH-063 |
 | MEH / multiple-entry | [Family card](typologies/meh.md) |
 | Derived morphs / rolled and experimental forms | [Family card](typologies/experimental_morphs.md) |
 | Directional sculpt, RX-style free-standing (HF throat sculpts) | [Family card](typologies/directional_sculpt_rx.md) |
