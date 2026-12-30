@@ -61,6 +61,8 @@ Starting numbers for a 36 mm exit and 80 x 50, all **C** or **I**:
 
 Each step has a stop rule. Steps 1 to 4 need the owner's yes.
 
+**Update 2026-12-30 evening.** Step 1 was run on the CPU, on new straight 80 x 50 walls instead of an existing horn: a perfect front holds 79 to 91 x 44 to 58 degrees from 6 to 18 kHz, the same walls without plates fall to 45 x 36 at 16 kHz. The owner then chose the whole device, waveshaper and plates, over an insert. This ladder is replaced by the [handoff](../../../handoffs/waveshaper_and_plates_2026-12-30/README.md).
+
 | Step | Question | How | Cost | Go on if | Stop if |
 |---|---|---|---|---|---|
 | **0** | Does the principle hold? | Done, CPU | - | Yes | |
@@ -93,6 +95,4 @@ Step 4 may come before step 3. It answers more, and it is the only step that inc
 
 ## Waiting for the owner
 
-1. Run step 1, the ceiling test, on the current best 36 mm horn?
-2. Or go straight to step 4 and make a printed throat insert the project's first measured part?
-3. Can you download the three papers and the thesis? Celestion's own error limits and test cases are in there.
+Questions 1 and 2 of this page (ceiling test, printed insert) were answered on 2026-12-30: the whole device, not an insert. Open now: the decisions and papers listed in the [handoff](../../../handoffs/waveshaper_and_plates_2026-12-30/README.md).

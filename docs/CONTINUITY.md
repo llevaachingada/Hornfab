@@ -2,6 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-30 18:55 ET - Celestion-type waveguide: first draft void, handoff for research on both parts
+
+- Owner wants the whole device for 80 x 50 over a 12-inch, not an insert. **Correction, owner:** the teal waveshaper between driver and plates was missing from the draft. It is a second rippled part, not a tube.
+- [Handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md) for a new thread: research first on two parts and the joint between them, [everything tried](handoffs/waveshaper_and_plates_2026-12-30/01_WHAT_WAS_TRIED.md), [questions, reading list, workflow to test](handoffs/waveshaper_and_plates_2026-12-30/02_RESEARCH_BRIEF.md).
+- **Holds (CPU simulation):** a perfect curved front on straight walls gives 79 to 91 x 44 to 58 degrees from 6 to 18 kHz. With 75 % of the path corrected it is 64 to 71 side to side, with 50 % it collapses. 1 mm between channels breaks 18 kHz, 1 dB does not matter.
+- **Open:** horn B1 reads 61 degrees at 12.7 kHz here and 70 in the GPU archive. The project mesher refuses a curved, non-circular start ring.
+- Corrected: the dossier called a `sources/` folder ignored by git. It is not. Papers go to `scratch/papers/`. No GPU, no code, no score change.
+
 ## 2026-12-30 16:20 ET - Lensguide and one-parameter waves: research, CPU checks, four claims
 
 - Owner asked for a senior dossier on Celestion's Lensguide that other agents can use. [Start here](research/typologies/lensguide_1p_2026-12-30/README.md): science, what it means for our problems, test ladder, rules for agents.

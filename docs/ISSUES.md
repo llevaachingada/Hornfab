@@ -2,9 +2,15 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-30 18:55 ET - Waveshaper and plates
+
+- OPEN, owner: slot flat or curved to 50 degrees, which driver, make or buy the waveshaper ([open decisions](handoffs/waveshaper_and_plates_2026-12-30/README.md#open-decisions-nobody-has-answered-these-yet)).
+- OPEN: horn B1 at 12.7 kHz, 61 degrees in the CPU model against 70 in the GPU archive. Not cured by a finer throat. No ranking against B1 above 11 kHz until it is ([check](handoffs/waveshaper_and_plates_2026-12-30/01_WHAT_WAS_TRIED.md#trust-check-on-the-cpu-model)).
+- OPEN: no mesh route yet for a curved start or for thin plates. The pinned mesher stops with prohibited facet pairs.
+
 ## 2026-12-30 16:20 ET - Lensguide research
 
-- OPEN, owner: throat insert. Run one ceiling solve, print one, or leave it ([ladder](research/typologies/lensguide_1p_2026-12-30/02_REPO_INTEGRATION.md#test-ladder)).
+- CLOSED: throat insert. Ceiling test run on the CPU, then the owner chose the whole device ([handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md)).
 - OPEN, owner: four papers could not be read by an agent (AES 21894 and 22300, Salford thesis, IOA 2024). A download would settle Celestion's own error limits.
 - OPEN, owner: the GP Acoustics patent is live in the US, UK, Japan and China, and Europe announced a grant on 2026-12-04. Ask a patent lawyer before an insert of this kind is shared or sold.
 - OPEN: when PR 97 merges, add to its KH-053 that it holds for one open surface, not for thin channels ([KH-060](knowledge/claims/KH-060_two_wall_fields_give_1p_in_thin_channels.md)).

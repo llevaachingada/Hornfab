@@ -19,6 +19,7 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
+| [waveshaper_and_plates_2026-12-30](waveshaper_and_plates_2026-12-30/README.md) | **Research first, then a plan**: a Celestion-type waveguide for 80 x 50 in two parts, waveshaper and rippled plates. With [what was tried](waveshaper_and_plates_2026-12-30/01_WHAT_WAS_TRIED.md) and a [research brief](waveshaper_and_plates_2026-12-30/02_RESEARCH_BRIEF.md). Nothing designed yet |
 | [one_surface_speaker_2026-12-27](one_surface_speaker_2026-12-27/README.md) | **Kickoff for the next plan**: horn, cabinet and woofer as one surface, and a loading score in dB. Plan only, nothing built. With [loading evidence](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) and [research](one_surface_speaker_2026-12-27/02_ONE_SURFACE_RESEARCH.md) |
 | [plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11](../plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) | The governing plan, Rev 6.2: whole loudspeaker first. Lane A idle since mid December |
 | [THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16](THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) | Planned scoring change. Not promoted, today's scoring stays. [New evidence of 2026-12-27](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) questions its formula |

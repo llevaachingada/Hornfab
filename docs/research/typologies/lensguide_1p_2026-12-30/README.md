@@ -2,6 +2,7 @@
 
 **Research 2026-12-30.** For any agent asked about Celestion Lensguide, single-parameter (1P) waves, corrugated waveguides, waveshapers, phase plugs with a curved front, or "why does the top octave narrow".
 Status: research and CPU checks. No GPU solve, no print, no measurement, no code or score change.
+**Next step, 2026-12-30 evening:** the owner wants the whole device, waveshaper **and** plates, for an 80 x 50 two-way. Go to the [handoff](../../../handoffs/waveshaper_and_plates_2026-12-30/README.md). The "short insert" below was a smaller idea.
 
 ## The idea in one picture
 

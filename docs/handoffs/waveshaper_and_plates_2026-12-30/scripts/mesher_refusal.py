@@ -1,0 +1,7 @@
+"""Does the project mesher close a curved, non-circular start ring? On 2026-12-30: no, it stops with 'prohibited facet pairs'. Needs R97."""
+import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); from geo import *; from bem import read; import time
+P,i=body(); print({k:np.round(v,1) if np.ndim(v)==0 else (np.min(v).round(1),np.max(v).round(1)) for k,v in i.items()}); print('start ring z', P[:,0,2].min().round(1),P[:,0,2].max().round(1),'size',(2*P[...,0].max()).round(1),(2*P[...,1].max()).round(1),'z',P[...,2].min().round(1),P[...,2].max().round(1))
+for fm in (4000.,16000.):
+    t=time.time(); f=mesh(P,os.path.join(os.environ.get('WP_OUT','.'),f'lt_{int(fm)}.msh'),fm,R0=59.); V,T,g=read(f); print('mesh for',fm,'vertices',len(V),'triangles',len(T),dict(zip(*[x.tolist() for x in np.unique(g,return_counts=True)])),round(time.time()-t,1),'s')
+    c=np.unique(T[g==2]); r=np.linalg.norm(V[c]*1e3,axis=1); print('  cap distance from apex: min %.2f max %.2f mm (ideal 59), points %d'%(r.min(),r.max(),len(c)))
+    X=V[T]; n=np.cross(X[:,1]-X[:,0],X[:,2]-X[:,0]); A=np.linalg.norm(n,axis=1)/2; print('  cap area mm2',(A[g==2].sum()*4e6).round(0),'lowest n.z on cap',(n[g==2,2]/2/A[g==2]).min().round(2)); e=np.linalg.norm(X-np.roll(X,1,axis=1),axis=2).max(1)*1e3; print('  edge mm: cap',np.percentile(e[g==2],[50,95]).round(1),'inner front half',np.percentile(e[(g==1)&(X[:,:,2].mean(1)<.12)],[50,95]).round(1),'all',np.percentile(e,[50,95]).round(1))

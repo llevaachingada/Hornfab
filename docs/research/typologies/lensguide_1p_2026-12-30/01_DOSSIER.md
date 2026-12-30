@@ -225,7 +225,7 @@ The owner's brief was a good map. These points changed after reading the sources
 - Does anything of this survive a real driver above 13 kHz? Needs a measured exit front.
 - How much do plate edges, print roughness and joints cost? Not in any source found.
 - Can one insert serve H and V with different path debts? Drawn in the patent, no data.
-- Full texts of the 2022, 2023 and 2024 papers and the thesis. If the owner can download them, put them in the ignored `sources/` folder and raise the read level in [sources.yaml](../../../knowledge/sources.yaml).
+- Full texts of the 2022, 2023 and 2024 papers and the thesis. If the owner can download them, put them in `scratch/papers/`, which git ignores, and raise the read level in [sources.yaml](../../../knowledge/sources.yaml).
 
 ## 12. Sources
 
