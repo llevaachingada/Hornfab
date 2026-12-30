@@ -2,6 +2,11 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-30 18:38 ET - Local work brought together for main
+
+- Owner asked to merge everything local to `main`: this branch (two-way tuning, free DSP, adjoint wall maps, corner handles) and two Lane A check-in notes. `main` moves only after the release checks pass.
+- Not included: five old side branches of 28 November to 13 December and the untracked STEP files in `hornfab-build-lane`.
+
 ## 2026-12-29 18:30 ET - Everything in the DSP free: other horns win, no deep null left
 
 - **Owner:** crossover, slopes and EQ are easily changed; horn, woofer and position are the hard facts. Optimize it all together. In AGENTS.md as a note.
@@ -151,6 +156,16 @@ Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTI
 - The old search was short of handles, not of room: from the same solve 15 handles reach 0.69, 63 reach 0.49 (predicted). The strong waist near the driver is not needed (predicted, being solved). [Wrong as written, see the 02:05 entry.]
 - From a textbook start in no archive: 6.46 -> 2.71 in one step, then a too large step failed (3.73) and was rejected.
 - [Findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md). Scratch code only, no project code, scoring or queue change, no GPU. Still running: fine-mesh check, half-waist version.
+
+## 2026-12-29 01:30 ET (Lane A delta) - no change; main up to date (another lane pushed)
+
+- Requested 2 h after the 23:30 check-in, not a 6 h boundary. Lane A 0 GPU-h; GPU free (lock
+  absent; 1669 MiB residual, no night); disk 88.9 GB. B's `g_k`/`spk12l` still absent; 24 h section
+  7.1 unmet; A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- `main` is clean and up to date with origin: the 23:30 Lane A check-in (`171792ba`) is in HEAD and
+  was pushed by another lane, not by Lane A. HF audit complete; v4 `wrap220` verify 2.99452 remains
+  the best candidate.
+- Next true 6 h boundary ~2026-12-29 05:30 ET.
 
 ## 2026-12-29 01:30 ET - Guide: how many handle lines a horn needs, and where the diagonal goes
 

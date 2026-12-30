@@ -2,6 +2,10 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-30 18:38 ET - Merge to main
+
+- OPEN, owner: the old side branches `claude/hungry-sinoussi-4bc609`, `docs/readme-refresh`, `fix/targeted-bo-preflight-2026-11-30`, `research/hf-speed-2026-12-11`, `task/08-home-reseed-2026-12-08` hold commits that are not in `main`. Review or drop them.
+
 ## 2026-12-29 18:30 ET - Everything in the DSP free
 
 - OPEN, owner: a 1.4-inch coaxial driver (rated from 300 Hz), or stay with the HF1440 and 700 Hz? It decides which horn wins ([page](evidence/free_dsp_2026-12-29/README.md)).
