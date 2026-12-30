@@ -16,8 +16,9 @@ HOST = ROOT/"docs/evidence/spline_handles_2026-12-26/configs/h15_fav13_wide.yaml
 WOOFERS = {"12PR300": dict(rc=ss.BOXES["12in"]["driver_diameter_m"]*500, ring=141.5, frame=157.6, depth=140.6), "10PR320": dict(rc=ss.BOXES["10in"]["driver_diameter_m"]*500, ring=115., frame=130.5, depth=110.), "15_typical": dict(rc=165., ring=176., frame=195., depth=170.)}
 #: S horn axis to woofer axis | a, b how far in from the side the front starts to turn, how far back the turn runs (a_low = a below the horn) | r_in corner radius seen from the front
 #: d how far the cone sits behind the front plane (0 = flush, no guide) | gx, gt, gb guide mouth: half width, reach above and below the woofer axis | gn squareness of that mouth (2 = ellipse) | rm lip radius of the guide
+#: fold = 1: the horn keeps its whole lip and the woofer slides up BEHIND it; the guide follows the lip and its top rows run back under it (2026-12-29). r_nose = lip radius on the woofer's side of that nose
 #: land strip left between two rims | r_cut lip radius where the horn is cut back | L how far a dip in a rim is carried into the front
-BASE = dict(woofer="12PR300", W=500., H=950., D=420., top=185., S=300., port_y=-570., port_r=30., a=0., b=0., a_low=0., r_in=0., d=0., gx=0., gt=0., gb=0., gn=2.6, rm=30., land=8., r_cut=10., L=70.)
+BASE = dict(woofer="12PR300", W=500., H=950., D=420., top=185., S=300., port_y=-570., port_r=30., a=0., b=0., a_low=0., r_in=0., d=0., gx=0., gt=0., gb=0., gn=2.6, rm=30., land=8., r_cut=10., L=70., fold=0, r_nose=7.)
 _B = dict(a=36., b=150., a_low=36., r_in=84.)
 SHAPES = {"1_sharp": dict(), "2_round": dict(a=36., b=36., a_low=36., r_in=24.), "3_blend": dict(_B, a_low=76.), "4_close": dict(_B, S=250., d=65., gx=185., gt=149., gb=185., gn=2.2, rm=45.),
           "5_guide": dict(_B, d=57., gx=200., gt=150.5, gb=200.), "6_guide_close": dict(_B, S=250., d=67., gx=200., gt=149., gb=200.), "7_guide_sides": dict(_B, d=57., gx=200., gt=150.5, gb=155.)}      
@@ -44,14 +45,19 @@ def polar(R, yc=0.): return np.arctan2(R[:, 1]-yc, R[:, 0]), np.hypot(R[:, 0], R
 def mouth(p, psi):
     """radius of the opening round the woofer axis at angle psi: the cone itself when there is no guide"""
     if not p["d"]: return np.full(np.shape(psi), WOOFERS[p["woofer"]]["rc"])
-    c, s = np.abs(np.cos(psi)), np.sin(psi); return ((c/p["gx"])**p["gn"]+(np.abs(s)/np.where(s >= 0, p["gt"], p["gb"]))**p["gn"])**(-1/p["gn"])
+    c, s = np.abs(np.cos(psi)), np.sin(psi); r = ((c/p["gx"])**p["gn"]+(np.abs(s)/np.where(s >= 0, p["gt"], p["gb"]))**p["gn"])**(-1/p["gn"])
+    if p.get("cap"): r = -5*np.logaddexp(-r/5, -np.interp(psi, *p["cap"])/5)                     # stays `land` below the horn's lip
+    return r
+def below_lip(p, R):
+    """how far the woofer's opening may reach in every direction before it comes closer than `land` to the horn's rim R"""
+    q = even(R[:, :2], 1500); t = cKDTree(np.vstack([q, q*[-1, 1]])); a, m, _ = polar(R); o = np.argsort(a); ps = np.linspace(-np.pi/2, np.pi/2, 721); r = np.arange(20., 430., .5); X, Y = r*np.cos(ps)[:, None], r*np.sin(ps)[:, None]-p["S"]; d = t.query(np.stack([X, Y], -1))[0]*np.where(np.hypot(X, Y) > np.interp(np.arctan2(Y, X), a[o], m[o]), 1, -1); hit = d < p["land"]; j = hit.argmax(1); return [ps.tolist(), np.where(hit.any(1), r[j], 999.).tolist()]
 def horn_wall(I, p, n=121):
     """rows of the horn from throat to rim, z = 0 at its own top rim. Rows that would come closer than `land` to the woofer's opening are cut back and finished with a lip of radius r_cut. The wall below the cut is untouched; the deeper the cut, the rounder the corner where cut and natural rim meet."""
     t = np.arange(I.shape[1], dtype=float); R = []
     for q in I: s = make_interp_spline(t, q, k=3); j = int(q[:, 2].argmax()); g = np.linspace(max(j-1, 0), min(j+1, len(t)-1), 801); R.append((s, g[s(g)[:, 2].argmax()]))
     E = np.array([s(e) for s, e in R]); z0 = E[-1, 2]; ph = np.linspace(-np.pi/2, np.pi/2, 361); a, m, _ = polar(E); Rn = np.interp(ph, a, m); r = np.arange(0., 340., 1.); X, Y = r*np.cos(ph)[:, None], r*np.sin(ph)[:, None]; ps = np.linspace(-np.pi/2, np.pi/2, 1441); full = lambda q: cKDTree(np.vstack([q, q*[-1, 1]]))
     fine = np.linspace(-np.pi/2, np.pi/2, 2881); rn = np.interp(fine, a, m); g = mouth(p, ps); d1 = full(np.c_[rn*np.cos(fine), rn*np.sin(fine)]).query(np.stack([X, Y], -1))[0]*np.where(r < Rn[:, None], 1, -1)                            # distance inside the horn's own rim
-    d2 = full(np.c_[g*np.cos(ps), g*np.sin(ps)-p["S"]]).query(np.stack([X, Y], -1))[0]*np.where(np.hypot(X, Y+p["S"]) > mouth(p, np.arctan2(Y+p["S"], X)), 1, -1)-p["land"]; over = float(np.where(d2 < 0, d1, -99).max()); k = 2.5+11*float(S5(over/30))        # distance outside the woofer's opening
+    d2 = full(np.c_[g*np.cos(ps), g*np.sin(ps)-p["S"]]).query(np.stack([X, Y], -1))[0]*np.where(np.hypot(X, Y+p["S"]) > mouth(p, np.arctan2(Y+p["S"], X)), 1, -1)-p["land"]; over = -99. if p["fold"] else float(np.where(d2 < 0, d1, -99).max()); k = 2.5+11*float(S5(over/30))        # distance outside the woofer's opening
     d = -k*np.logaddexp(-d1/k, -d2/k); j = (d < 0).argmax(1); q = np.arange(len(ph)); Rt = r[j-1]+d[q, j-1]/(d[q, j-1]-d[q, j]) if over > 0 else Rn
     out = np.zeros((len(I), n, 3)); cut = np.zeros(len(I), bool); rc = p["r_cut"]
     if over > 0: rt = np.interp(fine, ph, Rt); line = np.c_[rt*np.cos(fine), rt*np.sin(fine)]; near = full(line); line = np.vstack([line, line*[-1, 1]]); C, K = spl(I); W = NdBSpline((K[0][2], K[1][2]), C, 3)
@@ -73,9 +79,10 @@ def guide_wall(p, R, n=61, rows=181):
     """rows of the woofer guide from the ring round the cone to its rim: straight wall, then a lip that ends running straight outwards. Wall angle follows from depth and mouth."""
     w = WOOFERS[p["woofer"]]; ps = np.linspace(-np.pi/2, np.pi/2, rows); rho = mouth(p, ps); x, y = rho*np.cos(ps), rho*np.sin(ps)-p["S"]; x[0] = x[-1] = 0.; zm = settle([R], p["L"], x, y)*window(p, x, y); out = np.zeros((rows, n, 3)); ang = np.zeros(rows)
     for i in range(rows):
-        l, h = rho[i]-w["ring"], zm[i]+p["d"]; rm = p["rm"]*np.tanh(min(.85*l, .85*h)/p["rm"])
-        if l < 5 or h < 5: raise ValueError(f"woofer guide has no room at {np.degrees(ps[i]):.0f} deg: {l:.0f} mm sideways, {h:.0f} mm deep")
-        lo, hi = 0., np.pi/2-1e-6
+        l, h = rho[i]-w["ring"], zm[i]+p["d"]; rm = p["rm"]*np.tanh(max(min(.85*l, .85*h), 0.)/p["rm"])
+        if p["fold"]: rm = min(np.hypot(rm, p["r_nose"]), .42*h)
+        if h < 5 or (l < 5 and not p["fold"]): raise ValueError(f"woofer guide has no room at {np.degrees(ps[i]):.0f} deg: {l:.0f} mm sideways, {h:.0f} mm deep")
+        lo, hi = -1.35 if p["fold"] else 0., np.pi/2-1e-6
         for _ in range(60): m = (lo+hi)/2; lo, hi = (m, hi) if (h-rm*(1-np.sin(m)))*np.tan(m)+rm*np.cos(m) < l else (lo, m)
         a = np.linspace(lo, np.pi/2, 40); u = np.r_[np.linspace(0, l-rm*np.cos(lo), 60)[:-1], l-rm*np.cos(a)]; v = np.r_[np.linspace(0, h-rm*(1-np.sin(lo)), 60)[:-1], h-rm*(1-np.sin(a))]; q = w["ring"]+u; out[i] = even(np.c_[q*np.cos(ps[i]), q*np.sin(ps[i])-p["S"], v-p["d"]], n); ang[i] = np.degrees(lo)
     out[0, :, 0] = out[-1, :, 0] = 0.; return out, ang
@@ -111,13 +118,15 @@ def clash(p, I):
 class Body:
     """all curves and grids of one shape, before any CAD"""
     def __init__(s, p, I):
-        s.p = p = dict(BASE, **p); clash(p, I); s.horn, s.cut, s.z0 = horn_wall(I, p); s.guide, s.wall_deg = guide_wall(p, s.horn[:, -1]) if p["d"] else (None, None); ps = np.linspace(-np.pi/2, np.pi/2, 181); rc = WOOFERS[p["woofer"]]["rc"]
+        s.p = p = dict(BASE, **p); clash(p, I); s.horn, s.cut, s.z0 = horn_wall(I, p); p.update({"cap": below_lip(p, s.horn[:, -1])} if p["fold"] else {}); s.guide, s.wall_deg = guide_wall(p, s.horn[:, -1]) if p["d"] else (None, None); ps = np.linspace(-np.pi/2, np.pi/2, 181); rc = WOOFERS[p["woofer"]]["rc"]
         s.wrim = s.guide[:, -1] if p["d"] else np.c_[rc*np.cos(ps), rc*np.sin(ps)-p["S"], np.zeros(181)]; s.front = Front(p, [s.horn[:, -1], s.wrim]); s.runs = outline(p)
         for R in [s.horn[:, -1]]+([s.guide[:, -1]] if p["d"] else []): R[:, 2] = s.front(R[:, 0], R[:, 1])                    # rims exactly on the front's surface (a few hundredths of a mm)
         i = np.vstack([r[0] for r in s.runs]); s.gap_out = min(cKDTree(i).query(R[:, :2])[0].min() for R in (s.horn[:, -1], s.wrim)); s.gap_rims = cKDTree(s.wrim[:, :2]).query(s.horn[:, -1, :2])[0].min()
     def facts(s):
         p, w = s.p, WOOFERS[s.p["woofer"]]; skin = 8.; back = -p["d"]-skin-np.linspace(0, w["depth"], 60); r = np.where(back > -p["d"]-skin-15, w["frame"], np.interp(-p["d"]-skin-back, [15, w["depth"]], [w["ring"], .55*w["ring"]])); h = s.horn[..., :].reshape(-1, 3); c = [np.min(np.hypot(h[k, 0], h[k, 1]+p["S"]))-a for z, a in zip(back, r) for k in [np.abs(h[:, 2]-z) < 3] if k.any()]
-        return dict(spacing_mm=p["S"], cone_set_back_mm=p["d"], horn_rows_cut=int(s.cut.sum()), lowest_point_between_rims_mm=round(float(s.horn[0, -1, 2]), 1), strip_between_rims_mm=round(float(s.gap_rims), 1), strip_to_edge_mm=round(float(s.gap_out), 1), basket_to_horn_air_side_mm=round(float(min(c)), 1),
+        nose = None
+        if p["fold"]: g = s.guide[:, :, :].reshape(-1, 3); g = g[g[:, 2] < s.guide[:, -1, 2].min()-12]; nose = round(float(cKDTree(np.vstack([h, h*[-1, 1, 1]])).query(g)[0].min()), 1)
+        return dict(printed_wall_behind_the_nose_mm=nose, opening_behind_the_lip_mm=round(float(max(0., -p["S"]+w["ring"]-s.horn[0, -1, 1])), 1), spacing_mm=p["S"], cone_set_back_mm=p["d"], horn_rows_cut=int(s.cut.sum()), lowest_point_between_rims_mm=round(float(s.horn[0, -1, 2]), 1), strip_between_rims_mm=round(float(s.gap_rims), 1), strip_to_edge_mm=round(float(s.gap_out), 1), basket_to_horn_air_side_mm=round(float(min(c)), 1),
                     guide_wall_deg=None if s.guide is None else dict(side=round(float(np.interp(0, np.linspace(-90, 90, 181), s.wall_deg)), 1), top=round(float(s.wall_deg[-1]), 1), bottom=round(float(s.wall_deg[0]), 1)))
 # ------------------------------------------------------------------------------------------------ CAD and mesh
 def faces(b):

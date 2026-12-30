@@ -4,7 +4,7 @@ isobars.py all OUT.png DIR [DIR ...]       both together for several shapes; hor
 Needs blend.json in each DIR (blend.py writes it). Horn alone and woofer alone are each heard in the finished box, the other driver held still."""
 import sys, json; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); import numpy as np; import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; import blend as B
 from hornlab_plots._heatmap import prepare_heatmap_data, render_single_heatmap
-NAMES = {"0_separate": "Two boxes", "1_sharp": "1  Sharp box", "2_round": "2  Round edges", "3_blend": "3  Horn blended into front", "4_close": "4  Close", "5_guide": "5  Woofer guide", "6_guide_close": "6  Woofer guide, 250 mm spacing", "7_guide_sides": "7  Woofer guide, side blend"}
+NAMES = {"today": "First-round body", "tuck": "Tuck, tuned, 500 mm box", "B": "B, tuned, 650 mm box", "W3": "Horn W3, tucked, tuned", "0_separate": "Two boxes", "1_sharp": "1  Sharp box", "2_round": "2  Round edges", "3_blend": "3  Horn blended into front", "4_close": "4  Close", "5_guide": "5  Woofer guide", "6_guide_close": "6  Woofer guide, 250 mm spacing", "7_guide_sides": "7  Woofer guide, side blend"}
 def db(p, i): return 20*np.log10(abs(p)/abs(p[:, [i]])+1e-9)
 def panel(ax, s, p, title, fx=None):
     ia, fi, v = prepare_heatmap_data(s.a, s.f, db(p, s.i0).T); render_single_heatmap(ax, fi, ia, v, title, theme="classic")
@@ -21,5 +21,5 @@ def several(out, D):
     for c, d in enumerate(D):
         s = B.Shape(d); j = json.loads((Path(d)/"blend.json").read_text()); h, w = s.total(j["filter"])
         for r, k in enumerate(("Horizontal", "Vertical")): panel(A[r, c], s, h[r]+w[r], f"{NAMES.get(s.name, s.name)}\n{k}, both together", j["fx"])
-    F.suptitle("Horn and woofer together, each shape with the crossover that gives it the steadiest beam. Pink dashes: edge of the beam, 6 dB down. White dashes: crossover. Simulated", fontsize=11); F.savefig(out, dpi=110)
+    F.suptitle("Horn and woofer together, each shape with the plain crossover that gives it the steadiest beam."+("\n" if n < 4 else " ")+"Pink dashes: edge of the beam, 6 dB down. White dashes: crossover. Simulated", fontsize=11); F.savefig(out, dpi=110)
 if __name__ == "__main__": (one(sys.argv[2], sys.argv[3]) if sys.argv[1] == "one" else several(sys.argv[2], sys.argv[3:]))

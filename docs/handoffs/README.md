@@ -19,7 +19,7 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
-| [one_surface_speaker_2026-12-27/06_NEXT_SESSION](one_surface_speaker_2026-12-27/06_NEXT_SESSION.md) | **Handoff for the one-surface speaker, start here.** Research and planning for a new session with ultracode, Boundary Lab as the base. Waits for the owner to start it |
+| [one_surface_gpu_2026-12-29](one_surface_gpu_2026-12-29/README.md) | **One-surface speaker, start here.** Run sheet for the agent on the owner's PC: five GPU runs with commands, predictions and stop rules. [Theory, options, sources](one_surface_gpu_2026-12-29/01_BASIS.md) |
 | [one_surface_speaker_2026-12-27/05_REPORT](one_surface_speaker_2026-12-27/05_REPORT.md) | Report of the first day: what was built, why it does not blend up and down, what to do first ([numbers](../evidence/one_surface_2026-12-27/README.md)) |
 | [plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11](../plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) | The governing plan, Rev 6.2: whole loudspeaker first. Lane A idle since mid December |
 | [THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16](THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) | Planned scoring change. Not promoted, today's scoring stays. [New evidence of 2026-12-27](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) questions its formula. The [scoring review](one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md) proposes a limit in dB for one-surface work |
@@ -39,6 +39,7 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
+| [one_surface_speaker_2026-12-27/06_NEXT_SESSION](one_surface_speaker_2026-12-27/06_NEXT_SESSION.md) | Plan for a research session. Replaced by the run sheet of 2026-12-29. Its research lanes with sources stay useful |
 | [one_surface_speaker_2026-12-27/03_PLAN](one_surface_speaker_2026-12-27/03_PLAN.md) | First plan for the one-surface speaker. Stopped after part A and six complete speakers. Its zones, routes and the owner's answers stay useful, its steps do not |
 | [one_surface_speaker_2026-12-27/04_SCORING_REVIEW](one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md) | Limits plus one beam goal, loading as a 1 dB limit. A proposal, not in force |
 | [one_surface_speaker_2026-12-27](one_surface_speaker_2026-12-27/README.md) | First kickoff, answered. With [loading evidence](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) and [research](one_surface_speaker_2026-12-27/02_ONE_SURFACE_RESEARCH.md) |

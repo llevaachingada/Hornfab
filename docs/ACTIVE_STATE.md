@@ -14,7 +14,7 @@ One page. **Written 2026-12-29.** A pointer, not proof: check with the commands 
 
 | Work | State | Open first |
 |---|---|---|
-| **One-surface speaker**: horn, woofer guide and cabinet as one shape | **Handed over to a new planning session, nothing running.** Six speakers solved. Side to side the woofer guide works. Up and down none blends: 1.9 to 2.2 dB off a steady beam with the best filter. Closer woofer or taller mouth would fix most of it. No real morph between horn and woofer built yet. Opens and solves in Boundary Lab. 0 GPU hours used | [Next session](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md), [report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md) |
+| **One-surface speaker**: horn, woofer guide and cabinet as one shape | **Ready for the PC, nothing running.** The woofer tucked under the horn's lip can be built, and a wall map tunes the whole front at once. In the 500 mm box the up-and-down error falls from 2.4 (first round) to 0.93 dB, true crossover at 800 Hz; plain filters give 55 degrees +-2.5. Simulation, 0 GPU hours used | [Run sheet](handoffs/one_surface_gpu_2026-12-29/README.md), [results](evidence/one_surface_tuning_2026-12-29/README.md), [basis](handoffs/one_surface_gpu_2026-12-29/01_BASIS.md) |
 | **Spline handles**: tune a finished horn with smooth wall and front-edge handles | Best result: FAV-013, 2.92 to 0.76, shape rules met. Its throat load fell to 0.43 at 841 Hz (was 0.69). Not yet solved with a woofer, a box or a real driver. Wider limits gave only 0.71 (L26), so the handles are used up on this horn. New layout proposed, not built: limits and spacing grow with distance from the driver, diagonal on the corner ([pictures](evidence/spline_handles_2026-12-26/research/handle_scaling.md), [line guide](knowledge/typologies/handle_lines_guide.md)) | [Ledger L24, L26](evidence/spline_handles_2026-12-26/LEDGER.md) |
 | **Boundary Lab link** | Built and merged. Final gate 87 of 87 | [Guide](guides/BOUNDARY_LAB_LINK.md) |
 | **Browser app refresh** | Built and merged | [What changed](evidence/gui_refresh_2026-12-24/README.md) |
@@ -24,7 +24,7 @@ One page. **Written 2026-12-29.** A pointer, not proof: check with the commands 
 
 ## Waiting for the owner
 
-1. One-surface speaker: start the new session with the [ready prompt](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md#how-to-start), and answer its [six questions](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md#six-questions-for-you): box width, horn size, woofer under the horn, filters, driver, PC or cloud. Merge [pull request 95](https://github.com/llevaachingada/Hornfab/pull/95) or start from its branch.
+1. One-surface speaker: let an agent on this PC start the [run sheet](handoffs/one_surface_gpu_2026-12-29/README.md). It stops after five runs and shows you the shapes. Merge [pull request 95](https://github.com/llevaachingada/Hornfab/pull/95) first, so the other sessions see this work: until then their state page says nothing was built.
 2. Next step for spline handles: build and try the distance-scaled layout with the diagonal on the corner (L27, L28)? The new FAV-013 has a strongly waisted throat 37 to 65 mm from the driver: does it look right, and can it be built? Still open: handles on `wrap051`, which need a half-model version.
 3. Run nights on Boundary Lab's engine (WP6)? Measured equal ([E27](evidence/boundary_lab_integration_2026-12-25/README.md)). It needs a change to the frozen contracts.
 4. Let a night write its five Boundary Lab files as its last step?

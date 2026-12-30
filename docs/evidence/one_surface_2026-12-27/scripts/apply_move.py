@@ -1,0 +1,10 @@
+"""Put a tuned move (x.npy of tune_surface.py) on any mesh of the same body: solver mesh, zones, body.json. Used for finer meshes, for Boundary Lab, and for a printable skin.
+apply_move.py REF_DIR X.npy OUT_DIR OTHER_MESH_DIR [--stl]      REF_DIR = the body the move was tuned on, OTHER_MESH_DIR = the same body meshed finer (may be REF_DIR itself)"""
+import sys, json; from pathlib import Path; HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import numpy as np, tune_surface as TS, one_body as ob
+def quality(X, T, X0): n = lambda q: np.cross(q[T[:, 1]]-q[T[:, 0]], q[T[:, 2]]-q[T[:, 0]]); a, b = n(X), n(X0); c = (a*b).sum(1)/np.linalg.norm(a, axis=1)/np.linalg.norm(b, axis=1); return dict(worst_turn_deg=round(float(np.degrees(np.arccos(np.clip(c.min(), -1, 1)))), 1), largest_move_mm=round(float(np.linalg.norm(X-X0, axis=1).max()*1e3), 1), crossing_pairs=ob.crossings(X, T), worst_triangle=round(float(ob.ss.triangle_quality(X, T).min()), 3))
+def thickness(X, T, g):
+    """mm of material between the horn's lower wall and the woofer guide or the opening behind it, away from the nose itself"""
+    from scipy.spatial import cKDTree; at = lambda *n: X[np.unique(T[np.isin(g, n)])]*1e3; h, w = at("horn"), at("guide", "ring"); w = w[w[:, 2] < h[:, 2].max()-25]; return round(float(cKDTree(np.vstack([h, h*[-1, 1, 1]])).query(w)[0].min()), 1) if len(w) else None
+if __name__ == "__main__":
+    A = [a for a in sys.argv[1:] if not a.startswith("--")]; ref, x, out, other = Path(A[0]), np.load(A[1]), Path(A[2]), Path(A[3]); z = np.load(other/"faces.npz"); X, T, g = TS.move_mesh(ref, other, x); m = json.loads((other/"body.json").read_text()); q = quality(X, T, z["X"]); q["wall_behind_nose_mm"] = thickness(X, T, g); m["moved"] = dict(by=str(A[1]).replace("\\", "/").split("/")[-3:], **q); ob.save(out, X, T, g, m); print(out, json.dumps(q))
+    if "--stl" in sys.argv: import meshio; P = np.vstack([X, X*[-1, 1, 1]])*1e3; meshio.write(out/"body_mm.stl", meshio.Mesh(P, [("triangle", np.vstack([T, T[:, ::-1]+len(X)]))]))

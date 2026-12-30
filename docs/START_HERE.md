@@ -41,7 +41,7 @@ or heuristic across typologies.
 | Change the browser app | [CODE_MAP: page to file](CODE_MAP.md#browser-app-page-to-file), then [what the December refresh changed](evidence/gui_refresh_2026-12-24/README.md) |
 | Choose how many handle lines a horn needs, and their angles | [Guide](knowledge/typologies/handle_lines_guide.md), `tools/handle_lines.py` |
 | Tune a finished horn with wall handles | [Spline handles](evidence/spline_handles_2026-12-26/README.md), last ledger entry first |
-| Design horn, woofer and box as one surface | [Next session](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md), [report so far](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md) |
+| Design horn, woofer and box as one surface | [Run sheet](handoffs/one_surface_gpu_2026-12-29/README.md), [basis](handoffs/one_surface_gpu_2026-12-29/01_BASIS.md), [results](evidence/one_surface_tuning_2026-12-29/README.md) |
 | Work on complete speakers | [Speaker results](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md), [Rev 6.2 plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |
 | Check the current GPU/queue state | [ACTIVE_STATE.md](ACTIVE_STATE.md) + [night_status.py](../tools/night_status.py) |
 

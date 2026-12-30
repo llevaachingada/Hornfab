@@ -7,7 +7,7 @@ Goal in words: from the crossover up ONE constant angle in each plane, below it 
   mean_V, mean_H   beam width, mean from the crossover to 4 kHz
 All widths at -6 dB re the axis, full angle. One filter per shape: slopes LR2 / LR4 / LR8, two corners, delay, level, polarity, as in final220.py; the acoustic crossing is held within 6 % of the target."""
 import sys, json; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); import numpy as np; from scipy.optimize import differential_evolution, minimize
-ORD = {"LR2": 2, "LR4": 4, "LR8": 8}; SLOPES = [(a, b, q) for a in ("LR2", "LR4") for b in ("LR2", "LR4", "LR8") for q in (1., -1.)]
+ORD = {"LR2": 2, "LR4": 4, "LR8": 8}; SLOPES = [(a, b, q) for a in ("LR2", "LR4", "LR8") for b in ("LR2", "LR4", "LR8") for q in (1., -1.)]
 WEIGHTS = dict(up_V=1., up_H=1., low_V=.3, low_H=.3, tilt=.5, angle=.5, loss=3., dip=2.)
 def lr(f, fc, n, kind):
     """Linkwitz-Riley of order n: a Butterworth of half the order, squared"""
@@ -45,15 +45,20 @@ def reading(s, p, fx):
 def cost(o, fx, W=WEIGHTS):
     if not np.isfinite(o["fx"]): return 200.
     ang = max(45-o["mean_V"], o["mean_V"]-55, 0)+max(75-o["mean_H"], o["mean_H"]-85, 0); return W["up_V"]*o["up_V"]+W["up_H"]*o["up_H"]+W["low_V"]*o["low_V"]+W["low_H"]*o["low_H"]+W["tilt"]*o["tilt"]+W["angle"]*ang+W["loss"]*max(0., o["loss"]-3.)+W["dip"]*max(0., o["dip20"]-6.)+60*max(0., abs(np.log2(o["fx"]/fx))-.084)+5*(o["crossings"] != 1)
+PROTECT = True
+def protect(p, f0=700., n0=2):
+    """dB by which the horn's high-pass lets more bass through than the driver's maker allows: HF1440, 700 Hz at 12 dB per octave (data sheet read 2026-12-29)"""
+    f = np.array([350., 500.]); d = lambda c, n: 20*np.log10(abs(lr(f, c, n, "hp"))); return float(np.maximum(d(p["fh"], ORD[p["sh"]])-d(f0, n0), 0).max()) if PROTECT else 0.
 def best(s, fx, slopes=SLOPES, seed=3, fh=(.7, 2.), fw=(.6, 1.9)):
     """filter with the lowest cost over all slope pairs"""
     i = int(np.argmin(abs(s.f-fx))); ph = lambda C: np.gradient(np.unwrap(np.angle(C[0][:, s.i0])), s.f)[i]/(-2*np.pi)*1e3; tau = ph(s.H)-ph(s.W); T = 1000/fx; R = []
     for sl in slopes:
-        mk = lambda x: dict(fh=x[2], fw=x[3], sh=sl[0], sw=sl[1], pol=sl[2], fref=fx, delay=x[0], gain=x[1]); fun = lambda x: cost(reading(s, mk(x), fx), fx); r = differential_evolution(fun, [(tau-.6*T, tau+.6*T), (-10, 10), (fh[0]*fx, fh[1]*fx), (fw[0]*fx, fw[1]*fx)], seed=seed, popsize=8, maxiter=45, tol=1e-5, init="sobol", polish=False); q = minimize(fun, r.x, method="Nelder-Mead", options=dict(maxiter=300, xatol=1e-4, fatol=1e-4)); x = q.x if q.fun < r.fun else r.x; R.append((float(min(q.fun, r.fun)), {k: (v if isinstance(v, str) else float(v)) for k, v in mk(x).items()}))
+        mk = lambda x: dict(fh=x[2], fw=x[3], sh=sl[0], sw=sl[1], pol=sl[2], fref=fx, delay=x[0], gain=x[1]); bnd = [(tau-.6*T, tau+.6*T), (-10, 10), (fh[0]*fx, fh[1]*fx), (fw[0]*fx, fw[1]*fx)]; fun = lambda x: cost(reading(s, mk(x), fx), fx)+4*protect(mk(x))+100*sum(max(a-v, v-b, 0)/(b-a) for v, (a, b) in zip(x, bnd)); r = differential_evolution(fun, bnd, seed=seed, popsize=8, maxiter=45, tol=1e-5, init="sobol", polish=False); q = minimize(fun, r.x, method="Nelder-Mead", options=dict(maxiter=300, xatol=1e-4, fatol=1e-4)); x = q.x if q.fun < r.fun else r.x; R.append((float(min(q.fun, r.fun)), {k: (v if isinstance(v, str) else float(v)) for k, v in mk(x).items()}))
     return sorted(R, key=lambda r: r[0])
-def job(a): d, fx, sl = a; s = Shape(d); return d, fx, best(s, fx, [sl])[0]
+def job(a):
+    global PROTECT; d, fx, sl, PROTECT = a; s = Shape(d); return d, fx, best(s, fx, [sl])[0]
 def line(n, c, o, p): return f"{n:16s} cost {c:5.1f} | V {o['mean_V']:.0f} +-{o['up_V']:.1f}, below {o['low_V']:.1f}, tilt {o['tilt']:.1f} | H {o['mean_H']:.0f} +-{o['up_H']:.1f}, below {o['low_H']:.1f} | dip {o['dip20']:.1f} loss {o['loss']:.1f} | fx {o['fx']:.0f} {p['sh']} {p['fh']:.0f} / {p['sw']} {p['fw']:.0f} pol {p['pol']:+.0f} delay {p['delay']:.2f} gain {p['gain']:.1f}"
 if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor; D = [x for x in sys.argv[1:] if not x.startswith("--")]; fxs = next(([float(v) for v in x[5:].split(",")] for x in sys.argv if x.startswith("--fx=")), [825.])
-    with ProcessPoolExecutor(4) as ex: R = list(ex.map(job, [(d, fx, sl) for d in D for fx in fxs for sl in SLOPES]))
+    with ProcessPoolExecutor(4) as ex: R = list(ex.map(job, [(d, fx, sl, "--free-driver" not in sys.argv) for d in D for fx in fxs for sl in SLOPES]))
     for d in D: c, p, fx = min((r[0], r[1], q) for x, q, r in R if x == d); s = Shape(d); o = reading(s, p, fx); print(line(s.name, c, o, p), flush=True); (Path(d)/"blend.json").write_text(json.dumps(dict(cost=c, fx_target=fx, filter=p, **{k: (v.round(2).tolist() if isinstance(v, np.ndarray) else v) for k, v in o.items()}, f=s.f.round(1).tolist())))

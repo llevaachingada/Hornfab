@@ -2,6 +2,17 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-29 19:05 ET - One-surface speaker: tuned bodies, GPU runs next
+
+- CLOSED: no builder could fold the front back under the horn's lip. `one_body.py` can now ([27 December entry](#2026-12-27-1405-et---one-surface-speaker-handed-over)).
+- CLOSED in simulation: does the pocket behind the lip ring? No, the woofer stays within 2 dB of the open one from 200 to 1200 Hz.
+- OPEN, owner: start the [run sheet](handoffs/one_surface_gpu_2026-12-29/README.md) on the PC. 5 GPU hours and 60 solves, unused so far.
+- OPEN: finer meshes, box air, port and real motors. The loop ran on a 20 mm mesh and hears up to 3.2 kHz.
+- OPEN: at the crossover itself the vertical error stays at 1.3 to 1.5 dB. A lower crossover helps (700 Hz: 0.81 instead of 0.93). 700 Hz is the lowest the HF1440 allows.
+- OPEN: a narrow null 45 to 55 degrees below the axis near 800 Hz. It no longer has a lobe behind it.
+- OPEN: on one surface the better sum comes with a worse match of horn and woofer one by one, so the match score of the two-way work would rank these bodies the other way round.
+- NOTE: Meyer Sound's US8406445 (2013) covers a horn and woofer whose crossover controls the vertical beam. Check before selling anything like this.
+
 ## 2026-12-29 01:30 ET - Handle lines and the diagonal
 
 - OPEN: `record_handles_v1` and `record_handles_lip_v1` keep their diagonal at 45 degrees, so it misses the corner whenever H and V differ. Moving the point is not enough, the blend must be stretched ([guide](knowledge/typologies/handle_lines_guide.md)).

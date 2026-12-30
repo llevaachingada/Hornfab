@@ -1,5 +1,8 @@
 # Next session: set it up right, with Boundary Lab as the base
 
+> **Replaced on 2026-12-29 by the [run sheet for the PC](../one_surface_gpu_2026-12-29/README.md).** The owner asked to do the research and set-up here instead. Done since: steps 2 to 6 of "The right order", layouts today, A and B, the folding builder, the wall map.
+> Still useful: the research lanes with their sources, the Boundary Lab table, "Traps we fell into".
+
 **For a senior agent in a new session, run with ultracode. Written 2026-12-27. Waits for the owner to start it.**
 Owner: read "In one minute", "Six questions for you" and "How to start". The rest is for the agent. What we have so far: [05 Report](05_REPORT.md).
 

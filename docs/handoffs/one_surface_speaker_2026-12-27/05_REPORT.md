@@ -2,6 +2,9 @@
 
 **2026-12-27. Simulation only, nothing printed or measured. 0 GPU hours used.** What comes next: [06 Next session](06_NEXT_SESSION.md). Details, files and data: [evidence page](../../evidence/one_surface_2026-12-27/README.md).
 
+> **Correction, 2026-12-29.** "Proportions are the big lever, not the details" was only half right. My six hand-made fronts hardly differed, but a wall map that lets every spot of the front move takes off about half of the error on the same box, with woofer and horn where they are. Layout B is now built and solved.
+> My earlier numbers also let the filter do anything it liked. The new ones use a true crossover at 800 Hz. **Go to the [run sheet](../one_surface_gpu_2026-12-29/README.md) and the [new results](../../evidence/one_surface_tuning_2026-12-29/README.md).**
+
 ## In one minute
 
 - **You were right about the morph.** Horn and woofer guide share one skin, but they are still two shapes with a step between them.

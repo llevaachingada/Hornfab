@@ -1,6 +1,6 @@
 # Kickoff: one-surface speaker, and a throat-loading score that means something
 
-**New here? Start with [06 Next session](06_NEXT_SESSION.md), then [05 Report](05_REPORT.md). This page is the first kickoff, answered and kept as background.**
+**New here? Start with the [run sheet of 2026-12-29](../one_surface_gpu_2026-12-29/README.md), then [05 Report](05_REPORT.md). This page is the first kickoff, answered and kept as background.**
 
 Written 2026-12-27 for a senior agent in a new thread. Its job was an exploratory plan only: no building, no solves, no scoring change.
 
