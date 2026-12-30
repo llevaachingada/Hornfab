@@ -22,7 +22,7 @@ def solve(mesh, out, y0, freqs, threads=4, balloon=2048, tags=(ss.THROAT, ss.CON
         sp = SolveSpec(mode="final", freqs_hz=(float(f),), backend="beat_cpu", observation=ObservationSpec(distance_m=ss.DISTANCE_M, angle_count=73, balloon=True, balloon_points=balloon), gmres_tol=1e-5, extra={"source_tags": list(tags), "source_motion": "axial"})
         t = time.time(); raw = lambda: be.solve_raw(m, sp, frame_origin_m=[0., float(y0), 0.])
         try: r = raw()
-        except RuntimeError as e: print("solver host lost, starting a new one:", str(e)[:120], flush=True); be = new(); r = raw()
+        except (RuntimeError, OSError) as e: print("solver host lost, starting a new one:", str(e)[:120], flush=True); be = new(); r = raw()
         r = _to_response(r, sp, m); s = time.time()-t
         np.savez_compressed(p, freqs_hz=r.freqs_hz, angles_deg=r.h_angles_deg, channel_tags=np.array(r.channel_tags), pressure=r.channel_pressure.astype(np.complex64), balloon_dirs=r.balloon_dirs, balloon_pressure=r.channel_sphere_pressure.astype(np.complex64), impedance=r.impedance_matrix, area=np.array([r.tag_areas_m2[t] for t in r.channel_tags]), seconds=s, dofs=r.n_dof); print(f"{out.stem} {f:.0f} Hz {r.n_dof} points {s:.0f} s", flush=True)
     Z = [np.load(part/f"{f:09.3f}.npz") for f in sorted(freqs)]; cat = lambda k: np.concatenate([z[k] for z in Z])

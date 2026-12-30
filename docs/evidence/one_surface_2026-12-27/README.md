@@ -1,6 +1,8 @@
 # One-surface speaker: what the first builds and solves show
 
 **2026-12-27. Simulation only, nothing printed or measured.** Part A and most of part B of [the plan](../../handoffs/one_surface_speaker_2026-12-27/03_PLAN.md), stopped at the owner's word and handed over.
+**Newer: [the whole front tuned at once, 2026-12-29](../one_surface_tuning_2026-12-29/README.md).** It corrects one conclusion here: shape does matter. The wall map found 1.0 dB on the body where my hand-made fronts differed by 0.3. Its error numbers use a stricter filter and can't be compared with the ones below.
+
 Read the [report](../../handoffs/one_surface_speaker_2026-12-27/05_REPORT.md) first, it has the conclusions. This page holds the numbers, checks and files. Everything ran on the CPU of a cloud machine. **GPU hours used: 0 of 5.**
 
 ## In one minute

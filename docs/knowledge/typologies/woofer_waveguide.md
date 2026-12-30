@@ -66,4 +66,6 @@ The patent and magazine rules behind steps 1 and 2 come from horns with small dr
 
 **Answered on 2026-12-27:** in the finished speaker, with a filter tuned for the beam, the guide takes the horizontal wobble from ±6.7 to ±4.0 degrees and leaves the vertical one as it was.
 
-Still open: a guide that truly runs into the horn as one curve, a guide in a wider box, real cone breakup, a printed and measured guide. Of the 38 sources, I checked the two closest maker sheets myself (Community R.5-99Z with a guide, R.5COAX99T without): their charts agree with the research within its stated 10 %.
+**Added on 2026-12-29: run the guide under the horn's lip.** With `fold=1` in `one_body.py` the woofer slides up behind the horn's whole lip, and the guide's top comes back to the lip from behind. Same horn, same 500 mm box, spacing 300 to 250 mm, 65 mm deep: the up-and-down error of the finished speaker drops from 2.4 to 1.4 dB, after tuning the whole front to about 1.0. No ringing from 200 to 1200 Hz. Keep 10 mm of material behind the nose and 8 mm between woofer basket and horn ([results](../../evidence/one_surface_tuning_2026-12-29/README.md)).
+
+Still open: real cone breakup, a printed and measured guide. Of the 38 sources, I checked the two closest maker sheets myself (Community R.5-99Z with a guide, R.5COAX99T without): their charts agree with the research within its stated 10 %.

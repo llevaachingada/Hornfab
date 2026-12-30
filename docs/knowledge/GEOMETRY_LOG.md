@@ -18,6 +18,13 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-29 One surface: woofer tucked under the horn's lip, whole front tuned - WORKED in simulation, coarse mesh
+- Who and parent: one-surface lane; FAV-013 tuned (`3c0f5201c601`), 12-inch 12PR300, box 500 x 950 x 420 mm. Also with the horn 30 % larger in a 650 mm box, and with W3.
+- Change and why: woofer from 300 to 250 mm spacing, 65 mm deep, up behind the whole lip (`one_body.py`, `fold=1`), then the skin moved with a wall map for horn, woofer and crossover together. Expected: a steadier vertical beam at the crossover.
+- Shape checks: closed, no crossings, corners at most 3 mm ahead of the top, bulge under 1 %, 19 mm of material behind the nose.
+- Result: up-and-down error 2.38 (300 mm) -> 1.41 (tucked) -> 0.97 dB (tuned), true crossover at 800 Hz, 20 mm mesh. Larger horn 1.61 -> 1.00. W3 does not fit a one-beam goal (2.48 -> 1.69). CPU, [numbers](../evidence/one_surface_tuning_2026-12-29/README.md).
+- Verdict and next: keep the tuck. **Avoid tuning without the high frequencies in the goal:** the horn opened from 79 to 89 degrees side to side at 4.6 to 8 kHz. Fine meshes and more layouts: [run sheet for the PC](../handoffs/one_surface_gpu_2026-12-29/README.md).
+
 ### 2026-12-27 Front-edge handles on FAV-013, more room - SMALL GAIN, do not repeat
 - Expected 0.60 to 0.70; got 0.71 from 0.76 (dense check, 33 solves). No handle near a limit. H at 12.7 kHz and loading unchanged, throat pinch 39 -> 44 %.
 - Learned: with tight corners near the driver the normal-offset outside skin folds first; `outer_offset: grid` does not, but the wall gets thinner there. [Ledger L25, L26](../evidence/spline_handles_2026-12-26/LEDGER.md).

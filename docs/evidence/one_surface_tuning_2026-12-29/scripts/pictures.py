@@ -23,10 +23,10 @@ def race(out, items):
     for ax, k, t in ((A[0], "V_800_2000", "Up and down"), (A[1], "H_800_2000", "Side to side")):
         ends = []
         for (n, d), c in zip(items, C): S = [json.loads(p.read_text()) for p in sorted(Path(d).glob("step*/score.json"))]; y = [s[k] for s in S]; ax.plot(range(len(y)), y, "-o", color=c, lw=2, ms=8, mec="w", mew=1.5); ends.append([y[-1], n, c, len(y)-1])
-        ends.sort(); y = [e[0] for e in ends]
+        ends.sort(); y = [e[0] for e in ends]; m = max(e[3] for e in ends)
         for i in range(1, len(y)): y[i] = max(y[i], y[i-1]+.115)
-        for (v, n, c, i), yy in zip(ends, y): ax.plot([4.32], [yy], "o", color=c, ms=7); ax.text(4.45, yy, f"{n}  {v:.2f}", fontsize=9.5, color=INK, va="center")
-        ax.set_title(t, loc="left", fontweight="bold"); ax.set_xlabel("wall steps, each one solved"); ax.set_xticks(range(5)); ax.set_xlim(-.2, 6.4); ax.set_ylim(0, 2.6); ax.grid(axis="y", color="#ebe8e0"); [ax.spines[s].set_visible(False) for s in ("top", "right")]
+        for (v, n, c, i), yy in zip(ends, y): ax.plot([m+.32], [yy], "o", color=c, ms=7); ax.text(m+.47, yy, f"{n}  {v:.2f}", fontsize=9.5, color=INK, va="center")
+        ax.set_title(t, loc="left", fontweight="bold"); ax.set_xlabel("wall steps, each one solved"); ax.set_xticks(range(m+1)); ax.set_xlim(-.2, m+2.9); ax.set_ylim(0, 2.6); ax.grid(axis="y", color="#ebe8e0"); [ax.spines[s].set_visible(False) for s in ("top", "right")]
     A[0].set_ylabel("dB off one steady beam, 800 Hz to 2 kHz"); F.suptitle("Every layout starts where its proportions put it. The wall map takes it from there. Crossover 800 Hz", fontsize=11.5, x=.01, ha="left"); F.savefig(out, dpi=120)
 def heat(out, goal, fx, items):
     F, AX = plt.subplots(1, len(items), figsize=(5.1*len(items)+1.2, 7.2), layout="constrained", squeeze=False); R = [field(ref, step, goal, fx) for _, ref, step in items]; m = max(np.percentile(abs(q[0]), 99) for q in R)

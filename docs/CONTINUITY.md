@@ -2,15 +2,15 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
-## 2026-12-29 19:05 ET - One-surface speaker: the whole front tuned at once, run sheet for the PC ready
+## 2026-12-29 19:30 ET - One-surface speaker: the whole front tuned at once, run sheet for the PC ready
 
 - Owner: try the wall map on the one surface, research the best set-up, settle as much as possible in the cloud, then hand GPU tests to an agent on the PC. [Run sheet](handoffs/one_surface_gpu_2026-12-29/README.md), [basis with sources and options](handoffs/one_surface_gpu_2026-12-29/01_BASIS.md), [results](evidence/one_surface_tuning_2026-12-29/README.md).
 - **Layout B is built:** `one_body.py` can now slide the woofer up behind the horn's whole lip (`fold=1`). No ringing pocket up to 1.2 kHz.
 - **The wall map works on horn, woofer and filter together.** 10 mm steps land within 0.03 dB of the prediction. Boundary Lab gives the map from one solve with all sources, 0.003 % from ours, eight times faster.
-- **Results, error against one steady beam, 800 Hz to 2 kHz, true crossover at 800 Hz, up to 48 dB per octave:** first-round body 2.37 dB, woofer tucked in the same 500 mm box 1.41, tuned **0.93**. Larger horn in a 650 mm box 1.61, tuned **0.94**. The horn's shape rule holds, at no cost.
-- Plain filters with the driver protected (700 Hz, 12 dB per octave): vertical beam 55 +-2.5 degrees from the crossover to 4 kHz (first round 53 +-4.1), side lobe below the axis from -6 to -12 dB.
+- **Results, error against one steady beam, 800 Hz to 2 kHz, true crossover at 800 Hz, up to 48 dB per octave:** first-round body 2.38 dB, woofer tucked in the same 500 mm box 1.41, tuned **0.97**. Larger horn in a 650 mm box 1.61, tuned **1.00**. The horn's shape rule holds, at no cost.
+- Plain filters with the driver protected (700 Hz, 12 dB per octave): vertical beam 57 ±2.0 degrees from the crossover to 4 kHz (first round 54 ±4.5), horizontal 79 ±3.4 (81 ±5.4), side lobe below the axis from -6 to -13 dB.
+- Horn alone 4.6 to 8 kHz, 7 mm mesh: 82 ±2.2 by 56 ±1.3 degrees (as built 79 ±0.6 by 54 ±1.3). Without those frequencies in the goal it had drifted to 89. One degree over the vertical window, first job for the PC.
 - **Own errors corrected:** "details hardly matter" (27 December) was wrong, only my hand-made details did not. The free filter of that day let the search cheat; numbers from then can't be compared with these.
-- WORK IN PROGRESS: the last two steps (horn heard up to 8 kHz) are being solved.
 - CPU only, 0 GPU hours. No package code, scoring, solver or queue change. Full test suite not run. Simulation only.
 
 ## 2026-12-29 01:30 ET - Guide: how many handle lines a horn needs, and where the diagonal goes
