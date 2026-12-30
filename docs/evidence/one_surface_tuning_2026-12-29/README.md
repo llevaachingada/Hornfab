@@ -7,7 +7,7 @@
 - **The woofer can slide up behind the horn's lip, and it pays at once.** Same horn, same 500 mm box, woofer 50 mm closer: the up-and-down error drops from 2.38 to 1.41 dB before any tuning. The lip stays whole, 19 mm of material behind it, no ringing pocket.
 - **Then the wall map tunes the whole front as one surface,** with horn, woofer and crossover judged together: **0.97 dB** in the 500 mm box, **1.00** in a 650 mm box with a 30 % larger horn. Twelve steps, every one predicted within 0.035 dB.
 - **It shows in the beam maps** with plain filters: vertical beam 57 ±2.0 degrees from the crossover to 4 kHz (first round 54 ±4.5), and the side lobe below the axis falls from -6 to -13 dB.
-- **500 or 650 mm?** Level up and down. The larger one is better side to side (0.66 against 0.83 dB) and loads the driver better (throat resistance 0.44 against 0.34 at 800 Hz). It still lacks the two rules added last, see below. The smaller one is what you asked for in size.
+- **500 or 650 mm?** Level up and down. The larger one is better side to side (0.66 against 0.83 dB) and loads the driver better (throat resistance 0.44 against 0.34 at 800 Hz). With plain filters its beam is 51 degrees tall, inside your window of 45 to 55. The smaller one sits at 57, two over. The larger one still lacks the two rules added last, see below. The smaller one is what you asked for in size.
 - **What is left sits at the crossover itself,** 1.4 to 1.6 dB from 800 to 900 Hz on tuck, up to 2.3 on B. A lower crossover helps, closer drivers should too. That is the first job for the PC.
 
 ![Tuned bodies](views.png)

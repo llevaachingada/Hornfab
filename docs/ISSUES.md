@@ -9,7 +9,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN, owner: start the [run sheet](handoffs/one_surface_gpu_2026-12-29/README.md) on the PC. 5 GPU hours and 60 solves, unused so far.
 - OPEN: finer meshes, box air, port and real motors. The loop ran on a 20 mm mesh up to 3.2 kHz and 7 mm from 4 to 8 kHz.
 - OPEN: at the crossover itself the vertical error stays at 1.4 to 1.6 dB. A lower crossover helps (700 Hz: 0.83 instead of 0.97). 700 Hz is the lowest the HF1440 allows.
-- OPEN: the tuned horn's top octaves, 4.6 to 8 kHz: 82 ±2.2 by 56 ±1.3 degrees. Up and down that is one degree over the 45 to 55 window. Tuned without those frequencies it opened to 89. Run 3 of the run sheet has to bring it back, at about 0.1 dB at the crossover.
+- OPEN: the tuned horn's top octaves, 4.6 to 8 kHz: 82 ±2.2 by 56 ±1.3 degrees. Up and down that is one degree over the 45 to 55 window. With plain filters the whole speaker sits at 57 from the crossover to 4 kHz, two over; the 650 mm body at 51. Tuned without those frequencies it opened to 89. Run 3 of the run sheet has to bring it back, at about 0.1 dB at the crossover.
 - OPEN: a narrow null 40 to 60 degrees below the axis near 800 Hz. It no longer has a lobe behind it.
 - OPEN: on one surface the better sum comes with a worse match of horn and woofer one by one, so the match score of the two-way work would rank these bodies the other way round.
 - NOTE: Meyer Sound's US8406445 (2013) covers a horn and woofer whose crossover controls the vertical beam. Check before selling anything like this.

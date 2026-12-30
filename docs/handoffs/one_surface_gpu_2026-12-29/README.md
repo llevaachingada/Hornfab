@@ -7,6 +7,7 @@ Parent integrator: the agent on the PC that takes this over. It alone commits an
 
 - **Your idea works on paper: horn, woofer guide and cabinet as one surface, tuned together.** The woofer slides up behind the horn's lip, and a wall map then moves every spot of the front at once.
 - **In your 500 mm box** the up-and-down error falls from 2.4 dB (first round) to 1.0. The side lobe below the axis drops by 7 dB, and the beam runs straight from 800 Hz up.
+- **Not there yet:** with plain filters the 500 mm body's beam is 57 degrees tall, two over your window of 45 to 55. The 650 mm one sits at 51. Run 3 works on that.
 - **All of this is simulation on a coarse mesh.** Your graphics card can now check it on fine meshes up to 12.7 kHz, and try four more layouts the same way.
 - **You start it once.** The agent stops after five runs and shows you the shapes. Nothing gets printed, and no score changes.
 
@@ -58,7 +59,7 @@ All commands from the project folder. `P` stands for `.venv\Scripts\python.exe d
 | 2 | `P fine tuck` | Does the tuned shape hold on finer meshes, and how far did the horn's top octaves move? 8 solves, up to 12.7 kHz | Up to 8 kHz within 2 degrees of the cloud's numbers below. Above 8 kHz nobody has looked yet: write down what you find | Up to 8 kHz more than 2 degrees off: a mesh problem. Report before run 3 |
 | 3 | `P tune tuck --from=cloud --mesh=14 --steps=2`, then `P fine tuck_fine --bands=high,top` | Can the horn's top octaves come back to one angle without losing the blend? 3 maps, 2 solves | Horn alone above 4 kHz at 75 to 85 by 45 to 55 degrees, and up and down at the crossover still under 1.1 dB. Best step is picked by itself | Predicted and solved more than 0.15 dB apart: use `--mm=5` once, then stop |
 | 4 | `P layouts tuck235 B115 B A --steps=3` | Closer, a size between, larger, or simpler? Four layouts, 4 maps each, all tuned from scratch by the same rules | Table at the end | A layout that fails its build check is skipped, not forced |
-| 5 | `P speaker NAME --fx=750`, then `--fx=800`, for the best two names | Plain filters, driver protected, beam maps 250 Hz to 4 kHz. 4 solves | Vertical beam 45 to 55 degrees, wobble 3.5 or less | |
+| 5 | `P speaker NAME --fx=750`, then `--fx=800`, for the best two names | Plain filters, driver protected, beam maps 250 Hz to 4 kHz. 4 solves | Wobble 3.5 degrees or less up and down. Average angle inside 45 to 55: the cloud's tuck sat at 57 | |
 
 **About 53 solves in total:** 1 + 8 + 8 + 32 + 4. A tuning map counts twice, once on the coarse and once on the fine mesh. How long one takes on the card is **not known**: run 1 prints it for the coarse mesh. If the sum goes past 5 hours, drop `A` first, then `B115`, and say so.
 
