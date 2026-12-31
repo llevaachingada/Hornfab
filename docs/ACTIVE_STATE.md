@@ -7,14 +7,14 @@ One page. **Written 2026-12-31.** A pointer, not proof: check with the commands 
 - **Goal:** build speakers. Complete two-way speakers are the main line. Horn-only searches feed them.
 - **How we work:** [Boundary Lab](guides/BOUNDARY_LAB_LINK.md) is the main window and HornFab is the panel inside it. The browser app stays. Working on the owner's PC since 2026-12-26.
 - **Best complete speaker:** `wrap051`, speaker score 2.03 (lower is better). [Results](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md).
-- **`main` is behind.** 46 commits wait in four open pull requests: [97](https://github.com/llevaachingada/Hornfab/pull/97) wave-back tuning and the two-way, [95](https://github.com/llevaachingada/Hornfab/pull/95) one surface, [96](https://github.com/llevaachingada/Hornfab/pull/96) SAWMOD and multiple entry, [98](https://github.com/llevaachingada/Hornfab/pull/98) Lensguide (checked 2026-12-31). Read them before related work.
+- **`main` is behind.** 47 commits wait in four open pull requests: [97](https://github.com/llevaachingada/Hornfab/pull/97) wave-back tuning and the two-way, [95](https://github.com/llevaachingada/Hornfab/pull/95) one surface, [96](https://github.com/llevaachingada/Hornfab/pull/96) SAWMOD and multiple entry, [98](https://github.com/llevaachingada/Hornfab/pull/98) Lensguide (checked 2026-12-31). Read them before related work.
 - **Simulation only.** No horn has been printed and measured yet.
 
 ## Running or open
 
 | Work | State | Open first |
 |---|---|---|
-| **One-surface speaker**: horn, cabinet and woofer as one shape | First bodies solved and the tuning loop works, both in pull request 95. **Owner, 2026-12-31: the woofer is never tucked.** That request's PC run sheet still tunes tucked bodies: do not start it as written. New open layout proposed, not built | [Shape, evidence, new run list](handoffs/shape_tuning_roadmap_2026-12-31/02_ONE_SURFACE.md) |
+| **One-surface speaker**: horn, cabinet and woofer as one shape | First bodies solved and the tuning loop works, both in pull request 95. **Owner, 2026-12-31: the woofer is never tucked.** That request's PC run sheet still tunes tucked bodies: do not start it as written. New open layout proposed, not built: horn B1, 12-inch 310 mm below, crossover 700 to 750 Hz | [Shape, evidence, new run list](handoffs/shape_tuning_roadmap_2026-12-31/02_ONE_SURFACE.md) |
 | **Shape tuning roadmap**: one method, one surface, multiple entry | Study and proposal of 2026-12-31. No solve, nothing built | [Roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md) |
 | **Spline handles**: tune a finished horn with smooth wall and front-edge handles | Best result: FAV-013, 2.92 to 0.76, shape rules met. Its throat load fell to 0.43 at 841 Hz (was 0.69). Not yet solved with a woofer, a box or a real driver. Wider limits gave only 0.71 (L26), so the handles are used up on this horn. New layout proposed, not built: limits and spacing grow with distance from the driver, diagonal on the corner ([pictures](evidence/spline_handles_2026-12-26/research/handle_scaling.md), [line guide](knowledge/typologies/handle_lines_guide.md)) | [Ledger L24, L26](evidence/spline_handles_2026-12-26/LEDGER.md) |
 | **Boundary Lab link** | Built and merged. Final gate 87 of 87 | [Guide](guides/BOUNDARY_LAB_LINK.md) |

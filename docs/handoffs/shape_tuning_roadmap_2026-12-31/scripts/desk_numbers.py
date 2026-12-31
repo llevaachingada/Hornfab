@@ -5,17 +5,17 @@ WALL.npy = a quarter wall as points in mm, for instance docs/evidence/field_firs
 import math, sys
 import numpy as np
 C, RHO = 343.0, 1.2
-CONES = {"6.5 in": 132, "8 in": 215, "10 in": 345, "12 in": 530}                       # cone area, cm2
+CONES = {"5 in": 85, "6.5 in": 132, "8 in": 215, "10 in": 345, "12 in": 530}                       # cone area, cm2
 
 
 def entry():
     print("Where may a woofer enter?  quarter wave from the diaphragm, and largest horn section (circle one wavelength round)")
-    for f in (475, 600, 700, 1000, 1500): print(f"  {f:5d} Hz  {C / f / 4 * 1e3:4.0f} mm  {(C / f) ** 2 / 4 / math.pi * 1e4:4.0f} cm2")
+    for f in (475, 600, 700, 750, 1000, 1200, 1500): print(f"  {f:5d} Hz  {C / f / 4 * 1e3:4.0f} mm  {(C / f) ** 2 / 4 / math.pi * 1e4:4.0f} cm2")
 
 
 def modes():
     print("First sideways mode of a flat round chamber as wide as the cone, 1.841 c / (2 pi a)")
-    for n, s in CONES.items(): a = math.sqrt(s / math.pi) / 100; f = 1.8412 * C / 2 / math.pi / a; print(f"  {n:7s} {f:5.0f} Hz   over the crossover: " + ", ".join(f"{x} Hz {f / x:.2f} x" for x in (475, 600, 1000)))
+    for n, s in CONES.items(): a = math.sqrt(s / math.pi) / 100; f = 1.8412 * C / 2 / math.pi / a; print(f"  {n:7s} {f:5.0f} Hz   over the crossover: " + ", ".join(f"{x} Hz {f / x:.2f} x" for x in (475, 600, 750, 1000, 1200, 1500)))
 
 
 def port_corner(litres, cm2, n=2, wall=.012):
@@ -47,7 +47,8 @@ def mouth():
 def spacing():
     print("Woofer in the open: smallest spacing = horn B1 half height to its lip 143 mm + opening radius + strip. Null = first angle below the axis where equal, in-step sources cancel")
     for n, r in (("12 in", 141.5), ("10 in", 115.0)): print(f"  {n}: " + ", ".join(f"strip {t} mm {143 + r + t:.0f} mm" for t in (15, 35, 55)))
-    for S in (250, 275, 300, 340): print(f"  {S} mm, half a wavelength at {C / 2 / S * 1e3:.0f} Hz: " + ", ".join(f"{f} Hz " + (f"{math.degrees(math.asin(C / f / 2 / S * 1e3)):.0f} deg" if C / f / 2 / S * 1e3 < 1 else "none") for f in (475, 500, 550, 600, 700, 800)))
+    print("  spacing of 0.6 to 0.75 wavelengths: " + ", ".join(f"{f} Hz {.6 * C / f * 1e3:.0f} to {.75 * C / f * 1e3:.0f} mm" for f in (700, 750, 800, 900, 1000, 1200, 1500)))
+    for S in (250, 275, 300, 310, 340): print(f"  {S} mm, half a wavelength at {C / 2 / S * 1e3:.0f} Hz: " + ", ".join(f"{f} Hz " + (f"{math.degrees(math.asin(C / f / 2 / S * 1e3)):.0f} deg" if C / f / 2 / S * 1e3 < 1 else "none") for f in (475, 500, 550, 600, 700, 800)))
     print(f"  recess of 20 mm at 475 Hz: 1/{C / 475 / .02:.0f} of a wavelength; 57 mm at 1500 Hz: 1/{C / 1500 / .057:.0f}")
 
 
@@ -68,6 +69,10 @@ def section(path):
         q = np.array(q); print(f"  {zz:3d} mm: {4 * .5 * abs(np.sum(q[:-1, 0] * q[1:, 1] - q[1:, 0] * q[:-1, 1])) / 100:4.0f} cm2, {2 * q[:, 0].max():.0f} wide, {2 * q[:, 1].max():.0f} high")
 
 
+def openings():
+    print("Horn section 60 mm from the exit: a plain 75 x 60 degree cone from a 1-inch throat " + f"{(25.4 + 120 * math.tan(math.radians(37.5))) * (25.4 + 120 * math.tan(math.radians(30))) / 100:.0f} cm2 (B1: see the last table)")
+
+
 if __name__ == "__main__":
-    for part in (entry, modes, corners, traps, air, mouth, spacing, steps): part(); print()
+    for part in (entry, modes, corners, traps, air, mouth, spacing, openings, steps): part(); print()
     if len(sys.argv) > 1: section(sys.argv[1])

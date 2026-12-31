@@ -2,12 +2,19 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-31 02:50 UTC (30 December, 21:50 ET) - Correction: the open two-way crosses at 700 to 750 Hz, not 475
+
+- Owner asked why the crossover can't stay between 700 and 1500 Hz with the geometry adjusted. It can, up to about 1000 Hz with a direct woofer. The study had steered to 450 to 500 Hz because of the whole-speaker score, which checks the vertical angle of the horn alone from 2 kHz up and has no loading term.
+- Stored solves replayed with an ideal crossover ([table](handoffs/shape_tuning_roadmap_2026-12-31/crossover_replay.txt), arithmetic only): B1 over the 12-inch in the open at 310 mm, beam up and down from 800 Hz to 2 kHz: 700 Hz 56 +-3 degrees, 750 Hz 53 +-3, 900 Hz 56 +-6, 1000 Hz 56 +-13, 475 Hz 70 +-14. The real solve at 280 mm says the same.
+- Rule of thumb found: spacing 0.6 to 0.75 of a wavelength at the crossover. From about 1000 Hz up that needs multiple entry with 5 to 6.5-inch mids.
+- Pages 02, 03 and the README of the [roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md) corrected. No solve, no code change.
+
 ## 2026-12-31 01:50 UTC (30 December, 20:50 ET) - Owner rule: the woofer is never tucked. Study: one tuning method for horns, one-surface speakers and multiple entry
 
 - **Owner rule:** no woofer under or behind the horn's lip, nothing in front of the cone. In [AGENTS.md](../AGENTS.md). Two agents had proposed the tuck, this one in its draft too.
 - What the stored results say: the tuck paid only from 800 to 1130 Hz, next to an 800 Hz crossover (up and down 2.4 against 1.5 dB, then 1.4 against 0.7; from 1270 Hz up 0.8 against 0.8). B1 scores 2.13 with the 12-inch 340 mm below and 2.20 at 250 mm, each at its own best crossover of 350 to 400 Hz. The tuner had pulled the lip of the *open* body 15 mm over the cone by itself.
 - **[Roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md):** handle search and wave-back are the same method, only the slopes are found differently. Improvements in order, an open one-surface shape round horn B1 with a new run list, a port map for multiple-entry horns with a ladder, sources. Proposal, waits for the owner.
-- `main` lacks 46 commits in pull requests 95 to 98. Trial merges clash only in log and index pages.
+- `main` lacks 46 commits in pull requests 95 to 98 (47 since 02:12 UTC). Trial merges clash only in log and index pages.
 - Reading, arithmetic and geometry checks on stored meshes only. No solve, no change to solvers, scores or generators. Parent integrator: cloud session on `claude/confident-pasteur-zvhwsf`.
 
 ## 2026-12-29 01:30 ET - Guide: how many handle lines a horn needs, and where the diagonal goes

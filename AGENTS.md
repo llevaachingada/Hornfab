@@ -57,7 +57,8 @@ Owner, on the tuned one-surface bodies: "The woofer should not be tucked. It wil
   with `docs/handoffs/shape_tuning_roadmap_2026-12-31/scripts/free_view.py`.
 - **Out:** every layout with `fold: 1` (`tuck`, `tuck235`, `B`, `B265`, `B295`, `B115`, `W3`) and the runs on them in the one-surface run sheet of pull
   request 95. This rule also wins over "250 mm with the horn's lower lip cut" in that request's one-surface amendment.
-- **A null near the crossover is no reason to tuck.** Lower the crossover or take a smaller woofer. The 2026-12-15 spacing rule below was written for
+- **A null near the crossover is no reason to tuck.** Change the crossover, the woofer size or the height of the mouth. The owner would like to keep it between
+  700 and 1500 Hz; in the open a 12-inch fits that up to about 850 Hz, an 8-inch to about 1000. The 2026-12-15 spacing rule below was written for a 10-inch at
   900 to 1000 Hz. [Evidence and the open layout](docs/handoffs/shape_tuning_roadmap_2026-12-31/02_ONE_SURFACE.md).
 - Not covered, as the agent reads it: multiple-entry horns, where the cone plays into a closed chamber and out through ports, and a lip that runs round
   the woofer without covering it. **Open, ask the owner first:** a separate horn that hangs in front of the cone (2026-12-14 amendment below).

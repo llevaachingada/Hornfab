@@ -1,6 +1,6 @@
 # 03 Multiple entry: where the ports go, and the chamber behind them
 
-**Answer: one map of the horn shows where a port may sit. A crossover of 475 to 600 Hz makes room for it. Start with the map and its check, both small, and only after the open two-way is running.** 2026-12-31, planning only. Labels as in the [README](README.md).
+**Answer: one map of the horn shows where a port may sit. Multiple entry is the way to cross at 1000 to 1500 Hz, where a direct woofer sits too far away. That takes small mids and a horn that opens fast. With 8-inch cones, cross at 475 to 700 Hz. Start with the map and its check, both small, and only after the open two-way is running.** 2026-12-31, planning only. Labels as in the [README](README.md).
 Read first: the [method page in #96][method], which explains air spaces, rules and Boundary Lab. This page adds the port map, the low crossover and the chamber. New multiple-entry work is **paused** since 2026-11-12, so nothing here starts without the owner's yes.
 
 **The no-tuck rule and this page:** a cone under a lip plays into the room past an obstacle. Here the cone plays into a closed chamber and leaves through ports on purpose. My reading is that the rule does not touch it. Owner may correct.
@@ -24,36 +24,42 @@ Solve the bare horn once: the driver plays (`p` on the wall), then every listene
 
 **What it saves:** our October search moves six shape knobs, and every try is a solve. With the map only the two horn angles still need one. Port place, width, length and slide come from arithmetic (C).
 
-## Why the low crossover changes everything
+## What the crossover asks of the ports
 
-| | 475 Hz | 600 Hz | 1000 Hz | Source |
-|---|---:|---:|---:|---|
-| Quarter wave, counted from the diaphragm. Take off the driver's own length, about 35 mm | 181 mm | 143 | 86 | C |
-| Largest horn section at the entry (circle one wave round, Synergy patent) | 415 cm2 | 260 | 94 | C from P |
-| B1 reaches that section at | 170 mm | 144 | 95 | C |
-| 8-inch: first sideways chamber mode, over the crossover | **2.6 x** | 2.0 | 1.2 | C |
-| 10-inch: the same | 2.0 x | 1.6 | **0.96** | C |
+| | 475 Hz | 600 | 750 | 1000 | 1200 | 1500 | Source |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Quarter wave, counted from the diaphragm | 181 mm | 143 | 114 | 86 | 71 | 57 | C |
+| The same from the horn's start, with 35 mm inside the driver | 146 mm | 108 | 79 | 51 | 36 | 22 | C |
+| Largest horn section at the entry (circle one wave round, Synergy patent) | 415 cm2 | 260 | 166 | 94 | 65 | 42 | C from P |
+| 8-inch: first sideways chamber mode, over the crossover | **2.6 x** | 2.0 | 1.6 | 1.2 | 1.0 | 0.8 | C |
+| 6.5-inch | 3.3 x | 2.6 | 2.1 | **1.6** | 1.3 | 1.0 | C |
+| 5-inch | 4.1 x | 3.2 | 2.6 | 1.9 | **1.6** | 1.3 | C |
+
+Keep the mode at 1.5 times the crossover or more, unless two opposite exits cancel it (I). So: 8-inch to about 800 Hz, 6.5-inch to about 1000, 5-inch to about 1300.
 
 - **Further out is kinder to the treble.** Our own 1-D study: a notch of 18 dB with the port 20 mm from the throat, 9 at 50 mm, 2 to 4 from 70 to 125 mm, under 1 at 165 mm (C, October; a plain 90 x 60 cone with a 1-inch driver, so take the trend, not the numbers).
-- **The woofer's own limit moves down too.** Its sound runs back to the driver and returns out of phase: first null near 1420 Hz for a port at 95 mm, 1180 Hz at 125 mm, with 35 mm of duct in the driver (C, October). At a 475 Hz crossover that leaves more than an octave.
+- **The woofer's own limit moves down too.** Its sound runs back to the driver and returns out of phase: first null near 1420 Hz for a port at 95 mm, 1180 Hz at 125 mm, with 35 mm of duct in the driver (C, October). At 475 Hz that leaves more than an octave. At 1000 Hz the ports must sit within about 50 mm of the horn's start.
 
 ![Entry zone](figures/entry_zone.png)
 
-## First candidate, to argue about
+The picture compares the two ends for horn B1. At 1000 Hz B1 is the wrong horn, it is still too narrow where the ports must sit.
 
-Working name `MEH-A`. Nothing here is solved.
+## Two candidates, to argue about
 
-| Part | Start value | Why |
+Working names. Nothing here is solved.
+
+| Part | `MEH-A`, cross at 500 to 700 Hz | `MEH-B`, cross at 1000 to 1200 Hz |
 |---|---|---|
-| Horn | B1's wall | Best beam we have, 239 mm deep |
-| Compression driver | Same 1.4-inch coaxial as the two-way | One purchase, two speakers |
-| Woofers | 2 x 8-inch, one on top, one below | A 10-inch frame is about 260 mm, longer than the horn. Its chamber mode also sits lower |
-| Ports | Four slots, two per woofer, left and right of the middle, 100 to 140 mm from the exit | Inside the quarter wave at 475 Hz. At 600 Hz stay under 108 mm. Symmetric up and down |
-| Port area | 10 % of the cone area, search 7 to 15 % | Air speed 17 m/s at 105 dB and 60 Hz for 2 x 8-inch (C) |
-| Crossover | 450 to 600 Hz | Table above |
-| Behind the cones | One sealed or ported box each | Otherwise they push each other |
+| For | A front without a woofer on it, real bass | Your range, smaller horn |
+| Horn | B1's wall, 239 mm deep | **New.** It must open fast: at 60 mm B1 has only 33 cm2, a plain 75 x 60 cone from a 1-inch throat has 111 (C) |
+| Compression driver | 1.4-inch, good to the crossover | 1-inch |
+| Mids or woofers | 2 x 8-inch, one on top, one below. A 10-inch frame is about 260 mm, longer than the horn | 2 x 6.5-inch or 4 x 5-inch, and a separate woofer or sub |
+| Ports | Four slots, two per cone, left and right of the middle, 100 to 140 mm from the exit. Above 600 Hz stay under 108 mm | In the corners, 35 to 50 mm from the exit when counted from the diaphragm. JW Sound counted the quarter wave from the exit, 70 to 85 mm, and it worked |
+| Port area | 10 % of the cone area, search 7 to 15 %. Air speed 17 m/s at 105 dB and 60 Hz for 2 x 8-inch (C) | The same |
+| Behind the cones | One sealed or ported box each, otherwise they push each other | The same |
+| Built examples | None known here | JW Sound DH350, two 6.5-inch at 1.0 to 1.2 kHz. SAWMOD, two 5-inch at 1.6 kHz, ports 53.5 mm from the throat plane (P) |
 
-**It has to beat the plain speaker:** B1 over a 12-inch, 2.42 on the dense grid, deepest interference 9 dB at 60 degrees below the axis (M). If it does not, multiple entry is only a matter of size and looks.
+**It has to beat the plain speaker:** B1 over a 12-inch in the open, crossed at 700 to 750 Hz, 53 to 56 degrees up and down, +-3 ([02](02_ONE_SURFACE.md#the-crossover-700-to-750-hz)). If it does not, multiple entry is only a matter of size and looks.
 
 **Before selling one:** Danley's Synergy patent [US8284976][syn] is listed as active to November 2029, Harman's [US7134523][rbi] as expired in 2022 (Google's status, not legal advice).
 
@@ -82,7 +88,7 @@ What happens in there: the cone squeezes a thin layer of air (a spring), the air
 |---|---|---:|---|---|
 | **1** | Owner lifts the pause for stages 2 and 3, written into ACTIVE_STATE and AGENTS.md | 0 | A yes | |
 | **2** | **Check the map on a horn we know.** October's winner `ed11d2cd3acc` was solved with its port as a source. Make one map with the ports closed and predict that port's sound at every angle, then the treble notch | 1 to 2 | Within 2 % for the port, 1 dB for the notch | Over 5 %: wrong sign, area or unit. Fix before anything else |
-| **3** | One map on B1. Four pictures of the wall: woofer level, woofer spread, treble harm, timing against the driver | 2 | Owner picks three spots | No spot with treble harm under 3 dB: other horn, or bigger mouth |
+| **3** | One map on the candidate's horn. Four pictures of the wall: woofer level, woofer spread, treble harm, timing against the driver | 2 | Owner picks three spots | No spot with treble harm under 3 dB: other horn, or bigger mouth |
 | **4** | Flush ports at those three spots, chamber and woofers as a circuit, best filter. Then three wall steps with the ports in place | 3 + 6 | Beats B1 over the 12-inch by more than 0.15 on the same ruler | It does not: write it down and stop |
 | **5** | Chamber and canal alone, inside air only. Rules 1 to 7 | Small, inside only | Corner and level within 1 dB of the circuit up to 1.3 x the crossover | A ring below the corner that filler cannot move |
 | **6** | Whole speaker coupled in Boundary Lab, one driver group at a time, then summed | 2 to 4 | Agrees with stage 4 within 1 dB | |
@@ -107,7 +113,7 @@ Before stage 4 look at the October score: `lw_resid` was 7.8 of its 9.5 points. 
 ## Stop signs
 
 - [ ] A port drawn before the map was looked at.
-- [ ] A crossover near 1 kHz with a 10-inch or larger woofer.
+- [ ] A crossover near 1 kHz with an 8-inch or larger cone.
 - [ ] One exit at the side of a chamber.
 - [ ] "Louder" as the goal of a chamber.
 - [ ] A treble result without the holes in the model.
