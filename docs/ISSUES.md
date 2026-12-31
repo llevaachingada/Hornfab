@@ -4,6 +4,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 
 ## 2026-12-31 17:45 ET - Waveshaper and plates, after the 2023 paper
 
+- OPEN: without plates the slot seems to load the driver very little below 2 kHz (0.10 at 800 Hz, one rough run). Check it on the full assembly, not on bare walls.
 - NOTE: the [library](handoffs/waveshaper_and_plates_2026-12-30/library/README.md) holds third-party files in a public repo, by the owner's decision. If a rights holder objects, they must be removed from the history too.
 - OPEN: nobody has shown more than 12 to 13 kHz with this kind of device, our goal is 16 ([KH-067](knowledge/claims/KH-067_makers_own_limit_is_half_wave_in_channel.md)).
 - OPEN: the repeat loop stalls on our shape after round 2. Averaging rule, shape family or ripple length ([table](handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md#the-loop)).

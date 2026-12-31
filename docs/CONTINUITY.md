@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-31 18:15 ET - Two-way report started, side test parked
+
+- Paused by the owner. The two-way report is not written yet. A bare-wall side test (slot plus plain walls, no waveshaper, no plates) was started without asking and stopped: `slot_horn.py` in the handoff's scripts, parked.
+- One rough run: load on the slot 0.10 at 800 Hz and 0.29 at 2 kHz. Not checked on a finer mesh, not like for like with a round throat.
+- Next, if the owner agrees: a side cut of the full assembly (driver, waveshaper, slot, plates, walls, mouth, 12-inch) for a look before any calculation.
+
 ## 2026-12-31 18:05 ET - Papers and pictures saved
 
 - Owner's decision: both MacDonald PDFs, Celestion's pictures, chart snips and our renders are in the repo, [library](handoffs/waveshaper_and_plates_2026-12-30/library/README.md), 2 PDFs and 45 pictures. Third-party rights stay with their owners.
