@@ -200,11 +200,19 @@
     authors: L. MacDonald
     venue: University of Salford
     landing_url: https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides
-  access_status: excerpt_seen
+  aliases: ["MacDonald dissertation", "MacDonald thesis", "circle to square converter", "channel-wedge"]
+  access_status: full_text_read
   rights: unknown
-  access_observations: [{level: excerpt_seen, on: 2026-12-30, note: "abstract sentences from search excerpts; the repository refuses automated reading"}]
+  access_observations:
+    - {level: excerpt_seen, on: 2026-12-30, note: "abstract sentences from search excerpts; the repository refuses automated reading"}
+    - {level: full_text_read, on: 2026-12-30, note: "owner-supplied PDF, 122 pages, text, all figures and Appendix A (Oclee-Brown, 'A method for numerically testing if an acoustical waveguide admits one-parameter waves') read. Not stored in the repo, not redistributable", proof: "sha256 c01de4cee59f9a60515cf5f8108549a0295bb7180d595d09c819400028cbabb1"}
+  dossier_refs:
+    - docs/handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md
+  corrections:
+    - "Eq 13 and appendix 3.5 define stretch as the reciprocal of what every chart and Eq 35 use. Figure 100: legend and text disagree, the text is right (our rebuild). The gap correction uses the sheet before rippling (Figure 86)."
   independence_group: macdonald_oclee_brown_waveguide_line
-  what_source_actually_establishes: "Per its abstract: path length against height for triangular and sinusoidal corrugations, on shell models, then thickened 3D parts."
+  what_source_actually_establishes: "A complete method for thin passages: Laplace on the middle surface, ripple height from front spacing, gap from strip width, check with the wave equation. Four worked shapes, among them ring to slot (16 to about 3 dB) and channel to wedge (19 to 0.6 dB). Sine beats triangle, thin gaps beat thick ones."
+  what_it_does_not_establish: "Simulation only: no part built or measured, no losses, no driver or nose cone, no plate stack, no beam, one pass without iteration. Level is scored, phase is not. Same group as the patent, so no independent confirmation of it."
 
 - id: SRC-IOA-24004
   type: conference_paper

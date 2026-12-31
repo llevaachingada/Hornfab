@@ -35,8 +35,9 @@ Lensguide splits the wave into thin channels and sends the edges over small hill
 |---|---|
 | Decide or plan something in this repo | [02_REPO_INTEGRATION](02_REPO_INTEGRATION.md): problem by problem, test ladder, rules for agents |
 | Understand the physics, the recipe, the limits, the patents, the sources | [01_DOSSIER](01_DOSSIER.md) |
-| See or repeat the numbers | [Checks](../../../evidence/lensguide_checks_2026-12-30/README.md) |
-| Cite a single fact | Claims [KH-060](../../../knowledge/claims/KH-060_two_wall_fields_give_1p_in_thin_channels.md), [KH-061](../../../knowledge/claims/KH-061_convex_exit_front_narrows_in_slow_throat.md), [KH-062](../../../knowledge/claims/KH-062_fitted_front_must_be_carried_past_the_turn.md), [KH-063](../../../knowledge/claims/KH-063_cheap_launch_metrics_do_not_rank_open_horns.md); older boundary claim [KH-010](../../../knowledge/claims/KH-010_thin_channel_not_open_horn.md) |
+| See or repeat the numbers | [Checks](../../../evidence/lensguide_checks_2026-12-30/README.md), and [MacDonald's method rebuilt](../../../evidence/macdonald_method_checks_2026-12-30/README.md) |
+| Use the method behind it | [Dissertation findings](../../../handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md) |
+| Cite a single fact | Claims [KH-060](../../../knowledge/claims/KH-060_two_wall_fields_give_1p_in_thin_channels.md), [KH-061](../../../knowledge/claims/KH-061_convex_exit_front_narrows_in_slow_throat.md), [KH-062](../../../knowledge/claims/KH-062_fitted_front_must_be_carried_past_the_turn.md), [KH-063](../../../knowledge/claims/KH-063_cheap_launch_metrics_do_not_rank_open_horns.md), [KH-064](../../../knowledge/claims/KH-064_metric_loop_reproduces_and_scales.md), [KH-065](../../../knowledge/claims/KH-065_thick_gap_shortens_ripple_path.md), [KH-066](../../../knowledge/claims/KH-066_narrow_slot_needs_no_plates_for_80_degrees.md); older boundary claim [KH-010](../../../knowledge/claims/KH-010_thin_channel_not_open_horn.md) |
 
 ## Words
 

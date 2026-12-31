@@ -5,6 +5,8 @@ Labels: **V** read in a source. **S** our simulation. **C** calculated here. **I
 
 **How to use this page:** it holds questions, leads and starting numbers. It is not an answer. Where a lead turns out wrong, say so and replace it.
 
+**Update 21:30 ET:** the dissertation is read. It answers Q2, A1, A2, A4, A5, B1, B3 and most of B7 ([list](03_DISSERTATION_FINDINGS.md#questions-of-the-brief-answered)). Sections 4 and 5 below are replaced by [04_PLAN](04_PLAN.md). Still open: Q4, A3 nose, A6 distortion, A7 seam and mounting, B2, B4, B5, B6.
+
 ## 1. The joint: how to separate the parts
 
 The natural cut is the slot: Part A ends there, Part B begins there. Each side can then be designed and tested alone, like two trades working to one interface drawing.
@@ -30,10 +32,10 @@ The natural cut is the slot: Part A ends there, Part B begins there. Each side c
 | Way | Path difference inside Part A | Extra path in the outer channels of Part B | Note |
 |---|---|---|---|
 | Flat slot 165 mm, plates level | 32 mm at 90 mm depth | none | Celestion. **Does not give 50 degrees:** one box beams 11 degrees up and down at 12.7 kHz |
-| **Curved slot, about 95 mm tall, plates fanned** | **3 mm** at 85 mm depth | small | Patent Figures 6 and 11. The waveshaper gets much easier |
+| **Curved slot, about 95 mm tall, plates fanned** | 3 mm at 85 mm depth **from a point; about 8 mm from a real 40 mm ring** | small | Patent Figures 6 and 11 |
 | Flat slot, plates delay the outer channels | 32 mm, or bought | 18 mm for 165 mm tall, 10 mm for 95 | Would fit a bought driver with a flat slot |
 
-A flat slot of 95 mm would need 12 mm. So **curving the slot cuts the waveshaper's job to about a quarter.** Check this with real geometry.
+A flat slot of 95 mm would need 12 mm from a point. **Checked with real geometry, and the first conclusion was wrong:** from a 40 mm ring, after shaping, the flat 95 mm slot needs about 5 mm of extra path and the curved one about 8. Both end near 3 dB after one pass. Curved stays my lean because it brings the 50 degrees with it, not because it is easier.
 
 ## 2. Part A, the waveshaper
 
@@ -73,7 +75,7 @@ Starting numbers, **C**: half wavelength 10.7 mm at 16 kHz and 8.6 at 20. Growth
 | B6 | Where may the plates end, and what happens when the slices join again? |
 | B7 | Is the plate part worth it at all if the slot is only 20 mm wide? Compare with plain walls opening from the slot. **Ask this early** |
 
-## 4. Optimization: what to use when (to be tested, not settled)
+## 4. Optimization: what to use when (replaced by [04_PLAN](04_PLAN.md#which-model-when))
 
 | Level | Model | Good for | Speed | Cannot see |
 |---|---|---|---|---|
@@ -85,7 +87,7 @@ Starting numbers, **C**: half wavelength 10.7 mm at 16 kHz and 8.6 at 20. Growth
 
 Questions: does the metric loop (2) alone reach the target, as its authors say? When does an adjoint pay off? Bernland and Berggren used one on phase plugs; our own page for open walls is `docs/knowledge/ADJOINT_METHOD.md` on the PR 97 branch. Which score: path error first, then level, then impedance? Which numbers stop the loop?
 
-## 5. Workflow to confirm or replace
+## 5. Workflow to confirm or replace (replaced by [04_PLAN](04_PLAN.md#in-ten-lines))
 
 | Step | Question | Pass |
 |---|---|---|
@@ -97,7 +99,7 @@ Questions: does the metric loop (2) alone reach the target, as its authors say? 
 | 6 | Together, then walls and mouth, then the 12-inch | Beam 80 x 50, steady; load; match |
 | 7 | Print and measure | See below |
 
-**Something useful early (I).** Print Part A alone and slide a small microphone along the slot. Level and phase from 1 to 16 kHz show in an afternoon whether the principle works with a real driver. No horn needed. Second idea: buy a driver with a rectangular exit and build only Part B. Weigh both.
+**Something useful early (I).** Print Part A alone and move a small microphone along the slot, **just outside it**: MacDonald warns that a microphone inside a thin channel disturbs the wave. Level and phase from 1 to 16 kHz show whether the principle works with a real driver. Compare with the same part simulated in the open room. Second idea: buy a driver with a rectangular exit and build only Part B. Weigh both.
 
 ## 6. Reading list
 
@@ -121,9 +123,9 @@ Questions: does the metric loop (2) alone reach the target, as its authors say? 
 
 | Priority | Paper | Page | Why |
 |---|---|---|---|
-| **1** | MacDonald, thesis, Salford 2022, *Metric-based optimisation of acoustic lenses and waveguides* | [record](https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides) | The full method with test cases. The single most useful text |
-| **1** | MacDonald, Oclee-Brown, Hargreaves, 2022, *Metric based development of acoustic lenses and waveguides* | [record](https://salford-repository.worktribe.com/output/1318281/metric-based-development-of-acoustic-lenses-and-waveguides) | Short version |
-| **1** | MacDonald and others, Reproduced Sound 2024, *Iterative metric-based waveguide optimisation* | [IOA](https://www.ioa.org.uk/conference-proceeding/reproduced-sound-2024/l-macdonald-j-oclee-brown-m-dodd-j-hargreaves-iterative-metric-based-waveguide-optimisation) | The loop, applied to line arrays |
+| **Done** | MacDonald, dissertation, Salford 2022 | [record](https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides) | Supplied by the owner, [read in full](03_DISSERTATION_FINDINGS.md) |
+| 3 | MacDonald, Oclee-Brown, Hargreaves, 2022, *Metric based development of acoustic lenses and waveguides* | [record](https://salford-repository.worktribe.com/output/1318281/metric-based-development-of-acoustic-lenses-and-waveguides) | Short version of the dissertation, no longer urgent |
+| **1** | MacDonald and others, Reproduced Sound 2024, *Iterative metric-based waveguide optimisation* | [IOA](https://www.ioa.org.uk/conference-proceeding/reproduced-sound-2024/l-macdonald-j-oclee-brown-m-dodd-j-hargreaves-iterative-metric-based-waveguide-optimisation) | **Now the most useful one:** how to repeat the loop, which the dissertation leaves open |
 | 2 | Same title, AES 155, 2023 | [AES 22300](https://aes2.org/publications/elibrary-page/?id=22300) | The loop, first published |
 | 2 | Dodd, Oclee-Brown, AES 153, 2022 | [AES 21894](https://aes.org/publications/elibrary-page/?id=21894) | The 1P waveguide idea by the inventors |
 | 3 | Dodd, Oclee-Brown, compression driver phase plugs with concentric channels | [IOA file, 404 for an agent](https://www.ioa.org.uk/system/files/proceedings/m_dodd_j_oclee-brown_a_new_methodology_for_the_acoustic_design_of_compression_driver_phase-plugs_with_conce.pdf) | Why equal paths alone are not enough |

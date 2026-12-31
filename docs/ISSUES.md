@@ -2,16 +2,24 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-30 21:45 ET - Waveshaper and plates, after the dissertation
+
+- OPEN, owner: OK for the [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), curved slot, "no plates" as a fair outcome, driver.
+- OPEN: at the top and bottom seam the ripples push the two halves of the waveshaper into each other. MacDonald's model leaves this out too ([plan, holes](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md#known-holes-and-risks)).
+- OPEN: the nose from a 36 mm round exit to the ring. Not in the dissertation, first ring mode at 11.6 kHz.
+- OPEN: evenly spaced ripples reflect like a grating, load 0.64 at 10 kHz with 5 ripples. Uneven spacing helps a little.
+- OPEN: is the plate part needed from a slot of 15 mm or less? Flat model says no ([KH-066](knowledge/claims/KH-066_narrow_slot_needs_no_plates_for_80_degrees.md)), 3D test is plan step 6.
+
 ## 2026-12-30 18:55 ET - Waveshaper and plates
 
-- OPEN, owner: slot flat or curved to 50 degrees, which driver, make or buy the waveshaper ([open decisions](handoffs/waveshaper_and_plates_2026-12-30/README.md#open-decisions-nobody-has-answered-these-yet)).
+- MOVED UP: slot shape, driver, make or buy.
 - OPEN: horn B1 at 12.7 kHz, 61 degrees in the CPU model against 70 in the GPU archive. Not cured by a finer throat. No ranking against B1 above 11 kHz until it is ([check](handoffs/waveshaper_and_plates_2026-12-30/01_WHAT_WAS_TRIED.md#trust-check-on-the-cpu-model)).
 - OPEN: no mesh route yet for a curved start or for thin plates. The pinned mesher stops with prohibited facet pairs.
 
 ## 2026-12-30 16:20 ET - Lensguide research
 
 - CLOSED: throat insert. Ceiling test run on the CPU, then the owner chose the whole device ([handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md)).
-- OPEN, owner: four papers could not be read by an agent (AES 21894 and 22300, Salford thesis, IOA 2024). A download would settle Celestion's own error limits.
+- OPEN, owner: three papers could not be read by an agent (AES 21894 and 22300, IOA 2024). The 2024 one is the most useful now. The Salford dissertation came from the owner and is read.
 - OPEN, owner: the GP Acoustics patent is live in the US, UK, Japan and China, and Europe announced a grant on 2026-12-04. Ask a patent lawyer before an insert of this kind is shared or sold.
 - OPEN: when PR 97 merges, add to its KH-053 that it holds for one open surface, not for thin channels ([KH-060](knowledge/claims/KH-060_two_wall_fields_give_1p_in_thin_channels.md)).
 - CLOSED: was the R5 cap result a sign mistake? No ([KH-061](knowledge/claims/KH-061_convex_exit_front_narrows_in_slow_throat.md)).

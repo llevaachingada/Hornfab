@@ -135,7 +135,7 @@ Restated from US11626098B2. **V** Our own numbers are marked.
 9. **Repeat** on the corrected shape: the fronts moved a little.
 10. **Fine tune** crest height, spacing and edges on the outlet response.
 
-MacDonald's version runs steps 5 to 8 as an automatic loop with "stretch" and "flare" as the error signals and checks with a full wave solve at the end. **P** (abstracts)
+MacDonald's version runs steps 5 to 8 as an automatic loop with "stretch" and "flare" as the error signals and checks with a full wave solve at the end. **V**, dissertation read in full later the same day: [findings](../../../handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md), [our rebuild](../../../evidence/macdonald_method_checks_2026-12-30/README.md).
 
 ### Reference cases to test any implementation against
 
@@ -154,7 +154,7 @@ One slip in the patent: it says that at 3.4 kHz "the wavelength is equal to the 
 
 | Knob | Range | Why | Source |
 |---|---|---|---|
-| Gap | 2 to 15 mm, better 5 to 12, about 7 | Below half a wavelength at the top: 8.5 mm for 20 kHz, 10.7 for 16 kHz. The patent notes ripple from a quarter wavelength on | **V, C** |
+| Gap | 2 to 15 mm, better 5 to 12, about 7. **Where there are ripples: 5.4 mm or less for 16 kHz, and a ripple length of at least 5 to 7 gaps** ([KH-065](../../../knowledge/claims/KH-065_thick_gap_shortens_ripple_path.md)) | Below half a wavelength at the top: 8.5 mm for 20 kHz, 10.7 for 16 kHz. The patent notes ripple from a quarter wavelength on | **V, C** |
 | Crests along the path | About one per 1 to 2 wavelengths at the top frequency | 29 mm pitch gave 1.3 dB to 20 kHz, 19 mm gave 0.8 | **C** |
 | Crest shape | Straight flanks with rounded tops, 5 mm radius in the patent | A crest top adds no path, so keep it under half a wavelength long | **V** |
 | Spacing | Uneven spacing is allowed and worth trying | Even spacing gave a 10 dB spike in the 180 degree case | **V, I** |
@@ -199,7 +199,7 @@ Read level: excerpts, except the GP patent (full) and the 2026 Harman applicatio
 
 ## 9. How practitioners judge such parts
 
-- Evenness of level **across the outlet** of the part itself, before any horn is added (MacDonald and others). **P**
+- Evenness of level **across the outlet** of the part itself, before any horn is added: even push in, plain load out, loudest minus quietest point from 1 to 20 kHz (MacDonald, dissertation p. 85). **V**
 - Front error under a quarter wavelength at the top frequency (Harman US9571923B2, citing the L-Acoustics array criteria). **V**
 - Then beam against frequency, and response at every angle inside the coverage.
 - **No independent listening or measurement of Lensguide was found.** Forum talk on fins and curved-front plugs in horns is thin and mixed: one builder reports that a gap did more than the fins, another that the exit front matters only near wavelengths the size of the throat. **U** (search excerpts only; the forum blocks automated reading)
@@ -225,7 +225,7 @@ The owner's brief was a good map. These points changed after reading the sources
 - Does anything of this survive a real driver above 13 kHz? Needs a measured exit front.
 - How much do plate edges, print roughness and joints cost? Not in any source found.
 - Can one insert serve H and V with different path debts? Drawn in the patent, no data.
-- Full texts of the 2022, 2023 and 2024 papers and the thesis. If the owner can download them, put them in `scratch/papers/`, which git ignores, and raise the read level in [sources.yaml](../../../knowledge/sources.yaml).
+- Full texts of the 2022, 2023 and 2024 papers. The dissertation has been read. If the owner can download the others, put them in `scratch/papers/`, which git ignores, and raise the read level in [sources.yaml](../../../knowledge/sources.yaml).
 
 ## 12. Sources
 
@@ -245,7 +245,7 @@ Read level and hashes are in [sources.yaml](../../../knowledge/sources.yaml). Al
 | Institute of Acoustics, Reproduced Sound 2024 report | Section | https://www.ioa.org.uk/bulletins/2025-march-april-acoustics-bulletin/reproduced-sound-2024 |
 | MacDonald and others, AES 155, No. 146, 2023 | Search excerpt | https://aes.org/publications/elibrary-page/?id=22300 |
 | Dodd, Oclee-Brown, AES 153, Express Paper 14, 2022 | Search excerpt | https://aes.org/publications/elibrary-page/?id=21894 |
-| MacDonald, thesis, Salford 2022 | Search excerpt | https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides |
+| MacDonald, dissertation, Salford 2022 | **Full**, owner-supplied PDF | https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides |
 | Voishvillo, Thony, US20260149917A1 | Text up to the area equations, all plots | https://patents.google.com/patent/US20260149917A1/en |
 | GP Acoustics, *Compression drivers*, US20250168563A1 | Abstract and part | https://patents.google.com/patent/US20250168563A1/en |
 | Heil, US5163167A | Excerpts | https://patents.google.com/patent/US5163167A/en |
@@ -260,4 +260,4 @@ Read level and hashes are in [sources.yaml](../../../knowledge/sources.yaml). Al
 | Berggren and others, *A better compression driver?*, 2024 | Sections | https://arxiv.org/pdf/2403.17963 |
 | Moleron, Serra-Garcia, Daraio, 2015 | Abstract | https://arxiv.org/pdf/1511.05594 |
 
-**Refused automated reading, so not read:** AES library, Salford repository, ResearchGate, Institute of Acoustics paper pages (login), Southampton repository (Oclee-Brown's thesis), diyAudio (browser check).
+**Refused automated reading, so not read:** AES library, Salford repository (the dissertation came from the owner), ResearchGate, Institute of Acoustics paper pages (login), Southampton repository (Oclee-Brown's thesis), diyAudio (browser check).

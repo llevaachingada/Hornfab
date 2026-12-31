@@ -2,6 +2,15 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-30 21:45 ET - MacDonald's dissertation read, method rebuilt, plan for waveshaper and plates
+
+- Owner supplied the PDF (122 pages, not in the repo). It holds the recipe for both parts: steady-flow fronts, sine ripples where the way is short, gap trim, wave check. [Findings](handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md), [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), waits for the owner.
+- **Rebuilt on the CPU:** his twelve curves come out within 0.1 to 0.9 dB (median), his ring-to-slot part at 3.7 dB worst in 3D against his 3. [Checks](evidence/macdonald_method_checks_2026-12-30/README.md).
+- **At our size, one pass:** ring 40, slot 95 mm on a 50 degree arc, depth 85, 5 ripples, 4 mm gap: 10.7 to 3.1 dB up to 16 kHz. Ten frequencies had missed a 4.9 dB peak with 4 ripples; 40 are used now.
+- **Corrected:** "curving the slot cuts the waveshaper's job to a quarter" was wrong for a real ring. Curved needs about 8 mm of extra path, flat about 5.
+- **New:** a thick gap shortens a ripple's path (KH-065); from a 15 mm slot plain walls do as well as rippled plates to 18 kHz in a flat model (KH-066, hypothesis); method claim KH-064. His stretch formula is the reciprocal of his charts.
+- Unsolved: the nose from the round driver exit to the ring, and the top and bottom seam. No GPU, no project code, no score change.
+
 ## 2026-12-30 18:55 ET - Celestion-type waveguide: first draft void, handoff for research on both parts
 
 - Owner wants the whole device for 80 x 50 over a 12-inch, not an insert. **Correction, owner:** the teal waveshaper between driver and plates was missing from the draft. It is a second rippled part, not a tube.

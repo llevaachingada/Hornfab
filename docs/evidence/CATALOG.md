@@ -21,6 +21,8 @@ Companion catalogs: [research by topic](../research/README.md) ·
 
 - [Signed body sculpting](fold_study_2026-12-10/README.md) - 2026-12-10 - **PROVISIONAL**: 100 saved screens, 45 matched pairs, 5/5 neutral parity; W1 A/B unchanged, finish V out3 improves 3.39 -> 2.82 deg; D-11 non-poolable; literature, CPU audit and follow-on proposal.
 
+- [docs/evidence/macdonald_method_checks_2026-12-30/](macdonald_method_checks_2026-12-30) - 2026-12-30 - CPU only: MacDonald's path-and-gap method rebuilt, his curves come out within 0.1 to 0.9 dB; first pass of a ring-to-slot waveshaper at our size 10.7 to 3.1 dB up to 16 kHz with a 4 mm gap; thick gaps shorten a ripple's path; from a 15 mm slot plain walls do as well as rippled plates to 18 kHz in a flat model.
+
 - [docs/evidence/lensguide_checks_2026-12-30/](lensguide_checks_2026-12-30) - 2026-12-30 - CPU only: corrugated thin channels cut the front error from 12.3 to 0.8 dB; R5 confirmed by a second method; **negative:** path debt and a round-horn model do not rank open horns, plates do not raise loading at 900 Hz.
 
 - [docs/evidence/throat_loading_coupling_2026-11-27/](throat_loading_coupling_2026-11-27) — 2026-11-27 — CPU-only release: bb_h policy mismatch (h065 study fail +0.0270 @ 896.28 Hz; v11/gate pass), loading/source contract, 18-driver registry, coupling pilot, policy audit, WP6 R0; no solve.

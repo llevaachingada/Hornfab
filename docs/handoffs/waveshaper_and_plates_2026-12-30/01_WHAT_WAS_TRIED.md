@@ -40,6 +40,10 @@ Kept out of the repo because it is public. Open them:
 - Why it is fat in the middle: the way to the middle of the slot is shorter than the way to its ends. The belly forces a detour, the ripples correct the rest. **I**. Patent text on Figure 5 says only the beginning and end needed ripples there. **V**
 - The driver is a "modified" one. Patent Figures 5 to 7 all start from a **ring**, not a disc. **V** A normal 1.4-inch driver has a round exit, so our core would need a pointed nose. **I**
 
+![How the sound passage changes inside the waveshaper](figures/waveshaper_passage.png)
+
+**Backed up later the same evening (C):** a shape search at Celestion's rough size, ring 40, slot 165, depth 90 mm, grew a 36 mm belly in the middle by itself ([check 9](../../evidence/macdonald_method_checks_2026-12-30/README.md)).
+
 | Patent figure | In | Out | For us |
 |---|---|---|---|
 | 5 | Ring | Flat rectangle, larger area | Celestion's case |
@@ -103,7 +107,7 @@ Horn B1, stored GPU answer against this model, side to side x up and down. **S**
 
 ![Old draft, channel section](figures/old_draft_channels.png)
 
-**Keep: a direct way to equal paths** ([shape.py](scripts/shape.py)). Draw smooth lines from inlet to outlet front. Take the longest as the target. Give every other line ripples just tall enough to reach that length. Every path came out equal to within a thousandth of a millimetre. This is geometry, not a wave solve: it ignores that sound cuts corners in wide gaps, and it leaves the area condition unchecked. **C**
+**Replaced by the [dissertation's loop](03_DISSERTATION_FINDINGS.md), which also handles the area. Kept as a record: a direct way to equal paths** ([shape.py](scripts/shape.py)). Draw smooth lines from inlet to outlet front. Take the longest as the target. Give every other line ripples just tall enough to reach that length. Every path came out equal to within a thousandth of a millimetre. This is geometry, not a wave solve: it ignores that sound cuts corners in wide gaps, and it leaves the area condition unchecked. **C**
 
 | Lesson | Number |
 |---|---|

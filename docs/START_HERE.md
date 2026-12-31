@@ -36,7 +36,7 @@ or heuristic across typologies.
 | Find a tool or exact command | [TOOLS.md](TOOLS.md) |
 | Find the code behind a concept | [CODE_MAP.md](CODE_MAP.md) |
 | Understand Lensguide, 1P waves, corrugated channels, or a curved front at the driver | [Lensguide research](research/typologies/lensguide_1p_2026-12-30/README.md) |
-| Design or research a waveshaper with rippled plates (Celestion type) | [Handoff: two parts, one joint](handoffs/waveshaper_and_plates_2026-12-30/README.md) |
+| Design or research a waveshaper with rippled plates (Celestion type) | [Handoff: two parts, one joint](handoffs/waveshaper_and_plates_2026-12-30/README.md), [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md) |
 | Find a guide | [INDEX.md](INDEX.md), section “Guides” |
 | Integrate QD shortlists into the GUI / reuse GUI seams | [QD GUI map (2026-12-22)](handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md), then [runbook](handoffs/qd_gui_integration_2026-12-17/00_RUNBOOK.md) + [design](handoffs/qd_gui_integration_2026-12-17/01_DESIGN.md) |
 | Work with Boundary Lab, the main window | [The link: install, use, contract](guides/BOUNDARY_LAB_LINK.md). Which tool owns a job: [what each tool has](handoffs/boundary_lab_integration_2026-12-25/02_WHAT_EACH_TOOL_HAS.md) |
