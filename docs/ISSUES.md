@@ -10,7 +10,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN, owner: does "never tucked" also cover a separate horn that hangs in front of the cone? The amendment of 2026-12-14 allows the overlap.
 - OPEN: the one-surface lane starts from horn `3c0f5201c601` and crosses at 800 Hz, the two-way lane found B1 and 400 to 600 Hz best. Neither page names the other.
 - OPEN: **the whole-speaker score with free DSP (`system_best.py`, pull request 97) prefers 400 to 600 Hz partly because of what it does not see.** Its beam term is the horn alone, up and down only from 2 kHz up, and it has no loading term (B1: 0.18 at 500 Hz, 0.32 at 755). Replayed, 700 to 750 Hz holds the vertical beam far better ([table](handoffs/shape_tuning_roadmap_2026-12-31/crossover_replay.txt)). Add the angle of the sum from the crossover up, and loading.
-- OPEN: near 700 Hz the bare 12-inch is 100 to 140 degrees wide side to side, the horn about 90. No open flare has been solved with B1 yet.
+- OPEN: at 700 to 750 Hz the bare 12-inch is 130 to 135 degrees wide side to side, the horn 90 to 92. No open flare has been solved with B1 yet.
 - OPEN: the status of multiple-entry work (paused 2026-11-12) is written only in an old backlog page, the card and pull request 96.
 
 ## 2026-12-29 01:30 ET - Handle lines and the diagonal

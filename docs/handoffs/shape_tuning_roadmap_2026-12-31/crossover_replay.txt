@@ -30,6 +30,11 @@ E. 8-inch in the open at 253 mm (the 10-inch's field, moved)
   cross  900 Hz, 48 dB/oct | up and down 1.99 dB,  47 to  68 deg, mean 61 +-8 | side to side 1.05 dB, 76 to 94
   cross 1000 Hz, 48 dB/oct | up and down 2.36 dB,  44 to  66 deg, mean 55 +-8 | side to side 1.19 dB, 76 to 111
   cross 1200 Hz, 48 dB/oct | up and down 3.73 dB,  38 to  56 deg, mean 45 +-6 | side to side 1.62 dB, 75 to 180
+Horn and woofer alone in that real solve, full degrees
+  horn    side to side: 599 Hz 107, 635 Hz 101, 673 Hz 95, 713 Hz 92, 755 Hz 90, 800 Hz 89, 848 Hz 86, 898 Hz 83, 951 Hz 79, 1008 Hz 76, 1068 Hz 75, 1131 Hz 76, 1199 Hz 76, 1270 Hz 75, 1345 Hz 75, 1425 Hz 76, 1510 Hz 76, 1600 Hz 78, 1695 Hz 81
+  horn    up and down : 599 Hz 178, 635 Hz 164, 673 Hz 146, 713 Hz 138, 755 Hz 134, 800 Hz 134, 848 Hz 130, 898 Hz 118, 951 Hz 88, 1008 Hz 81, 1068 Hz 79, 1131 Hz 76, 1199 Hz 72, 1270 Hz 68, 1345 Hz 66, 1425 Hz 64, 1510 Hz 61, 1600 Hz 58, 1695 Hz 58
+  12-inch side to side: 599 Hz 154, 635 Hz 148, 673 Hz 141, 713 Hz 135, 755 Hz 130, 800 Hz 124, 848 Hz 119, 898 Hz 118, 951 Hz 115, 1008 Hz 108, 1068 Hz 103, 1131 Hz 102, 1199 Hz 104, 1270 Hz 106, 1345 Hz 103, 1425 Hz 97, 1510 Hz 87, 1600 Hz 79, 1695 Hz 72
+  12-inch up and down : 599 Hz 180, 635 Hz 158, 673 Hz 144, 713 Hz 132, 755 Hz 123, 800 Hz 119, 848 Hz 124, 898 Hz 136, 951 Hz 144, 1008 Hz 146, 1068 Hz 134, 1131 Hz 122, 1199 Hz 116, 1270 Hz 97, 1345 Hz 101, 1425 Hz 100, 1510 Hz 78, 1600 Hz 76, 1695 Hz 75
 F. Beam up and down at 310 mm, full degrees
   Hz         504  534  566  599  635  673  713  755  800  848  898  951 1008 1068 1131 1199 1270 1345 1425 1510 1600 1695 1796 1903 2016 2136 2263 2397 2540 2691 2851 3020 3200 3390 3592 3805 4032
   cross  475  76   72   72   74   78   80   81  116  118   81   78   75   74   74   72   70   66   64   63   60   58   58   56   56   59   60   62   60   54   54   50   52   54   54   54   55   54

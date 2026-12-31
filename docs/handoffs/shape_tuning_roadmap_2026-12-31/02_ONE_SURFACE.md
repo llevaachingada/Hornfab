@@ -38,7 +38,7 @@
 
 ![Crossing at 700 Hz holds one beam](figures/crossover.png)
 
-**Why it works.** Alone, B1's mouth is too low to aim up and down below about 1.6 kHz: 92 degrees at 800 Hz, 82 at 1000 (M). Horn and woofer in step act like one tall source, and a tall source has a narrow beam. At the right spacing their sum lands on the horn's own angle and stays there.
+**Why it works.** Alone, B1's mouth is too low to aim up and down below about 1.6 kHz: 134 degrees at 800 Hz, 81 at 1000, 58 at 1600 (M, same solve as the table). Horn and woofer in step act like one tall source, and a tall source has a narrow beam. At the right spacing their sum lands on the horn's own angle and stays there.
 
 Same band for every crossover, 800 Hz to 2 kHz, horn B1 over the 12-inch ([replay](crossover_replay.txt) of stored solves, C from M):
 
@@ -65,7 +65,7 @@ Same band for every crossover, 800 Hz to 2 kHz, horn B1 over the 12-inch ([repla
 
 So the lower half of 700 to 1500 Hz is open to us. From about 1000 Hz up, no shape brings a direct woofer close enough, and [multiple entry](03_MULTIPLE_ENTRY.md) takes over.
 
-**Why I said 475 Hz before, and what was wrong with it.** The whole-speaker score with free DSP falls steadily toward 400 to 500 Hz: B1 with the 10-inch 2.1 at 400 Hz, 3.3 at 700, 4.7 at 1000 (M). That score has two blind spots. It checks the vertical angle of the horn alone, and only from 2 kHz up. And it leaves out loading. What it does see is real: at 700 Hz the bare woofer is still 100 to 180 degrees wide side to side while the horn is at 90, so the sound in the room steps there. **That is the job left for the geometry:** the open flare and the wide, rounded front.
+**Why I said 475 Hz before, and what was wrong with it.** The whole-speaker score with free DSP falls steadily toward 400 to 500 Hz: B1 with the 10-inch 2.1 at 400 Hz, 3.3 at 700, 4.7 at 1000 (M). That score has two blind spots. It checks the vertical angle of the horn alone, and only from 2 kHz up. And it leaves out loading. What it does see is real: at 700 to 750 Hz the bare 12-inch is 130 to 135 degrees wide side to side while the horn is at 90 to 92 (M), so the sound in the room steps there. **That is the job left for the geometry:** the open flare and the wide, rounded front.
 
 | | Cross at 700 to 750 Hz | Cross near 475 Hz |
 |---|---|---|

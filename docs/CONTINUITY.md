@@ -6,6 +6,7 @@ Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTI
 
 - Owner asked why the crossover can't stay between 700 and 1500 Hz with the geometry adjusted. It can, up to about 1000 Hz with a direct woofer. The study had steered to 450 to 500 Hz because of the whole-speaker score, which checks the vertical angle of the horn alone from 2 kHz up and has no loading term.
 - Stored solves replayed with an ideal crossover ([table](handoffs/shape_tuning_roadmap_2026-12-31/crossover_replay.txt), arithmetic only): B1 over the 12-inch in the open at 310 mm, beam up and down from 800 Hz to 2 kHz: 700 Hz 56 +-3 degrees, 750 Hz 53 +-3, 900 Hz 56 +-6, 1000 Hz 56 +-13, 475 Hz 70 +-14. The real solve at 280 mm says the same.
+- Left for the geometry: at 700 to 750 Hz the bare 12-inch is 130 to 135 degrees wide side to side, the horn 90 to 92.
 - Rule of thumb found: spacing 0.6 to 0.75 of a wavelength at the crossover. From about 1000 Hz up that needs multiple entry with 5 to 6.5-inch mids.
 - Pages 02, 03 and the README of the [roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md) corrected. No solve, no code change.
 

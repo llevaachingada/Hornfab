@@ -58,6 +58,8 @@ if __name__ == "__main__":
     table(s, "B. Woofer moved 30 mm further down, 310 mm, in the open", 1., 310., FX)
     table(s, "C. Horn 30 % larger, mouth 372 mm tall inside, woofer in the open at 358 mm", 1.3, 358., FX)
     t = load(D, "step2/B1_10p"); table(t, "D. How high can a smaller woofer go? 10-inch in the open at 275 mm, from the crossover's own octave", 1., 275., (800, 900, 1000), 900., 2000.); table(t, "E. 8-inch in the open at 253 mm (the 10-inch's field, moved)", 1., 253., (900, 1000, 1200), 1000., 2000.)
+    print("Horn and woofer alone in that real solve, full degrees"); j = (s["f"] >= 590) & (s["f"] <= 1700)
+    for n, X in (("horn", s["H"]), ("12-inch", s["W"])): print("\n".join(f"  {n:8s}{k}: " + " ".join(f"{x:.0f} Hz {v:.0f}," for x, v in zip(s["f"][j], beam(s, X[:, q])[j])).rstrip(",") for q, k in ((0, "side to side"), (1, "up and down "))))
     print("F. Beam up and down at 310 mm, full degrees"); j = (s["f"] >= 500) & (s["f"] <= 4100); print("  Hz        " + " ".join(f"{x:4.0f}" for x in s["f"][j]))
     for fx in (475, 700, 1000): print(f"  cross {fx:4d}" + " ".join(f"{x:4.0f}" for x in beam(s, best(s, 1., 310., float(fx))[1])[j]))
     r = 2 * np.pi * s["f"] * s["Z"].imag / (1.21 * C); print("G. Throat resistance of B1, 1.0 is fully loaded: " + ", ".join(f"{x:.0f} Hz {y:.2f}" for x, y in zip(s["f"], r) if 390 <= x <= 1100))
