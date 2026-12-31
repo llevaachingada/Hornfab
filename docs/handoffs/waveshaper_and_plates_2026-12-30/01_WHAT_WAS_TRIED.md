@@ -129,11 +129,11 @@ Horn B1, stored GPU answer against this model, side to side x up and down. **S**
 
 ## Run it again
 
-The solver scripts need the data and scratch assembly of [PR 97](https://github.com/llevaachingada/Hornfab/pull/97), which is not merged.
+The solver scripts need the data and scratch assembly of [PR 97](https://github.com/llevaachingada/Hornfab/pull/97), on `main` since 31 December.
 
 ```
-git fetch origin claude/eloquent-mendel-inyaoo
-export R97=$SCRATCH/pr97; mkdir -p $R97; git archive origin/claude/eloquent-mendel-inyaoo | tar -x -C $R97
+git fetch origin main
+export R97=$SCRATCH/pr97; mkdir -p $R97; git archive origin/main | tar -x -C $R97
 python $R97/docs/evidence/two_way_solves_2026-12-29/solves.py restore
 uv venv --python 3.12 env
 uv pip install --python env/bin/python bempp-cl==0.4.2 numba "gmsh<5" meshio scipy matplotlib pyvista pyyaml cma jinja2

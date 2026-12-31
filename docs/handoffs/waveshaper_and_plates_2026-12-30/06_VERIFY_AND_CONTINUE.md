@@ -12,7 +12,7 @@
 ## Ten minutes to a working setup
 
 ```
-git fetch origin claude/optimistic-euler-oj4max && git checkout claude/optimistic-euler-oj4max
+git fetch origin main && git switch -c YOUR-BRANCH origin/main
 python -m venv env && env/bin/pip install numpy scipy matplotlib scikit-fem
 env/bin/python docs/evidence/macdonald_method_checks_2026-12-30/scripts/verify.py     # half a minute, 31 checks, should all say OK
 env/bin/python docs/evidence/macdonald_method_checks_2026-12-30/scripts/run_all.py    # about 5 minutes, rewrites results/, git diff should stay empty
@@ -62,7 +62,7 @@ Tested on 2026-12-31 from a fresh clone with a fresh environment: every run pass
 ```text
 Verify a plan in the Hornfab repo. Do not continue the work and do not fix anything.
 
-git fetch origin claude/optimistic-euler-oj4max, work from that branch (draft PR 98).
+Work from the latest main.
 Read docs/handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md, then 04_PLAN.md,
 03_DISSERTATION_FINDINGS.md, 05_LOOP_PAPER_2023.md, 07_TWO_WAY.md and 08_ASSUMPTIONS.md in the same folder.
 Both papers are in the library folder there.
