@@ -69,7 +69,7 @@ So 6 may want about 240 mm instead of 265. The lip has to rise about 25 mm more 
 
 ## Files and commands
 
-Everything is in one place now: pull requests 95 to 98 are merged into this branch. Nothing to export.
+Everything is in one place now: pull requests 95 to 98 came in with 99. Nothing to export.
 
 `ONE` = `docs/evidence/one_surface_2026-12-27`, `TUNE` = `docs/evidence/one_surface_tuning_2026-12-29`, `ZIPS` = `docs/evidence/two_way_solves_2026-12-29`, `HERE` = this folder. Run from the top of the repository.
 
@@ -116,23 +116,26 @@ Sizes live in [layouts_open.json](bodies/layouts_open.json), in the format of th
 - [ ] Yes to solve 6 and 7.
 - [ ] Yes to change the older PC run sheet to 6 and 7.
 - [ ] Yes to fix seven scripts that look only in `runs/2026*` and miss every solve from 2027 on ([list](../../ISSUES.md)).
-- [ ] Yes to put pull request 99 on `main`. It carries 95 to 98. Use a merge commit, not a squash, so the other four close by themselves.
+- [x] Pull request 99, with 95 to 98, goes to `main`: yes, 31 December.
 - [ ] Before selling: the lip that follows the woofer is close to Meyer Sound's [US8406445][meyer], listed as active to December 2030. Not legal advice.
 
 ## Start prompt
 
 ```
-Continue the HornFab two-way work. Repo llevaachingada/Hornfab, branch claude/confident-pasteur-zvhwsf (pull request 99), which holds all recent work.
+Continue the HornFab two-way work: how to choose horn-to-woofer spacing, crossover and delay. Repo llevaachingada/Hornfab, start from the latest main. Make your own branch.
 
 Read AGENTS.md, then in docs/handoffs/shape_tuning_roadmap_2026-12-31: 06_FIND_THE_WORKFLOW.md first, 05_NEXT_AGENT.md second.
 
 Your job, in this order:
-1. Investigate what the recent agents did and which tools we already have (project code, app, scripts) for choosing horn-to-woofer spacing, crossover and delay. Say what is valid and what is not. Check it yourself, do not trust the pages.
+1. Investigate what the recent agents did and which tools we already have for spacing, crossover and delay. Begin with crossover_map.py of 14 December (docs/evidence/crowex_1in_system_2026-12-14): it already varies horn, box, spacing, position and crossover together and matched 126 of 134 real solves. Every recent agent missed it. Say what is valid and what is not. Check it yourself, do not trust the pages.
 2. Research how this should be done.
-3. Propose one workflow that varies spacing, crossover, delay, slopes and level together, quickly, so we know what is worth solving. Nothing locked in advance.
-4. Propose how to build that into agent files, skills and start pages so every agent uses it.
+3. Propose one workflow that varies spacing, crossover, delay, slopes and level together, quickly, so we know what is worth solving. Nothing locked in advance. Judge the whole beam map from 500 Hz up, both planes, not one number.
+4. Propose how to build that into agent files, skills and start pages so every agent uses it. Show me before you change rules.
 
-Extend an existing tool, do not write another one-off script. My rules stay: woofer never tucked, horn mouth never in front of the woofer, one smooth surface, truly time-aligned. Configurations 6 and 7 are start shapes, their spacing is not settled.
+Extend an existing tool, do not write another one-off script. The solved cases crossover_map.py needs are only on my PC (system_runs/). If you work in the cloud, say what you need from there, or use the 40 solved speakers in docs/evidence/two_way_solves_2026-12-29.
+
+My rules: woofer never tucked, horn mouth never in front of the woofer, one smooth surface from horn to cabinet front, horn and woofer truly time-aligned from the real geometry and filters. I want to cross between 800 and 1000 Hz if the map supports it. Configurations 6 and 7 are start shapes, their spacing is not settled, and the vertical beam map of horn plus woofer does not look good yet.
+
 No solve without my yes. Show me maps and pictures, keep it short and plain.
 ```
 

@@ -13,7 +13,7 @@ Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTI
 
 - Owner asked whether the scattered branches should be combined for the next agent. All four are merged into `claude/confident-pasteur-zvhwsf`. No clash in code, only in rules, status, logs and lists. Both sides kept, logs put in time order.
 - Settled by hand: one status page; the mouth-level and delay rules of two sessions agree and now cover every horn over a woofer; the one-surface amendment of 27 December and the freestanding rule of 14 December are marked as replaced for new designs.
-- Checks: docs health and skills mirror pass. The full test suite runs on the pull request. `main` waits for the owner's yes.
+- Checks: docs health and skills mirror pass. The full test suite runs on the pull request. The owner said yes to `main` the same evening, after the tests pass.
 - Not included on purpose: side branches from October to 24 December (old lanes, backups, `task/92-readme`). Nobody has reviewed them.
 
 ## 2026-12-31 23:55 UTC (18:55 ET) - Handoff: one-surface configurations 6 and 7. Correction: 800 to 1000 Hz works

@@ -52,7 +52,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 
 ## 2026-12-30 18:38 ET - Merge to main
 
-- 2026-12-31: pull requests 95 to 98 are combined in 99. OPEN, owner: yes for `main`.
+- 2026-12-31: pull requests 95 to 98 are combined in 99. CLOSED: the owner said yes to `main`.
 
 - OPEN, owner: the old side branches `claude/hungry-sinoussi-4bc609`, `docs/readme-refresh`, `fix/targeted-bo-preflight-2026-11-30`, `research/hf-speed-2026-12-11`, `task/08-home-reseed-2026-12-08` hold commits that are not in `main`. Review or drop them.
 

@@ -78,7 +78,7 @@ Workflow, first candidate, cavity rules and what to write into the repo: [03 Mul
 
 | # | Question | My pick | What would change it |
 |---|---|---|---|
-| 1 | Put the combined work (#99) on `main`? | **Yes,** as a merge commit. Agents keep starting from an old `main` | |
+| 1 | ~~Put the combined work (#99) on `main`?~~ | **Answered: yes,** 31 December | |
 | 2 | May I change the run sheet in #95, so no run uses a tucked body? | **Yes** | |
 | 3 | Solve 6 and 7? | **Yes,** two bodies, about 12 minutes each on a processor by the tool's own notes | |
 | 4 | ~~Does the rule also cover a horn that hangs in front?~~ | **Answered: yes.** The mouth stays level with the woofer | |
