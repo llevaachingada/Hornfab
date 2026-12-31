@@ -1,0 +1,10 @@
+w29: search points 23, points in between 22, repeated on the finer mesh 4
+  search points                score 0.439 H 76.5 +-1.34 V 53.4 +-1.26 lowest Re z 0.51
+  all points                   score 0.439 H 76.3 +-1.33 V 53.3 +-1.29 lowest Re z 0.51
+  worst H: 71 deg at 12699 Hz, 72 deg at 11986 Hz, 79 deg at 11314 Hz, 78 deg at 1282 Hz
+  worst V: 58 deg at 1653 Hz, 50 deg at 2741 Hz, 55 deg at 3109 Hz, 51 deg at 2573 Hz
+    8980 Hz, 6 against 8 elements per wavelength: H 78.0 / 77.9, V 54.6 / 54.8
+   10079 Hz, 6 against 8 elements per wavelength: H 74.8 / 74.3, V 52.7 / 52.5
+   11314 Hz, 6 against 8 elements per wavelength: H 78.8 / 78.5, V 54.1 / 54.0
+   12699 Hz, 6 against 8 elements per wavelength: H 71.1 / 70.4, V 52.9 / 52.6
+  around the axis, 1.6 kHz up: 0: 76 +-1.9  10: 74 +-3.0  20: 70 +-4.0  30: 66 +-3.3  35: 64 +-2.7  40: 63 +-2.3  45: 61 +-2.1  50: 59 +-2.3  60: 56 +-3.0  70: 54 +-2.6  80: 53 +-1.7  90: 53 +-1.4

@@ -1,0 +1,10 @@
+"""denseread.py NAME: the dense check next to the search points: score on all points together, wobble, worst points, every 10 degrees around the axis"""
+import sys; from flex import *
+n = sys.argv[1]; Z = [np.load(SW / f'{n}_{t}.npz') for t in ('lo', 'hi')]; D = [np.load(SW / f'{n}_dense_{t}.npz') for t in 'abc' if (SW / f'{n}_dense_{t}.npz').exists()]; f0, p0, z0 = (np.concatenate([q[k] for q in Z]) for k in 'fpz'); f1, p1, z1 = (np.concatenate([q[k] for q in D]) for k in 'fpz')
+new = np.array([np.abs(f0 - x).min() > 1 for x in f1]); same = ~new; f, i = np.unique(np.r_[f0, f1[new]], return_index=True); p, z = np.r_[p0[:, :74], p1[new][:, :74]][i], np.r_[z0, z1[new]][i]; print(f'{n}: search points {len(f0)}, points in between {new.sum()}, repeated on the finer mesh {same.sum()}')
+for l, (a, b_, c) in (('search points', (f0, p0[:, :74], z0)), ('all points', (f, p, z))):
+    F, t = score(a, b_, c); lb = (a >= 800) & (a <= 5600); print(f"  {l:28s} score {F:.3f} H {t['w1_h_mean_deg']:.1f} +-{t['w1_h_rms_deg']:.2f} V {t['w1_v_mean_deg']:.1f} +-{t['w1_v_rms_deg']:.2f} lowest Re z {c.real[lb].min():.2f}")
+H, V = widths(p); on = f >= 900; print('  worst H:', ', '.join(f'{H[k]:.0f} deg at {f[k]:.0f} Hz' for k in np.argsort(-np.abs(H - H[on].mean()) * on)[:4])); up = f >= 1600; print('  worst V:', ', '.join(f'{V[k]:.0f} deg at {f[k]:.0f} Hz' for k in np.argsort(-np.abs(V - V[up].mean()) * up)[:4]))
+for x in f1[same]: a, b_ = widths(p0[np.abs(f0 - x).argmin()][None, :74]), widths(p1[np.abs(f1 - x).argmin()][None, :74]); print(f'  {x:6.0f} Hz, 6 against 8 elements per wavelength: H {a[0][0]:.1f} / {b_[0][0]:.1f}, V {a[1][0]:.1f} / {b_[1][0]:.1f}')
+if p1.shape[1] > 148:
+    phi = (0, 10, 20, 30, 35, 40, 45, 50, 60, 70, 80, 90); col = {0: 0, 90: 37, 45: 74, 35: 111, **{g: 148 + 37 * k for k, g in enumerate((10, 20, 30, 40, 50, 60, 70, 80))}}; u = f1 >= 1600; W = {g: width45(p1[u], col[g]) for g in phi}; print('  around the axis, 1.6 kHz up:', '  '.join(f'{g}: {w.mean():.0f} +-{w.std():.1f}' for g, w in W.items()))

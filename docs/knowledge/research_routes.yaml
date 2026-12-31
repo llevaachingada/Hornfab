@@ -293,15 +293,15 @@ routes:
   - id: thin_channel_esp
     question: "A thin-channel / ESP / phase-plug / corrugated-lens request: does the open-horn law even apply?"
     triggers:
-      terms: ["ESP", "phase plug", "corrugated", "lens", "thin channel", "slot", "annular channel", "waveguide channel"]
-      symptoms: ["channel resonance", "path-length equalisation"]
+      terms: ["ESP", "phase plug", "corrugated", "lens", "thin channel", "slot", "annular channel", "waveguide channel", "Lensguide", "waveshaper", "single-parameter wave", "1P wave", "throat insert"]
+      symptoms: ["channel resonance", "path-length equalisation", "convex wavefront at the driver exit"]
     required_evidence:
       - "the confined-domain assumption stated explicitly (channel length, clearance, reference plane)"
       - "mode cut-on and geometry source/excitation separated"
       - "evidence that a thin-domain metric is not being extrapolated to an open horn"
-    required_source_ids: [SRC-GP-GB2588142A, SRC-GP-US11626098B2, SRC-AES-22300]
-    contrary_source_ids: []
-    historical_source_ids: [SRC-SALFORD-1318281]
+    required_source_ids: [SRC-GP-GB2588142A, SRC-GP-US11626098B2, SRC-SALFORD-1319650, SRC-AES-22300, SRC-PUTLAND-TEL01546159]
+    contrary_source_ids: [SRC-HARMAN-US20260149917A1]
+    historical_source_ids: [SRC-SALFORD-1318281, SRC-AES-21894, SRC-IOA-24004, SRC-WEYANT-FR2890481A1, SRC-HARMAN-US10382860B2, SRC-HEIL-US5163167A]
     code_anchors:
       - {path: hornlab_search/driver/compression.py, symbol: "short lossless channels / phase_plug_model"}
       - {path: hornlab_search/driver/coupling.py, symbol: phase_plug_model}
@@ -311,9 +311,11 @@ routes:
       - "mouth ridge/ripple == fore-aft corrugation"
       - "thin-domain metric == generic open-horn directivity law"
       - "ESP == a symbol that exists in this repo (it does not)"
-    next_step: "State the domain first. If the request is an open horn, this route does not apply; if it is a confined channel, the thin-domain caveats bind."
+      - "a convex front at the driver exit == a front carried in thin channels (KH-061, KH-062)"
+      - "a vendor claim about Lensguide == measured data (none is published)"
+    next_step: "State the domain first. If the request is an open horn, this route does not apply; if it is a confined channel, the thin-domain caveats bind. Then read docs/research/typologies/lensguide_1p_2026-12-30/README.md, and to design a part docs/handoffs/waveshaper_and_plates_2026-12-30/README.md."
     coverage: partial
-    coverage_note: "GP Acoustics patent family is absent locally; only the driver-side channel code and the mouth-ripple note are available."
+    coverage_note: "Dossier and CPU checks exist (2026-12-30). The GP Acoustics patent text was read, but its drawings are not in this checkout; MacDonald's dissertation was read in full and its method rebuilt (docs/evidence/macdonald_method_checks_2026-12-30), the makers' 2023 paper was read in full too, the 2022 and 2024 ones are at abstract level. 3D interior solves of a waveshaper exist, no measurement."
     authorization: none
     out_of_corpus_evidence:
       - "docs/evidence (no local thin-channel measurement found)"
@@ -349,6 +351,36 @@ routes:
       selection with no score math; SELECTION_TRUST_REGION is a selection reason string; no EGO symbol exists).
       PARTIAL as comparison evidence: no matched local study compares two proposal policies on one score
       identity, so an "optimiser A beat optimiser B" claim has no local anchor.
+    authorization: none
+
+  - id: adjoint_shape_optimization
+    question: >
+      Should this horn be improved by a search, by handles, or by sending the wanted beam back into it (adjoint), and what is
+      proven about that method here?
+    triggers:
+      terms: ["adjoint", "gradient", "shape derivative", "sensitivity map", "returned wave", "send the wave back", "wall map", "wave first", "field first", "inverse design", "differentiable BEM", "stalled search", "handle probing", "gradients", "stopped improving", "another search", "stalled", "beam first", "choose the beam", "find the wall", "where to push the wall", "more handles", "longer throat", "losing the beam"]
+      symptoms: ["a good horn has stopped improving", "too many free parts for a search", "beam, loading and shape rules must be traded"]
+    required_evidence:
+      - "the decision tree in docs/knowledge/ADJOINT_METHOD.md"
+      - "a solved start horn and its score identity"
+      - "a real solve after every step; a prediction is never reported as a result"
+    required_source_ids: [SRC-UDAWALPOLA-NME2132, SRC-WADBRO-10113715M1021131, SRC-CAD-2021103126, SRC-HIPPERSON-260421431]
+    contrary_source_ids: [SRC-PUTLAND-AES-6999, SRC-LU-12072499]
+    historical_source_ids: [SRC-NORELAND-UMINF-10-1, SRC-BERNLAND-18M1175768, SRC-YEDEG-UMU-2016-012, SRC-CMA-200605005]
+    code_anchors:
+      - {path: hornlab_search/solve/beat.py, symbol: solve_traced}
+      - {path: hornlab_search/solve/traces.py, symbol: package_traces}
+    forbidden_equivalences:
+      - "adjoint == topology optimization"
+      - "returned wave alone == push direction (KH-052)"
+      - "field-first wall == a horn (KH-053)"
+      - "predicted from the map == solved"
+      - "scratch scripts == a project module"
+    next_step: "Walk the decision tree first. If it says adjoint, start from a solved horn, move at most 3 to 4 mm, solve again."
+    coverage: covered
+    coverage_note: >
+      Local evidence: one horn confirmed on the GPU, two more on the CPU. PARTIAL as implementation: scratch scripts only, no
+      project module, and the pilot that builds the map on the GPU has not run yet.
     authorization: none
 
   - id: bem_validity
@@ -493,6 +525,8 @@ routes:
     out_of_corpus_evidence:
       - "system_runs/system/crossover_study_2026-11-30/crossover_study_case-*.json"
       - "docs/handoffs/HORN_WOOFER_SCIENTIFIC_CORRECTION_2026-12-01.md"
+      - "docs/handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md"
+      - "docs/knowledge/claims/KH-068_woofer_delay_is_the_horn_path.md"
 
   - id: driver_nonlinear_and_hom_limits
     question: >

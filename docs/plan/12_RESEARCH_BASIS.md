@@ -319,7 +319,7 @@ That list is modest enough to be true, and (1) and (3) are nearly certain becaus
 | Energy-partition generator from a venue map | Method A | `targets/venue.py`. Cheap, no solver. Turns a room into a coverage target instead of typing 75 x 45. |
 | Aperture synthesis, inverse Fourier | Method B | The Rayleigh pre-screen in `11_PHASE2`. Same FFT machinery as the tiling study. |
 | Material-distribution topology optimization | Method C | Out of scope. Needs an adjoint and interior FEM. Named as a phase-3 fork with its prerequisite. |
-| Differentiable BEM | Method D, "most important development" | Out of scope: requires modifying BEAT. The surrogate is the tractable substitute, and a trained surrogate is differentiable by construction. |
+| Differentiable BEM | Method D, "most important development" | Out of scope: requires modifying BEAT. The surrogate is the tractable substitute, and a trained surrogate is differentiable by construction. **[corrected 2026-12-29]** For rigid walls it does not: two wall pressures from today's solver are enough (see the 2026-12-29 addendum below). |
 | **ML generative inverse design** | Method E | **`11_PHASE2_SURROGATE.md`**, with the dataset built from day one. |
 | Monge-Ampere freeform wall | bet B3 | Partially reachable via FREEFORM H/V profiles. Fully reachable after per-azimuth control. Named as a fork. |
 | Metamaterial / graded-admittance mouth | bet B1, highest payoff | **Blocked on a capability gap:** needs non-rigid impedance boundary conditions. Whether either solver supports them is **[open]** and task 02 checks it. Named honestly rather than promised. |
@@ -1083,3 +1083,17 @@ and its linked primary sources and saved execution manifest. Read it alongside t
 The handoff includes an explicit correction ledger so earlier mistakes and newer unverified
 claims are not carried forward as facts. Do not call these families optimization-ready on the
 strength of a render, successful mesh, full-rank vertex Jacobian, or working optimizer adapter.
+
+---
+
+## Evidence addendum: adjoint shape optimization (2026-12-29)
+
+Documentation-only addition at the owner's request. Page and decision tree: [ADJOINT_METHOD.md](../knowledge/ADJOINT_METHOD.md).
+
+- **[corrected]** Method D ("differentiable BEM") was ruled out because it needs changes inside BEAT. For rigid walls the
+  sensitivity needs only two wall pressures, which the solver already returns (KH-052).
+- **[measured, simulation]** FAV-013 0.762 to 0.463 on the GPU. Two more horns on the CPU. No print, no measurement.
+- **[settled negative]** Choosing the beam first and drawing the wall where no air crosses gives no horn (KH-053).
+- **[published]** The method is standard. Closest precedents: Udawalpola and Berggren 2008 (efficiency and directivity, 2D),
+  Schmidt and others 2016 (3D, efficiency), Hipperson and others 2026 (JAX-BEM, directivity).
+- **[open]** Building the wall map on the GPU, a project module, real drivers.

@@ -18,6 +18,36 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-29 W1, W2 and W3 tuned toward a 12-inch - WORKED (simulation)
+- Who and parent: two-way handoff; archive horns `59e439151221`, `be3333a6bd3b`, `7e305d5ec4c2`, wrapped round a 12-inch.
+- Change and why: W1 and W2 got 15 mm more throat, pulled mostly at the driver, for loading; W2's corners back 10 mm and its top and bottom forward 8 mm; then one wall step of 0.5 to 1.4 mm near the driver from the adjoint map.
+- Shape checks: no warning. Throat nearly straight for 20 mm (accepted by the owner under the new rule). W2 has two soft folds in its lower half.
+- Result: match score W2 2.74 to 1.96, W1 2.92 to 2.17, W3 4.26 to 2.63. 75 x 54, 73 x 53 and 67 x 51 degrees at 12.7 kHz. Resistance at 830 Hz 0.43, 0.41, 0.39.
+- Failed on the way: a 3 mm step near the driver (beam 52 degrees at 12.7 kHz); 25 and 35 mm more throat; the full 1 mm step on W1's longer throat. [Ledger L41 to L44](../evidence/field_first_2026-12-29/LEDGER.md).
+
+### 2026-12-29 Whole-wall steps from the adjoint map: FAV-013, textbook start, wrapped speaker horn - WORKED (simulation)
+- Change and why: move the whole wall 3 to 4 mm per step where the two waves say it helps ([method and decision tree](ADJOINT_METHOD.md)).
+- Result: FAV-013 working horn 0.762 to 0.463 on the GPU, 6 solves, diagonal wobble 5.0 to 1.9 degrees, throat resistance 0.43 to 0.56. Textbook start 6.46 to 1.33 (CPU). Wrapped horn as a complete speaker 1.80 against `wrap051` 2.03 (CPU).
+- Learned: the walls move in by up to 10 mm between centre and corner, a pattern no short handle list draws. Free steps leave waves of 0.5 to 0.8 mm along the top line of the wrapped horn. A dent limit must cover the whole surface.
+- Unknown: real driver, print, the wrapped horns on the GPU ([batch](../handoffs/gpu_runs_2026-12-29/README.md)).
+
+### 2026-12-29 Throat 40 mm longer on the wrapped horn - LOADING WORKED, beam needed a refit (CPU)
+- Result: resistance at 826 Hz 0.13 to 0.37, but H at 12.7 kHz 78 to 52 degrees, about 0.6 degrees per mm. Three adjoint steps brought it back to 70 and kept 0.39.
+- Learned: length buys loading; do not judge a longer throat before the wall is refitted. This limits KH-049. [Ledger L31, L36](../evidence/field_first_2026-12-29/LEDGER.md).
+- **Correction 2026-12-29, GPU:** 0.6 degrees per mm holds for that one step only. From the refitted horn, 15 mm more length gave resistance 0.88 instead of 0.40 and H 71 at 12.7 kHz (69 before); the price was a lower mean H (74.5) and more wobble (2.1). 30 mm more rings near 900 Hz ([L39, L40](../evidence/field_first_2026-12-29/LEDGER.md)).
+
+### 2026-12-29 One surface: woofer tucked under the horn's lip, whole front tuned - WORKED in simulation, coarse mesh
+- Who and parent: one-surface lane; FAV-013 tuned (`3c0f5201c601`), 12-inch 12PR300, box 500 x 950 x 420 mm. Also with the horn 30 % larger in a 650 mm box, and with W3.
+- Change and why: woofer from 300 to 250 mm spacing, 65 mm deep, up behind the whole lip (`one_body.py`, `fold=1`), then the skin moved with a wall map for horn, woofer and crossover together. Expected: a steadier vertical beam at the crossover.
+- Shape checks: closed, no crossings, corners at most 3 mm ahead of the top, bulge under 1 %, 19 mm of material behind the nose.
+- Result: up-and-down error 2.38 (300 mm) -> 1.41 (tucked) -> 0.97 dB (tuned), true crossover at 800 Hz, 20 mm mesh. Larger horn 1.61 -> 1.00. W3 does not fit a one-beam goal (2.48 -> 1.69). CPU, [numbers](../evidence/one_surface_tuning_2026-12-29/README.md).
+- Verdict and next: keep the tuck. **Avoid tuning without the high frequencies in the goal:** the horn opened from 79 to 89 degrees side to side at 4.6 to 8 kHz. Fine meshes and more layouts: [run sheet for the PC](../handoffs/one_surface_gpu_2026-12-29/README.md).
+
+### 2026-12-27 JW Sound SAWMOD Rev 1.03 horn (`sawmod_v103_waveguide`) - REFERENCE, not a search
+- Parent: `sawmod_knuckle_osse`. Change: the author's own Ath values instead of our guesses. Mouth 280 x 196 to 362 x 218 mm, knuckle curve 120 to 55 mm wide.
+- Expected: wall within 1 mm of his printable part. Got: median 0.36 mm, worst 2.1 mm at the rim (the old one was up to 36 mm off).
+- Shape checks: no warning, front edge level all round, side centreline pinched in 65 % at 40 mm, 1,766 dofs. [Evidence](../evidence/sawmod_rev103_2026-12-27/README.md).
+
 ### 2026-12-27 Front-edge handles on FAV-013, more room - SMALL GAIN, do not repeat
 - Expected 0.60 to 0.70; got 0.71 from 0.76 (dense check, 33 solves). No handle near a limit. H at 12.7 kHz and loading unchanged, throat pinch 39 -> 44 %.
 - Learned: with tight corners near the driver the normal-offset outside skin folds first; `outer_offset: grid` does not, but the wall gets thinner there. [Ledger L25, L26](../evidence/spline_handles_2026-12-26/LEDGER.md).
@@ -208,4 +238,4 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 - `throat_sculpt_v1`, `sculpted_rosse_dir_v2p_throat_v1`. See [throat_sculpt.md](typologies/throat_sculpt.md) and [what the operators actually do](../evidence/throat_sculpt_anatomy_2026-11-28/README.md).
 
 ### Much longer throat (AudioHorn style) - QUEUED as W30 and W31
-- Owner question, 2026-12-16: how do long-throat horns hold about 80 x 50 up high? ATH's published test says length adds loading and leaves directivity alone (KH-049). AudioHorn gives no geometry.
+- Owner question, 2026-12-16: how do long-throat horns hold about 80 x 50 up high? ATH's published test says length adds loading and leaves directivity alone (KH-049). AudioHorn gives no geometry. (2026-12-29: on our wrapped horn length did narrow the top octave, see the entry above.)

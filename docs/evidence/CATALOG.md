@@ -21,10 +21,16 @@ Companion catalogs: [research by topic](../research/README.md) ·
 
 - [Signed body sculpting](fold_study_2026-12-10/README.md) - 2026-12-10 - **PROVISIONAL**: 100 saved screens, 45 matched pairs, 5/5 neutral parity; W1 A/B unchanged, finish V out3 improves 3.39 -> 2.82 deg; D-11 non-poolable; literature, CPU audit and follow-on proposal.
 
+- [docs/evidence/macdonald_method_checks_2026-12-30/](macdonald_method_checks_2026-12-30) - 2026-12-30 - CPU only: MacDonald's path-and-gap method rebuilt, his curves come out within 0.1 to 1.0 dB; first pass of a ring-to-slot waveshaper at our size 10.7 to 3.5 dB up to 16 kHz with a 4 mm gap; repeating the loop helps on his bend and stalls on ours; `verify.py` checks it all in half a minute; thick gaps shorten a ripple's path; from a 15 mm slot plain walls do as well as rippled plates to 18 kHz in a flat model.
+
+- [docs/evidence/lensguide_checks_2026-12-30/](lensguide_checks_2026-12-30) - 2026-12-30 - CPU only: corrugated thin channels cut the front error from 12.3 to 0.8 dB; R5 confirmed by a second method; **negative:** path debt and a round-horn model do not rank open horns, plates do not raise loading at 900 Hz.
+
 - [docs/evidence/throat_loading_coupling_2026-11-27/](throat_loading_coupling_2026-11-27) — 2026-11-27 — CPU-only release: bb_h policy mismatch (h065 study fail +0.0270 @ 896.28 Hz; v11/gate pass), loading/source contract, 18-driver registry, coupling pilot, policy audit, WP6 R0; no solve.
 
 ## Horn + woofer system
 
+- [docs/evidence/one_surface_tuning_2026-12-29/](one_surface_tuning_2026-12-29/README.md) - 2026-12-29 - one-surface speaker, second round. Woofer tucked under the horn's lip, built and solved. Wall map (adjoint) on the whole front with horn, woofer and filter together: predictions within 0.03 dB for 10 mm steps, up-and-down error 1.41 to 0.97 dB in a 500 mm box and 1.61 to 1.00 in a 650 mm one, true crossover at 800 Hz. All sources in one Boundary Lab solve. CPU, simulation only.
+- [docs/evidence/one_surface_2026-12-27/](one_surface_2026-12-27/README.md) - 2026-12-27 - horn, woofer area and box as one closed body, eight shapes. CPU solver equals the stored GPU solves. A woofer waveguide 50-75 mm deep makes the 12-inch follow the horn (mismatch 0.98 to 0.15 dB). Six complete speakers: none blends up and down, 1.9 to 2.2 dB off a steady beam with the best filter. Closer woofer or taller mouth would (paper map, two solves back it). The body opens and solves in Boundary Lab, 0.0004 dB from our engine. Simulation only.
 - [docs/evidence/boundary_lab_integration_2026-12-25/](boundary_lab_integration_2026-12-25) - 2026-12-25 - HornFab on today's Boundary Lab (`5033c9d`, BEAT Engine 0.15.0). First CPU only: 11 horn types identical on both engines, real search on their server, test panel in their window, horn on a ported box with inside air, browser app to their window and back, box and horn in one project. Then on the owner's Windows PC and RTX 4060 (E26 to E30): the link's gate, both engines compared, the panel, a whole speaker with and without box air, last night's horns. No microphone. Plan: [packet](../handoffs/boundary_lab_integration_2026-12-25/README.md).
 - [docs/evidence/horn_woofer_system_2026-11-30/](horn_woofer_system_2026-11-30) — 2026-11-30 — research-mode workflow: calibration adapter (quality `APPROXIMATION`, no compression-driver motor model), two staged `StagePlanV1` assemblies, crossover study on recorded two-channel cases; no solve, no GPU. **Superseded** by [`horn_woofer_correction_2026-12-01/`](horn_woofer_correction_2026-12-01/) and `docs/handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md` (the v1 0.377 dB headline is null-masked; raw is 21.76 dB).
 
@@ -367,6 +373,11 @@ Sixteen folders present in the checkout but absent from this catalog; recorded h
 
 Titles as written in each folder, newest first. Open the folder for the outcome.
 
+- [free_dsp_2026-12-29](free_dsp_2026-12-29/README.md) - 2026-12-29 - Crossover, slopes, EQ, delay free for 41 solved speakers: best at 400 to 600 Hz, no deep null left, B1 and long throat over the 12-inch win, needs a coaxial 1.4-inch driver
+- [vertical_null_2026-12-29](vertical_null_2026-12-29/README.md) - 2026-12-29 - Null up and down at the crossover of W1, W2 and W3: 250 mm spacing is 0.61 wavelength, the crossover search looks at +-20 degrees only. New crossovers shrink the hole from 8 to 10 % of the map to 2 %; W3 solved at 220 and 190 mm: the null moves to 50 to 60 degrees below, it does not go away
+- [two_way_solves_2026-12-29](two_way_solves_2026-12-29/README.md) - 2026-12-29 - Solve data of 37 two-way speakers and their horns: fields, meshes, shapes, wall maps, checksummed, one command to restore
+- [field_first_2026-12-29](field_first_2026-12-29/README.md) - 2026-12-29 - Wave first, wall second: the literal version fails; the returned-wave wall map works. Working FAV-013 0.755 to 0.439 in 6 solves with a steady diagonal and shallower dents, confirmed on the GPU (0.463); wrapped speaker horn on its box: 1.80 by the December speaker score (`wrap051` 2.03) or three times its parent's loading (CPU); options and runbook
+- [sawmod_rev103_2026-12-27](sawmod_rev103_2026-12-27/README.md) - JW Sound SAWMOD Rev 1.03: horn checked against his printable part, box rebuilt, solved in Boundary Lab on the processor
 - [spline_handles_2026-12-26](spline_handles_2026-12-26/README.md) - Spline handles on finished horns (started 2026-12-26)
 - [gui_refresh_2026-12-24](gui_refresh_2026-12-24/README.md) - GUI refresh, 2026-12-24
 - [throat_resonance_2026-12-24](throat_resonance_2026-12-24/README.md) - Throat-load swing: archive numbers, 2026-12-24

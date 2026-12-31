@@ -24,6 +24,7 @@ research, start at [`docs/evidence/CATALOG.md`](../evidence/CATALOG.md); for que
 
 ## Search math, optimizers and refusals
 
+- [docs/knowledge/ADJOINT_METHOD.md](../knowledge/ADJOINT_METHOD.md) — 2026-12-29 — For rigid walls two wall pressures show the effect of every wall push; use it to finish a good horn, a search to find one. Drawing the wall from a chosen wave does not work.
 - [docs/research/optimizer_audit_2026-11-21/README.md](optimizer_audit_2026-11-21/README.md) — 2026-11-21 — Make the optimizer decision-capable first: fix CMA-MAE result-archive semantics, stop-rule identity and v10/v11 BO compatibility.
 - [docs/research/S8_DISCOVERY_RESOLUTION_2026-11-13.md](S8_DISCOVERY_RESOLUTION_2026-11-13.md) — 2026-11-13 — Geometry coordinates come only from Design; scores cannot enter novelty; QD and Pareto answer different questions.
 - [docs/research/REFUSALS_AND_OPTIMIZER_HANDOFF_2026-11-12.md](REFUSALS_AND_OPTIMIZER_HANDOFF_2026-11-12.md) — 2026-11-12 — Yes for plain CMA via resample plus valid budget; no simple config drop exists for CMA-ME.
@@ -67,6 +68,7 @@ Superseded:
 
 ## Typologies, geometry and published seeds
 
+- [docs/research/typologies/WOOFER_WAVEGUIDE_RESEARCH_2026-12-27.md](typologies/WOOFER_WAVEGUIDE_RESEARCH_2026-12-27.md) - 2026-12-27 - Waveguide round a 12-15 inch woofer: maker data, patents, sizing rules, 38 sources, raw. Our solves want a shallower guide than the rules ([card](../knowledge/typologies/woofer_waveguide.md)).
 - [docs/research/typologies/RETURNED_LIP_CD_BACKBONE_RESEARCH_2026-11-25.md](typologies/RETURNED_LIP_CD_BACKBONE_RESEARCH_2026-11-25.md) — 2026-11-25 — Rolled `bb_h` 0.5 passes H 65.7 deg at 8 kHz and J 8.121 to 5.407; rolled 1.0 and both Lame doses fail.
 - [docs/research/compact400_2026-11-19/README.md](compact400_2026-11-19/README.md) — 2026-11-19 — The 1.4-inch horn inside a 400 mm cube is the least-explored archive cell; floor is 0.1293 J.
 - [docs/research/compact_horn_system_2026-11-19/candidate_register.md](compact_horn_system_2026-11-19/candidate_register.md) — 2026-11-19 — Under the crossover-aware identity `fold_warm` 1.0624 beats A3/A1/A2; no candidate has installed or exterior BEM.
@@ -76,6 +78,7 @@ Superseded:
 
 ## Drivers and source modelling
 
+- [docs/research/typologies/lensguide_1p_2026-12-30/README.md](typologies/lensguide_1p_2026-12-30/README.md) - 2026-12-30 - Lensguide and one-parameter waves: the principle holds, a curved front must be carried 20 to 30 mm into the horn, bending it at the driver is not enough; no use below 12.7 kHz at 80 x 50; test ladder waits for the owner.
 - [docs/research/COMPRESSION_DRIVER_LIBRARY_2026-10-28.md](COMPRESSION_DRIVER_LIBRARY_2026-10-28.md) — 2026-10-28 — Catalogue only; no overall driver recommendation is stated (unclear).
 - [docs/research/HANDOFF_CONE_DRIVER_MODEL_2026-10-28.md](HANDOFF_CONE_DRIVER_MODEL_2026-10-28.md) — 2026-10-28 — Funktion-One publishes no mid-driver T/S; the driver must be measured, and the cone needs `source_motion: axial`.
 - [docs/research/MEASUREMENT_CONE_DRIVER_2026-10-28.md](MEASUREMENT_CONE_DRIVER_2026-10-28.md) — 2026-10-28 — Protocol written, nothing measured yet; do not put an unmeasured number into a driver YAML.
@@ -154,6 +157,7 @@ Titles as written in each study, newest first. Open it for the outcome.
 - [img_biradial_crowe_2026-11-15](typologies/img_biradial_crowe_2026-11-15/) - data files, no write-up
 - [LECLEACH_OBJECTIVE_V6_2026-11-05.md](typologies/LECLEACH_OBJECTIVE_V6_2026-11-05.md) - Le Cléac'h / loading_smooth — objective v6
 - [SAWMOD_CONTROL_WAVEGUIDE_2026-11-01.md](typologies/SAWMOD_CONTROL_WAVEGUIDE_2026-11-01.md) - SAWMOD control waveguide (Ath OS-SE + morph) — phase-1 benchmark
+- [SAWMOD_REV103_2026-12-27.md](typologies/SAWMOD_REV103_2026-12-27.md) - SAWMOD Rev 1.03: the current design, from the author's own files. **CURRENT**
 - [SOLANA_WAVEGUIDE_2026-11-01.md](typologies/SOLANA_WAVEGUIDE_2026-11-01.md) - Solana 2.0 waveguide — Ath OS-SE + SF + morph reconstruction
 - [sawmod_2026-11-01](typologies/sawmod_2026-11-01/) - data files, no write-up
 - [solana_2026-11-01](typologies/solana_2026-11-01/SOURCE.md) - Solana 2.0 source snapshot (2026-11-01)

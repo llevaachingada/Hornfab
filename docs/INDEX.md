@@ -18,6 +18,13 @@
 
 **Complete speakers**
 
+- [One-surface speaker: run sheet for the PC](handoffs/one_surface_gpu_2026-12-29/README.md) - GPU runs in order, predictions, stop rules. **CURRENT**
+- [One-surface speaker: basis](handoffs/one_surface_gpu_2026-12-29/01_BASIS.md) - how horn, woofer guide and cabinet couple, set-up options compared, design rules with sources. **CURRENT**
+- [One-surface speaker: tuned bodies](evidence/one_surface_tuning_2026-12-29/README.md) - wall map on the whole front, layouts before and after tuning. **CURRENT**
+- [One-surface speaker: next session](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md) - research lanes with sources. Replaced by the run sheet.
+- [One-surface speaker: report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md) - why the first six fronts did not blend up and down, spacing against mouth height. First round, corrected on 2026-12-29.
+- [One-surface speaker: results](evidence/one_surface_2026-12-27/README.md) - eight shapes, six solved as speakers, woofer waveguide sizes, a Boundary Lab project to open. **CURRENT**
+- [One-surface speaker: first plan](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md) - zones, routes, shape test. Stopped, replaced by the next-session handoff.
 - [Queue review and speaker results, 2026-12-17](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md) - `wrap051` leads. **CURRENT**
 - [Decision record of the reference speaker](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md), [status 2026-12-16](evidence/reference_speaker_2026-12-14/STATUS_2026-12-16_1905.md). **REFERENCE**
 - [Component assembly preview](evidence/component_assembly_2026-12-16/README.md) - research only, not for ranking. **REFERENCE**
@@ -25,7 +32,16 @@
 
 **Horn shape and high frequencies**
 
+- [Wave first, wall second](evidence/field_first_2026-12-29/README.md) - send the wanted beam back into the horn and read where to push the wall; one solve for any number of handles, [findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md), [wrapped speaker horn](evidence/field_first_2026-12-29/WRAPPED_HORN.md). First horn confirmed on the GPU, wrapped horn on CPU
+- **[Everything in the DSP free](evidence/free_dsp_2026-12-29/README.md)** - best complete two-way: every speaker with its own best crossover. 400 to 600 Hz for all, B1 and the long throat over the 12-inch win. **Read this before ranking horns for a speaker**
+- [Null up and down at the crossover](evidence/vertical_null_2026-12-29/README.md) - lobing between horn and woofer: cause, spacing against crossover frequency, new crossover search, W3 solved at 220 and 190 mm
+- [Low, wide horn for the 12-inch](handoffs/low_wide_horn_2026-12-29/README.md) - set aside: 350 x 195 mm, 1.4-inch driver, 185 mm spacing, 750 Hz
+- [Two-way speaker solve data](evidence/two_way_solves_2026-12-29/README.md) - fields, meshes and shapes of 37 speakers and their horns, wall maps of the tuned ones, checksummed, one command to restore. **Start here to work on the two-way without the owner's PC**
+- [SAWMOD Rev 1.03: plan and PC steps](handoffs/sawmod_2026-12-27/README.md), [research](research/typologies/SAWMOD_REV103_2026-12-27.md), [evidence](evidence/sawmod_rev103_2026-12-27/README.md) - JW Sound's current design in HornFab and Boundary Lab. **CURRENT**
+- [How SAWMOD, multiple-entry horns (MEH) and Boundary Lab work](handoffs/meh_method_2026-12-27/README.md) - air spaces, ports, coupling, design order, stop signs. **CURRENT**
 - [Spline handles on finished horns](evidence/spline_handles_2026-12-26/README.md) - plan, ledger, findings. **CURRENT**
+- [Waveshaper and plates, handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md) - a Celestion-type waveguide over a 12-inch: **[two-way baseline, tools and workflow](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md)**, [every assumption with a test](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md), [plan for its two parts](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), [what MacDonald's dissertation gives us](handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md), [Celestion's 2023 paper](handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md), [the method rebuilt](evidence/macdonald_method_checks_2026-12-30/README.md), [how to verify and continue](handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md), what was tried, reading list. **CURRENT**
+- [Lensguide and thin-channel wave shaping](research/typologies/lensguide_1p_2026-12-30/README.md) - why the top octave narrows, what corrugated channels do, what fits us; [checks](evidence/lensguide_checks_2026-12-30/README.md). **CURRENT**
 - [Throat resonances](research/THROAT_RESONANCE_2026-12-24.md) - shown in the app, scoring proposed only; [numbers](evidence/throat_resonance_2026-12-24/README.md). **CURRENT**
 - [Directional throat expansion](evidence/throat_archive_learning_2026-12-16/README.md) - 2,217 stored horns. **REFERENCE**
 - [HF speed lane A](evidence/hf_speed_2026-12-11/laneA/A10_STATUS.md), [lane B](evidence/hf_speed_2026-12-11/laneB/CLOSEOUT_2026-12-12.md), [HELIOS study](research/HELIOS_SENIOR_STUDY_2026-12-11.md). **REFERENCE**
@@ -34,6 +50,7 @@
 
 **Goals and scoring**
 
+- [Scoring review for a whole speaker, 2026-12-27](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md) - papers and 32,442 stored horns; proposes limits plus one beam goal. A proposal, not in force. **CURRENT**
 - [Home goal, one constant angle](evidence/home_goal_2026-12-08/README.md) and its [brief and rules](evidence/home_goal_2026-12-08/FINAL_BRIEF_AND_RULES.md). **CURRENT**
 - [Product size policy](knowledge/SIZE_POLICY.md). **CURRENT**
 - [Loading score experiment](evidence/reference_speaker_2026-12-14/LOADING_SCORE_2026-12-16.md) - not the default. **REFERENCE**
@@ -66,6 +83,7 @@
 ## Acoustic knowledge
 
 - [knowledge/README.md](knowledge/README.md) — canonical navigation and applicability guidance for acoustic, geometry, scoring and optimization decisions. **CURRENT**
+- [knowledge/ADJOINT_METHOD.md](knowledge/ADJOINT_METHOD.md) - adjoint shape optimization ("send the wave back"): decision tree against search and handles, math, rules, limits, sources. **CURRENT**, scratch code
 - [knowledge/typologies/handle_lines_guide.md](knowledge/typologies/handle_lines_guide.md) - how many lines a horn needs for shape handles and at which angles, for every symmetry; calculator `tools/handle_lines.py`. **PROVISIONAL**
 - [knowledge/typologies/throat_constriction.md](knowledge/typologies/throat_constriction.md) - how to build a true throat constriction, known wrong builds, evidence so far. **PROVISIONAL**
 - [knowledge/typologies/wide_horn_design_rules.md](knowledge/typologies/wide_horn_design_rules.md) - wide 80 x 50-60 horns: rules learned from 755 solved horns and Keele. **PROVISIONAL**
@@ -110,6 +128,7 @@
 - [favl_canonical.md](knowledge/typologies/favl_canonical.md) — favL / `osse_rollback` (FAV-001 canonical). **CURRENT**
 - [klangfilm_lame.md](knowledge/typologies/klangfilm_lame.md) — Klangfilm–Lamé. **CURRENT**
 - [lecleach_iwata.md](knowledge/typologies/lecleach_iwata.md) — Le Cléac'h / JMLC and Iwata: provisional family note. **REFERENCE**
+- [woofer_waveguide.md](knowledge/typologies/woofer_waveguide.md) - Waveguide round a 10-15 inch woofer: sizes, rules, traps. With [raw research](research/typologies/WOOFER_WAVEGUIDE_RESEARCH_2026-12-27.md). **PROVISIONAL**
 - [meh.md](knowledge/typologies/meh.md) — Multiple-entry horns (MEH). **REFERENCE**
 - [multicell.md](knowledge/typologies/multicell.md) — Multicell. **REFERENCE**
 - [osse_ath.md](knowledge/typologies/osse_ath.md) — OS-SE / ATH. **REFERENCE**

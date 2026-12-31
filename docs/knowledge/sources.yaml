@@ -109,10 +109,12 @@
     patent_kind: A
     patent_family: GP-acoustic-waveguide
     landing_url: https://patents.google.com/patent/GB2588142A/en
-  aliases: ["GB2588142"]
+  aliases: ["GB2588142", "GB2588142B"]
   access_status: metadata_only
   rights: unknown
-  access_observations: [{level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}]
+  access_observations:
+    - {level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}
+    - {level: metadata_only, on: 2026-12-30, note: "Google Patents: filed 2019-10-09, published 2021-04-21, granted as GB2588142B 2023-05-31. Same text as the US grant, which was read in full; drawings not stored here"}
   what_it_does_not_establish: "A disclosed thin-channel construction is not a proof of full 3-D horn behaviour, and no legal status or FTO inference follows from this record."
   independence_group: gp_acoustics_waveguide_family
 
@@ -139,9 +141,16 @@
     patent_kind: B2
     patent_family: GP-acoustic-waveguide
     landing_url: https://patents.google.com/patent/US11626098B2/en
-  access_status: metadata_only
-  rights: unknown
-  access_observations: [{level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}]
+  aliases: ["Celestion Lensguide patent", "LensGuide patent"]
+  access_status: full_text_read
+  rights: public_document
+  access_observations:
+    - {level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}
+    - {level: full_text_read, on: 2026-12-30, note: "description, claims 1 to 15, all ten drawing sheets and the legal events read. Not stored in the repo", proof: "USPTO PDF of 11626098, sha256 687fa31b3a514e61e67b117f7884a59f47daf4909c18f1a29f39c14db20b4d5a"}
+  dossier_refs:
+    - docs/research/typologies/lensguide_1p_2026-12-30/01_DOSSIER.md#4-building-one-the-recipe
+  what_source_actually_establishes: "A design method for thin channels: find the wave fronts, corrugate along them so the paths between fronts are equal, set the gap so the area grows evenly. Two worked examples with numbers, from the makers' own simulations."
+  what_it_does_not_establish: "No measurement, no beam plot, no product data, and nothing about an open horn wall. Family on 2026-12-30: US, GB, JP, CN granted; EP3806086A1 intention to grant 2026-12-04. Not a legal opinion."
   independence_group: gp_acoustics_waveguide_family
 
 - id: SRC-AES-22300
@@ -153,26 +162,197 @@
     authors: L. MacDonald, J. Oclee-Brown, M. Dodd, J. Hargreaves
     landing_url: https://aes.org/publications/elibrary-page/?id=22300
     secondary_url: https://www.ioa.org.uk/system/files/publications/L%20MACDONALD%20J%20OCLEE-BROWN%20M%20DODD%20J%20HARGREAVES%20ITERATIVE%20METRIC-BASED%20WAVEGUIDE%20OPTIMISATION.pdf
-  access_status: metadata_only
+  access_status: full_text_read
   rights: unknown
   access_observations:
     - {level: metadata_only, on: 2026-11-30, note: "only a bare URL appears locally; no title or claim attached"}
+    - {level: excerpt_seen, on: 2026-12-30, note: "search excerpts only: AES 155, No. 146, October 2023; metrics are relative path length and change of cross-section. AES, ResearchGate and IOA pages refuse automated reading"}
+    - {level: full_text_read, on: 2026-12-31, note: "owner-supplied PDF, 8 pages, text and all figures read. Copyright AES. Stored in docs/handoffs/waveshaper_and_plates_2026-12-30/library by the owner's decision of 2026-12-31. Only the synopsis was peer reviewed", proof: "sha256 2edca550ede439bc8b2591098203a987e51d02634dbfd027f6d436de72aec1af"}
   dossier_refs:
+    - docs/handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md
     - docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md#L215
   corrections: ["The 2023 AES convention paper and the 2024 IOA proceedings are related versions of one line of work, not independent studies."]
   independence_group: macdonald_oclee_brown_waveguide_line
+  what_source_actually_establishes: "The correction repeated in a loop on a thin sheet, about 8 rounds. A wave-shaper and a 16-channel, 150 degree corrugated horn for a 1.4-inch driver, optimized separately and simulated together: steady beam and load to about 12 kHz, better than an exponential and a conical horn."
+  what_it_does_not_establish: "No part built or measured, no losses, no driver. Sizes are only in the figures. Does not say how corrections are averaged along a ripple. Same group as the patent."
 
 - id: SRC-SALFORD-1318281
-  type: thesis_or_report
+  type: conference_paper
   title: "Metric based development of acoustic lenses and waveguides"
+  year: 2022
   identity:
-    venue: University of Salford repository output 1318281
+    doi: 10.25144/14152
+    authors: L. T. MacDonald, J. Oclee-Brown, J. A. Hargreaves
+    venue: "Reproduced Sound 2022, Institute of Acoustics; University of Salford repository output 1318281"
     landing_url: https://salford-repository.worktribe.com/output/1318281/metric-based-development-of-acoustic-lenses-and-waveguides
-  access_status: metadata_only
+  access_status: abstract_seen
   rights: unknown
-  access_observations: [{level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}]
+  access_observations:
+    - {level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}
+    - {level: abstract_seen, on: 2026-12-30, note: "abstract from the OpenAlex record of the DOI. The repository file refuses automated reading"}
+  corrections:
+    - "2026-12-30 type was thesis_or_report. It is a conference paper. The thesis is SRC-SALFORD-1319650."
+  what_source_actually_establishes: "Two metrics from Laplace's equation, relative path length ('stretch') and change in area ('flare'), drive the correction of thin channels; the result is judged by evenness of level across the exit. States that the method is protected by GP Acoustics patent GB2588142."
   independence_group: macdonald_oclee_brown_waveguide_line
   what_it_does_not_establish: "Predecessor of the Dodd/Oclee-Brown line, therefore not independent corroboration of it."
+
+- id: SRC-SALFORD-1319650
+  type: thesis
+  title: "Metric-based optimisation of acoustic lenses and waveguides"
+  year: 2022
+  identity:
+    authors: L. MacDonald
+    venue: University of Salford
+    landing_url: https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides
+  aliases: ["MacDonald dissertation", "MacDonald thesis", "circle to square converter", "channel-wedge"]
+  access_status: full_text_read
+  rights: unknown
+  access_observations:
+    - {level: excerpt_seen, on: 2026-12-30, note: "abstract sentences from search excerpts; the repository refuses automated reading"}
+    - {level: full_text_read, on: 2026-12-30, note: "owner-supplied PDF, 122 pages, text, all figures and Appendix A (Oclee-Brown, 'A method for numerically testing if an acoustical waveguide admits one-parameter waves') read. Stored in docs/handoffs/waveshaper_and_plates_2026-12-30/library by the owner's decision of 2026-12-31", proof: "sha256 c01de4cee59f9a60515cf5f8108549a0295bb7180d595d09c819400028cbabb1"}
+  dossier_refs:
+    - docs/handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md
+  corrections:
+    - "Eq 13 and appendix 3.5 define stretch as the reciprocal of what every chart and Eq 35 use. Figure 100: legend and text disagree, the text is right (our rebuild). The gap correction uses the sheet before rippling (Figure 86)."
+  independence_group: macdonald_oclee_brown_waveguide_line
+  what_source_actually_establishes: "A complete method for thin passages: Laplace on the middle surface, ripple height from front spacing, gap from strip width, check with the wave equation. Four worked shapes, among them ring to slot (16 to about 3 dB) and channel to wedge (19 to 0.6 dB). Sine beats triangle, thin gaps beat thick ones."
+  what_it_does_not_establish: "Simulation only: no part built or measured, no losses, no driver or nose cone, no plate stack, no beam, one pass without iteration. Level is scored, phase is not. Same group as the patent, so no independent confirmation of it."
+
+- id: SRC-IOA-24004
+  type: conference_paper
+  title: "Iterative metric-based waveguide optimisation (Reproduced Sound 2024)"
+  year: 2024
+  identity:
+    doi: 10.25144/24004
+    authors: L. T. MacDonald, J. Oclee-Brown, M. Dodd, J. A. Hargreaves
+    venue: Reproduced Sound 2024, Institute of Acoustics
+    landing_url: https://www.ioa.org.uk/conference-proceeding/reproduced-sound-2024/l-macdonald-j-oclee-brown-m-dodd-j-hargreaves-iterative-metric-based-waveguide-optimisation
+    secondary_url: https://www.ioa.org.uk/bulletins/2025-march-april-acoustics-bulletin/reproduced-sound-2024
+  aliases: ["Lensguide paper 2024"]
+  access_status: excerpt_seen
+  rights: unknown
+  access_observations: [{level: excerpt_seen, on: 2026-12-30, note: "paper needs a login. The Institute's conference report was read: it names the subject 'lensguide', the speaker as from Celestion, the two metrics, and higher manufacturing cost as the drawback"}]
+  independence_group: macdonald_oclee_brown_waveguide_line
+
+- id: SRC-AES-21894
+  type: conference_paper
+  title: "Wave-shaping using novel single-parameter waveguides"
+  year: 2022
+  identity:
+    aes_elibrary_id: "21894"
+    authors: M. Dodd, J. Oclee-Brown
+    venue: AES 153rd Convention, Express Paper 14
+    landing_url: https://aes.org/publications/elibrary-page/?id=21894
+  access_status: excerpt_seen
+  rights: unknown
+  access_observations: [{level: excerpt_seen, on: 2026-12-30, note: "abstract sentences from search excerpts; AES refuses automated reading"}]
+  independence_group: gp_acoustics_waveguide_family
+
+- id: SRC-CELESTION-LENSGUIDE-2026
+  type: vendor_documentation
+  title: "Celestion Lensguide announcements (ISE and InfoComm 2026)"
+  year: 2026
+  identity:
+    authors: Celestion
+    landing_url: https://celestion.com/our-news/celestion-to-showcase-breakthrough-lensguide-technology-at-infocomm-2026/
+    secondary_url: https://celestion.com/our-news/celestion-unveils-patented-lensguide-technology-at-ise-2026/
+  aliases: ["Lensguide", "LensGuide", "Planar eXit", "PXT6000"]
+  access_status: excerpt_seen
+  rights: unknown
+  access_observations: [{level: excerpt_seen, on: 2026-12-30, note: "both releases read in full, plus booth photographs published by audioXpress"}]
+  what_source_actually_establishes: "What the maker claims, and from its drawings the layout: a corrugated shell from ring to slot, then 13 corrugated plates forming 14 channels."
+  what_it_does_not_establish: "No polar plot, response, distortion or dimension of a Lensguide part is published. Marketing, not evidence of performance."
+
+- id: SRC-PUTLAND-TEL01546159
+  type: thesis
+  title: "Modeling of Horns and Enclosures for Loudspeakers"
+  year: 1996
+  identity:
+    authors: G. R. Putland
+    venue: University of Queensland, accepted 1996-02-06; HAL tel-01546159
+    landing_url: https://www.grputland.com/1997/10/modeling-of-horns-and-enclosures-for.html
+    secondary_url: https://hal.archives-ouvertes.fr/tel-01546159/document
+  aliases: ["Putland thesis", "1P waves"]
+  access_status: relevant_sections_read
+  rights: public_document
+  access_observations:
+    - {level: relevant_sections_read, on: 2026-12-30, note: "chapter 4 and sections 5.1 to 5.8. The author allows copies for research or study with acknowledgment. Not stored in the repo", proof: "HAL PDF, 316 pages, sha256 b39d868c949df191ac56a445aad178c829f79894257d800be43f42c2fe55ae20"}
+  what_source_actually_establishes: "Conditions for a one-parameter wave (equal spacing of fronts, uniform rate of spreading); proof that only planar, cylindrical and spherical fronts meet them in ordinary space; the oblate spheroidal waveguide is only approximately one-parameter; among the three, only a cone gives far-field constant directivity in both planes."
+  what_it_does_not_establish: "Says nothing about thin channels on bent surfaces."
+
+- id: SRC-HARMAN-US20260149917A1
+  type: patent
+  title: "Phasing plug for improved directivity response in a compression driver"
+  year: 2026
+  identity:
+    patent_publication: US20260149917A1
+    patent_kind: A1
+    authors: A. Voishvillo, S. L. Thony (Harman)
+    landing_url: https://patents.google.com/patent/US20260149917A1/en
+  access_status: relevant_sections_read
+  rights: public_document
+  access_observations:
+    - {level: relevant_sections_read, on: 2026-12-30, note: "text up to the area equations and Figs. 1 to 16 read; filed 2024-11-27, published 2026-05-28, pending. Not stored in the repo", proof: "USPTO PDF, sha256 763c7a08d93ac0e4f19c8237dcbb15093409b4c0fcfed023c1aef5ff45f03d8c"}
+  what_source_actually_establishes: "FEA of a 38 to 425 mm exponential horn, 267 mm long, with flat, concave and convex (5 mm) fronts at the exit, and unequal phase plug channels (2.4, 6.6 and 11.8 microseconds) that make a convex front. States loss of control at about 16, 12 and 8 kHz for 1, 1.5 and 2 inch exits."
+  what_it_does_not_establish: "Its own plots show a narrower -6 dB beam with the convex front at about 10.5 to 14 kHz. No measurement."
+
+- id: SRC-WEYANT-FR2890481A1
+  type: patent
+  title: "Single-cell converging acoustic lens (two shells, one thin passage with a dune-shaped relief)"
+  year: 2007
+  identity:
+    patent_publication: FR2890481A1
+    patent_kind: A1
+    authors: M. P. M. Weyant
+    landing_url: https://patents.google.com/patent/FR2890481A1/en
+  access_status: excerpt_seen
+  rights: public_document
+  access_observations: [{level: excerpt_seen, on: 2026-12-30, note: "abstract and parts of the description; filed 2005-09-02"}]
+  what_source_actually_establishes: "Older use of out-of-plane relief in one thin undivided passage to make path lengths unequal on purpose."
+
+- id: SRC-HARMAN-US10382860B2
+  type: patent
+  title: "Loudspeaker acoustic waveguide (undulating shells, equal paths from ring to slot)"
+  year: 2019
+  identity:
+    patent_publication: US10382860B2
+    patent_kind: B2
+    authors: J. Spillmann, S. P. Riemersma, M. T. DeLay (Harman)
+    landing_url: https://patents.google.com/patent/US10382860B2/en
+  access_status: excerpt_seen
+  rights: public_document
+  access_observations: [{level: excerpt_seen, on: 2026-12-30, note: "abstract, claim 1 and parts of the description"}]
+  what_source_actually_establishes: "Smooth undulating inner and outer shells with substantially equal path lengths in three dimensions."
+
+- id: SRC-HEIL-US5163167A
+  type: patent
+  title: "Sound wave guide (DOSC)"
+  year: 1992
+  identity:
+    patent_publication: US5163167A
+    patent_kind: A
+    authors: C. Heil
+    landing_url: https://patents.google.com/patent/US5163167A/en
+  access_status: excerpt_seen
+  rights: public_document
+  access_observations: [{level: excerpt_seen, on: 2026-12-30, note: "abstract and parts of the description"}]
+  what_source_actually_establishes: "Ring to slot conversion by equal shortest paths in a thin sheet passage, stated to improve with frequency."
+
+- id: SRC-KTH-GEODESIC-2022
+  type: journal_article
+  title: "Two-dimensional beam steering using a stacked modulated geodesic Luneburg lens array antenna for 5G and beyond"
+  year: 2022
+  identity:
+    authors: P. Castillo-Tapia, O. Zetterstrom, A. Algaba-Brazalez, L. Manholm, M. Johansson, N. J. G. Fonseca, O. Quevedo-Teruel
+    venue: IEEE Transactions on Antennas and Propagation (author manuscript)
+    landing_url: "https://intra.kth.se/polopoly_fs/1.1201662.1666597712!/Geodesic_Lens_Array_TAP_FINAL.pdf"
+  aliases: ["water drop lens", "modulated geodesic lens"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, on: 2026-12-30, note: "abstract, introduction, lens design", proof: "author PDF, sha256 d23459ecb643d5f47a0e1ad94e36343eef25f372c98d72dbe55954ebe575f9a1"}
+  what_source_actually_establishes: "A folded thin gap between metal plates does the work of a lens by path length alone. Built and measured at 56 to 62 GHz, stacked."
+  what_it_does_not_establish: "Radio, not sound. No wall friction comparable to air in a narrow gap."
 
 - id: SRC-MAKARSKI-61507
   type: thesis
@@ -968,11 +1148,16 @@
     doi: 10.1137/15M1021131
     authors: Schmidt, Wadbro, Berggren
     landing_url: https://doi.org/10.1137/15M1021131
-  access_status: abstract_seen
+  access_status: relevant_sections_read
   rights: unknown
-  access_observations: [{level: abstract_seen, on: 2026-11-30, note: "abstract"}]
+  access_observations:
+    - {level: abstract_seen, 'on': '2026-11-30', note: "abstract"}
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "read as text: problem, sensitivity, results", proof: "public URL https://people.cs.umu.se/martinb/downloads/Papers/ScWaBe16.pdf fetched 2026-12-29, sha256 0609ee5d8b4a5264ec7c1997ee52e00d80551f23770fb227411c31994e5a4842"}
   dossier_refs:
     - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L44
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "Time-domain 3D adjoint shape optimisation of a midrange horn with 1,762 design variables for transmission efficiency."
+  what_it_does_not_establish: "No beam-width target; directivity is left for later work."
 
 - id: SRC-COMSOL-HORNSHAPE
   type: vendor_documentation
@@ -987,15 +1172,22 @@
 
 - id: SRC-CAD-2021103126
   type: journal_article
-  title: "Morph/rollback geometry DOI lead (Takahashi et al.)"
+  title: "A shape optimisation with the isogeometric boundary element method and adjoint variable method for the three-dimensional Helmholtz equation"
   identity:
     doi: 10.1016/j.cad.2021.103126
+    arxiv: '2105.04456'
     authors: Takahashi et al.
     landing_url: https://doi.org/10.1016/j.cad.2021.103126
-  access_status: metadata_only
+  access_status: relevant_sections_read
   rights: unknown
-  access_observations: [{level: metadata_only, on: 2026-11-30, note: "title supplied by a local handoff; scope not freshly verified - may be a geometry method, not horn physics"}]
+  access_observations:
+    - {level: metadata_only, 'on': '2026-11-30', note: "title supplied by a local handoff; scope not freshly verified"}
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "arXiv preprint read as text: problem, shape derivative, adjoint field", proof: "public URL https://arxiv.org/pdf/2105.04456 fetched 2026-12-29, sha256 704eb4ec2cfbc076c1851c8ded6ace27c4d24cd03251b816a5c6d867481891ba"}
+  corrections: ["Listed until 2026-12-29 as a morph/rollback geometry lead. It is adjoint shape optimisation of acoustically hard objects."]
+  what_source_actually_establishes: "Shape derivative and adjoint field for acoustically hard objects in open 3D space with boundary elements."
+  what_it_does_not_establish: "No horn and no throat loading."
   dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
     - docs/research/typologies/klangfilm_lame_handoff_2026-11-16/01_IMPLEMENTATION_HANDOFF.md#L632
 
 - id: SRC-CADG-2020101881
@@ -1504,3 +1696,99 @@
   what_source_actually_establishes: "Above cut-off the throat impedance of a finite horn oscillates around the infinite-horn curve because the mouth reflects part of the wave, and the ripple depends strongly on the mouth model."
   what_it_does_not_establish: "One 0.8 m exponential horn, analytic models only; no relation between ripple spacing and horn length is given."
   verified_on: 2026-12-24
+
+- id: SRC-HIPPERSON-260421431
+  type: preprint
+  title: "JAX-BEM: Gradient-Based Acoustic Shape Optimisation via a Differentiable Boundary Element Method"
+  year: 2026
+  identity:
+    arxiv: '2604.21431'
+    authors: Hipperson, Hargreaves, Cox
+    landing_url: https://arxiv.org/abs/2604.21431
+  aliases: ["JAX-BEM"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "read as text: method, horn example, memory", proof: "public URL https://arxiv.org/pdf/2604.21431 fetched 2026-12-29, sha256 29fbef8388011db6022026d8981045f886c36ffb5319fa3d1ecffc79ecee0d3c"}
+  dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "A boundary element solver made differentiable by automatic differentiation (an automated adjoint) can optimise the directivity of a loudspeaker horn."
+  what_it_does_not_establish: "No throat loading target, no shape rules, no woofer or crossover, no built horn."
+  verified_on: 2026-12-29
+
+- id: SRC-BERNLAND-18M1175768
+  type: journal_article
+  title: "Shape Optimization of a Compression Driver Phase Plug"
+  year: 2019
+  identity:
+    doi: 10.1137/18M1175768
+    authors: Anders Bernland, Eddie Wadbro, Martin Berggren
+    venue: "SIAM J. Sci. Comput. 41(1):B181-B204"
+    landing_url: https://people.cs.umu.se/martinb/downloads/Papers/BeWaBe19.pdf
+  aliases: ["Bernland et al. 2019"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "read as text: abstract, introduction, adjoint section", proof: "public URL https://people.cs.umu.se/martinb/downloads/Papers/BeWaBe19.pdf fetched 2026-12-29, sha256 72df1486c28f57ba4bbc4cb753887c070f12cfd720be34913a477f1cef7d3c40"}
+  dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "Level-set shape optimisation with adjoint sensitivities smooths the output of a generic compression driver. The adjoint solve is needed because output and excitation are not at the same place."
+  what_it_does_not_establish: "Computed only, generic annular driver; no horn beam and no measured prototype in the parts read."
+  verified_on: 2026-12-29
+
+- id: SRC-YEDEG-UMU-2016-012
+  type: technical_report
+  title: "On the use of thin structures to control the far-field properties of an acoustic device"
+  year: 2016
+  identity:
+    authors: Esubalewe Lakie Yedeg
+    venue: "Department of Computing Science, Umea University, report 2016/012"
+    landing_url: https://webapps.cs.umu.se/uminf/reports/2016/012/part1.pdf
+  aliases: ["Yedeg 2016"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "read as text: abstract, introduction, gradient check", proof: "public URL https://webapps.cs.umu.se/uminf/reports/2016/012/part1.pdf fetched 2026-12-29, sha256 21a0f793b3886cbc20d0b932f20ccec1e4cba2e21ede19a04f91892d3764e892"}
+  dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "Adjoint gradient of the far-field directivity for thin structures inside a horn, verified against finite differences."
+  what_it_does_not_establish: "It is preparation for an optimisation study: no optimised horn and no improved directivity is shown."
+  verified_on: 2026-12-29
+
+- id: SRC-LU-12072499
+  type: preprint
+  title: "Objective-first design in nanophotonics (Lu and Vuckovic 2012)"
+  year: 2012
+  identity:
+    arxiv: '1207.2499'
+    authors: Jesse Lu, Jelena Vuckovic
+    landing_url: https://arxiv.org/abs/1207.2499
+  aliases: ["objective-first design", "Lu & Vuckovic 2012"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-29', note: "read as text: introduction and method", proof: "public URL https://arxiv.org/pdf/1207.2499 fetched 2026-12-29, sha256 d055343eaaa02dc7a5326d712d29cb09a565236651159623fd807725079da906"}
+  dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "Prescribing the field and solving for the structure runs into problems directly; keeping the field and shrinking the physics error works better."
+  what_it_does_not_establish: "Optics with continuous materials, not a rigid-wall horn."
+  verified_on: 2026-12-29
+
+- id: SRC-PUTLAND-AES-6999
+  type: journal_article
+  title: "One-parameter waves and horns (Putland 1993)"
+  year: 1993
+  identity:
+    aes_elibrary_id: '6999'
+    authors: G. R. Putland
+    landing_url: https://www.aes.org/e-lib/browse.cfm?elib=6999
+  aliases: ["Putland 1993"]
+  access_status: abstract_seen
+  rights: restricted
+  access_observations:
+    - {level: abstract_seen, 'on': '2026-12-29', note: "AES e-library abstract only"}
+  dossier_refs:
+    - docs/knowledge/ADJOINT_METHOD.md
+  what_source_actually_establishes: "Only plane, cylindrical and spherical waves are true one-parameter waves in fixed rigid walls."
+  what_it_does_not_establish: "Full derivation not read."
+  verified_on: 2026-12-29

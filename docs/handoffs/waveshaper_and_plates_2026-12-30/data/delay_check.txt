@@ -1,0 +1,16 @@
+1. Woofer delay that puts both in step on the axis, ms
+   B1_12p@12/280/+0/full        driver exit 179 mm behind the box front = 0.52 ms | solved, 600 to 1000 Hz: 0.48 to 0.49 ms
+   spk_lt_load@12/280/+0/full   driver exit 184 mm behind the box front = 0.54 ms | solved, 600 to 1000 Hz: 0.50 to 0.51 ms
+   tune_w2_1@12/250/+0/full     driver exit 125 mm behind the box front = 0.36 ms | solved, 600 to 1000 Hz: 0.34 to 0.35 ms
+   B1_12p                       driver exit 134 mm behind the box front = 0.39 ms | solved, 600 to 1000 Hz: 0.34 to 0.36 ms
+   W3_12p                       driver exit 116 mm behind the box front = 0.34 ms | solved, 600 to 1000 Hz: 0.29 to 0.31 ms
+   solved minus drawing: -0.032 ms on average, -0.040 to -0.022
+2. B1 over the 12-inch, 330 mm, crossed at 700 Hz, 48 dB per octave. Delay set for the flush horn, then the horn is moved
+   horn -60 mm behind | delay corrected: on axis at 700 Hz +0.0 dB, strongest -2 deg, error 2.26 dB | delay left as it was: on axis at 700 Hz -0.7 dB, strongest +8 deg, error 2.47 dB
+   horn -30 mm behind | delay corrected: on axis at 700 Hz +0.0 dB, strongest -2 deg, error 2.26 dB | delay left as it was: on axis at 700 Hz -0.2 dB, strongest +2 deg, error 2.33 dB
+   horn  +0 mm flush  | delay corrected: on axis at 700 Hz +0.0 dB, strongest -2 deg, error 2.27 dB | delay left as it was: on axis at 700 Hz +0.0 dB, strongest -2 deg, error 2.27 dB
+   horn +30 mm ahead | delay corrected: on axis at 700 Hz +0.0 dB, strongest -2 deg, error 2.27 dB | delay left as it was: on axis at 700 Hz -0.2 dB, strongest -8 deg, error 2.29 dB
+   horn +60 mm ahead | delay corrected: on axis at 700 Hz +0.0 dB, strongest -2 deg, error 2.27 dB | delay left as it was: on axis at 700 Hz -0.7 dB, strongest -10 deg, error 2.42 dB
+   no delay at all (0.65 ms wrong): on axis at 700 Hz -17.4 dB
+3. Our assembly: sound path from driver exit to box front 20 + 88.4 + 124.7 = 233 mm = 0.68 ms. Woofer delay to start with, horn flush: 0.65 ms, plus the path inside the real driver. Every 10 mm the horn moves back adds 0.029 ms, forward takes it off
+   Listening distance, ears level with the horn: 2 m 0.08 ms, 3 m 0.05 ms, 4 m 0.04 ms, 10 m 0.02 ms less woofer delay, 10 m is already in the numbers above

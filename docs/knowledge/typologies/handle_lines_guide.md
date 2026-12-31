@@ -1,6 +1,6 @@
 # How many lines a horn needs for shape handles, and at which angles
 
-**Status: provisional, 2026-12-29.** Read this before you add handles, guide curves or lofted sections to any horn. Angles are measured around the horn axis: 0 = side (H), 90 = top (V). Labels: **M** measured in our stored solves or shapes, **P** published and read, **C** calculated, **I** our inference. No solve has tested the moved diagonal yet.
+**Status: provisional, 2026-12-29.** Read this before you add handles, guide curves or lofted sections to any horn. Angles are measured around the horn axis: 0 = side (H), 90 = top (V). Labels: **M** measured in our stored solves or shapes, **P** published and read, **C** calculated, **I** our inference. First search with it: [ledger L29 on](../../evidence/spline_handles_2026-12-26/LEDGER.md).
 
 A **line** runs along the wall from driver to mouth and carries the handles. How far apart handles sit along it, and how far each may move, is a separate question: [handle scaling](../../evidence/spline_handles_2026-12-26/research/handle_scaling.md).
 
@@ -39,8 +39,8 @@ FAV-013 has an 80 x 50 goal (29) and a 414 x 280 mm mouth (34). Its real corner 
 
 1. Name the symmetry. Take the line count from the table.
 2. Get the angles from the calculator. Use the mouth size if the horn exists.
-3. Blend with `tools.handle_lines.weights`. It has no crease at H and V, and a corner of 45 gives today's `record_handles_v1` law exactly.
-4. **Listen on the same angles.** Add a beam-width cost at every diagonal. See the trap below.
+3. For a finished quarter horn use the ready type `record_handles_corner_v1` (three lines, diagonal on the corner). For anything else blend with `tools.handle_lines.weights`. It has no crease at H and V, and a corner of 45 gives the `record_handles_v1` law exactly.
+4. **Listen on the same angles.** Add a beam-width cost at every diagonal: `handle_search.py --diag --diag-at CORNER --diag-max 3`. See the trap below.
 5. Check the radius (12.7 kHz). Under 23 mm mean radius the diagonal is weak, not useless: drop it there first if solves are tight. Five lines only from 41 mm outward.
 6. Count solves before you start: `1 + lines x (places + 2)` just to measure every handle once. Three lines with five places take 22, five lines 36. The cap is 60.
 7. Slice it with `tools/horn_sections.py` and look.

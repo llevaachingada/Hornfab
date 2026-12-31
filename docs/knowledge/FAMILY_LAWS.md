@@ -212,3 +212,8 @@ X08 wrapped round the woofer ([wrap_speakers.py](../evidence/reference_speaker_2
 
 - Wall handles within +-12 mm, front-edge handles within +-120 mm; all fifteen named; bounds contain the seed (`record_handles_lip_family.py::_inputs`, `validate_search_config`).
 - Local stretch of any meridian between 0.35 and 2.0 (`move_front_edge`); then the same turn, fold and self-approach checks as `record_handles_v1`.
+
+## `record_handles_corner_v1` (diagonal on the corner)
+
+- Wall handles within +-40 mm, front edge within +-120 mm along the axis and +-60 mm in or out; all 21 named; `corner_deg` 10 to 80; bounds contain the seed (`record_handles_corner_family.py::_inputs`, `validate_search_config`). These are hard caps. Search limits: +-10 % of the distance to the driver (`scripts/corner_config.py` of the spline evidence folder).
+- Edge moves first, then the wall handles along the normals of the moved wall (`deform`). Local stretch between 0.35 and 2.0 (`move_edge`); then the same turn, fold and self-approach checks as `record_handles_v1`.

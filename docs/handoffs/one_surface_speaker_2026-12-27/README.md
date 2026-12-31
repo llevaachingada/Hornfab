@@ -1,8 +1,12 @@
 # Kickoff: one-surface speaker, and a throat-loading score that means something
 
-**For a senior agent in a new thread. Written 2026-12-27. Your job is an exploratory plan. Do not build it, do not start solves, do not change scoring.**
+**New here? Start with the [run sheet of 2026-12-29](../one_surface_gpu_2026-12-29/README.md), then [05 Report](05_REPORT.md). This page is the first kickoff, answered and kept as background.**
+
+Written 2026-12-27 for a senior agent in a new thread. Its job was an exploratory plan only: no building, no solves, no scoring change.
 
 ![Today two bodies with a gap, the idea is one continuous zoned surface](one_surface_zones.svg)
+
+**Answered 2026-12-27:** [03 Plan](03_PLAN.md) and [04 Scoring review](04_SCORING_REVIEW.md). Tried the same day: [05 Report](05_REPORT.md). Where they correct this page, they win.
 
 ## In one minute
 
@@ -56,7 +60,7 @@ Spacing, simple two-source sum at 800 Hz, equal levels in phase [calculated]:
 | 12-inch, 290 mm tall mouth, edge to edge | about 300 mm | -4.5 dB |
 | 15-inch, same mouth | about 340 mm | -6.1 dB |
 
-So merging mouth and woofer surround to win back spacing may be worth more than smooth looks. That is a hypothesis to test.
+So merging mouth and woofer surround to win back spacing may be worth more than smooth looks. That is a hypothesis to test. **2026-12-29:** [calculated on solved speakers](../../evidence/vertical_null_2026-12-29/README.md): 180 to 190 mm with a 700 to 750 Hz crossover nearly removes the null, and today's square box stops at 210 to 220 mm with a 12-inch.
 
 ## Hard limits the plan must respect
 

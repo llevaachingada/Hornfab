@@ -1,0 +1,67 @@
+{
+ "shape": "today",
+ "horn": "558696fe0ebd",
+ "size_mm": 20.0,
+ "p": {
+  "woofer": "12PR300",
+  "W": 500.0,
+  "H": 950.0,
+  "D": 420.0,
+  "top": 185.0,
+  "S": 300.0,
+  "port_y": -570.0,
+  "port_r": 30.0,
+  "a": 36.0,
+  "b": 150.0,
+  "a_low": 36.0,
+  "r_in": 84.0,
+  "d": 57.0,
+  "gx": 200.0,
+  "gt": 150.5,
+  "gb": 200.0,
+  "gn": 2.6,
+  "rm": 30.0,
+  "land": 8.0,
+  "r_cut": 10.0,
+  "L": 70.0
+ },
+ "facts": {
+  "spacing_mm": 300.0,
+  "cone_set_back_mm": 57.0,
+  "horn_rows_cut": 0,
+  "lowest_point_between_rims_mm": -0.0,
+  "strip_between_rims_mm": 8.9,
+  "strip_to_edge_mm": 6.4,
+  "basket_to_horn_air_side_mm": 62.3,
+  "guide_wall_deg": {
+   "side": 38.6,
+   "top": 1.7,
+   "bottom": 38.4
+  }
+ },
+ "throat_radius_mm": 17.998464324706717,
+ "check": {
+  "nodes": 2345,
+  "triangles": 4526,
+  "closed": true,
+  "crossing_pairs": 0,
+  "worst_triangle_quality": 0.346,
+  "one_percent_quality": 0.499,
+  "horn_wall_error_mm": 0.026,
+  "largest_side_front_mm": 25.4,
+  "largest_side_mm": 49.8,
+  "half_volume_l": 91.4,
+  "joint_mm": 0.1,
+  "corner_at_rim_deg_max_median": {
+   "horn_to_front": [
+    8.7,
+    1.6
+   ],
+   "guide_to_front": [
+    1.4,
+    0.0
+   ]
+  }
+ },
+ "horn_src": "docs/evidence/spline_handles_2026-12-26/configs/h15_fav13_wide.yaml"
+}

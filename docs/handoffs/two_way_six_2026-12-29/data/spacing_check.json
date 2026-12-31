@@ -1,0 +1,110 @@
+{
+ "12-inch, 700 Hz: solved at 250": [
+  -2.1,
+  -9.3,
+  -32.8,
+  3.2
+ ],
+ "12-inch, 700 Hz: page, 250 moved to 220 on paper": [
+  -1.7,
+  -5.7,
+  -13.1,
+  1.6
+ ],
+ "12-inch, 700 Hz: SOLVED at 220": [
+  -1.7,
+  -6.4,
+  -30.1,
+  1.8
+ ],
+ "10-inch, 700 Hz: solved at 220, untuned W3": [
+  -3.5,
+  -7.9,
+  -35.1,
+  3.0
+ ],
+ "10-inch, 700 Hz: page, 220 moved to 190 on paper": [
+  -2.6,
+  -5.0,
+  -11.8,
+  1.8
+ ],
+ "10-inch, 700 Hz: SOLVED at 190, tuned W3": [
+  -3.5,
+  -4.8,
+  -32.9,
+  1.7
+ ],
+ "12-inch, 750 Hz: solved at 250": [
+  -1.9,
+  -10.8,
+  -47.3,
+  3.5
+ ],
+ "12-inch, 750 Hz: page, 250 moved to 220 on paper": [
+  -0.9,
+  -6.6,
+  -13.2,
+  1.6
+ ],
+ "12-inch, 750 Hz: SOLVED at 220": [
+  -0.9,
+  -6.3,
+  -33.3,
+  1.7
+ ],
+ "10-inch, 750 Hz: solved at 220, untuned W3": [
+  -2.0,
+  -7.2,
+  -28.1,
+  2.4
+ ],
+ "10-inch, 750 Hz: page, 220 moved to 190 on paper": [
+  -1.5,
+  -4.2,
+  -10.7,
+  1.1
+ ],
+ "10-inch, 750 Hz: SOLVED at 190, tuned W3": [
+  -1.8,
+  -2.8,
+  -45.7,
+  1.3
+ ],
+ "12-inch, 833 Hz: solved at 250": [
+  -2.9,
+  -22.9,
+  -35.2,
+  4.3
+ ],
+ "12-inch, 833 Hz: page, 250 moved to 220 on paper": [
+  -1.5,
+  -12.7,
+  -20.1,
+  2.9
+ ],
+ "12-inch, 833 Hz: SOLVED at 220": [
+  -1.5,
+  -8.8,
+  -30.3,
+  1.6
+ ],
+ "10-inch, 833 Hz: solved at 220, untuned W3": [
+  -2.0,
+  -9.3,
+  -29.9,
+  3.3
+ ],
+ "10-inch, 833 Hz: page, 220 moved to 190 on paper": [
+  -1.0,
+  -5.4,
+  -13.6,
+  1.4
+ ],
+ "10-inch, 833 Hz: SOLVED at 190, tuned W3": [
+  -1.0,
+  -2.5,
+  -23.7,
+  1.0
+ ]
+}

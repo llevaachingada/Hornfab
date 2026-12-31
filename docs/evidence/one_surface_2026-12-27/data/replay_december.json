@@ -1,0 +1,55 @@
+{
+ "noise": {
+  "speakers": 13,
+  "second_solve_shift": -1.08,
+  "scatter": 0.3,
+  "real_speakers_spread": 3.18,
+  "top_ten_spread": 2.04
+ },
+ "top_five": [
+  "wrap057",
+  "wrap060",
+  "wrap051",
+  "wrap055",
+  "wrap049"
+ ],
+ "top_five_without_spk": [
+  "wrap034",
+  "wrap057",
+  "wrap060",
+  "wrap051",
+  "wrap055"
+ ],
+ "top_five_december": [
+  "wrap051",
+  "wrap054",
+  "wrap049",
+  "wrap053",
+  "wrap060"
+ ],
+ "limits_20_percent_tighter": [
+  "wrap057",
+  "wrap060",
+  "wrap051",
+  "wrap055",
+  "wrap049"
+ ],
+ "limits_20_percent_looser": [
+  "wrap034",
+  "wrap057",
+  "wrap060",
+  "wrap051",
+  "wrap055"
+ ],
+ "cheats": {
+  "as it is": 12.67,
+  "loading not reported": 22.67,
+  "loading from one sharp peak": 13.9,
+  "loading above perfect (no credit)": 12.67,
+  "top octave narrows by 25 degrees": 17.56,
+  "data stops at 8 kHz": 16.11,
+  "20 % larger in every direction": 23.57,
+  "rough crossover (L_spk + 1)": 20.75,
+  "dips 8 dB inside 20 degrees": 14.44
+ }
+}

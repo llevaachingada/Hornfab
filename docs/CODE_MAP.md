@@ -214,6 +214,7 @@ bempp_cpu) → `metrics` (beamwidth, ripple, DI, impedance) → `objective` (sca
 | `tools/analysis/mesh_region_audit.py` | Region-level mesh-resolution audit over a design dir or `mesh.msh` (read-only). |
 | `tools/bassbox.py` | Lumped sealed/vented bass-box model with DSP and limit-based maximum SPL (M10). |
 | `tools/cad/meh.py` | Multiple-entry horn (MEH) L1 CAD: horn + box + flush mid-port patches to labelled STEP. |
+| `tools/cad/sawmod.py` | JW Sound SAWMOD Rev 1.03: verified download (nothing of his is committed) and the Rev 1.03 cabinet as a Boundary Lab project. |
 | `tools/data/dedupe_runs.py` | Replace byte-duplicate heavy run files with hardlinks to their cache entry. |
 | `tools/data/doctor.py` | Read-only integrity report for the local data stores. |
 | `tools/data/ingest_foreign.py` | Ingest foreign rows from another lab: validate, tag, write a CP-7b parity report. |
@@ -262,7 +263,7 @@ bempp_cpu) → `metrics` (beamwidth, ripple, DI, impedance) → `objective` (sca
 
 ## Spline handles on a finished horn (2026-12-26)
 
-Spline handles: `design/generators/record_handles_family.py` (`record_handles_v1`), optimizer `docs/evidence/spline_handles_2026-12-26/scripts/handle_search.py`, tests `tests/test_record_handles_family.py`. With front-edge handles: `record_handles_lip_family.py` (`record_handles_lip_v1`), `tests/test_record_handles_lip_family.py`. [Plan and ledger](evidence/spline_handles_2026-12-26/README.md).
+Spline handles: `design/generators/record_handles_family.py` (`record_handles_v1`), optimizer `docs/evidence/spline_handles_2026-12-26/scripts/handle_search.py`, tests `tests/test_record_handles_family.py`. With front-edge handles: `record_handles_lip_family.py` (`record_handles_lip_v1`), `tests/test_record_handles_lip_family.py`. Newest, diagonal on the corner: `record_handles_corner_family.py` (`record_handles_corner_v1`), `tests/test_record_handles_corner_family.py`. [Plan and ledger](evidence/spline_handles_2026-12-26/README.md).
 
 ## Boundary Lab link (2026-12-25)
 

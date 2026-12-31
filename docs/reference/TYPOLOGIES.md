@@ -1763,6 +1763,55 @@ No knob prose applies to this typology in the current domains (generators, rows,
 
 No knob prose applies to this typology in the current domains (generators, rows, native). It is resolved, not fabricated.
 
+## `sawmod_v103_waveguide`
+
+- **Family:** OSSE
+- **Kind:** native
+- **Group:** uncatalogued
+- **Symmetry:** unknown
+- **Description:** Config present in examples/typologies/ but not listed in examples/catalog.yaml.
+- **Source status:** uncatalogued
+- **Config:** `examples/typologies/sawmod_v103_waveguide.yaml`
+- **Brief:** `examples/briefs/sawmod_control_1in_100x70.yaml`
+- **Documented:** true
+- **Knobs:** 33
+
+| Knob | Label | Unit | Default | Search | Hard lo | Hard hi | Summary |
+|---|---|---|---|---|---|---|---|
+| `L_mm` | OSSE main-section length | mm | 115.5 | 115.5 .. 115.5 | — | — | Length of the main OSSE section; extension and slot may add to the total. |
+| `a0_deg` | Throat half-angle | deg | 0.0 | 0.0 .. 0.0 | — | — | Wall half-angle at the throat, passed to the OSSE, R-OSSE and ICW meridian. |
+| `a_deg` | Native coverage half-angle | deg | 50.0 | 50.0 .. 50.0 | — | — | OSSE/R-OSSE coverage half-angle in the mesher's own convention. |
+| `aspect_ratio` | Cross-section aspect ratio | — | 1.0 | 1.0 .. 1.0 | — | — | Width-to-height scaling of the cross-section relative to the meridian radius. |
+| `exponent` | Native cross-section exponent | — | 2.0 | 2.0 .. 2.0 | — | — | Superellipse exponent of the outline; the documented default is disputed. |
+| `gcurve_aspect_ratio` | Guiding-curve aspect ratio | — | 1.0 | 1.0 .. 1.0 | — | — | Width-to-height ratio of the guiding-curve target section. |
+| `gcurve_dist` | Guiding-curve distance | — | 0.5 | 0.5 .. 0.5 | — | — | Axial placement of the guiding curve, as a fraction of the main length. |
+| `gcurve_rot_deg` | Guiding-curve rotation | deg | 0.0 | 0.0 .. 0.0 | — | — | In-plane rotation of the guiding-curve target outline. |
+| `gcurve_sf_a` | Superformula scale a | — | 1.0 | 1.0 .. 1.0 | — | — | First Gielis superformula scale, dividing the cosine term. |
+| `gcurve_sf_b` | Superformula scale b | — | 1.2 | 1.2 .. 1.2 | — | — | Second Gielis superformula scale, dividing the sine term. |
+| `gcurve_sf_m1` | Superformula frequency m1 | — | 4.0 | 4.0 .. 4.0 | — | — | Angular frequency of the cosine term in the superformula target. |
+| `gcurve_sf_m2` | Superformula frequency m2 | — | 4.0 | 4.0 .. 4.0 | — | — | Angular frequency of the sine term; the mesher falls back to m1 when absent. |
+| `gcurve_sf_n1` | Superformula exponent n1 | — | 1.5 | 1.5 .. 1.5 | — | — | Overall superformula exponent applied to the summed terms. |
+| `gcurve_sf_n2` | Superformula exponent n2 | — | 14.0 | 14.0 .. 14.0 | — | — | Exponent on the cosine term of the superformula target. |
+| `gcurve_sf_n3` | Superformula exponent n3 | — | 2.5 | 2.5 .. 2.5 | — | — | Exponent on the sine term of the superformula target. |
+| `gcurve_type` | Guiding-curve type | — | 2 | 2 .. 2 | — | — | Guiding-curve target: off, superellipse, or superformula. |
+| `gcurve_width_mm` | Guiding-curve width | mm | 55.0 | 55.0 .. 55.0 | — | — | Full width of the guiding-curve target section. |
+| `k` | OS-SE shape factor | — | 1.0 | 1.0 .. 1.0 | — | — | Blends the OS-SE base radius between its radius term and its tangent term. |
+| `morph_allow_shrinkage` | Allow morph shrinkage | — | 1 | 1 .. 1 | — | — | 0/1 flag that lets a morph target be smaller than the current mouth extent. |
+| `morph_corner_mm` | Morph corner radius | mm | 10.0 | 10.0 .. 10.0 | — | — | Corner radius of a rounded-rectangle morph target. |
+| `morph_exponent` | Morph superellipse exponent | — | 4.0 | 4.0 .. 4.0 | 2.0 | 16.0 | Superellipse exponent of a morph target 3 outline. |
+| `morph_fixed` | Morph fixed part | — | 0.0 | 0.0 .. 0.0 | — | — | Axial fraction where the morph begins; zero starts at the throat. |
+| `morph_height_mm` | Morph target height | mm | 218.0 | 218.0 .. 218.0 | — | — | Full target height of a rectangular or superellipse morph at the mouth. |
+| `morph_rate` | Morph rate | — | 4.0 | 4.0 .. 4.0 | 0.0 | — | Power-law rate of the morph blend from the fixed part to the mouth. |
+| `morph_target` | Morph target shape | — | 1 | 1 .. 1 | 0 | 3 | Cross-section shape the mouth morphs toward: off, rectangle, circle or superellipse. |
+| `morph_width_mm` | Morph target width | mm | 362.0 | 362.0 .. 362.0 | — | — | Full target width of a rectangular or superellipse morph at the mouth. |
+| `n` | OSSE termination exponent | — | 4.0 | 4.0 .. 4.0 | — | — | Superellipse exponent of the OSSE termination term. |
+| `q` | OSSE termination saturation | — | 0.996 | 0.996 .. 0.996 | — | — | Superellipse saturation of the OSSE termination; positive while s is nonzero. |
+| `r0_mm` | Throat radius | mm | 12.7 | 12.7 .. 12.7 | — | — | Throat radius every native family starts its meridian from. |
+| `s` | Termination amplitude | — | 0.8 | 0.8 .. 0.8 | — | — | OSSE superellipse termination amplitude; zero leaves the plain OS wall. |
+| `s1` | Throat stretch coefficient 1 | mm/deg | 0.0 | 0.0 .. 0.0 | 0.0 | 10.0 | Strength of the OSSE/R-OSSE nonlinear throat-stretch mapping. |
+| `s2` | Throat stretch coefficient 2 | 1/mm | 0.0 | 0.0 .. 0.0 | 0.0 | 10.0 | Inverse-length scale inside the throat-stretch arctangent. |
+| `wall_thickness_mm` | Native shell thickness | mm | 5.0 | — | 0.0 | — | Mesh-section shell thickness for the native families. |
+
 ## `search_smoke`
 
 - **Family:** OSSE

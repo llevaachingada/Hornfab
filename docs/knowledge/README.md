@@ -42,6 +42,7 @@ not evidence and not an authorization.
 | Conical / exponential / tractrix | [Family card](typologies/classical.md) |
 | Salmon / X-shape | [Family card](typologies/salmon.md) |
 | Multicell | [Family card](typologies/multicell.md) |
+| Thin corrugated channels, waveshapers, Lensguide, 1P waves (not a horn type here) | [Research](../research/typologies/lensguide_1p_2026-12-30/README.md), [design method](../handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md), claims KH-010 and KH-060 to KH-067. Delay between horn and woofer: KH-068 |
 | MEH / multiple-entry | [Family card](typologies/meh.md) |
 | Derived morphs / rolled and experimental forms | [Family card](typologies/experimental_morphs.md) |
 | Directional sculpt, RX-style free-standing (HF throat sculpts) | [Family card](typologies/directional_sculpt_rx.md) |
@@ -50,12 +51,14 @@ not evidence and not an authorization.
 | Rolled rectangle and section | [Family card](typologies/rolled.md) |
 | CD backbone hybrids | [Family card](typologies/cd_backbone.md) |
 | Rim beak | [Family card](typologies/rim_beak.md) |
+| Waveguide round the woofer, one-surface speakers (provisional) | [Card](typologies/woofer_waveguide.md) |
 | Klangfilm-Lamé | [Family card](typologies/klangfilm_lame.md) |
 | Wide 80 x 50-60 horns: design rules learned from our solved horns (provisional) | [Rules](typologies/wide_horn_design_rules.md) |
 | Fewer knobs, each with a measured job (provisional) | [Lean parameters](typologies/lean_parameters.md) |
 | How many lines a horn needs for handles, and where the diagonal goes (provisional) | [Guide](typologies/handle_lines_guide.md) |
 | Throat constriction: correct build, known wrong builds, evidence (provisional) | [Guide](typologies/throat_constriction.md) |
 | Throat sculpting | [Family card](typologies/throat_sculpt.md) |
+| **Method, any horn with rigid walls:** search, handles or adjoint ("send the wave back")? Decision tree, math, limits, sources | [Adjoint method](ADJOINT_METHOD.md) |
 
 **Queueing a horn?** Slice it with `tools/horn_sections.py` and look: corners never ahead of the top, centrelines never bulging out (owner, 2026-12-17).
 

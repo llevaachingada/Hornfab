@@ -1,0 +1,4 @@
+over 40 frequencies from 2 to 20 kHz
+his_ring_to_slot gap 1.5 n0 area0 over 1.00 warp +0.0 | to 16k: worst 15.9 dB, half of all below 10.3 dB, path error 15.9 mm | to 20k: 16.5 dB, 15.9 mm | worst spots 16.5 dB at 20.0 kHz, 16.3 dB at 18.9 kHz, 15.9 dB at 14.0 kHz, 15.9 dB at 14.9 kHz | lowest load 0.89 at 2.0 kHz | 40 frequencies
+his_ring_to_slot gap 1.5 n10 area1 over 1.00 warp +0.0 | to 16k: worst 3.7 dB, half of all below 0.3 dB, path error 1.7 mm | to 20k: 3.7 dB, 1.7 mm | worst spots 3.7 dB at 11.8 kHz, 2.4 dB at 12.5 kHz, 1.8 dB at 16.8 kHz, 1.5 dB at 14.0 kHz | lowest load 0.60 at 11.1 kHz | 40 frequencies
+his_ring_to_slot gap 1.5 n10 area0 over 1.00 warp +0.0 | to 16k: worst 4.2 dB, half of all below 1.0 dB, path error 5.5 mm | to 20k: 4.2 dB, 5.5 mm | worst spots 4.2 dB at 11.8 kHz, 3.0 dB at 12.5 kHz, 2.2 dB at 16.8 kHz, 2.1 dB at 14.0 kHz | lowest load 0.60 at 11.1 kHz | 40 frequencies

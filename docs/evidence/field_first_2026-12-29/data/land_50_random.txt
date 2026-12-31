@@ -1,0 +1,21 @@
+random1          cost  89.49   44.1 +- 5.8  12.7k 48  depth 297 mouth 383 narrowest 36.0  load min 0.61  13 solves 19 s
+random4          cost 102.71   39.4 +-12.2  12.7k 57  depth 277 mouth 385 narrowest 36.0  load min 0.23  13 solves 22 s
+random2          cost  89.50   44.1 +- 5.8  12.7k 48  depth 298 mouth 383 narrowest 36.0  load min 0.63  16 solves 27 s
+random3          cost  89.49   44.1 +- 5.8  12.7k 48  depth 297 mouth 383 narrowest 36.0  load min 0.61  18 solves 28 s
+random8          cost  89.51   44.0 +- 5.8  12.7k 48  depth 299 mouth 383 narrowest 36.0  load min 0.63  14 solves 20 s
+random5          cost  89.49   44.1 +- 5.8  12.7k 48  depth 297 mouth 383 narrowest 36.0  load min 0.61  17 solves 31 s
+random7          cost 102.64   40.3 +- 9.9  12.7k 56  depth 297 mouth 385 narrowest 36.0  load min 0.21  16 solves 25 s
+random6          cost  89.49   44.1 +- 5.8  12.7k 48  depth 297 mouth 383 narrowest 36.0  load min 0.61  21 solves 40 s
+random10         cost  89.23   43.6 +- 5.9  12.7k 48  depth 315 mouth 383 narrowest 31.9  load min 0.97  14 solves 18 s
+random11         cost  90.52   43.9 +- 5.9  12.7k 49  depth 315 mouth 383 narrowest 30.3  load min 1.05  17 solves 22 s
+random12         cost  89.51   44.1 +- 5.8  12.7k 48  depth 296 mouth 383 narrowest 36.0  load min 0.60  13 solves 18 s
+random9          cost  89.51   44.1 +- 5.8  12.7k 48  depth 297 mouth 383 narrowest 36.0  load min 0.62  25 solves 38 s
+random13         cost 102.70   39.5 +-12.2  12.7k 57  depth 275 mouth 385 narrowest 36.0  load min 0.23  13 solves 25 s
+random14         cost  89.50   44.0 +- 5.8  12.7k 48  depth 297 mouth 383 narrowest 36.0  load min 0.61  18 solves 30 s
+random17         cost  90.53   44.0 +- 5.9  12.7k 49  depth 314 mouth 383 narrowest 30.0  load min 1.05  11 solves 14 s
+random16         cost  88.90   44.2 +- 6.2  12.7k 48  depth 408 mouth 383 narrowest 36.0  load min 0.34  22 solves 28 s
+random15         cost  91.53   43.3 +-11.4  12.7k 21  depth 433 mouth 381 narrowest 36.0  load min 0.19  27 solves 34 s
+random18         cost  89.53   44.0 +- 5.9  12.7k 48  depth 296 mouth 383 narrowest 36.0  load min 0.59  14 solves 15 s
+random20         cost  88.91   44.3 +- 6.1  12.7k 48  depth 406 mouth 382 narrowest 36.0  load min 0.34  25 solves 32 s
+random19         cost 110.72   42.7 +-15.5  12.7k 26  depth 391 mouth 360 narrowest 36.0  load min 0.16  36 solves 45 s
+done

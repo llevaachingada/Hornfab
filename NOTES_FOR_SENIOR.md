@@ -3096,3 +3096,20 @@ the case directory and the verified request. No further decision is needed on th
    an A/B on the GPU and the owner's approval; nothing of it is in the code.
 4. `tools/analysis/throat_swing_report.py` borrows `load_match.py` from the 2026-12-14 evidence folder for the experimental loading
    cost L. If that script is promoted into the package, point the tool at the promoted version.
+
+### 2026-12-31 - owner rule against the tucked woofer, and the older rules it touches
+
+1. New owner rule in `AGENTS.md`: the woofer is never tucked under the horn's lip. It wins over the one-surface amendment in pull request 95
+   (250 mm spacing with the lower lip cut, crossover about 825 Hz). Whoever merges that request should mark those lines as replaced.
+2. The spacing rule of 2026-12-15 (shortest spacing first, overhang allowed) was written for 900 to 1000 Hz. It stays, but is no reason to tuck.
+3. Left open on purpose: the amendment of 2026-12-14 lets a separate horn overlap the cone in front view. The owner has been asked whether the
+   new rule covers that too. Until then ask before proposing one.
+4. Answered the same day: yes, the rule covers it. The horn's mouth stays level with the woofer. This wins over the 2026-12-14 amendment.
+
+## 2026-12-29 - Adjoint gradients do not need solver changes for rigid walls
+
+1. `00_ORCHESTRATOR.md` ("Differentiable BEM / adjoint: requires modifying BEAT") and `12_RESEARCH_BASIS.md` (Method D) now carry a dated
+   correction. For rigid walls the gradient needs two wall pressures, which `surface_traces` already returns. Claim KH-052, evidence in
+   docs/evidence/field_first_2026-12-29. No contract, scoring or code change.
+2. Still for the owner: a project module for the wall map. Nothing of it is in `hornlab_search/`; the scratch scripts hold their own
+   assembly code and must not be copied in (hard rule 2).

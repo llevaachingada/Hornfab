@@ -1,0 +1,14 @@
+share delivered and reflection at 2, 4, 8, 12.7, 16, 20 kHz
+gap 1.0  L 28  A 3.97  n 3  radius 5.0  extra path 14.78 mm | share delivered 1.00 1.00 1.00 1.00 1.00 1.00 | reflection dB -74 -71 -65 -54 -64 -54
+gap 2.0  L 14  A 1.99  n 3  radius 2.5  extra path 7.39 mm | share delivered 0.95 0.95 0.95 0.95 0.96 0.96 | reflection dB -43 -52 -50 -57 -42 -22
+gap 3.0  L 14  A 1.99  n 3  radius 2.5  extra path 7.39 mm | share delivered 0.90 0.90 0.90 0.91 0.92 0.94 | reflection dB -36 -48 -45 -51 -34 -15
+gap 3.0  L 20  A 2.84  n 3  radius 3.6  extra path 10.56 mm | share delivered 0.95 0.95 0.95 0.96 0.96 0.97 | reflection dB -46 -43 -72 -33 -21 -40
+gap 3.0  L 28  A 3.97  n 3  radius 5.0  extra path 14.78 mm | share delivered 0.97 0.97 0.97 0.98 0.98 0.98 | reflection dB -57 -54 -47 -36 -50 -34
+gap 4.0  L 20  A 2.84  n 3  radius 3.6  extra path 10.56 mm | share delivered 0.91 0.91 0.92 0.94 0.94 0.97 | reflection dB -41 -38 -55 -28 -16 -35
+gap 4.0  L 28  A 3.97  n 3  radius 5.0  extra path 14.78 mm | share delivered 0.95 0.95 0.96 0.97 0.97 0.99 | reflection dB -53 -50 -42 -31 -49 -28
+gap 5.4  L 20  A 2.84  n 3  radius 3.6  extra path 10.56 mm | share delivered 0.85 0.85 0.87 0.92 0.94 1.04 | reflection dB -36 -33 -44 -23 -10 -25
+gap 5.4  L 28  A 3.97  n 3  radius 5.0  extra path 14.78 mm | share delivered 0.92 0.92 0.93 0.96 0.99 1.04 | reflection dB -49 -47 -36 -26 -45 -20
+gap 5.4  L 40  A 5.68  n 3  radius 7.1  extra path 21.12 mm | share delivered 0.96 0.96 0.96 0.98 1.00 1.02 | reflection dB -45 -113 -23 -46 -38 -33
+gap 8.0  L 28  A 3.97  n 3  radius 5.0  extra path 14.78 mm | share delivered 0.83 0.84 0.90 1.00 1.17 1.52 | reflection dB -47 -45 -28 -18 -21 -7
+gap 8.0  L 40  A 5.68  n 3  radius 7.1  extra path 21.12 mm | share delivered 0.91 0.92 0.94 1.02 1.10 1.25 | reflection dB -38 -55 -16 -38 -21 -22
+gap 6.0  L 65  A 9.91  n 3  radius 10.8  extra path 39.00 mm | share delivered 0.98 0.98 0.99 0.99 1.00 1.02 | reflection dB -54 -33 -52 -53 -37 -39

@@ -1,0 +1,260 @@
+{
+ "horns": {
+  "wr_long_throat": {
+   "kind": "wrapped",
+   "why": "the recommended long throat, CPU solved",
+   "dense": true,
+   "expect": {
+    "home": 0.983,
+    "H": 76.2,
+    "H_rms": 1.2,
+    "V": 54.1,
+    "V_rms": 3.2,
+    "R826": 0.39,
+    "H12k7": 70,
+    "J": 2.48,
+    "J_own_eq": 1.915,
+    "basis": "CPU solve"
+   }
+  },
+  "wr_short": {
+   "kind": "wrapped",
+   "why": "the short horn, CPU solved",
+   "dense": true,
+   "expect": {
+    "home": 1.599,
+    "H": 76.6,
+    "H_rms": 0.8,
+    "V": 54.6,
+    "V_rms": 3.8,
+    "R826": 0.12,
+    "H12k7": 78,
+    "J": 1.796,
+    "J_own_eq": 1.981,
+    "basis": "CPU solve"
+   }
+  },
+  "lt_vert": {
+   "kind": "wrapped",
+   "why": "long throat, wish: steadier up-and-down beam",
+   "expect": {
+    "home": 0.866,
+    "H": 76.4,
+    "H_rms": 1.1,
+    "V": 54.1,
+    "V_rms": 2.7,
+    "R826": 0.39,
+    "H12k7": 72.0,
+    "J": 2.52,
+    "J_own_eq": 1.9,
+    "basis": "linear wall map"
+   }
+  },
+  "lt_big": {
+   "kind": "wrapped",
+   "why": "long throat, wish: a bit of everything, larger step",
+   "expect": {
+    "home": 0.914,
+    "H": 76.3,
+    "H_rms": 0.9,
+    "V": 54.0,
+    "V_rms": 3.0,
+    "R826": 0.43,
+    "H12k7": 73.0,
+    "J": 2.59,
+    "J_own_eq": 1.9,
+    "basis": "linear wall map"
+   }
+  },
+  "lt_load": {
+   "kind": "wrapped",
+   "why": "long throat, wish: more loading, 0.48 instead of 0.39",
+   "expect": {
+    "home": 1.002,
+    "H": 76.2,
+    "H_rms": 0.7,
+    "V": 53.9,
+    "V_rms": 3.3,
+    "R826": 0.48,
+    "H12k7": 73.0,
+    "J": 2.71,
+    "J_own_eq": 1.95,
+    "basis": "linear wall map"
+   }
+  },
+  "lt_xo": {
+   "kind": "wrapped",
+   "why": "long throat, wish: best crossover with the woofer",
+   "expect": {
+    "home": 1.026,
+    "H": 76.1,
+    "H_rms": 1.0,
+    "V": 53.8,
+    "V_rms": 3.4,
+    "R826": 0.4,
+    "H12k7": 73.0,
+    "J": 2.45,
+    "J_own_eq": 1.88,
+    "basis": "linear wall map"
+   }
+  },
+  "lt_round": {
+   "kind": "wrapped",
+   "why": "long throat, wish: steadier beam in all 13 directions",
+   "expect": {
+    "home": 0.987,
+    "H": 76.4,
+    "H_rms": 1.0,
+    "V": 53.9,
+    "V_rms": 3.3,
+    "R826": 0.39,
+    "H12k7": 72.0,
+    "J": 2.6,
+    "J_own_eq": 1.93,
+    "basis": "linear wall map"
+   }
+  },
+  "sh_score": {
+   "kind": "wrapped",
+   "why": "short horn, wish: best score by December rules",
+   "expect": {
+    "home": 1.565,
+    "H": 76.3,
+    "H_rms": 0.9,
+    "V": 54.4,
+    "V_rms": 3.8,
+    "R826": 0.12,
+    "H12k7": 78.0,
+    "J": 1.73,
+    "J_own_eq": 1.92,
+    "basis": "linear wall map"
+   }
+  },
+  "sh_beam": {
+   "kind": "wrapped",
+   "why": "short horn, wish: steadier beam",
+   "expect": {
+    "home": 1.46,
+    "H": 76.6,
+    "H_rms": 0.6,
+    "V": 54.6,
+    "V_rms": 3.4,
+    "R826": 0.12,
+    "H12k7": 78.0,
+    "J": 1.8,
+    "J_own_eq": 1.95,
+    "basis": "linear wall map"
+   }
+  },
+  "len_m15": {
+   "kind": "wrapped",
+   "why": "long throat with the throat 15 mm shorter, nothing else changed",
+   "question": "how much loading does each millimetre buy"
+  },
+  "len_p15": {
+   "kind": "wrapped",
+   "why": "long throat with the throat 15 mm longer, nothing else changed",
+   "question": "how much loading does each millimetre buy"
+  },
+  "len_p30": {
+   "kind": "wrapped",
+   "why": "long throat with the throat 30 mm longer, nothing else changed",
+   "question": "how much loading does each millimetre buy"
+  },
+  "top_p15": {
+   "kind": "wrapped",
+   "why": "long throat with the mouth 15 mm taller at the top",
+   "question": "does a taller mouth hold the up-and-down beam below 2 kHz"
+  },
+  "top_p30": {
+   "kind": "wrapped",
+   "why": "long throat with the mouth 30 mm taller at the top",
+   "question": "does a taller mouth hold the up-and-down beam below 2 kHz"
+  },
+  "fa_beam": {
+   "kind": "fav",
+   "why": "working FAV-013 after three steps, wish: beam only",
+   "expect": {
+    "home": 0.372,
+    "H": 76.5,
+    "H_rms": 1.0,
+    "V": 53.9,
+    "V_rms": 1.15,
+    "R826": 0.51,
+    "H12k7": 73,
+    "basis": "linear wall map"
+   }
+  },
+  "fa_load": {
+   "kind": "fav",
+   "why": "working FAV-013 after three steps, wish: more loading, 0.62 instead of 0.51",
+   "expect": {
+    "home": 0.476,
+    "H": 76.3,
+    "H_rms": 1.3,
+    "V": 52.4,
+    "V_rms": 1.45,
+    "R826": 0.62,
+    "H12k7": 71,
+    "basis": "linear wall map"
+   }
+  }
+ },
+ "speakers": {
+  "spk_long_throat": {
+   "horn": "wr_long_throat",
+   "S": 220.0,
+   "pose": 80.06
+  },
+  "spk_short": {
+   "horn": "wr_short",
+   "S": 220.0,
+   "pose": 73.29
+  },
+  "spk_lt_vert": {
+   "horn": "lt_vert",
+   "S": 220.0,
+   "pose": 81.07
+  },
+  "spk_lt_big": {
+   "horn": "lt_big",
+   "S": 220.0,
+   "pose": 81.6
+  },
+  "spk_lt_load": {
+   "horn": "lt_load",
+   "S": 220.0,
+   "pose": 83.36
+  },
+  "spk_lt_xo": {
+   "horn": "lt_xo",
+   "S": 220.0,
+   "pose": 78.84
+  },
+  "spk_sh_score": {
+   "horn": "sh_score",
+   "S": 220.0,
+   "pose": 71.62
+  },
+  "spk_long_S230": {
+   "horn": "wr_long_throat",
+   "S": 230.0,
+   "pose": 80.06
+  },
+  "spk_long_S240": {
+   "horn": "wr_long_throat",
+   "S": 240.0,
+   "pose": 80.06
+  },
+  "spk_long_back10": {
+   "horn": "wr_long_throat",
+   "S": 220.0,
+   "pose": 70.06
+  },
+  "spk_long_fwd15": {
+   "horn": "wr_long_throat",
+   "S": 220.0,
+   "pose": 95.06
+  }
+ }
+}

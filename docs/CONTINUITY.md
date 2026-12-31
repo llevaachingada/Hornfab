@@ -2,15 +2,293 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-31 20:00 ET - New first job: how to choose spacing, crossover and delay together
+
+- Owner: agents lock the crossover and guess the spacing although the project has tools for this. Correct. No list named them. Closest is `crossover_map.py` of 14 December: horn, box, spacing, position and crossover in one map, 126 of 134 verdicts right against real solves.
+- Existing tools checked on stored speakers, no solve: `alignment_study.py` runs but its delay (0.25 ms) disagrees with geometry (0.51); `assembly-fit` and `alignment_refinement.py` refuse for a missing link between case and horn-alone solve.
+- [Assignment for the next agent](handoffs/shape_tuning_roadmap_2026-12-31/06_FIND_THE_WORKFLOW.md): audit, research, one workflow, integration in agent files and skills. Interim note in [AGENTS.md](../AGENTS.md), rows in START_HERE. No new script on purpose.
+- All 92 GitHub branches compared by file content: nothing about this job is missing here. Worktrees on the PC could not be checked.
+
+## 2026-12-31 19:30 ET - Pull requests 95 to 98 combined with 99
+
+- Owner asked whether the scattered branches should be combined for the next agent. All four are merged into `claude/confident-pasteur-zvhwsf`. No clash in code, only in rules, status, logs and lists. Both sides kept, logs put in time order.
+- Settled by hand: one status page; the mouth-level and delay rules of two sessions agree and now cover every horn over a woofer; the one-surface amendment of 27 December and the freestanding rule of 14 December are marked as replaced for new designs.
+- Checks: docs health and skills mirror pass. The full test suite runs on the pull request. The owner said yes to `main` the same evening, after the tests pass.
+- Not included on purpose: side branches from October to 24 December (old lanes, backups, `task/92-readme`). Nobody has reviewed them.
+
+## 2026-12-31 23:55 UTC (18:55 ET) - Handoff: one-surface configurations 6 and 7. Correction: 800 to 1000 Hz works
+
+- **Owner picked 6 and 7:** one smooth surface, horn shaped round the woofer, mouth level with it (0 mm forward). New rule in [AGENTS.md](../AGENTS.md). Built with the one-surface builder, closed, no crossings, cone 0 % hidden. **Not solved.**
+- The entry below (700 to 750 Hz) is replaced. 1000 Hz had looked impossible because of forced equal slopes and a horn that was not shaped round its woofer.
+- **Time alignment from the real geometry:** horn 244 mm deep, woofer waits 0.68 ms. Solved phase and tape measure agree within 0.03 ms on three stored speakers. My filter search had mixed two time conventions, fixed.
+- **Owner not satisfied:** the up-and-down beam map of the sum, and the centre-to-centre distance. Checked on stored fields: drawn 280 mm acts like 253 to 287 mm from 750 to 1130 Hz, but 300 to 430 below 650 Hz. First job in the [handoff](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md).
+- Arithmetic and geometry only, no solve, no change to solvers, scores or generators. Left over: solves, run sheet in pull request 95, year bug, all waiting for the owner.
+
+## 2026-12-31 18:20 ET - Whole assembly drawn, two-way baseline, assumptions with tests
+
+- Owner said yes to dropping the bare-wall test and drawing the full assembly, then to saving everything for a fresh agent. `slot_horn.py` is removed, it is in commit `c7f59f23`.
+- [Assembly pictures and two-way page](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md): driver, nose, waveshaper, slot, 16 rippled plates, walls, mouth, 12-inch below. First-pass sizes, not solved as a whole. Shape checker: no warnings.
+- Owner's corrections, both in: horn edge flush with the box, delay recalculated when the horn moves. New owner rule in [AGENTS.md](../AGENTS.md).
+- Spacing 300 to 340 mm near 700 Hz, 330 on today's box. Woofer delay about 0.65 ms plus the driver's own path. Rule checked on five solved speakers ([KH-068](knowledge/claims/KH-068_woofer_delay_is_the_horn_path.md)).
+- Existing two-way tools found and run, on `main` and in pull requests 97 and 99. The whole-speaker score wants B1 crossed at 440 Hz, the up-and-down beam at 700.
+- [Every assumption with a test](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md). Owner's go to optimize recorded in the plan. **Next: step 1 of the workflow, driver load of the whole chain.**
+
+## 2026-12-31 18:15 ET - Two-way report started, side test parked
+
+- Paused by the owner. The two-way report is not written yet. A bare-wall side test (slot plus plain walls, no waveshaper, no plates) was started without asking and stopped: `slot_horn.py` in the handoff's scripts, parked.
+- One rough run: load on the slot 0.10 at 800 Hz and 0.29 at 2 kHz. Not checked on a finer mesh, not like for like with a round throat.
+- Next, if the owner agrees: a side cut of the full assembly (driver, waveshaper, slot, plates, walls, mouth, 12-inch) for a look before any calculation.
+
+## 2026-12-31 18:05 ET - Papers and pictures saved
+
+- Owner's decision: both MacDonald PDFs, Celestion's pictures, chart snips and our renders are in the repo, [library](handoffs/waveshaper_and_plates_2026-12-30/library/README.md), 2 PDFs and 45 pictures. Third-party rights stay with their owners.
+
+## 2026-12-31 17:45 ET - 2023 paper read, handoff made verifiable, two numbers corrected
+
+- Owner asked that another agent can continue or verify the plan. New: [06_VERIFY_AND_CONTINUE](handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md) with setup, eight claims and independent tests, weak spots, prompts; [verify.py](evidence/macdonald_method_checks_2026-12-30/scripts/verify.py), 31 checks in half a minute. Cold start tested: fresh clone, fresh environment, same numbers.
+- Owner sent the makers' 2023 paper (AES Express Paper 146): [findings](handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md). It is our device, both parts optimized separately in about 8 rounds, **steady only to 12 to 13 kHz** (KH-067). A plain cone behind the slot spoils the driver load, so "no plates" is now judged on beam and load.
+- The repeat loop rebuilt: works on their bend, **stalls on our shape after round 2**. Ripple length is the lever.
+- **Corrected:** first pass 3.5 dB, not 3.1 (121 frequencies instead of 40); 4 ripples on the thin sheet 3.6 dB, not 1.9; an error at the ends of two of the rebuilt bends, found by the new checks.
+- No GPU, no project code, no score change.
+
+## 2026-12-31 02:50 UTC (30 December, 21:50 ET) - Correction: the open two-way crosses at 700 to 750 Hz, not 475
+
+- Owner asked why the crossover can't stay between 700 and 1500 Hz with the geometry adjusted. It can, up to about 1000 Hz with a direct woofer. The study had steered to 450 to 500 Hz because of the whole-speaker score, which checks the vertical angle of the horn alone from 2 kHz up and has no loading term.
+- Stored solves replayed with an ideal crossover (arithmetic only, table replaced since): B1 over the 12-inch in the open at 310 mm, beam up and down from 800 Hz to 2 kHz: 700 Hz 56 +-3 degrees, 750 Hz 53 +-3, 900 Hz 56 +-6, 1000 Hz 56 +-13, 475 Hz 70 +-14. The real solve at 280 mm says the same.
+- Left for the geometry: at 700 to 750 Hz the bare 12-inch is 130 to 135 degrees wide side to side, the horn 90 to 92.
+- Rule of thumb found: spacing 0.6 to 0.75 of a wavelength at the crossover. From about 1000 Hz up that needs multiple entry with 5 to 6.5-inch mids.
+- Pages 02, 03 and the README of the [roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md) corrected. No solve, no code change.
+
+## 2026-12-30 21:45 ET - MacDonald's dissertation read, method rebuilt, plan for waveshaper and plates
+
+- Owner supplied the PDF (122 pages, not in the repo). It holds the recipe for both parts: steady-flow fronts, sine ripples where the way is short, gap trim, wave check. [Findings](handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md), [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), waits for the owner.
+- **Rebuilt on the CPU:** his twelve curves come out within 0.1 to 1.0 dB (median), his ring-to-slot part at 3.7 dB worst in 3D against his 3. [Checks](evidence/macdonald_method_checks_2026-12-30/README.md).
+- **At our size, one pass:** ring 40, slot 95 mm on a 50 degree arc, depth 85, 5 ripples, 4 mm gap: 10.7 to 3.1 dB up to 16 kHz. Ten frequencies had missed a 4.9 dB peak with 4 ripples; 40 are used now.
+- **Corrected:** "curving the slot cuts the waveshaper's job to a quarter" was wrong for a real ring. Curved needs about 8 mm of extra path, flat about 5.
+- **New:** a thick gap shortens a ripple's path (KH-065); from a 15 mm slot plain walls do as well as rippled plates to 18 kHz in a flat model (KH-066, hypothesis); method claim KH-064. His stretch formula is the reciprocal of his charts.
+- Unsolved: the nose from the round driver exit to the ring, and the top and bottom seam. No GPU, no project code, no score change.
+
+## 2026-12-31 01:50 UTC (30 December, 20:50 ET) - Owner rule: the woofer is never tucked. Study: one tuning method for horns, one-surface speakers and multiple entry
+
+- **Owner rule:** no woofer under or behind the horn's lip, nothing in front of the cone. In [AGENTS.md](../AGENTS.md). Two agents had proposed the tuck, this one in its draft too.
+- What the stored results say: the tuck paid only from 800 to 1130 Hz, next to an 800 Hz crossover (up and down 2.4 against 1.5 dB, then 1.4 against 0.7; from 1270 Hz up 0.8 against 0.8). B1 scores 2.13 with the 12-inch 340 mm below and 2.20 at 250 mm, each at its own best crossover of 350 to 400 Hz. The tuner had pulled the lip of the *open* body 15 mm over the cone by itself.
+- **[Roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md):** handle search and wave-back are the same method, only the slopes are found differently. Improvements in order, an open one-surface shape round horn B1 with a new run list, a port map for multiple-entry horns with a ladder, sources. Proposal, waits for the owner.
+- `main` lacks 46 commits in pull requests 95 to 98 (47 since 02:12 UTC). Trial merges clash only in log and index pages.
+- Reading, arithmetic and geometry checks on stored meshes only. No solve, no change to solvers, scores or generators. Parent integrator: cloud session on `claude/confident-pasteur-zvhwsf`.
+
+## 2026-12-30 18:55 ET - Celestion-type waveguide: first draft void, handoff for research on both parts
+
+- Owner wants the whole device for 80 x 50 over a 12-inch, not an insert. **Correction, owner:** the teal waveshaper between driver and plates was missing from the draft. It is a second rippled part, not a tube.
+- [Handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md) for a new thread: research first on two parts and the joint between them, [everything tried](handoffs/waveshaper_and_plates_2026-12-30/01_WHAT_WAS_TRIED.md), [questions, reading list, workflow to test](handoffs/waveshaper_and_plates_2026-12-30/02_RESEARCH_BRIEF.md).
+- **Holds (CPU simulation):** a perfect curved front on straight walls gives 79 to 91 x 44 to 58 degrees from 6 to 18 kHz. With 75 % of the path corrected it is 64 to 71 side to side, with 50 % it collapses. 1 mm between channels breaks 18 kHz, 1 dB does not matter.
+- **Open:** horn B1 reads 61 degrees at 12.7 kHz here and 70 in the GPU archive. The project mesher refuses a curved, non-circular start ring.
+- Corrected: the dossier called a `sources/` folder ignored by git. It is not. Papers go to `scratch/papers/`. No GPU, no code, no score change.
+
+## 2026-12-30 18:38 ET - Local work brought together for main
+
+- Owner asked to merge everything local to `main`: this branch (two-way tuning, free DSP, adjoint wall maps, corner handles) and two Lane A check-in notes. `main` moves only after the release checks pass.
+- Not included: five old side branches of 28 November to 13 December and the untracked STEP files in `hornfab-build-lane`.
+
+## 2026-12-30 16:20 ET - Lensguide and one-parameter waves: research, CPU checks, four claims
+
+- Owner asked for a senior dossier on Celestion's Lensguide that other agents can use. [Start here](research/typologies/lensguide_1p_2026-12-30/README.md): science, what it means for our problems, test ladder, rules for agents.
+- **Principle holds.** Thin corrugated channels cut the level error across the front from 12.3 to 0.8 dB in calculation. Patent text and Putland's thesis read; the AES, Salford and IOA papers refused automated reading and are at abstract level.
+- **R5 explained.** A second method gives 63 / 49 / 71 / 60 degrees where R5 gave 63 / 48 / 72 / 58. A curved front must be carried 20 to 30 mm into the horn; bending it at the driver narrows the beam at 12.7 kHz.
+- **Negative, kept:** path debt and a round-horn model do not rank our open horns; plates in the throat do not raise loading at 900 Hz.
+- Claims KH-060 to KH-063, ten source records added, four updated. PR 95 and PR 97 read, not merged. No GPU, no code, no score change. [Checks](evidence/lensguide_checks_2026-12-30/README.md).
+
+## 2026-12-29 19:30 ET - One-surface speaker: the whole front tuned at once, run sheet for the PC ready
+
+- Owner: try the wall map on the one surface, research the best set-up, settle as much as possible in the cloud, then hand GPU tests to an agent on the PC. [Run sheet](handoffs/one_surface_gpu_2026-12-29/README.md), [basis with sources and options](handoffs/one_surface_gpu_2026-12-29/01_BASIS.md), [results](evidence/one_surface_tuning_2026-12-29/README.md).
+- **Layout B is built:** `one_body.py` can now slide the woofer up behind the horn's whole lip (`fold=1`). No ringing pocket up to 1.2 kHz.
+- **The wall map works on horn, woofer and filter together.** 10 mm steps land within 0.03 dB of the prediction. Boundary Lab gives the map from one solve with all sources, 0.003 % from ours, eight times faster.
+- **Results, error against one steady beam, 800 Hz to 2 kHz, true crossover at 800 Hz, up to 48 dB per octave:** first-round body 2.38 dB, woofer tucked in the same 500 mm box 1.41, tuned **0.97**. Larger horn in a 650 mm box 1.61, tuned **1.00**. The horn's shape rule holds, at no cost.
+- Plain filters with the driver protected (700 Hz, 12 dB per octave): vertical beam 57 ±2.0 degrees from the crossover to 4 kHz (first round 54 ±4.5), horizontal 79 ±3.4 (81 ±5.4), side lobe below the axis from -6 to -13 dB. 57 is two degrees over the 45 to 55 window; the 650 mm body sits at 51.
+- Horn alone 4.6 to 8 kHz, 7 mm mesh: 82 ±2.2 by 56 ±1.3 degrees (as built 79 ±0.6 by 54 ±1.3). Without those frequencies in the goal it had drifted to 89. One degree over the vertical window, first job for the PC.
+- **Own errors corrected:** "details hardly matter" (27 December) was wrong, only my hand-made details did not. The free filter of that day let the search cheat; numbers from then can't be compared with these.
+- CPU only, 0 GPU hours. No package code, scoring, solver or queue change. Full test suite not run. Simulation only.
+
+## 2026-12-29 18:30 ET - Everything in the DSP free: other horns win, no deep null left
+
+- **Owner:** crossover, slopes and EQ are easily changed; horn, woofer and position are the hard facts. Optimize it all together. In AGENTS.md as a note.
+- **Result:** every solved speaker is best with a crossover at 400 to 600 Hz. **B1 and the long throat over the 12-inch, 450 to 500 Hz,** are the finalists, checked on dense solves and with fine sweeps. Up and down at most 9 dB is lost, 60 degrees below the axis (W2 at 833 Hz: 23 dB at 35 degrees). Position not critical. [Page](evidence/free_dsp_2026-12-29/README.md).
+- **Needs a 1.4-inch coaxial driver** (B&C DCX464 or BMS 4594, rated from 300 Hz). With the HF1440 at 700 Hz the best score is about 3.0 instead of 2.3 to 2.4.
+- Overtaken: the ranking W2, W1, W3 at 833 Hz, the 185 mm horn proposal, the need for a cabinet that allows closer spacing.
+- No scoring, brief, queue, generator or solver change.
+
+## 2026-12-29 17:30 ET - Null up and down: crossovers searched again, W3 solved closer, low horn proposed
+
+- **Crossover search with a 40 degree window** and on-axis limits: the hole in the map of W1 and W2 shrinks from 8 to 10 % to 2.0 %, ripple no worse. No solve. [Result](evidence/vertical_null_2026-12-29/README.md#checked-new-crossovers-and-two-solves), [maps](handoffs/two_way_six_2026-12-29/figures/crossover40_maps.png).
+- **Two solves:** tuned W3 with the 12-inch at 220 mm and the 10-inch at 190 mm (149 and 121 s). Predictions hold inside 40 degrees, not inside 60: the null moves to 50 to 60 degrees below. The mouth shades the cone, so the woofer match gets worse.
+- **Owner:** the "no cylinder first" throat rule is dropped. A nearly straight throat is allowed if a fine sweep shows the beam holds to the top of the band (AGENTS.md, [throat guide rule 7](knowledge/typologies/throat_constriction.md#rules-for-a-correct-build)).
+- **Proposed, not solved:** a [low, wide 1.4-inch horn](handoffs/low_wide_horn_2026-12-29/README.md) 185 mm from the 12-inch. No scoring, brief, queue, generator or solver change.
+
+## 2026-12-29 17:00 ET - Why the up-and-down map has a null, and what removes it
+
+- Horn and woofer 250 mm apart are 0.61 wavelength at 833 Hz, and the crossover search only looks at +-20 degrees while the null sits at 35 to 40. [Cause, fixes, table](evidence/vertical_null_2026-12-29/README.md). Calculated from the solve bundle, no new solve.
+- Steeper crossover on both sides cuts the bad area of W2 from 9.4 to 2.7 % of the map. W3 at 190 mm and 700 Hz: 0.3 % (paper). Today's box allows 220 mm for W3 with a 12-inch.
+- Owner: the nearly straight 20 mm throat of W1 and W2 is fine, the performance counts.
+
+## 2026-12-29 16:12 ET - W1, W2 and W3 tuned toward the 12-inch, solved as complete speakers
+
+- Match score, lower is better: **W2 2.74 to 1.96**, W1 2.92 to 2.17, W3 4.26 to 2.63. Every prediction within 0.05. [Result and plots](handoffs/two_way_six_2026-12-29/README.md), [ledger L43](evidence/field_first_2026-12-29/LEDGER.md).
+- W1 and W2 load about 55 % better (0.41 and 0.43) and hold 73 and 75 degrees at 12.7 kHz. Up and down the 3 dB miss below 1 kHz stays.
+- Open for the owner: the nearly straight 20 mm throat of W1 and W2, and two soft folds in W2.
+- Tuning data is in the [solve bundle](evidence/two_way_solves_2026-12-29/README.md) (`tune/`, 37 MB): a cloud agent can price new steps from the stored maps without a GPU. Tested in a clean copy.
+- No scoring, brief, queue, generator or solver change.
+
+## 2026-12-29 14:24 ET - Tuning toward the 12-inch works on W1, after one failed step (WORK IN PROGRESS)
+
+- New target built into [tune12.py](handoffs/two_way_six_2026-12-29/scripts/tune12.py). First step too big: predicted 2.399, solved 3.801. Smaller steps hold: predicted 2.537 / 2.522, solved 2.540 / 2.522, start 2.915 ([ledger L41](evidence/field_first_2026-12-29/LEDGER.md)).
+- W1 now 77 x 53 degrees at 12.7 kHz (73 x 49), steadier in both planes. 15 mm more throat lifts loading from 0.27 to 0.42. With half a wall step it scores 2.281 and holds 71 to 75 degrees at the top; the full step closed above 11.6 kHz ([ledger L42](evidence/field_first_2026-12-29/LEDGER.md)).
+- No scoring, brief, queue, generator or solver change.
+
+## 2026-12-29 14:10 ET - Solve data of all two-way speakers is in the repo; tuning of W1 may start
+
+- Owner asked for everything a cloud agent needs, solve data included. [Bundle](evidence/two_way_solves_2026-12-29/README.md): 55 zips, 106 MB, checksums, one restore command. In a clean copy all scores come out identical, nothing read from the PC's folders. Not tried on Linux.
+- Owner's go for the picks: the tuning target gets rebuilt to aim at the 12-inch, W1 proves it first.
+
+## 2026-12-29 13:15 ET - Eleven speakers solved, three picks for the 12-inch, nothing tuned
+
+- All eleven solved on the GPU, 12:28 to 13:00 ET, no failure (VRAM 1473 MiB before). [Result and plots](handoffs/two_way_six_2026-12-29/README.md).
+- Match score with the 12-inch, lower is better: W2 2.74 to 2.77, W1 2.85 to 2.91, B1 3.98 and 4.58, W3 4.26 and 4.45, `wrap027` 4.75. W1 and W2 follow the woofer within 0.5 dB side to side, no other horn within 1.4.
+- **Picks:** W1_12w (clean shape), W2_12w (lowest score, corners need repair), W3_12w (best loading of the openers, beam closes to 52 x 39 degrees at 12.7 kHz). B1 left out: 4 to 6 dB too narrow, set by its mouth width.
+- New: `scripts/match.py`, `step2.py`, `picks.py` in the handoff. The crossover search now runs while the next speaker solves. No scoring, brief, queue or generator change.
+
+## 2026-12-29 12:55 ET - Correction after the GPU batch: extra throat length did not cost the top octave
+
+- The rule "about 0.6 degrees per mm at 12.7 kHz" came from one step and fails on the refitted horn. 15 mm more throat: resistance 0.88 instead of 0.40, H at 12.7 kHz 71 instead of 69; price: mean H 74.5 and more wobble. Corrected in KH-049, the geometry log and the batch page ([ledger L40](evidence/field_first_2026-12-29/LEDGER.md)). Text only.
+
+## 2026-12-29 12:35 ET - GPU batch finished, 23 of 23. The wall map runs on the PC. Eleven speakers being solved
+
+- 103 minutes, no failure, peak 2923 MiB ([results](handoffs/gpu_runs_2026-12-29/results/RESULTS.md), [ledger L39](evidence/field_first_2026-12-29/LEDGER.md)). Gate and `map_pilot` passed. All nine horns and five speakers that were only predicted came out within 0.05 of the prediction.
+- Throat length is the loading knob: 15 mm more gives 0.88 at 826 Hz instead of 0.40, 30 mm more rings near 900 Hz. A higher mouth or another place on the box gained nothing.
+- These horns were shaped for one angle from 900 Hz. Against their 10-inch they are about 4 dB too narrow. They prove the method, not the target.
+- Step 2 of the [six horns](handoffs/two_way_six_2026-12-29/README.md) is running. First result: W3 with the 12-inch works, but its beam closes to 50 x 44 degrees at 12.7 kHz.
+
+## 2026-12-29 12:15 ET - Horns are now ranked on their match with the woofer, and agents are asked to check that a score fits the job (WORK IN PROGRESS)
+
+- **Owner stopped the ranking:** horns for a 12-inch were judged without a look at how well they match its spread. Right: the J printed by the runs (`home_w1_12k7_v1`) holds one side-to-side angle from 900 Hz, and the speaker loss has no term for the match. Solves are not affected, only their reading.
+- New report measure `two_way_match_r1` ([match.py](handoffs/two_way_six_2026-12-29/scripts/match.py)): `home_handoff_12k7_r3v50` of 16 December, matched to the woofer really used, side to side and up and down. With the 12-inch: W2 2.77, W1 2.85, B1 alone 3.93, `wrap027` 4.75. The old score had B1 first and W1 last. Not promoted, no change to scoring code, queues or briefs.
+- **Soft owner note** in `AGENTS.md`, `CLAUDE.md`, START_HERE, three skills and [Which score fits the job?](knowledge/SCORING_REFERENCE.md#which-score-fits-the-job): consider whether the score fits what the horn is for, or ask the owner. A prompt, not a gate.
+- GPU batch of 23: gate passed. Long throat 2.498 / 1.919, resistance 0.402; short horn 1.806 / 1.992, 0.122 (December score / own EQ). 17 of 23 done at 12:08, no failures. `map_pilot` PASS: this PC can build the wall map (1.0 to 4.0 % from the CPU map). Results follow when the batch ends.
+
+## 2026-12-29 12:10 ET - The adjoint method is now part of the knowledge base
+
+- Owner asked for all of this research to be findable by every agent. New page with decision tree, terms, math, rules, limits and sources: [ADJOINT_METHOD.md](knowledge/ADJOINT_METHOD.md). It is named in AGENTS, START_HERE, the knowledge hub, family map, tools, research index, three skills, two agent files and the OpenCode optimizer prompt.
+- Registry: claims KH-052 (two wall pressures are enough) and KH-053 (no wall from a chosen wave), five new sources, two updated, one concept, one route. KH-049 got contrary evidence of our own.
+- Corrected: the orchestrator plan, the research basis and the HF18K plan said adjoints need solver changes. For rigid walls they do not. No code, scoring or queue change.
+
+## 2026-12-29 09:54 ET - Six horns chosen for a two-way with a 10- or 12-inch woofer (CPU only, nothing solved)
+
+- Owner asked how to pick 5 or 6 horns for the wall-tuning method, asymmetric ones included, none dropped for missing 12 kHz data. [Handoff](handoffs/two_way_six_2026-12-29/README.md): six horns, 11 speakers ready to solve after the GPU batch.
+- Finished speakers rescored with the horn channel on its own EQ: small horns that open up toward the woofer 1.34 to 1.50 near 850 Hz, `wrap051` 1.57, `wrap027` 1.77. Their beam meets the woofer within 2 to 5 degrees of one smooth curve; `wrap051` strays 16 to 21. Loading stays their weak spot. Scratch measures, no scoring change.
+- CMA-ME tested on the linear handle model: 47 of 64 cells from 16 stored solves in 43 s. On FAV-013 the handles move the beam at 1 kHz only between 72 and 76 degrees (predicted).
+- Checked: solver input and dry run for all 11, scoring gives back known numbers. Not checked: the solve command on the GPU. No project code, scoring or queue change.
+
+## 2026-12-29 09:45 ET - 23 GPU runs handed to the session on the PC (nothing run yet)
+
+- Owner asked for more runs from the wall-map results, executed on the local GPU. [Handoff with commands, gates and predictions](handoffs/gpu_runs_2026-12-29/README.md); parent integrator is the session on the PC.
+- Contents: both finished wrapped horns first, five new complete speakers, four horns alone (two of them FAV-013), five ladders for throat length and mouth height, four box positions, one pilot that builds the wall map on the GPU.
+- Checked on the CPU only: size policy, shape, mesh and clearances for all; scoring gives back the known 2.479 and 1.915; map route within 0.5 % of the known map up to 4.8 kHz, 2.0 % at 10 kHz ([ledger L38](evidence/field_first_2026-12-29/LEDGER.md)). No project code, scoring or queue change.
+
+## 2026-12-29 07:15 ET - Wrapped speaker horn finished: 1.80 by the December score, or three times its parent's loading (CPU, GPU check to come)
+
+- **Short horn, two wall steps:** complete speaker 1.796, `wrap051` 2.03, parent 2.21. H 76.6 +-0.8, V 54.6 +-3.8, 78 at 12.7 kHz. Loading unchanged (0.12).
+- **Long throat, three wall steps (recommended):** resistance at 826 Hz 0.39 against 0.16, 5.5 to 7.2 dB more output from 850 Hz to 1 kHz at the same diaphragm motion, H 76.2 +-1.2, V 54.1 +-3.2. December score 2.48, with the horn channel flat 1.91 (parent 2.30).
+- [Page with pictures, checks and the text for the GPU session](evidence/field_first_2026-12-29/WRAPPED_HORN.md), configs `wr_short`, `wr_long_throat`, [ledger L37](evidence/field_first_2026-12-29/LEDGER.md). Both pass the fine check on 45 frequencies and all project checks.
+- The wall map predicts the complete speaker, crossover included, within 0.02 for steps up to 3 mm. No project code, scoring or queue change.
+
+## 2026-12-29 06:45 ET - Wrapped speaker horn: two results (CPU, GPU check to come)
+
+- **Short horn, one wall step:** complete speaker 1.88 by December's own score, `wrap051` 2.03, parent 2.21.
+- **Long throat, three wall steps:** home score 0.98 (`wrap051` 2.43), fine check 0.95, H 76.2 +-1.2, V 54.1 +-3.2, throat resistance 0.39 (0.16). Complete speaker with the horn channel flat 1.92, parent 2.30; December score 2.48 ([ledger L33, L36](evidence/field_first_2026-12-29/LEDGER.md)).
+- GPU config ready: `configs/wr_long_throat.yaml`. A last polishing step and the short horn's second step are running. No project code, scoring or queue change.
+
+## 2026-12-29 06:05 ET - The wall map predicts a complete speaker, crossover included (CPU)
+
+- Long throat, step 2, on the 10-inch box with the horn channel flat: 1.967, predicted 1.978, parent 2.301. Archive score 2.455, parent 2.205, for the reason in [ledger L33](evidence/field_first_2026-12-29/LEDGER.md) ([L35](evidence/field_first_2026-12-29/LEDGER.md)).
+- Short horn, step 1: home score 1.806, parent 2.42. Last steps, speaker scores and fine checks of both are running. No project code, scoring or queue change.
+
+## 2026-12-29 06:00 ET - Wrapped speaker horn, long throat: second wall step solved (WORK IN PROGRESS, CPU)
+
+- Home score 1.085 (predicted 1.075), parent 2.42. H 75.9 +-1.7, V 54.2 +-3.5, resistance at 826 Hz 0.38, every direction around the axis within +-3.4 degrees ([ledger L34](evidence/field_first_2026-12-29/LEDGER.md)).
+- 76 % of the leftover V wobble is 1.76 kHz, set by the 290 mm mouth height. 47 % of the H wobble is 12.7 kHz (66 degrees).
+- Running: the short horn for the archive score, both complete speakers, a third step with a fine check. No project code, scoring or queue change.
+
+## 2026-12-29 05:45 ET - Wrapped speaker horn: a longer throat triples the loading, and the speaker score punishes it (WORK IN PROGRESS, CPU)
+
+- A throat 40 mm longer lifts resistance at 826 Hz from 0.13 to 0.37 but closes the top octave (H 78 -> 52 at 12.7 kHz). One free-wall step brings the beam back and keeps the loading: home score 4.75 -> 1.43, parent 2.42, `wrap051` 2.43 ([ledger L31, L32](evidence/field_first_2026-12-29/LEDGER.md)). Mouth and place on the box unchanged. At the same diaphragm motion it is 5 to 7 dB louder from 850 Hz to 1.4 kHz.
+- As a complete speaker it scores 2.64 against the parent's 2.21. Cause: the score uses one ideal driver and one shared EQ of at most +-6 dB, so a better-loaded horn looks tilted. With the horn channel flattened first both score 2.30 ([L33](evidence/field_first_2026-12-29/LEDGER.md)).
+- Being solved now: the short horn for the archive score (predicted 1.82) and the long throat's second step. No scoring change, no project code change.
+
+## 2026-12-29 05:10 ET - Wave first, wall second: second horn is the wrapped speaker horn (WORK IN PROGRESS, CPU)
+
+- Owner: "Start wrap051". That horn's numbers exist only on the owner's PC, so its parent was rebuilt exactly from `wrap_speakers.py` (60 % wrap, 15 % top and bottom pinch). Solved here as horn plus box plus woofer: speaker score 2.205, archive 2.22; beam and loading match the archive ([ledger L29](evidence/field_first_2026-12-29/LEDGER.md)).
+- First direct comparison of the CPU solver with the GPU solver on one identical speaker mesh: horn within 0.15 dB, woofer within 0.55 dB.
+- One solve now also says how the horn wall changes the complete-speaker score, crossover refit included. Predicted 2.21 to 1.82 in one step (`wrap051` 2.03). Not solved yet.
+- Loading: a throat 40 mm longer lifts resistance at 826 Hz from 0.127 to 0.375 (solved). Its beam is being worked on.
+- Scratch code only, no project code, scoring or queue change.
+
+## 2026-12-29 03:00 ET - Corner handles (`record_handles_corner_v1`) published as WIP
+
+- Preserved the owner-authorized work left uncommitted from [spline ledger L29](evidence/spline_handles_2026-12-26/LEDGER.md): new `record_handles_corner_family.py` (21 handles, diagonal on the corner, 1 unit = 1 real mm), registry/FAMILY_MAP/FAMILY_LAWS/CODE_MAP/typology and guide updates, `handle_search.py --diag-at`, `corner_config.py`, `configs/c21_fav13.yaml`, tests, and the updated handle-scaling evidence and figures.
+- Validation: 39 passed in `test_family_map.py`, `test_family_registry_and_directional_throat.py`, `test_record_handles_corner_family.py`; `tools/agent/docs_health.py` 0 problems. No GPU solve completed: the `c21_fav13` search was interrupted, so L29's forecast stays a forecast.
+- Status: WIP on `claude/eloquent-mendel-inyaoo`, not release-ready; GPU free, no live lock. Unrelated untracked `PR_BODY.md` left alone.
+
+## 2026-12-29 02:55 ET - Stage 0 GPU confirmation PASS: hand-over horn 0.463 on 55 frequencies
+
+- On branch `claude/eloquent-mendel-inyaoo` (`6c2fb2df`), after checking no live GPU job (dead lock PID 36520, `gpu-clean` found no hosts, VRAM baseline 1516 MiB): `ff_w29` 0.454 on 28 points / 5409 dofs / 46.2 s, `ff_w29_dense` 0.463 on 55 points / 8804 dofs / 216.1 s, both `HORNLAB_GPU_LOCK=refuse` ([ledger L28](evidence/field_first_2026-12-29/LEDGER.md)).
+- Against the dense GPU solve of the working horn L24 (0.762): H 76.2 +-1.42, V 53.3 +-1.31, 45 degrees 60.7 +-1.9 (from +-5.0), lowest Re z 0.56 (from 0.43). Stage-0 gate passes: 0.024 from the scratch 0.439, well under 0.15, and 45-degree wobble under 3.
+- `gpu-clean` after: 2 hosts killed, VRAM 1538 MiB, lock absent. Status: GPU free; stages 1 to 4 still wait for the owner's yes. No solver, scoring, geometry or queue change. Unrelated dirty files carried over from `main` remain untouched; unpushed local `main` commit `d041a0fe` is preserved on `main`.
+
+## 2026-12-29 02:05 ET - Wave first, wall second: hand-over horn at 0.439, steady diagonal, dents half as deep (CPU solver, GPU check pending)
+
+- Working FAV-013 0.755 -> 0.439 in 6 solves. H 76.5 +-1.3, V 53.4 +-1.3, 71 at 12.7 kHz, 45 degrees +-4.8 -> +-1.9, lowest resistance 0.39 -> 0.51. Beam only: 0.424 in 4 solves ([ledger L19 to L27](evidence/field_first_2026-12-29/LEDGER.md)).
+- **Correction to 01:25:** the pinch near the driver was not halved in that version. I had read the bulge percentage as the pinch; the real dent was 7.6 mm against 6.3 mm in the working horn. The new version really has 3.0 mm, but more, shallower dips from 80 to 150 mm.
+- Costs: the loading hump at 1.5 kHz grows from 1.7 to 1.95.
+- Textbook start: 6.46 -> 1.33 in five solves (one thrown away) with all 23 frequencies watched, 77 degrees at 12.7 kHz.
+- The project's own `run` command (pinned Bempp solver) agrees within 0.4 degrees and 0.01 in throat resistance up to 6.2 kHz, 1.1 degrees at 8 kHz. Fine check passes: 0.439 on all 45 frequencies. Worst direction around the axis +-4.0 at 20 degrees, before +-5.1 at 40.
+- [Findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md). Scratch code only, no project code, scoring or queue change, no GPU.
+
+## 2026-12-29 01:30 ET (Lane A delta) - no change; main up to date (another lane pushed)
+
+- Requested 2 h after the 23:30 check-in, not a 6 h boundary. Lane A 0 GPU-h; GPU free (lock
+  absent; 1669 MiB residual, no night); disk 88.9 GB. B's `g_k`/`spk12l` still absent; 24 h section
+  7.1 unmet; A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- `main` is clean and up to date with origin: the 23:30 Lane A check-in (`171792ba`) is in HEAD and
+  was pushed by another lane, not by Lane A. HF audit complete; v4 `wrap220` verify 2.99452 remains
+  the best candidate.
+- Next true 6 h boundary ~2026-12-29 05:30 ET.
+
 ## 2026-12-29 01:30 ET - Guide: how many handle lines a horn needs, and where the diagonal goes
 
 - Owner was right that 45 degrees is wrong: on FAV-013 the corner is at 34 and the 45 line ends almost on the top edge. New [guide](knowledge/typologies/handle_lines_guide.md) and `tools/handle_lines.py`; 1, 2, 3, 5 or 8 lines by symmetry, diagonal from 45 at the driver to the corner.
 - The working FAV-013 beam wobbles +-5.1 deg at 40 degrees around the axis against 2.4 and 2.0 in H and V. Pictures of L27 corrected (ledger L28). CPU only, no solve, no generator change.
 
+## 2026-12-29 01:25 ET - Wave first, wall second: the working FAV-013 goes 0.755 -> 0.441 in 3 solves (CPU solver, GPU check pending)
+
+- The wanted beam is sent back into the real horn. Outgoing and returned wave on the wall say what every push of the wall does to beam and loading. One solve serves any number of handles, so 63 were used instead of 15. H 76.5 +-1.2, V 53.9 +-1.4, 72 at 12.7 kHz, lowest resistance 0.39 -> 0.52, 45 degrees +-4.6, shape rules met ([ledger L13 to L18](evidence/field_first_2026-12-29/LEDGER.md)).
+- The old search was short of handles, not of room: from the same solve 15 handles reach 0.69, 63 reach 0.49 (predicted). The strong waist near the driver is not needed (predicted, being solved). [Wrong as written, see the 02:05 entry.]
+- From a textbook start in no archive: 6.46 -> 2.71 in one step, then a too large step failed (3.73) and was rejected.
+- [Findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md). Scratch code only, no project code, scoring or queue change, no GPU. Still running: fine-mesh check, half-waist version.
+
+## 2026-12-29 00:55 ET - Wave first, wall second: the wall map holds in 3D and replaces the probing solves (WORK IN PROGRESS)
+
+- On FAV-013 one CPU solve predicts all 12 archived GPU handle probes: correlation 0.999, slope 0.98, typical miss 0.012 on changes of 0.27 ([ledger L11, L12](evidence/field_first_2026-12-29/LEDGER.md)). Against really moved walls the map misses 1 to 2.4 % at 8 kHz.
+- It needs a sharper reading of the wall pressure at 6 elements per wavelength; the plain one is 7 to 40 % off there.
+- A free wall with 50 handles is being solved now. Scratch code only, no project code, scoring or queue change, no GPU. The owner allowed GPU use, but the owner's PC does not offer the project folder to cloud sessions.
+
 ## 2026-12-29 00:30 ET - Handle limits and spacing by distance from the driver: researched, drawn, not built
 
 - Owner's idea checked on 72 stored test solves: the effect of 1 mm falls as distance to the power 0.82, so equal +-10 mm limits are lopsided. Spacing is already graded about 1.5 x per step, but nothing sits near the driver or in the outer third of the wall.
 - Proposal: +-10 % of the distance, five places per wall plus the mouth edge ([note, sources, pictures](evidence/spline_handles_2026-12-26/research/handle_scaling.md), ledger L27). CPU only, no solve, no generator change. Building it waits for the owner.
+
+## 2026-12-29 00:25 ET - Wave first, wall second: research started, first round-horn tests (WORK IN PROGRESS)
+
+- Owner's idea: choose a wave that already has the beam, then find the wall. [Findings](evidence/field_first_2026-12-29/FINDINGS.md), [ledger](evidence/field_first_2026-12-29/LEDGER.md). Research and CPU tests only, no code, scoring or queue change, no GPU.
+- The literal version fails: a picked beam has no surface for a rigid wall, except near the mouth at the top of the band. Fitting wave and wall together works at one frequency.
+- Sending the wanted beam back through the real horn gives an exact map of where to push the wall, from two surface pressures. On a round 36 mm test horn: 79 +-3 degrees to 12.7 kHz in 11 to 29 solves. Not tested in 3D yet. Simulation only.
 
 ## 2026-12-28 23:30 ET (Lane A check-in) - 24 h gap; still idle
 
@@ -39,6 +317,12 @@ Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTI
   7.1 unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
   [check-in 23:15](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-27_2315.md).
 
+## 2026-12-27 19:55 ET - Handoff: how SAWMOD, multiple-entry horns and Boundary Lab work
+
+- Owner asked for it after a session proposed a small speaker that was not a SAWMOD: no horn, woofers on the outside faces, flat pistons on a plain box, mid ports missing from the model. [Handoff](handoffs/meh_method_2026-12-27/README.md): the air spaces, what is ported and what is not, MEH rules, Boundary Lab's coupled model, a design order with gates, stop signs.
+- For a small version with 6.5s it names three routes. The closest measured design is JW Sound's own DH350 horn (two 6.5s, a 1-inch, 470 x 260 x 200 mm), already in our October dossier.
+- New reading of a saved solve: at 250 Hz the woofer bay's front opening gives 83.7 dB on axis, side slots 73.5, rear slot 72.0. No new solve, no code or scoring change.
+
 ## 2026-12-27 15:30 ET (Lane A check-in) - campaign idle; distance/far-field diagnostic running
 
 - Coverage gap: last Lane A check-in 2026-12-26 19:30; the 01:30/07:30/13:30 slots were missed
@@ -51,6 +335,51 @@ Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTI
 - Campaign queue empty; B's `g_k` widening and `spk12l` decision absent for a twenty-first cycle;
   no bound invented; 24 h section 7.1 unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11;
   e_v2_compact REFUSED). [check-in 15:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-27_1530.md).
+
+## 2026-12-27 14:10 ET - One-surface handoff: a worked example for box air and real drivers
+
+- Boundary Lab's own example `Multi_region_SAWMOD` is a quarter model with three inside air volumes and three real drivers. One frequency solved here on the released version `5033c9d`, 1 min 43 s on 4 cores. So a half model with box air is a known method, not an open question.
+- HornFab pull request 96 (another session, SAWMOD Rev 1.03) builds such a model in code. The [handoff](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md#boundary-lab-first) now points to it. Pull requests 95 and 96 both edit this log, ISSUES and the handoff list: the second one to be merged needs those three joined by hand.
+
+## 2026-12-27 14:05 ET - One-surface speaker: report and handoff to a new planning session
+
+- Owner: horn and woofer guide must be one surface in two zones, the vertical blend comes first, 250 Hz to 4 kHz, try a wider box. Then: stop, write a report and guidance for an ultracode session with more research and Boundary Lab as the base. Done: [05 Report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md), [06 Next session](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md) with a ready prompt.
+- The owner was right on both counts. Between horn and guide there is a step, not a morph. Up and down, all six solved speakers stay 1.9 to 2.2 dB off a steady beam from 800 to 2000 Hz, whatever the filter ([numbers](evidence/one_surface_2026-12-27/README.md#complete-speakers-250-hz-to-4-khz)).
+- Not the filter, the edges or the size of the front. It is spacing and mouth height. A paper map from solved fields says 2.0 can become about 1.1 dB. A real solve with a 30 % larger horn gave 1.83 dB where the map said 1.82.
+- Boundary Lab `5033c9d` opens and solves the body as one skin with ten named zones, 0.0004 dB from our engine. Real motors work in the author's open pull request 98. A project to open is in the repository.
+- Own errors corrected: a layout sum with an evenly filled mouth said spacing hardly matters, which is wrong. The mesh file was first written by hand, now by `meshio`.
+- CPU only, 0 GPU hours. No scoring change, no package code changed, full test suite not run. Simulation only.
+
+## 2026-12-27 13:55 ET - JW Sound SAWMOD Rev 1.03 brought in, horn and whole speaker
+
+- Owner asked for the current SAWMOD in HornFab and Boundary Lab. Rev 1.03 (2026-04-30) is what his page serves. [Plan and PC steps](handoffs/sawmod_2026-12-27/README.md), [evidence](evidence/sawmod_rev103_2026-12-27/README.md).
+- **Our November SAWMOD horns were wrong.** His own Ath file gives a 362 x 218 mm mouth and a 55 mm knuckle curve, not 280 x 196 and 120. New `sawmod_v103_waveguide` is 0.36 mm (median) from his printable part.
+- New `tools/cad/sawmod.py all`: checked download from his links to `third_party/`, then the Rev 1.03 box as a Boundary Lab project. Boundary Lab's own example has an earlier box (401 mm deep, 31.5 l).
+- Solved on the processor, 10 frequencies: H 117-122 degrees at 300-630 Hz, 97-117 at 1.6-10 kHz. The example's woofer polarity cancelled at the crossover and is reversed. Simulation only, no graphics card used.
+- His files are free for personal use, so none are in this public repo.
+
+## 2026-12-27 13:05 ET - Woofer waveguide fits other horns, proposed score replayed, shape rules cost loading
+
+- The guide recipe holds on four other base horns and with 10-, 12- and 15-inch cones, 700 to 1000 Hz: woofer within 10 degrees of the horn at the crossover, mismatch down by 40 to 93 % ([results](evidence/one_surface_2026-12-27/README.md#other-base-horns-woofers-and-crossovers)). `sizing.py` gives sizes for any horn, `fit_guide.py` solves three depths and picks one.
+- 1,292 best stored horns checked against the shape rules: 49 pass, 4 of them lose less than 1 dB at the crossover, at about 4 degrees of wobble ([scoring review, corrected](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)).
+- Proposed score `one_surface_v1` replayed on 60 December speakers. Noise, wrap, loading and cheat tests pass. It needed one fix: `L_spk` must be a limit, or a speaker with a 3 dB step in its room curve wins. Research code only, **not in force, not ready for a search**.
+- First two complete speakers judged: rounding the edges takes the H wobble from 4.5 to 2.5 degrees (1.2-8 kHz). Six more are solving. CPU only, 0 GPU hours.
+- Trap found: the solver backend's `release()` stops every solver host on the machine, so one finishing job killed two others. The scripts now stop only their own.
+
+## 2026-12-27 12:36 ET - One-surface speaker: approved, bodies built, woofer waveguide works on its own
+
+- Owner: "I trust you to make decisions. Continue", then asked for a waveguide round the woofer that matches the horn and fits other base horns. Recorded in [AGENTS.md](../AGENTS.md#owner-amendment-2026-12-27-one-surface-speakers).
+- Host horn changed: `0523bad3409d` breaks the owner's shape rules (corners 81 mm ahead of the top). FAV-013 tuned passes and is the host.
+- Eight shapes built as closed bodies, no crossing faces, horn wall within 0.04 mm ([results](evidence/one_surface_2026-12-27/README.md)).
+- 20 waveguide sizes solved on a coarse mesh: 50 to 75 mm deep brings the 12-inch from 130 to 90-95 degrees at 825 Hz, the horn is at 92. Mismatch 0.98 -> 0.15 dB. Deeper than 100 mm hurts.
+- All on a cloud CPU, which gives the same numbers as the stored GPU solves. 0 GPU hours. Complete-speaker comparison is running. No scoring change. Simulation only.
+
+## 2026-12-27 11:15 ET - Plan for the one-surface speaker, and a scoring review
+
+- Owner's answers: 12-inch at 800-850 Hz, printed front on a plywood box, about 500 x 950 x 420 mm, and "reevaluate our optimizer scoring" instead of a price for loading.
+- [Plan](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md): one CAD half body grown from `recess.py`, CPU proofs, a five-shape test, about 60 solves and 5 GPU hours at most. It lists eight points where the kickoff was off.
+- [Scoring review](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md): 11 papers and all nine solve shards replayed on the CPU (32,442 distinct horns). Beam and loading hardly fight in the archive; at the edge about 1 degree per dB. Proposal: loading as a soft limit of 1 dB lost, beam wobble as the goal, `L_spk` as a check.
+- No code, no solve, no scoring change. Drivers are inferred, everything is simulation. Waits for the owner's five decisions.
 
 ## 2026-12-27 03:05 ET - FAV-013 with wider handle limits: 0.76 -> 0.71, a tie in practice, GPU free
 

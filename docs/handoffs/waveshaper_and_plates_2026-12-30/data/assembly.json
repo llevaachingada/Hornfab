@@ -1,0 +1,83 @@
+{
+ "ring": 40.0,
+ "slot": 95.0,
+ "half_v": 25.0,
+ "half_h": 40.0,
+ "depth": 85.0,
+ "gap": 4.0,
+ "core_edge": 1.0,
+ "channels": 17,
+ "ripples": 3,
+ "corner": 12.5,
+ "lead": 3.0,
+ "plate_end": 54.0,
+ "mouth_w": 466.0,
+ "mouth_h": 302.0,
+ "roll_h": 105.0,
+ "roll_v": 28.0,
+ "roll_end": 150.0,
+ "wall": 3.0,
+ "shell": 4.0,
+ "slot_arc_radius": 108.9,
+ "slot_width": 9.0,
+ "plate_ripple_height": 2.51,
+ "plate_ripple_length": [
+  16.0,
+  19.4
+ ],
+ "plate_ripple_slope_deg": 45,
+ "plate_ripple_radius": 2.6,
+ "channel_gap": [
+  4.7,
+  8.0
+ ],
+ "plate_thickness": [
+  0.3,
+  2.2
+ ],
+ "one_channel_evenness": {
+  "hz": [
+   4000,
+   8000,
+   12700,
+   16000
+  ],
+  "smooth_db": [
+   0.0,
+   0.01,
+   0.07,
+   0.09
+  ],
+  "rippled_db": [
+   0.01,
+   0.05,
+   0.18,
+   0.26
+  ]
+ },
+ "mouth_front_x": 209.7,
+ "front_edge_x": {
+  "side": 198.1,
+  "top": 209.7,
+  "furthest_corner": 209.7
+ },
+ "axis_spacing": 330.0,
+ "box": [
+  420.0,
+  620.0,
+  420.0
+ ],
+ "woofer_axis_to_box_top": 170.0,
+ "front_edge_ahead_of_box": 0.0,
+ "gap_horn_to_box_top": 2.5,
+ "lip_to_cone_edge_seen_from_front": 42.2,
+ "smallest_spacing_one_shared_front": 320,
+ "driver_back_to_front_edge": 307.7,
+ "spacing_in_wavelengths": {
+  "600": 0.58,
+  "650": 0.63,
+  "700": 0.67,
+  "750": 0.72,
+  "800": 0.77
+ }
+}

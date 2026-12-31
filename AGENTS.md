@@ -18,6 +18,11 @@ intentionally non-CD horns. New construction/objective priorities: `hornlab-typo
 source and the skills to use in order. Check it for settled negatives before proposing a shape. A new or changed type
 is not done until its map row, card entry and laws are updated; `tests/test_family_map.py` enforces the row.
 
+**Improving a horn that already works (stalled search, many free parts, beam against loading, horn with woofer):** walk the
+decision tree in [`docs/knowledge/ADJOINT_METHOD.md`](docs/knowledge/ADJOINT_METHOD.md) before you queue a search or probe handles
+one solve at a time. One solve can show what every spot of the wall does. It is scratch code, not a project module; hard rule 2
+and all scoring, size and GPU rules still apply, and it authorizes no solve.
+
 ## Owner amendment 2026-12-16: Throat-loading scoring transition
 
 **Mandatory before any new horn optimization, scoring, BO/CMA campaign, seed selection or ranking:** read [the throat-loading handoff](docs/handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) and [the scoring reference](docs/knowledge/SCORING_REFERENCE.md). The new continuous broadband complex-impedance loading objective is a planned, opt-in research implementation, not yet an approved production scorer. Until validated and explicitly promoted in the scoring reference and active state, use the currently sanctioned scorer for the applicable task and identify its exact policy; do not silently change existing runs.
@@ -46,6 +51,61 @@ Implementation is not complete until the integrator publishes the actual policy 
 - A corridor without `objective.constancy` breaks the rule. `hornlab-search search` refuses it. Never weaken that check or its tests.
 - The old corridor rule is allowed only when the owner asks for it in the current conversation. Older briefs, plans and scores are not permission.
 - Full goal: `docs/evidence/home_goal_2026-12-08/README.md`.
+
+## OWNER RULE: the woofer is never tucked, the mouth never in front of it (2026-12-31)
+
+Owner: "The woofer should not be tucked. It will create issues as seen here." And on the separate horns: "the horn's mouth should not hang in front of the
+woofer, or if it does, it should be minimally."
+
+- **The horn's mouth stays level with the woofer: 0 mm forward.** All 40 stored two-way solves hang it 60 to 130 mm forward. Use them as data, never as a proposal.
+- **Horn and woofer are truly time-aligned:** delay computed from the horn's real depth and the filters, in step through the whole overlap.
+- **Never place, tune or propose a woofer under or behind the horn's lip, or with any skin in front of its cone.** Seen from straight ahead, 0 % of
+  the cone is hidden. This holds for start shapes, tuned results, pictures and plans of one-surface and blended speakers.
+- **A tuner needs the rule as a limit inside its step.** Without one it pulled the lip of an *open* body 15 mm over the cone by itself. Check every step
+  with `docs/handoffs/shape_tuning_roadmap_2026-12-31/scripts/free_view.py`.
+- **Out:** every layout with `fold: 1` (`tuck`, `tuck235`, `B`, `B265`, `B295`, `B115`, `W3`) and the runs on them in the older one-surface run
+  sheet (`docs/handoffs/one_surface_gpu_2026-12-29`). This rule also wins over "250 mm with the horn's lower lip cut" in the one-surface amendment of 2026-12-27.
+- **A null near the crossover is no reason to tuck.** Set the distance first, shape the horn's lower lip round the woofer, then blend into the front. The
+  owner wants to cross at 800 to 1000 Hz. [Configurations 6 and 7 and the handoff](docs/handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md).
+- Not covered, as the agent reads it: multiple-entry horns, where the cone plays into a closed chamber and out through ports, and a lip that runs round
+  the woofer without covering it. A separate horn that hangs in front of the cone is out too: this wins over the 2026-12-14 amendment below.
+
+## Owner note 2026-12-31: do not lock the crossover or the spacing (interim, until the workflow is settled)
+
+Owner: agents "are kind of locking crossover settings instead of dynamically selecting or trying different spacing settings, and crossover settings".
+
+- **Before you propose a spacing, a crossover or a two-way solve:** vary spacing, crossover, delay, slopes and level together on stored fields, and show the map.
+- **Look for the existing tool first.** What we have, what works, what is missing: [assignment 06](docs/handoffs/shape_tuning_roadmap_2026-12-31/06_FIND_THE_WORKFLOW.md).
+
+## Owner note 2026-12-29: does this score fit this horn's job? (a prompt to think, not a gate)
+
+Before you rank, tune or queue horns, say in one line what the horn is for and which score you are using, and consider whether the two fit.
+**If they might not, or you are unsure, ask the owner which score to use.** A handoff, a queue or the J that a run prints does not settle it.
+
+- A horn that sits over a woofer should normally open toward that woofer near the crossover, **side to side and up and down**. Look at a score that sees this,
+  against the woofer really used (10- or 12-inch), and show the owner horn and woofer on one plot in both planes.
+- The one-constant-angle rule above applies above the hand-over. `home_w1_12k7_v1` holds one H angle from 900 Hz, so it marks such horns down.
+- What happened: on 2026-12-29 horns for a 12-inch were about to be ranked without any look at the woofer match, while the runs printed that score. It put the best
+  matching horns last. The owner had asked for the match on 8 and 16 December; nobody checked.
+
+Which score sees what: [Scoring reference, "Which score fits the job?"](docs/knowledge/SCORING_REFERENCE.md#which-score-fits-the-job).
+
+## Owner note 2026-12-29: the DSP is free, the hardware is the hard part
+
+Crossover frequency, slopes, EQ, delay and gain cost nothing to change. Horn shape, woofer, driver and position are the facts. So optimize them
+together for the best complete speaker: give every horn-plus-woofer combination its own best DSP first, then compare hardware. Comparing at one fixed
+crossover picked the wrong horns for a whole day ([what happened](docs/evidence/free_dsp_2026-12-29/README.md)). Tool: `system_best.py` of the
+[two-way handoff](docs/handoffs/two_way_six_2026-12-29/README.md). Say which compression driver a crossover needs, and what its maker rates it for.
+
+## OWNER RULE: horn edge not ahead of the box, delay follows the geometry (2026-12-31)
+
+Owner, on the [waveshaper two-way](docs/handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md): "the horn edge should not sit ahead of the box", and moving the horn
+"forward and backwards relative to the woofer" means "we need to adjust the delay to compensate for that properly".
+
+- **New layouts of that speaker:** the horn's front edge is flush with or behind the front of the box. For this speaker it wins over the 2026-12-14 amendment, which
+  lets a horn hang in front. **It covers every horn over a woofer:** the owner said so for the one-surface speakers the same day (rule above).
+- **Every layout, picture and comparison states the delay.** Move the horn, change the delay: 10 mm is 0.03 ms. Start from the sound path inside the horn, then fine-tune
+  on the solved or measured phase ([rule and check](docs/knowledge/claims/KH-068_woofer_delay_is_the_horn_path.md)). Never compare positions with an uncorrected delay.
 
 ## Owner amendment 2026-12-14: Home beamwidth screening
 
@@ -82,6 +142,8 @@ size policy and frozen contracts are unchanged.
 
 ## Owner amendment 2026-12-14: freestanding horn placement
 
+**Since 2026-12-31 the owner rules above win for new designs:** the mouth stays level with the woofer. This text still explains stored runs.
+
 A freestanding horn is a separate object that may hang in front of the cabinet, below
 its top edge, and overlap the woofer cone in front projection. Two-dimensional overlap
 (front-view silhouette, AABB, or cabinet-envelope overlap) is **not** a collision and
@@ -111,6 +173,22 @@ experiment target, not a universal optimum or a guarantee against lobing.
 DSP can align arrival times on a reference axis. Check the combined response
 above and below that axis with installed fields at each physical placement.
 See the [implementation handoff and evidence](docs/coordination/installed_system/REQUESTS/senior_2026-12-15_spacing_first.md).
+
+## Owner amendment 2026-12-27: one-surface speakers
+
+For a speaker whose horn, woofer area and cabinet are **one closed surface** ([plan](docs/handoffs/one_surface_speaker_2026-12-27/03_PLAN.md)). Speakers with a separate horn keep every rule above.
+
+- **Placement:** the 2026-12-14 rule for freestanding horns does not apply, there is no gap. Behind the skin, the woofer's frame and magnet must still clear the horn.
+- **Replaced on 2026-12-31 by the owner rules above:** no tuck, no lip cut over the cone, mouth level with the woofer. Spacing and crossover now follow configurations 6 and 7.
+- ~~Spacing: start where horn rim and woofer opening just clear each other (about 300 mm for a 12-inch), and at 250 mm with the horn's lower lip cut. Crossover about 825 Hz.~~
+- **Woofer area** (a guide sets the cone back, which puts the mouth in front of it again: ask first)**:** may be shaped as a waveguide, so the woofer's spread matches the horn's around the crossover. It must stay reusable: sizes follow from the base horn, the woofer, the crossover and the box.
+- **Loading:** read as driver output in dB from 0.8 to 1.6 times the crossover, not as reflection. Starting limit 1 dB lost. Soft, never a gate. The scoring in force stays until a new one is validated and promoted.
+- **Budget:** 5 GPU hours and about 60 solves for part B of the plan. A search over the whole surface needs a new yes.
+
+- **Direction, later the same day:** horn and woofer guide are two zones of **one** surface, each tuned for its own driver. The zone between them and the vertical blend come first, judged from 250 Hz to 4 kHz in both planes. A wider box may be studied.
+- **2026-12-29:** the owner asked to use the wall map ([method](docs/evidence/one_surface_tuning_2026-12-29/README.md)) on the whole surface, to settle as much as possible in the cloud, and to hand the rest to an agent on the PC as GPU runs: [run sheet](docs/handoffs/one_surface_gpu_2026-12-29/README.md). Budget unchanged: 5 GPU hours, 60 solves. The horn's shape rules (one angle per plane, corners never ahead of the top) hold here too.
+
+Basis: the owner answered the plan's five decisions with "I trust you to make decisions. Continue", asked for the woofer waveguide right after, and then for a report and a handoff to a new planning session. The plan lists the picks this accepts.
 
 ## One consolidated checkout (owner amendment 2026-11-12)
 
@@ -198,6 +276,9 @@ handling. Write it in with `.venv\Scripts\python.exe -m hornlab_search.mesh.poli
   Scores do not see shape: two searches improved for hours while their corners ran 47 and 149 mm ahead of the top.
 - **Wall centrelines pinch in toward the driver axis. They never bulge out into a trench.** Top and bottom edges are never behind the sides, and
   corners never ahead of the top. A warning means fix the shape or its limits, or ask the owner. It is not a score refusal.
+- **Straight throat, owner 2026-12-29 (replaces "no cylinder first"):** a nearly straight throat section is allowed if a fine frequency sweep shows the
+  beam holds to the top of the band. The usual frequency list is too coarse there: it hid a beam closing from 77 to 60 degrees between 11.6 and 12.7 kHz
+  ([how to sweep](docs/knowledge/typologies/throat_constriction.md#rules-for-a-correct-build)).
 - **Complete speakers come first** for the reference two-way: box, woofer and horn solved together, about 20-28 frequencies dense near the crossover,
   with delay, gain and slopes solved per design. Horn-alone searches support that work; they do not replace it. Prefer horns that wrap round the woofer.
 - **At most 60 solves per search** in the current pass. Ask the owner before going longer.

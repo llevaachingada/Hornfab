@@ -1,0 +1,64 @@
+/home/user/Hornfab/docs/handoffs/shape_tuning_roadmap_2026-12-31/scripts/time_align.py:52: RuntimeWarning: divide by zero encountered in log10
+  late = X.late(f, w, h, fx); flip = at(20 * np.log10(abs(h - w) / abs(h + w)), fx); d = float(txt.split("woofer ")[2].split(" ms")[0]) if txt else 0.
+A. TRAVEL TIME. Tape measure against the solved sound, on the axis, ms
+                                     mouth forward   driver exit behind cone edge   by tape   from the solve: horn   woofer   left over   woofer must wait
+  3 B1 wrapped, 12-inch, 250 mm         90 mm                149 mm              0.434              0.407      0.018      13 deg          0.390
+  4 long throat, 12-inch, 280 mm        60 mm                184 mm              0.536              0.540      0.030       1 deg          0.510
+  5 long throat, 10-inch, 240 mm        80 mm                160 mm              0.466              0.457      0.019      10 deg          0.438
+  6 ONE SURFACE, 12-inch, 265 mm         0 mm                244 mm              0.711              0.714      0.030       1 deg          0.685   = solve of 4 plus 60 mm of path
+  7 ONE SURFACE, 10-inch, 240 mm         0 mm                244 mm              0.711              0.690      0.019      10 deg          0.671   = solve of 5 plus 80 mm of path
+  Heard from 3 m the woofer is about 12 mm further away than the horn, so take off 0.03 ms there. At 2 m, 0.05 ms.
+
+B. SETTINGS, both sources in step. Beam up and down from 800 Hz to 4 kHz, full angle.
+   T = textbook: 24 dB per octave Linkwitz-Riley on both sides at the crossover, nothing searched. O = corners, delay and slopes searched for the steadiest beam
+  3 B1 wrapped, 12-inch, 250 mm      800 T | horn LR4 800 Hz  woofer LR4 800 Hz  woofer delay  0.39 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped  -52 dB |  56 +-4.4 (48 to 64), at 20 deg -5.3 dB | side 85 +-9.1, 109 at the crossover
+  3 B1 wrapped, 12-inch, 250 mm      800 O | horn LR4 838 Hz  woofer LR4 778 Hz  woofer delay  0.35 ms, -0.9 dB |   5 deg apart at most, -0.04 ms at the crossover, flipped  -28 dB |  57 +-4.8 (50 to 66), at 20 deg -4.7 dB | side 85 +-8.5, 108 at the crossover
+  3 B1 wrapped, 12-inch, 250 mm      850 T | horn LR4 850 Hz  woofer LR4 850 Hz  woofer delay  0.39 ms, +0.0 dB |   0 deg apart at most, +0.00 ms at the crossover, flipped  -48 dB |  54 +-4.4 (46 to 62), at 20 deg -6.0 dB | side 86 +-10.5, 107 at the crossover
+  3 B1 wrapped, 12-inch, 250 mm      850 O | horn LR4 884 Hz  woofer LR4 822 Hz  woofer delay  0.35 ms, -0.7 dB |   6 deg apart at most, -0.04 ms at the crossover, flipped  -30 dB |  56 +-4.7 (48 to 64), at 20 deg -5.4 dB | side 86 +-9.9, 106 at the crossover
+  3 B1 wrapped, 12-inch, 250 mm      900 T | horn LR4 900 Hz  woofer LR4 900 Hz  woofer delay  0.39 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped  -52 dB |  53 +-4.7 (45 to 64), at 20 deg -6.7 dB | side 87 +-12.0, 108 at the crossover
+  3 B1 wrapped, 12-inch, 250 mm      900 O | horn LR4 963 Hz  woofer LR4 882 Hz  woofer delay  0.35 ms, -1.5 dB |   6 deg apart at most, -0.04 ms at the crossover, flipped  -30 dB |  54 +-4.8 (46 to 64), at 20 deg -6.2 dB | side 87 +-11.4, 107 at the crossover
+  3 B1 wrapped, 12-inch, 250 mm     1000 T | horn LR4 1000 Hz woofer LR4 1000 Hz woofer delay  0.39 ms, +0.0 dB |   0 deg apart at most, +0.00 ms at the crossover, flipped  -33 dB |  52 +-7.2 (42 to 70), at 20 deg -7.6 dB | side 89 +-15.1, 99 at the crossover
+  3 B1 wrapped, 12-inch, 250 mm     1000 O | horn LR4 1092 Hz woofer LR4 958 Hz  woofer delay  0.35 ms, -1.5 dB |   7 deg apart at most, -0.04 ms at the crossover, flipped  -23 dB |  53 +-6.6 (42 to 69), at 20 deg -8.1 dB | side 89 +-14.8, 97 at the crossover
+
+  4 long throat, 12-inch, 280 mm     800 T | horn LR4 800 Hz  woofer LR4 800 Hz  woofer delay  0.51 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped -inf dB |  56 +-4.2 (48 to 64), at 20 deg -4.7 dB | side 80 +-5.3, 98 at the crossover
+  4 long throat, 12-inch, 280 mm     800 O | horn LR4 754 Hz  woofer LR4 753 Hz  woofer delay  0.52 ms, +1.5 dB |   3 deg apart at most, +0.01 ms at the crossover, flipped  -28 dB |  57 +-4.4 (49 to 64), at 20 deg -4.7 dB | side 80 +-5.0, 97 at the crossover
+  4 long throat, 12-inch, 280 mm     850 T | horn LR4 850 Hz  woofer LR4 850 Hz  woofer delay  0.51 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped  -44 dB |  55 +-4.2 (46 to 62), at 20 deg -5.3 dB | side 80 +-6.0, 95 at the crossover
+  4 long throat, 12-inch, 280 mm     850 O | horn LR4 860 Hz  woofer LR4 839 Hz  woofer delay  0.49 ms, -0.6 dB |   4 deg apart at most, -0.02 ms at the crossover, flipped  -29 dB |  56 +-4.0 (47 to 64), at 20 deg -5.0 dB | side 80 +-5.7, 94 at the crossover
+  4 long throat, 12-inch, 280 mm     900 T | horn LR4 900 Hz  woofer LR4 900 Hz  woofer delay  0.51 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped  -46 dB |  54 +-4.7 (44 to 61), at 20 deg -5.9 dB | side 80 +-6.9, 94 at the crossover
+  4 long throat, 12-inch, 280 mm     900 O | horn LR4 942 Hz  woofer LR4 870 Hz  woofer delay  0.47 ms, -0.8 dB |   6 deg apart at most, -0.04 ms at the crossover, flipped  -30 dB |  55 +-4.4 (45 to 62), at 20 deg -5.5 dB | side 81 +-6.3, 93 at the crossover
+  4 long throat, 12-inch, 280 mm    1000 T | horn LR4 1000 Hz woofer LR4 1000 Hz woofer delay  0.51 ms, +0.0 dB |   0 deg apart at most, +0.00 ms at the crossover, flipped  -34 dB |  52 +-6.4 (40 to 64), at 20 deg -7.5 dB | side 81 +-8.4, 90 at the crossover
+  4 long throat, 12-inch, 280 mm    1000 O | horn LR4 1093 Hz woofer LR4 957 Hz  woofer delay  0.47 ms, -1.5 dB |   7 deg apart at most, -0.04 ms at the crossover, flipped  -23 dB |  53 +-5.9 (42 to 64), at 20 deg -7.1 dB | side 81 +-7.9, 89 at the crossover
+
+  5 long throat, 10-inch, 240 mm     800 T | horn LR4 800 Hz  woofer LR4 800 Hz  woofer delay  0.44 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped  -52 dB |  57 +-4.7 (52 to 67), at 20 deg -3.9 dB | side 83 +-10.1, 115 at the crossover
+  5 long throat, 10-inch, 240 mm     800 O | horn LR4 775 Hz  woofer LR4 788 Hz  woofer delay  0.46 ms, +0.2 dB |   5 deg apart at most, +0.02 ms at the crossover, flipped  -27 dB |  58 +-5.0 (52 to 68), at 20 deg -3.9 dB | side 83 +-9.6, 113 at the crossover
+  5 long throat, 10-inch, 240 mm     850 T | horn LR4 850 Hz  woofer LR4 850 Hz  woofer delay  0.44 ms, +0.0 dB |   0 deg apart at most, +0.00 ms at the crossover, flipped  -48 dB |  56 +-4.0 (52 to 64), at 20 deg -4.1 dB | side 84 +-12.0, 110 at the crossover
+  5 long throat, 10-inch, 240 mm     850 O | horn LR4 824 Hz  woofer LR4 841 Hz  woofer delay  0.44 ms, +0.1 dB |   3 deg apart at most, +0.00 ms at the crossover, flipped  -28 dB |  56 +-4.1 (52 to 64), at 20 deg -4.0 dB | side 84 +-11.4, 109 at the crossover
+  5 long throat, 10-inch, 240 mm     900 T | horn LR4 900 Hz  woofer LR4 900 Hz  woofer delay  0.44 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped  -52 dB |  55 +-3.8 (50 to 62), at 20 deg -4.5 dB | side 86 +-13.8, 105 at the crossover
+  5 long throat, 10-inch, 240 mm     900 O | horn LR4 899 Hz  woofer LR4 880 Hz  woofer delay  0.42 ms, -0.2 dB |   7 deg apart at most, -0.02 ms at the crossover, flipped  -26 dB |  55 +-3.8 (50 to 63), at 20 deg -4.1 dB | side 86 +-13.2, 105 at the crossover
+  5 long throat, 10-inch, 240 mm    1000 T | horn LR4 1000 Hz woofer LR4 1000 Hz woofer delay  0.44 ms, +0.0 dB |   0 deg apart at most, +0.00 ms at the crossover, flipped  -33 dB |  53 +-5.5 (45 to 68), at 20 deg -5.4 dB | side 88 +-17.3, 93 at the crossover
+  5 long throat, 10-inch, 240 mm    1000 O | horn LR4 1052 Hz woofer LR4 989 Hz  woofer delay  0.40 ms, -1.3 dB |  11 deg apart at most, -0.04 ms at the crossover, flipped  -23 dB |  54 +-5.2 (46 to 68), at 20 deg -5.1 dB | side 88 +-16.8, 93 at the crossover
+
+  6 ONE SURFACE, 12-inch, 265 mm     800 T | horn LR4 800 Hz  woofer LR4 800 Hz  woofer delay  0.68 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped -inf dB |  57 +-3.8 (51 to 64), at 20 deg -4.6 dB | side 79 +-5.2, 97 at the crossover
+  6 ONE SURFACE, 12-inch, 265 mm     800 O | horn LR4 809 Hz  woofer LR4 797 Hz  woofer delay  0.68 ms, -0.7 dB |   2 deg apart at most, -0.00 ms at the crossover, flipped  -28 dB |  57 +-4.1 (52 to 65), at 20 deg -4.6 dB | side 79 +-4.9, 96 at the crossover
+  6 ONE SURFACE, 12-inch, 265 mm     850 T | horn LR4 850 Hz  woofer LR4 850 Hz  woofer delay  0.68 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped  -44 dB |  55 +-3.6 (48 to 62), at 20 deg -5.2 dB | side 79 +-6.0, 94 at the crossover
+  6 ONE SURFACE, 12-inch, 265 mm     850 O | horn LR4 885 Hz  woofer LR4 839 Hz  woofer delay  0.65 ms, -1.1 dB |   5 deg apart at most, -0.03 ms at the crossover, flipped  -30 dB |  56 +-3.6 (49 to 63), at 20 deg -4.8 dB | side 80 +-5.5, 93 at the crossover
+  6 ONE SURFACE, 12-inch, 265 mm     900 T | horn LR4 900 Hz  woofer LR4 900 Hz  woofer delay  0.68 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped  -46 dB |  54 +-4.1 (46 to 61), at 20 deg -5.8 dB | side 79 +-6.8, 93 at the crossover
+  6 ONE SURFACE, 12-inch, 265 mm     900 O | horn LR4 893 Hz  woofer LR4 841 Hz  woofer delay  0.64 ms, +0.8 dB |   8 deg apart at most, -0.04 ms at the crossover, flipped  -28 dB |  55 +-3.7 (48 to 61), at 20 deg -5.3 dB | side 80 +-6.3, 92 at the crossover
+  6 ONE SURFACE, 12-inch, 265 mm    1000 T | horn LR4 1000 Hz woofer LR4 1000 Hz woofer delay  0.68 ms, +0.0 dB |   0 deg apart at most, +0.00 ms at the crossover, flipped  -34 dB |  52 +-6.0 (42 to 66), at 20 deg -6.7 dB | side 79 +-8.3, 88 at the crossover
+  6 ONE SURFACE, 12-inch, 265 mm    1000 O | horn LR4 1062 Hz woofer LR4 988 Hz  woofer delay  0.64 ms, -1.5 dB |  10 deg apart at most, -0.04 ms at the crossover, flipped  -24 dB |  53 +-5.5 (43 to 66), at 20 deg -6.7 dB | side 80 +-7.8, 88 at the crossover
+
+  7 ONE SURFACE, 10-inch, 240 mm     800 T | horn LR4 800 Hz  woofer LR4 800 Hz  woofer delay  0.67 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped  -52 dB |  58 +-5.2 (52 to 68), at 20 deg -3.9 dB | side 81 +-9.1, 111 at the crossover
+  7 ONE SURFACE, 10-inch, 240 mm     800 O | horn LR4 799 Hz  woofer LR4 820 Hz  woofer delay  0.67 ms, -1.0 dB |   6 deg apart at most, -0.01 ms at the crossover, flipped  -24 dB |  58 +-5.0 (52 to 68), at 20 deg -3.9 dB | side 82 +-9.0, 111 at the crossover
+  7 ONE SURFACE, 10-inch, 240 mm     850 T | horn LR4 850 Hz  woofer LR4 850 Hz  woofer delay  0.67 ms, +0.0 dB |   0 deg apart at most, +0.00 ms at the crossover, flipped  -48 dB |  56 +-4.4 (52 to 66), at 20 deg -4.3 dB | side 82 +-10.9, 105 at the crossover
+  7 ONE SURFACE, 10-inch, 240 mm     850 O | horn LR4 835 Hz  woofer LR4 825 Hz  woofer delay  0.65 ms, +0.2 dB |   8 deg apart at most, -0.02 ms at the crossover, flipped  -25 dB |  57 +-4.5 (52 to 66), at 20 deg -4.0 dB | side 83 +-10.5, 105 at the crossover
+  7 ONE SURFACE, 10-inch, 240 mm     900 T | horn LR4 900 Hz  woofer LR4 900 Hz  woofer delay  0.67 ms, +0.0 dB |   0 deg apart at most, -0.00 ms at the crossover, flipped  -52 dB |  55 +-4.0 (50 to 64), at 20 deg -4.8 dB | side 83 +-12.7, 99 at the crossover
+  7 ONE SURFACE, 10-inch, 240 mm     900 O | horn LR4 933 Hz  woofer LR4 902 Hz  woofer delay  0.63 ms, -1.3 dB |  12 deg apart at most, -0.04 ms at the crossover, flipped  -23 dB |  56 +-4.0 (50 to 64), at 20 deg -4.1 dB | side 84 +-12.2, 100 at the crossover
+  7 ONE SURFACE, 10-inch, 240 mm    1000 T | horn LR4 1000 Hz woofer LR4 1000 Hz woofer delay  0.67 ms, +0.0 dB |   0 deg apart at most, +0.00 ms at the crossover, flipped  -33 dB |  53 +-5.6 (45 to 69), at 20 deg -5.8 dB | side 84 +-16.3, 87 at the crossover
+  7 ONE SURFACE, 10-inch, 240 mm    1000 O | horn LR4 1044 Hz woofer LR4 1007 Hz woofer delay  0.63 ms, -1.5 dB |  13 deg apart at most, -0.04 ms at the crossover, flipped  -21 dB |  54 +-5.2 (46 to 68), at 20 deg -5.0 dB | side 86 +-15.8, 89 at the crossover
+
+C. WHAT A WRONG DELAY COSTS. 6 and 7 at 850 Hz, textbook filters, only the woofer's delay changed
+  error ms      -0.69     -0.20     -0.10     -0.05     +0.00     +0.05     +0.10     +0.20
+  6 beam      71+-26    63+-12    57+-4     55+-3     55+-4     56+-5     59+-7     64+-13 
+    at 20deg  -23.7 dB  -11.4 dB   -6.2 dB   -5.3 dB   -5.2 dB   -6.5 dB   -7.8 dB  -12.6 dB
+  7 beam      75+-22    62+-10    57+-5     56+-4     56+-4     58+-6     60+-8     67+-13 
+    at 20deg  -13.1 dB   -9.7 dB   -5.0 dB   -4.0 dB   -4.3 dB   -5.3 dB   -6.3 dB   -8.8 dB

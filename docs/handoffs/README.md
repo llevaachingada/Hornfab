@@ -19,9 +19,16 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
-| [one_surface_speaker_2026-12-27](one_surface_speaker_2026-12-27/README.md) | **Kickoff for the next plan**: horn, cabinet and woofer as one surface, and a loading score in dB. Plan only, nothing built. With [loading evidence](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) and [research](one_surface_speaker_2026-12-27/02_ONE_SURFACE_RESEARCH.md) |
+| [two_way_six_2026-12-29](two_way_six_2026-12-29/README.md) | **Six horns for a two-way with a 10- or 12-inch woofer**: 11 speakers solved and ranked on the match with the woofer, three picks tuned toward the 12-inch. **Overtaken 2026-12-29 evening:** with the crossover free the steady horns B1 and long throat win, at 450 to 500 Hz ([result](../evidence/free_dsp_2026-12-29/README.md)). [Solve data](../evidence/two_way_solves_2026-12-29/README.md) |
+| [gpu_runs_2026-12-29](gpu_runs_2026-12-29/README.md) | **Done 2026-12-29**, 23 of 23, gate and `map_pilot` passed ([results](gpu_runs_2026-12-29/results/RESULTS.md)). 23 GPU jobs from the wall maps: confirm both wrapped horns, five new complete speakers, throat and mouth ladders, box positions, and a pilot that builds the wall map on the GPU |
+| [shape_tuning_roadmap_2026-12-31](shape_tuning_roadmap_2026-12-31/README.md) | **First: [assignment, how to choose spacing, crossover and delay together](shape_tuning_roadmap_2026-12-31/06_FIND_THE_WORKFLOW.md).** Then the **[active handoff: one-surface two-way, configurations 6 and 7](shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md).** Not solved. Open: vertical beam map, centre-to-centre distance. Also the study behind it: one tuning method, [multiple entry](shape_tuning_roadmap_2026-12-31/03_MULTIPLE_ENTRY.md). Its no-tuck and mouth-level rules are binding, see [AGENTS.md](../../AGENTS.md) |
+| [waveshaper_and_plates_2026-12-30](waveshaper_and_plates_2026-12-30/README.md) | **GO from the owner, 2026-12-31: optimize it and set it up as a two-way with a 12-inch.** A Celestion-type waveguide for 80 x 50, waveshaper and rippled plates, whole assembly drawn, nothing optimized yet: **[two-way baseline and workflow](waveshaper_and_plates_2026-12-30/07_TWO_WAY.md)**, **[assumptions with tests](waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md)**, [plan](waveshaper_and_plates_2026-12-30/04_PLAN.md), [findings](waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md), [2023 paper](waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md), **[verify or continue](waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md)**, [what was tried](waveshaper_and_plates_2026-12-30/01_WHAT_WAS_TRIED.md), [research brief](waveshaper_and_plates_2026-12-30/02_RESEARCH_BRIEF.md) |
+| [one_surface_gpu_2026-12-29](one_surface_gpu_2026-12-29/README.md) | **Do not start as written: its runs tune tucked woofers, ruled out on 31 December.** Replaced by [configurations 6 and 7](shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md). The launcher `pc.py` and the [theory and sources](one_surface_gpu_2026-12-29/01_BASIS.md) stay useful |
+| [one_surface_speaker_2026-12-27/05_REPORT](one_surface_speaker_2026-12-27/05_REPORT.md) | Report of the first day: what was built, why it does not blend up and down, what to do first ([numbers](../evidence/one_surface_2026-12-27/README.md)) |
+| [sawmod_2026-12-27](sawmod_2026-12-27/README.md) | JW Sound SAWMOD Rev 1.03 in HornFab and Boundary Lab. Built and checked here; the run on the owner's PC is next |
+| [meh_method_2026-12-27](meh_method_2026-12-27/README.md) | **Read before any SAWMOD or multiple-entry horn work.** How the air spaces work, how Boundary Lab describes them, the method, scaling routes. Knowledge only: MEH design work needs the owner's go |
 | [plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11](../plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) | The governing plan, Rev 6.2: whole loudspeaker first. Lane A idle since mid December |
-| [THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16](THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) | Planned scoring change. Not promoted, today's scoring stays. [New evidence of 2026-12-27](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) questions its formula |
+| [THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16](THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) | Planned scoring change. Not promoted, today's scoring stays. [New evidence of 2026-12-27](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) questions its formula. The [scoring review](one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md) proposes a limit in dB for one-surface work |
 | [qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22](qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md) | Diverse shortlists in the app: mapped, not built, owner decisions open |
 
 ## RULE
@@ -38,6 +45,10 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
+| [one_surface_speaker_2026-12-27/06_NEXT_SESSION](one_surface_speaker_2026-12-27/06_NEXT_SESSION.md) | Plan for a research session. Replaced by the run sheet of 2026-12-29. Its research lanes with sources stay useful |
+| [one_surface_speaker_2026-12-27/03_PLAN](one_surface_speaker_2026-12-27/03_PLAN.md) | First plan for the one-surface speaker. Stopped after part A and six complete speakers. Its zones, routes and the owner's answers stay useful, its steps do not |
+| [one_surface_speaker_2026-12-27/04_SCORING_REVIEW](one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md) | Limits plus one beam goal, loading as a 1 dB limit. A proposal, not in force |
+| [one_surface_speaker_2026-12-27](one_surface_speaker_2026-12-27/README.md) | First kickoff, answered. With [loading evidence](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) and [research](one_surface_speaker_2026-12-27/02_ONE_SURFACE_RESEARCH.md) |
 | [boundary_lab_integration_2026-12-25](boundary_lab_integration_2026-12-25/README.md) | Built and merged 2026-12-26. Use the [guide](../guides/BOUNDARY_LAB_LINK.md). Architecture and tool comparison stay useful |
 | [COLLABORATOR_HANDOFF_2026-12-08](COLLABORATOR_HANDOFF_2026-12-08.md) | Setup and Design Intelligence walk-through. Its branch and status lines are old |
 | [HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16](HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16.md) | Every speaker page and button, before the 2026-12-24 refresh |
@@ -66,6 +77,7 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
+| [low_wide_horn_2026-12-29](low_wide_horn_2026-12-29/README.md) | **Low, wide 1.4-inch horn 185 mm from a 12-inch**, crossover 750 Hz. Set aside the same evening: with a 450 Hz crossover the horn does not need to sit close |
 | [plan/HF16K_TIER_PROPOSAL_2026-11-29](../plan/HF16K_TIER_PROPOSAL_2026-11-29.md) | Proposal for a 16 kHz tier in one lane. Never decided |
 | [plan/HF_SCREEN_10K_PROPOSAL_2026-11-28](../plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md) | Proposal to search to 10 kHz. Never decided; later searches to 12.7 kHz use their own score names |
 | [plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08](../plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08.md) | Written before a search that was not approved |

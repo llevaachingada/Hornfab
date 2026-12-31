@@ -1,0 +1,9 @@
+w24 solved: score 0.755
+ 12 wall handles ( 4 places x 3 around) + 3 front edge: score 0.692  H +-2.11  V +-1.96  45 deg +-5.0  largest move 1.9 mm
+ 18 wall handles ( 6 places x 3 around) + 3 front edge: score 0.670  H +-1.90  V +-2.05  45 deg +-5.0  largest move 3.0 mm
+ 30 wall handles ( 6 places x 5 around) + 3 front edge: score 0.563  H +-1.68  V +-1.69  45 deg +-5.0  largest move 2.3 mm
+ 24 wall handles ( 8 places x 3 around) + 3 front edge: score 0.621  H +-1.81  V +-1.88  45 deg +-5.0  largest move 3.3 mm
+ 40 wall handles ( 8 places x 5 around) + 3 front edge: score 0.513  H +-1.54  V +-1.53  45 deg +-5.0  largest move 3.2 mm
+ 60 wall handles (12 places x 5 around) + 3 front edge: score 0.491  H +-1.42  V +-1.49  45 deg +-5.0  largest move 4.0 mm
+ 80 wall handles (16 places x 5 around) + 3 front edge: score 0.466  H +-1.20  V +-1.46  45 deg +-5.0  largest move 3.3 mm
+120 wall handles (20 places x 6 around) + 3 front edge: score 0.444  H +-1.03  V +-1.42  45 deg +-5.0  largest move 3.5 mm

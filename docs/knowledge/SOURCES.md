@@ -9,9 +9,11 @@ Preserve source access limits and read correction headers before relying on clai
 | Keele / Crowe attribution and corrections | [Source dossier](../research/typologies/BIRADIAL_CROWE_SOURCES_2026-11-15.md) |
 | JMLC construction and references | [JMLC dossier](../research/typologies/JMLC_LECLEACH_RESEARCH_2026-10-25.md) |
 | ATH / OSSE / morph sources | [ATH dossier](../research/typologies/ATH_CORE_TWINRAY_MORPH_2026-10-25.md) |
+| One-parameter waves, thin channels, Lensguide, waveshaper patents | [Dossier, section 12](../research/typologies/lensguide_1p_2026-12-30/01_DOSSIER.md#12-sources) |
 | Non-CD objective applicability | [Corrected source review](../research/typologies/SCORING_NON_CD_SOURCES_2026-11-15.md) |
 | Detailed source links across topics | [Imported compilation](imported/HornFab_Research_Knowledge_Base_2026-11-16.md) |
 | Signed body relief / diagonal radiation (provisional) | [Source-use audit and access limits](../evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md) |
+| Adjoint shape optimization, field-first design | [Method page](ADJOINT_METHOD.md#who-did-this-before), [outside report](../evidence/field_first_2026-12-29/research/outside_report.md) |
 | Original plan bibliography | [Research basis](../plan/12_RESEARCH_BASIS.md) |
 
 Direct starter anchors (not reverified in this integration):

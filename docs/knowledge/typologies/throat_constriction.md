@@ -32,7 +32,8 @@ On this square, equal-angle body the pinched **sides** end 20 mm further forward
 4. **Top and bottom walls reach further forward than the sides; corners sweep back** [owner, 2026-12-16]. The vertical angle is the narrower one, so it needs the longer wall. Seen from above, the front edge is furthest forward at the centre and falls back to the corners.
 5. Set the waist by its **measured width**, not by a commanded angle (KH-024).
 6. Use smooth even functions of azimuth. Mirrored Gaussian bumps leave a crease on the side-wall centre line.
-7. **Start narrowing at the driver face** [owner, 2026-12-16]. No straight cylinder before the pinch. For a longer throat, stretch the whole narrowing curve; never put a tube in front of it.
+7. **A nearly straight throat section is allowed if a fine frequency sweep shows the beam holds to the top of the band** [owner, 2026-12-29; replaces "no straight cylinder before the pinch" of 2026-12-16]. The usual list has one point between 11.4 and 12.7 kHz. Add about ten from 9.5 kHz up (`tune12.py sweep NAME` of the [two-way handoff](../../handoffs/two_way_six_2026-12-29/README.md), or `solve.screen_grid.freqs_hz`). Holds: tuned W2, 75 to 77 degrees up to 12.7 kHz with 20 mm nearly straight. Does not hold: `w1_2`, 77 degrees at 11.6 kHz and 60 at 12.7 ([ledger L42, L43](../../evidence/field_first_2026-12-29/LEDGER.md)). Watch out near 13.2 mm radius: a second sound pattern starts to travel there at 12.7 kHz (inferred cause).
+   A horn that does have a pinch still works best when it starts at the driver face in one curve (N15 to N20).
 8. **Fade the constriction out before the left and right edges** [owner, 2026-12-16]. By there the side wall is flat or slightly rounded, with no ridge running out to the lip. Measure the ridge: how far the side-wall centre sticks in from the wall beside it, at 30, 50, 70 and 90 % of the depth. Aim for 2 mm or less.
 9. A pinch that fades early makes the side wall open faster afterwards: H grows by about 14 degrees from 3 to 8 kHz [measured, N11, N15-N17]. Narrow the side angle to compensate (5 degrees less gave about 8 degrees less), and check the front edge again, because the side lips then move forward.
 
@@ -46,7 +47,7 @@ On this square, equal-angle body the pinched **sides** end 20 mm further forward
 | Calling a horn pinched when its walls only open | half-width never below the exit radius | `sculpted_rosse_dir_v2p`: 12.7, 16.2, 29.9 mm at 0, 20, 40 mm |
 | Commanded angle reported as the waist | no measured narrowest width | several handoffs |
 | Crease from Gaussian lobes | fold along the side-wall centre | first 2026-12-16 options |
-| Straight tube, then a pinch | side half-width flat for the first 5-20 mm | N04, N05, N13, N14 |
+| Straight tube, then a pinch (since 2026-12-29 only wrong if the fine sweep fails, rule 7) | side half-width flat for the first 5-20 mm | N04, N05, N13, N14 |
 | Ridge running to the side edge | side-wall centre sticks in 10-22 mm near the lip | v25 number 17 |
 | **Trenches: centrelines bulging out, plus-shaped sections** | `tools/horn_sections.py` bulge above 10 % | P3 and wide-body searches, 2026-12-16: 43 and 61 % |
 | **Corners ahead of the top** | corner reach above top reach | the same: 47 and 149 mm, from a free corner angle down to -24 degrees |
@@ -71,6 +72,8 @@ The older R-OSSE knobs are coupled: side-wall angle also moves depth, lip and th
 **Waist size and place** [inferred from KH-024, KH-025, KH-042; 36 mm data scaled to 1-inch]: about 17-20 mm wide for 80 degrees in the top octave, about 39 mm from the driver. Narrower than about 18 mm risks the vertical collapse of KH-025, seen with an **early** waist; not tested with a late one.
 
 **Longer throat** [published by the ATH author, not checked here]: a gently opening extension of about 100 mm between a 1-inch driver and a 1.4-inch horn raised throat resistance about ten times near 700 Hz (simulated) and gave a clear measured low-end gain, with **no change in directivity**. High-frequency width is set by the size at the end of the extension. See KH-049.
+
+**Where the wall turns matters as much as how narrow it gets** [calculated, 2026-12-30]: the wave has to be bent where the wall turns, and the path difference it needs there is half width x tan(half angle / 2). So turn early, at the waist [inferred]. Curving the source at the driver does not replace this and narrowed our R5 horn by 14 degrees at 12.7 kHz ([KH-061](../claims/KH-061_convex_exit_front_narrows_in_slow_throat.md), [research](../../research/typologies/lensguide_1p_2026-12-30/README.md)).
 
 **Against:**
 - Deep early waist: the vertical beam collapses, then balloons (KH-025, KH-042).

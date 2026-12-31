@@ -1,5 +1,7 @@
 # S5 — shallow woofer waveguide: feasibility note (one page)
 
+> **Overtaken 2026-12-27.** The missing generator now exists as research code and the pilot ran: [results](../../one_surface_2026-12-27/README.md). One claim below is wrong: a rigid flare needs no new solver tag, it is ordinary wall.
+
 Rev 6.2 §11 OD-15 allows a woofer-waveguide pilot, up to 4 installed cases from the speaker budget,
 **"if S5 shows the tools support it"**. This note answers that condition. No solve was run for it.
 

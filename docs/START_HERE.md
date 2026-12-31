@@ -17,6 +17,7 @@ or heuristic across typologies.
 |---|---|
 | Start a session / find current work | [ACTIVE_STATE.md](ACTIVE_STATE.md), one page |
 | Know whether a plan or handoff still counts | [handoffs/README.md](handoffs/README.md): every one with its status |
+| **Choose a score that fits the horn's job** (over a woofer, alone, finished speaker); unsure: ask the owner | [SCORING_REFERENCE: which score fits the job](knowledge/SCORING_REFERENCE.md#which-score-fits-the-job) |
 | Understand scoring v1–v11 and score identities | [SCORING_REFERENCE.md](knowledge/SCORING_REFERENCE.md) |
 | Set coverage and avoid the corridor trap | [SCORING_REFERENCE §2](knowledge/SCORING_REFERENCE.md#2-coverage-modes) |
 | Author or change a brief | [SCORING_REFERENCE §2–§6](knowledge/SCORING_REFERENCE.md#2-coverage-modes) (the old brief guide is historical) |
@@ -35,12 +36,18 @@ or heuristic across typologies.
 | Find the canonical validation interpreter / provisioning state | [handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md](handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md) |
 | Find a tool or exact command | [TOOLS.md](TOOLS.md) |
 | Find the code behind a concept | [CODE_MAP.md](CODE_MAP.md) |
+| Understand Lensguide, 1P waves, corrugated channels, or a curved front at the driver | [Lensguide research](research/typologies/lensguide_1p_2026-12-30/README.md) |
+| Design or research a waveshaper with rippled plates (Celestion type), or set it up over a 12-inch | [Handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md), [two-way: spacing, delay, tools, workflow](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md), [assumptions](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md), [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), [verify or continue it](handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md) |
 | Find a guide | [INDEX.md](INDEX.md), section “Guides” |
 | Integrate QD shortlists into the GUI / reuse GUI seams | [QD GUI map (2026-12-22)](handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md), then [runbook](handoffs/qd_gui_integration_2026-12-17/00_RUNBOOK.md) + [design](handoffs/qd_gui_integration_2026-12-17/01_DESIGN.md) |
 | Work with Boundary Lab, the main window | [The link: install, use, contract](guides/BOUNDARY_LAB_LINK.md). Which tool owns a job: [what each tool has](handoffs/boundary_lab_integration_2026-12-25/02_WHAT_EACH_TOOL_HAS.md) |
 | Change the browser app | [CODE_MAP: page to file](CODE_MAP.md#browser-app-page-to-file), then [what the December refresh changed](evidence/gui_refresh_2026-12-24/README.md) |
 | Choose how many handle lines a horn needs, and their angles | [Guide](knowledge/typologies/handle_lines_guide.md), `tools/handle_lines.py` |
+| Choose between a search, handles and the adjoint ("send the wave back") | [Decision tree](knowledge/ADJOINT_METHOD.md#decision-tree-search-handles-or-adjoint) |
+| Improve a good horn that has stopped improving | [Adjoint method](knowledge/ADJOINT_METHOD.md), then the [ledger](evidence/field_first_2026-12-29/LEDGER.md) |
 | Tune a finished horn with wall handles | [Spline handles](evidence/spline_handles_2026-12-26/README.md), last ledger entry first |
+| **Choose spacing, crossover and delay for a horn over a woofer** | [The December map](evidence/crowex_1in_system_2026-12-14/README.md), closest existing tool. Then [what else we have, what works, what is missing](handoffs/shape_tuning_roadmap_2026-12-31/06_FIND_THE_WORKFLOW.md#existing-tools-checked-on-2026-12-31) |
+| Design horn, woofer and box as one surface | [Handoff, configurations 6 and 7](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md), [builder](evidence/one_surface_2026-12-27/README.md), [tuner](evidence/one_surface_tuning_2026-12-29/README.md) |
 | Work on complete speakers | [Speaker results](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md), [Rev 6.2 plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |
 | Check the current GPU/queue state | [ACTIVE_STATE.md](ACTIVE_STATE.md) + [night_status.py](../tools/night_status.py) |
 

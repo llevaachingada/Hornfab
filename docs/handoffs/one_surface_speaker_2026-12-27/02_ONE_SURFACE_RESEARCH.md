@@ -4,6 +4,12 @@
 
 Labels: **read** = paper or file opened, **abstract**, **maker** = manufacturer's claim, **inferred** = our reasoning.
 
+> **Corrections, later on 2026-12-27** ([proof](../../evidence/one_surface_2026-12-27/README.md#boundary-lab)):
+> - Joining a compression driver to a horn **is** there: the example `Multi_region_SAWMOD` has one on a waveguide throat.
+> - A left-right **half** speaker is possible in a project, and through a plugin that declares itself reduced. Only their own box generator needs the whole model.
+> - Real motors without an inside air mesh work in the author's open pull request 98.
+> - "Merging mouth and woofer to win back spacing" was the right hunch: spacing and mouth height set the vertical beam, surface details hardly do.
+
 ## 1. What Boundary Lab gives
 
 | Topic | Fact | Basis |

@@ -8,6 +8,8 @@ description: Choose or author a hornlab-search brief and understand what its cov
 A brief fixes the **score identity**. Get it wrong and every J you compare is meaningless. Read
 `docs/knowledge/SCORING_REFERENCE.md` first — it is the authority, with `file:line` for every term.
 
+**Does the score fit the horn's job? (owner, 2026-12-29)** Consider it before ranking, tuning or queueing, and ask the owner when unsure. A horn over a woofer should match that woofer's spread near the crossover, H and V; `home_w1_12k7_v1` marks that down. Table: `docs/knowledge/SCORING_REFERENCE.md`, "Which score fits the job?".
+
 ## Corridor vs target vs constancy (one paragraph each)
 
 - **Corridor** (`target.coverage_profile.mode: corridor`, `[min_deg, max_deg]`): charges **zero** anywhere
