@@ -1,0 +1,221 @@
+# sawmod_v103_waveguide: the current JW Sound SAWMOD horn, from the author's own Ath script.
+#
+# PRIMARY: "Advanced/athscript.cfg" in the SAWMOD DIY Package (John White, JW Sound, Rev 1.03, 2026-04-30),
+#   https://www.jwsound.live/designs/sawmod. Free of charge for personal use. His files are not in this repo:
+#   tools/cad/sawmod.py downloads them.
+# CHECKED against his printable "0Deg Waveguide Single Piece.stl", away from the mid ports:
+#   median 0.36 mm, 95 % within 0.70 mm, worst 2.1 mm (at the mouth rim).
+# REPLACES the guessed values of sawmod_control_osse / sawmod_knuckle_osse (mouth 280 x 196, knuckle 120 mm wide).
+# a_deg is not used: with a guiding curve the curve sets the wall angle. Kept because the schema wants it.
+# Horn only. The whole speaker (mids, woofers, box) is the Boundary Lab project that tools/cad/sawmod.py builds.
+# DOSSIER: docs/research/typologies/SAWMOD_REV103_2026-12-27.md
+name: sawmod_v103_waveguide
+family: OSSE
+brief_file: ../briefs/sawmod_control_1in_100x70.yaml
+seed_params:
+  r0_mm: 12.7
+  a0_deg: 0.0
+  L_mm: 115.5
+  a_deg: 50.0
+  n: 4.0
+  s: 0.8
+  q: 0.996
+  k: 1.0
+  exponent: 2.0
+  aspect_ratio: 1.0
+  s1: 0.0
+  s2: 0.0
+  gcurve_type: 2
+  gcurve_width_mm: 55.0
+  gcurve_aspect_ratio: 1.0
+  gcurve_dist: 0.5
+  gcurve_rot_deg: 0.0
+  gcurve_sf_a: 1.0
+  gcurve_sf_b: 1.2
+  gcurve_sf_m1: 4.0
+  gcurve_sf_m2: 4.0
+  gcurve_sf_n1: 1.5
+  gcurve_sf_n2: 14.0
+  gcurve_sf_n3: 2.5
+  morph_target: 1
+  morph_width_mm: 362.0
+  morph_height_mm: 218.0
+  morph_corner_mm: 10.0
+  morph_exponent: 4.0
+  morph_rate: 4.0
+  morph_fixed: 0.0
+  morph_allow_shrinkage: 1
+  wall_thickness_mm: 5.0
+bounds:
+  r0_mm:
+    lo: 12.7
+    hi: 12.7
+    search: false
+  a0_deg:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  L_mm:
+    lo: 115.5
+    hi: 115.5
+    search: false
+  a_deg:
+    lo: 50.0
+    hi: 50.0
+    search: false
+  n:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  s:
+    lo: 0.8
+    hi: 0.8
+    search: false
+  q:
+    lo: 0.996
+    hi: 0.996
+    search: false
+  k:
+    lo: 1.0
+    hi: 1.0
+    search: false
+  exponent:
+    lo: 2.0
+    hi: 2.0
+    search: false
+  aspect_ratio:
+    lo: 1.0
+    hi: 1.0
+    search: false
+  s1:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  s2:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  gcurve_type:
+    lo: 2
+    hi: 2
+    search: false
+  gcurve_width_mm:
+    lo: 55.0
+    hi: 55.0
+    search: false
+  gcurve_aspect_ratio:
+    lo: 1.0
+    hi: 1.0
+    search: false
+  gcurve_dist:
+    lo: 0.5
+    hi: 0.5
+    search: false
+  gcurve_rot_deg:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  gcurve_sf_a:
+    lo: 1.0
+    hi: 1.0
+    search: false
+  gcurve_sf_b:
+    lo: 1.2
+    hi: 1.2
+    search: false
+  gcurve_sf_m1:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  gcurve_sf_m2:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  gcurve_sf_n1:
+    lo: 1.5
+    hi: 1.5
+    search: false
+  gcurve_sf_n2:
+    lo: 14.0
+    hi: 14.0
+    search: false
+  gcurve_sf_n3:
+    lo: 2.5
+    hi: 2.5
+    search: false
+  morph_target:
+    lo: 1
+    hi: 1
+    search: false
+  morph_width_mm:
+    lo: 362.0
+    hi: 362.0
+    search: false
+  morph_height_mm:
+    lo: 218.0
+    hi: 218.0
+    search: false
+  morph_corner_mm:
+    lo: 10.0
+    hi: 10.0
+    search: false
+  morph_exponent:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  morph_rate:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  morph_fixed:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  morph_allow_shrinkage:
+    lo: 1
+    hi: 1
+    search: false
+target:
+  coverage_h_deg: 100.0
+  coverage_v_deg: 70.0
+  band_lo_hz: 500.0
+  band_hi_hz: 8000.0
+  di_target_db: null
+  di_slope_target: 0.0
+  z_min: 0.0
+  f0_hz: 1850.0
+weights:
+  cov: 1.0
+  rip: 1.0
+  di: 0.3
+  dislope: 0.5
+  flat: 0.5
+  load: 0.0
+objective:
+  version: 3
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 5000
+  dof_cap_verify: 12000
+  dof_cap_final: 12000
+  dof_per_triangle: 0.51
+  rear_res_factor: 3.0
+solve:
+  backend: beat_cuda
+  distance_m: 2.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  sigma0: 0.15
+  seed: 1234
+  budget: 1
+  popsize: null
+  tolfun: 0.001
+description: 'JW Sound SAWMOD Rev 1.03 waveguide from the author''s own Ath script.
+  Horn only: no mid ports, woofers or box. Geometry reference, not a search.'

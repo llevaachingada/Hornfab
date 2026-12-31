@@ -301,6 +301,20 @@ Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTI
 - [Scoring review](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md): 11 papers and all nine solve shards replayed on the CPU (32,442 distinct horns). Beam and loading hardly fight in the archive; at the edge about 1 degree per dB. Proposal: loading as a soft limit of 1 dB lost, beam wobble as the goal, `L_spk` as a check.
 - No code, no solve, no scoring change. Drivers are inferred, everything is simulation. Waits for the owner's five decisions.
 
+## 2026-12-27 19:55 ET - Handoff: how SAWMOD, multiple-entry horns and Boundary Lab work
+
+- Owner asked for it after a session proposed a small speaker that was not a SAWMOD: no horn, woofers on the outside faces, flat pistons on a plain box, mid ports missing from the model. [Handoff](handoffs/meh_method_2026-12-27/README.md): the air spaces, what is ported and what is not, MEH rules, Boundary Lab's coupled model, a design order with gates, stop signs.
+- For a small version with 6.5s it names three routes. The closest measured design is JW Sound's own DH350 horn (two 6.5s, a 1-inch, 470 x 260 x 200 mm), already in our October dossier.
+- New reading of a saved solve: at 250 Hz the woofer bay's front opening gives 83.7 dB on axis, side slots 73.5, rear slot 72.0. No new solve, no code or scoring change.
+
+## 2026-12-27 13:55 ET - JW Sound SAWMOD Rev 1.03 brought in, horn and whole speaker
+
+- Owner asked for the current SAWMOD in HornFab and Boundary Lab. Rev 1.03 (2026-04-30) is what his page serves. [Plan and PC steps](handoffs/sawmod_2026-12-27/README.md), [evidence](evidence/sawmod_rev103_2026-12-27/README.md).
+- **Our November SAWMOD horns were wrong.** His own Ath file gives a 362 x 218 mm mouth and a 55 mm knuckle curve, not 280 x 196 and 120. New `sawmod_v103_waveguide` is 0.36 mm (median) from his printable part.
+- New `tools/cad/sawmod.py all`: checked download from his links to `third_party/`, then the Rev 1.03 box as a Boundary Lab project. Boundary Lab's own example has an earlier box (401 mm deep, 31.5 l).
+- Solved on the processor, 10 frequencies: H 117-122 degrees at 300-630 Hz, 97-117 at 1.6-10 kHz. The example's woofer polarity cancelled at the crossover and is reversed. Simulation only, no graphics card used.
+- His files are free for personal use, so none are in this public repo.
+
 ## 2026-12-27 03:05 ET - FAV-013 with wider handle limits: 0.76 -> 0.71, a tie in practice, GPU free
 
 - 33 solves, dense check done. H 74.8 +-2.1, V 53.7 +-2.1, H at 12.7 kHz still 65, loading unchanged (0.44 at 841 Hz), throat pinch stronger. The old limits were not what held it back; the 15 handles are used up on this horn ([ledger L25, L26](evidence/spline_handles_2026-12-26/LEDGER.md)). Simulation only.

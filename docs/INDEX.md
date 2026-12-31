@@ -37,6 +37,8 @@
 - [Null up and down at the crossover](evidence/vertical_null_2026-12-29/README.md) - lobing between horn and woofer: cause, spacing against crossover frequency, new crossover search, W3 solved at 220 and 190 mm
 - [Low, wide horn for the 12-inch](handoffs/low_wide_horn_2026-12-29/README.md) - set aside: 350 x 195 mm, 1.4-inch driver, 185 mm spacing, 750 Hz
 - [Two-way speaker solve data](evidence/two_way_solves_2026-12-29/README.md) - fields, meshes and shapes of 37 speakers and their horns, wall maps of the tuned ones, checksummed, one command to restore. **Start here to work on the two-way without the owner's PC**
+- [SAWMOD Rev 1.03: plan and PC steps](handoffs/sawmod_2026-12-27/README.md), [research](research/typologies/SAWMOD_REV103_2026-12-27.md), [evidence](evidence/sawmod_rev103_2026-12-27/README.md) - JW Sound's current design in HornFab and Boundary Lab. **CURRENT**
+- [How SAWMOD, multiple-entry horns (MEH) and Boundary Lab work](handoffs/meh_method_2026-12-27/README.md) - air spaces, ports, coupling, design order, stop signs. **CURRENT**
 - [Spline handles on finished horns](evidence/spline_handles_2026-12-26/README.md) - plan, ledger, findings. **CURRENT**
 - [Throat resonances](research/THROAT_RESONANCE_2026-12-24.md) - shown in the app, scoring proposed only; [numbers](evidence/throat_resonance_2026-12-24/README.md). **CURRENT**
 - [Directional throat expansion](evidence/throat_archive_learning_2026-12-16/README.md) - 2,217 stored horns. **REFERENCE**

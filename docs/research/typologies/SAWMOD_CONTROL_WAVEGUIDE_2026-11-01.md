@@ -1,5 +1,7 @@
 # SAWMOD control waveguide (Ath OS-SE + morph) — phase-1 benchmark
 
+**REPLACED 2026-12-27** by [SAWMOD Rev 1.03](SAWMOD_REV103_2026-12-27.md): the author's own Ath file shows the mouth (362 x 218 mm) and knuckle guessed below were wrong.
+
 2026-11-01. Reconstructs the **control** waveguide from John White’s SAWMOD whitepaper
 (same OS-SE guiding curve + rectangular morph as SAWMOD, **no knuckles**). CD-only
 exterior BEM. Not a product replica; not the knuckled MEH.

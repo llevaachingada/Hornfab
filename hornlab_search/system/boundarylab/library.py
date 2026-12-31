@@ -66,7 +66,7 @@ NAMES = {
     "rf__rect_radial_wide_v7": "Rolled rectangle with a soft waist", "rf__section_axial_home_v7": "Rolled rectangle with a puckered rim",
     "rf__section_axial_strong_v7": "Rolled rectangle, strong pucker", "rosse_baseline": "R-OSSE", "salmon_elliptical": "Salmon, elliptical", "salmon_ripple12": "Salmon with 12 pleats",
     "salmon_saddle": "Salmon with a saddle mouth", "salmon_x_shape": "Salmon with an X crease", "salmon_x_signed": "Salmon with an X crease, either way",
-    "sawmod_control_osse": "Sawmod control, OSSE", "sawmod_knuckle_osse": "Sawmod with a knuckle", "sawmod_meh_lr2": "Sawmod multi-entry horn", "search_smoke": "OSSE (quick test copy)",
+    "sawmod_control_osse": "Sawmod control, OSSE", "sawmod_knuckle_osse": "Sawmod with a knuckle", "sawmod_meh_lr2": "Sawmod multi-entry horn", "sawmod_v103_waveguide": "Sawmod Rev 1.03 horn", "search_smoke": "OSSE (quick test copy)",
     "solana_meh": "Solana multi-entry horn", "solana_meh_search": "Solana multi-entry horn, free layout", "solana_meh_wg": "Solana multi-entry horn, waveguide only",
     "solana_osse": "Solana OSSE", "solana_osse_meh_sf": "Solana with shaped mouth", "solana_osse_meh_sf_cma1000": "Solana with shaped mouth (1,000 tries copy)",
     "solana_osse_meh_sf_cma300": "Solana with shaped mouth (300 tries copy)", "solana_osse_sf_search": "Solana control with shaped mouth",

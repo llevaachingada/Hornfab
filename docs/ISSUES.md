@@ -171,6 +171,19 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN: `L_spk` differs by about 0.08 between good speakers. The listening model behind it misses by 0.8. Do not rank good speakers by it.
 - OPEN: at 300 mm spacing the 12PR300 frame reaches 11 mm under the horn's lip, at 250 mm about 61 mm. The woofer needs rear mounting.
 
+## 2026-12-27 19:55 ET - Small SAWMOD or multiple-entry horn
+
+- OPEN, owner: which route, true small SAWMOD, two-way with ported 6.5s, or his module with 6.5s in the bays ([compare](handoffs/meh_method_2026-12-27/README.md#5-making-it-smaller-what-the-owner-asked-for)). MEH design work has been paused since 2026-11-12 and needs a go.
+- OPEN: at 65 % the throat is 16.5 mm, too small for a dome or a 1-inch driver, and a 6.5-inch frame does not fit the scaled box. A new throat with ports about 35 mm away is unstudied.
+- OPEN: slot-loaded bays on a wall are unsolved.
+
+## 2026-12-27 13:55 ET - SAWMOD Rev 1.03
+
+- CLOSED: the SAWMOD horns used guessed mouth and knuckle sizes. Replaced by the author's values ([dossier](research/typologies/SAWMOD_REV103_2026-12-27.md)). November results on the old ones do not describe the real horn.
+- OPEN, owner: run `tools\cad\sawmod.py all` on the PC and solve on the graphics card ([steps](handoffs/sawmod_2026-12-27/README.md)).
+- OPEN, owner: the SAWMOD whitepaper PDF has been in this public repo since November. His page allows personal use and says nothing about republishing.
+- OPEN: delays, levels and EQ for the Rev 1.03 box; the diyAudio thread could not be read by us.
+
 ## 2026-12-27 03:05 ET - FAV-013 handles, wider limits
 
 - CLOSED: two handles at their search limits (L24). More room gave 0.76 -> 0.71 and no handle ends near a limit ([ledger L26](evidence/spline_handles_2026-12-26/LEDGER.md)).
