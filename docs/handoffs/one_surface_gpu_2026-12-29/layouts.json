@@ -1,0 +1,11 @@
+{
+ "today": {"say": "Horn as it is, woofer below it, box 500 mm wide", "p": {"a": 36, "b": 150, "a_low": 36, "r_in": 84, "d": 57, "gx": 200, "gt": 150.5, "gb": 200, "S": 300}},
+ "tuck": {"say": "Same horn, woofer tucked under its lip, box 500 mm wide", "p": {"a": 36, "b": 150, "a_low": 36, "r_in": 84, "fold": 1, "S": 250, "d": 65, "gx": 200, "gt": 160, "gb": 200}},
+ "tuck235": {"say": "tuck, woofer another 15 mm closer and 15 mm deeper, box 500 mm wide", "p": {"a": 36, "b": 150, "a_low": 36, "r_in": 84, "fold": 1, "S": 235, "d": 80, "gx": 204, "gt": 160, "gb": 205}},
+ "A": {"say": "Horn 30 % larger, woofer below it, box 650 mm wide", "horn_scale": 1.3, "p": {"a": 36, "b": 150, "a_low": 36, "r_in": 84, "W": 650, "top": 226, "S": 342, "d": 57, "gx": 215, "gt": 150.5, "gb": 200, "port_y": -600}},
+ "B": {"say": "Horn 30 % larger, woofer tucked under its lip, box 650 mm wide", "horn_scale": 1.3, "p": {"a": 36, "b": 150, "a_low": 36, "r_in": 84, "fold": 1, "W": 650, "top": 226, "S": 275, "d": 75, "gx": 228, "gt": 190, "gb": 205}},
+ "B265": {"say": "B, woofer 10 mm closer and 15 mm deeper", "horn_scale": 1.3, "p": {"a": 36, "b": 150, "a_low": 36, "r_in": 84, "fold": 1, "W": 650, "top": 226, "S": 265, "d": 90, "gx": 234, "gt": 190, "gb": 210}},
+ "B295": {"say": "B, woofer 20 mm further away and 15 mm less deep", "horn_scale": 1.3, "p": {"a": 36, "b": 150, "a_low": 36, "r_in": 84, "fold": 1, "W": 650, "top": 226, "S": 295, "d": 60, "gx": 222, "gt": 190, "gb": 200}},
+ "B115": {"say": "Between tuck and B: horn 15 % larger, box 575 mm wide", "horn_scale": 1.15, "p": {"a": 36, "b": 150, "a_low": 36, "r_in": 84, "fold": 1, "W": 575, "top": 205, "S": 262, "d": 70, "gx": 214, "gt": 175, "gb": 202}},
+ "W3": {"say": "Tuned horn W3 of the two-way work, woofer tucked under its lip, box 500 mm wide", "horn": "docs/evidence/one_surface_tuning_2026-12-29/bodies/w3_2_wall.npy", "p": {"a": 36, "b": 150, "a_low": 36, "r_in": 84, "fold": 1, "W": 500, "top": 180, "S": 230, "d": 70, "gx": 200, "gt": 160, "gb": 200}}
+}

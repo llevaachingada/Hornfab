@@ -191,6 +191,17 @@ Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTI
   the best candidate.
 - Next true 6 h boundary ~2026-12-29 05:30 ET.
 
+## 2026-12-29 19:30 ET - One-surface speaker: the whole front tuned at once, run sheet for the PC ready
+
+- Owner: try the wall map on the one surface, research the best set-up, settle as much as possible in the cloud, then hand GPU tests to an agent on the PC. [Run sheet](handoffs/one_surface_gpu_2026-12-29/README.md), [basis with sources and options](handoffs/one_surface_gpu_2026-12-29/01_BASIS.md), [results](evidence/one_surface_tuning_2026-12-29/README.md).
+- **Layout B is built:** `one_body.py` can now slide the woofer up behind the horn's whole lip (`fold=1`). No ringing pocket up to 1.2 kHz.
+- **The wall map works on horn, woofer and filter together.** 10 mm steps land within 0.03 dB of the prediction. Boundary Lab gives the map from one solve with all sources, 0.003 % from ours, eight times faster.
+- **Results, error against one steady beam, 800 Hz to 2 kHz, true crossover at 800 Hz, up to 48 dB per octave:** first-round body 2.38 dB, woofer tucked in the same 500 mm box 1.41, tuned **0.97**. Larger horn in a 650 mm box 1.61, tuned **1.00**. The horn's shape rule holds, at no cost.
+- Plain filters with the driver protected (700 Hz, 12 dB per octave): vertical beam 57 ±2.0 degrees from the crossover to 4 kHz (first round 54 ±4.5), horizontal 79 ±3.4 (81 ±5.4), side lobe below the axis from -6 to -13 dB. 57 is two degrees over the 45 to 55 window; the 650 mm body sits at 51.
+- Horn alone 4.6 to 8 kHz, 7 mm mesh: 82 ±2.2 by 56 ±1.3 degrees (as built 79 ±0.6 by 54 ±1.3). Without those frequencies in the goal it had drifted to 89. One degree over the vertical window, first job for the PC.
+- **Own errors corrected:** "details hardly matter" (27 December) was wrong, only my hand-made details did not. The free filter of that day let the search cheat; numbers from then can't be compared with these.
+- CPU only, 0 GPU hours. No package code, scoring, solver or queue change. Full test suite not run. Simulation only.
+
 ## 2026-12-29 01:30 ET - Guide: how many handle lines a horn needs, and where the diagonal goes
 
 - Owner was right that 45 degrees is wrong: on FAV-013 the corner is at 34 and the 45 line ends almost on the top edge. New [guide](knowledge/typologies/handle_lines_guide.md) and `tools/handle_lines.py`; 1, 2, 3, 5 or 8 lines by symmetry, diagonal from 45 at the driver to the corner.
@@ -252,6 +263,43 @@ Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTI
 - Campaign queue empty; B's `g_k` widening and `spk12l` decision absent for a twenty-first cycle;
   no bound invented; 24 h section 7.1 unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11;
   e_v2_compact REFUSED). [check-in 15:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-27_1530.md).
+
+## 2026-12-27 14:10 ET - One-surface handoff: a worked example for box air and real drivers
+
+- Boundary Lab's own example `Multi_region_SAWMOD` is a quarter model with three inside air volumes and three real drivers. One frequency solved here on the released version `5033c9d`, 1 min 43 s on 4 cores. So a half model with box air is a known method, not an open question.
+- HornFab pull request 96 (another session, SAWMOD Rev 1.03) builds such a model in code. The [handoff](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md#boundary-lab-first) now points to it. Pull requests 95 and 96 both edit this log, ISSUES and the handoff list: the second one to be merged needs those three joined by hand.
+
+## 2026-12-27 14:05 ET - One-surface speaker: report and handoff to a new planning session
+
+- Owner: horn and woofer guide must be one surface in two zones, the vertical blend comes first, 250 Hz to 4 kHz, try a wider box. Then: stop, write a report and guidance for an ultracode session with more research and Boundary Lab as the base. Done: [05 Report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md), [06 Next session](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md) with a ready prompt.
+- The owner was right on both counts. Between horn and guide there is a step, not a morph. Up and down, all six solved speakers stay 1.9 to 2.2 dB off a steady beam from 800 to 2000 Hz, whatever the filter ([numbers](evidence/one_surface_2026-12-27/README.md#complete-speakers-250-hz-to-4-khz)).
+- Not the filter, the edges or the size of the front. It is spacing and mouth height. A paper map from solved fields says 2.0 can become about 1.1 dB. A real solve with a 30 % larger horn gave 1.83 dB where the map said 1.82.
+- Boundary Lab `5033c9d` opens and solves the body as one skin with ten named zones, 0.0004 dB from our engine. Real motors work in the author's open pull request 98. A project to open is in the repository.
+- Own errors corrected: a layout sum with an evenly filled mouth said spacing hardly matters, which is wrong. The mesh file was first written by hand, now by `meshio`.
+- CPU only, 0 GPU hours. No scoring change, no package code changed, full test suite not run. Simulation only.
+
+## 2026-12-27 13:05 ET - Woofer waveguide fits other horns, proposed score replayed, shape rules cost loading
+
+- The guide recipe holds on four other base horns and with 10-, 12- and 15-inch cones, 700 to 1000 Hz: woofer within 10 degrees of the horn at the crossover, mismatch down by 40 to 93 % ([results](evidence/one_surface_2026-12-27/README.md#other-base-horns-woofers-and-crossovers)). `sizing.py` gives sizes for any horn, `fit_guide.py` solves three depths and picks one.
+- 1,292 best stored horns checked against the shape rules: 49 pass, 4 of them lose less than 1 dB at the crossover, at about 4 degrees of wobble ([scoring review, corrected](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)).
+- Proposed score `one_surface_v1` replayed on 60 December speakers. Noise, wrap, loading and cheat tests pass. It needed one fix: `L_spk` must be a limit, or a speaker with a 3 dB step in its room curve wins. Research code only, **not in force, not ready for a search**.
+- First two complete speakers judged: rounding the edges takes the H wobble from 4.5 to 2.5 degrees (1.2-8 kHz). Six more are solving. CPU only, 0 GPU hours.
+- Trap found: the solver backend's `release()` stops every solver host on the machine, so one finishing job killed two others. The scripts now stop only their own.
+
+## 2026-12-27 12:36 ET - One-surface speaker: approved, bodies built, woofer waveguide works on its own
+
+- Owner: "I trust you to make decisions. Continue", then asked for a waveguide round the woofer that matches the horn and fits other base horns. Recorded in [AGENTS.md](../AGENTS.md#owner-amendment-2026-12-27-one-surface-speakers).
+- Host horn changed: `0523bad3409d` breaks the owner's shape rules (corners 81 mm ahead of the top). FAV-013 tuned passes and is the host.
+- Eight shapes built as closed bodies, no crossing faces, horn wall within 0.04 mm ([results](evidence/one_surface_2026-12-27/README.md)).
+- 20 waveguide sizes solved on a coarse mesh: 50 to 75 mm deep brings the 12-inch from 130 to 90-95 degrees at 825 Hz, the horn is at 92. Mismatch 0.98 -> 0.15 dB. Deeper than 100 mm hurts.
+- All on a cloud CPU, which gives the same numbers as the stored GPU solves. 0 GPU hours. Complete-speaker comparison is running. No scoring change. Simulation only.
+
+## 2026-12-27 11:15 ET - Plan for the one-surface speaker, and a scoring review
+
+- Owner's answers: 12-inch at 800-850 Hz, printed front on a plywood box, about 500 x 950 x 420 mm, and "reevaluate our optimizer scoring" instead of a price for loading.
+- [Plan](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md): one CAD half body grown from `recess.py`, CPU proofs, a five-shape test, about 60 solves and 5 GPU hours at most. It lists eight points where the kickoff was off.
+- [Scoring review](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md): 11 papers and all nine solve shards replayed on the CPU (32,442 distinct horns). Beam and loading hardly fight in the archive; at the edge about 1 degree per dB. Proposal: loading as a soft limit of 1 dB lost, beam wobble as the goal, `L_spk` as a check.
+- No code, no solve, no scoring change. Drivers are inferred, everything is simulation. Waits for the owner's five decisions.
 
 ## 2026-12-27 03:05 ET - FAV-013 with wider handle limits: 0.76 -> 0.71, a tie in practice, GPU free
 

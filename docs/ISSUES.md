@@ -105,6 +105,18 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN, owner: allow a listening-point source in the solver fork (plan, stage 1).
 - NOTE for the one-surface speaker: its kickoff leaves gradients out as "a solver project". For rigid walls two wall pressures are enough.
 
+## 2026-12-29 19:30 ET - One-surface speaker: tuned bodies, GPU runs next
+
+- CLOSED: no builder could fold the front back under the horn's lip. `one_body.py` can now ([27 December entry](#2026-12-27-1405-et---one-surface-speaker-handed-over)).
+- CLOSED in simulation: does the pocket behind the lip ring? No, the woofer stays within 2 dB of the open one from 200 to 1200 Hz.
+- OPEN, owner: start the [run sheet](handoffs/one_surface_gpu_2026-12-29/README.md) on the PC. 5 GPU hours and 60 solves, unused so far.
+- OPEN: finer meshes, box air, port and real motors. The loop ran on a 20 mm mesh up to 3.2 kHz and 7 mm from 4 to 8 kHz.
+- OPEN: at the crossover itself the vertical error stays at 1.4 to 1.6 dB. A lower crossover helps (700 Hz: 0.83 instead of 0.97). 700 Hz is the lowest the HF1440 allows.
+- OPEN: the tuned horn's top octaves, 4.6 to 8 kHz: 82 ±2.2 by 56 ±1.3 degrees. Up and down that is one degree over the 45 to 55 window. With plain filters the whole speaker sits at 57 from the crossover to 4 kHz, two over; the 650 mm body at 51. Tuned without those frequencies it opened to 89. Run 3 of the run sheet has to bring it back, at about 0.1 dB at the crossover.
+- OPEN: a narrow null 40 to 60 degrees below the axis near 800 Hz. It no longer has a lobe behind it.
+- OPEN: on one surface the better sum comes with a worse match of horn and woofer one by one, so the match score of the two-way work would rank these bodies the other way round.
+- NOTE: Meyer Sound's US8406445 (2013) covers a horn and woofer whose crossover controls the vertical beam. Check before selling anything like this.
+
 ## 2026-12-29 01:30 ET - Handle lines and the diagonal
 
 - OPEN: `record_handles_v1` and `record_handles_lip_v1` keep their diagonal at 45 degrees, so it misses the corner whenever H and V differ. Moving the point is not enough, the blend must be stretched ([guide](knowledge/typologies/handle_lines_guide.md)).
@@ -126,6 +138,38 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN: does the returned-wave wall map hold on a real 3D horn (FAV-013) with the check solver? [Ledger, next steps](evidence/field_first_2026-12-29/LEDGER.md). If yes, a handle search needs far fewer solves to learn its handles.
 - OPEN, owner, only if the wave fit is wanted in the project itself: hard rule 2 (no own solver or Green's function) would need an amendment.
 - NOTE: the HF18K plan put gradients off because they need solver derivatives. For rigid walls two surface pressures are enough (checked on round horns).
+
+## 2026-12-27 14:05 ET - One-surface speaker: handed over
+
+- ANSWERED: does the better woofer match give a better complete speaker? Side to side yes (wobble ±6.7 to ±4.0 degrees with a filter tuned for the beam). Up and down no ([report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md)).
+- OPEN, owner: [six questions](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md#six-questions-for-you) before the next session: box width, horn size, woofer under the horn, filters, compression driver, PC or cloud.
+- OPEN: no builder can fold the front back under the horn's lip. `one_body.py` cuts the lip instead, which costs about 0.5 dB up and down. Needed for layout B.
+- OPEN: does the pocket behind the lip ring in layout B? Not solved, paper only.
+- OPEN: box air, port and motors on `main` need an inside mesh for our skin, as a half model. Not built. The method is known: Boundary Lab's SAWMOD example solves here, and HornFab pull request 96 builds one in code.
+- OPEN: the beam filters run the compression driver to about 570 Hz with a 2nd-order slope. Travel not checked, driver values guessed.
+- OPEN: 57 mm deep, the woofer guide lets the woofer's beam jump from 78 to 114 degrees near 1.5 kHz.
+
+## 2026-12-27 13:05 ET - One-surface speaker: score replay, other horns
+
+- OPEN, owner later: with the shape rules on, no stored horn has both a steady beam and good loading. Best passing: 2.8 degrees with 1.4 dB lost, or 4.0 degrees with 0.8 dB lost and 390 mm high ([list](evidence/one_surface_2026-12-27/data/shape_rules_stored_horns.csv)).
+- OPEN: the `L_spk` limit of 2.0 in the proposed score decides the winner. Set it on real one-surface speakers before any search.
+- OPEN: `solve/beat.py` `release()` stops all solver hosts, also those of a parallel job. Fine for one job at a time (the GPU rule), a trap on a CPU machine with several.
+
+## 2026-12-27 12:36 ET - One-surface speaker: first builds
+
+- CLOSED: the five owner decisions (accepted), the shape check of `0523bad3409d` (failed, replaced by FAV-013 tuned), the "no tool for a woofer flare" note of 2026-12-12 (research builder exists).
+- ANSWERED at 14:05: does the better woofer match give a better complete speaker? Side to side yes, up and down no.
+- ANSWERED at 13:05: the host loses about 2 dB at the crossover. Four stored horns pass the shape rules and stay inside 1 dB, at about 4 degrees of wobble.
+- CLOSED at 13:05: "the first 0.3 dB is nearly free" is not true for horns that pass the shape rules. Expect nearly 2 degrees per dB ([correction](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)).
+- OPEN: skin thickness (8 mm) is assumed. The 12PR300 opening is now the maker's cutout, 283 mm.
+
+## 2026-12-27 11:15 ET - One-surface speaker: plan and scoring review
+
+- CLOSED at 12:36, accepted: [five decisions](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md#your-decisions-with-my-pick): host horn, three AGENTS.md rules, GPU hours, the 1 dB loading limit, a driver measurement later.
+- ANSWERED, as a proposal: the exchange rate asked for at 02:15. Stored horns show about 1 degree of wobble per dB at the edge, and the first 0.3 dB nearly free ([review](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md)).
+- OPEN: `0523bad3409d`, the proposed host, was never solved above 8 kHz or checked against the owner's shape rules. The HF1440's depth is not in our files, and only 117 mm is left behind that horn.
+- OPEN: `L_spk` differs by about 0.08 between good speakers. The listening model behind it misses by 0.8. Do not rank good speakers by it.
+- OPEN: at 300 mm spacing the 12PR300 frame reaches 11 mm under the horn's lip, at 250 mm about 61 mm. The woofer needs rear mounting.
 
 ## 2026-12-27 03:05 ET - FAV-013 handles, wider limits
 

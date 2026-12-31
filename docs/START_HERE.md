@@ -44,6 +44,7 @@ or heuristic across typologies.
 | Choose between a search, handles and the adjoint ("send the wave back") | [Decision tree](knowledge/ADJOINT_METHOD.md#decision-tree-search-handles-or-adjoint) |
 | Improve a good horn that has stopped improving | [Adjoint method](knowledge/ADJOINT_METHOD.md), then the [ledger](evidence/field_first_2026-12-29/LEDGER.md) |
 | Tune a finished horn with wall handles | [Spline handles](evidence/spline_handles_2026-12-26/README.md), last ledger entry first |
+| Design horn, woofer and box as one surface | [Run sheet](handoffs/one_surface_gpu_2026-12-29/README.md), [basis](handoffs/one_surface_gpu_2026-12-29/01_BASIS.md), [results](evidence/one_surface_tuning_2026-12-29/README.md) |
 | Work on complete speakers | [Speaker results](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md), [Rev 6.2 plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |
 | Check the current GPU/queue state | [ACTIVE_STATE.md](ACTIVE_STATE.md) + [night_status.py](../tools/night_status.py) |
 

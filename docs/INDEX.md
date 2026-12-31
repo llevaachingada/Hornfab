@@ -18,6 +18,13 @@
 
 **Complete speakers**
 
+- [One-surface speaker: run sheet for the PC](handoffs/one_surface_gpu_2026-12-29/README.md) - GPU runs in order, predictions, stop rules. **CURRENT**
+- [One-surface speaker: basis](handoffs/one_surface_gpu_2026-12-29/01_BASIS.md) - how horn, woofer guide and cabinet couple, set-up options compared, design rules with sources. **CURRENT**
+- [One-surface speaker: tuned bodies](evidence/one_surface_tuning_2026-12-29/README.md) - wall map on the whole front, layouts before and after tuning. **CURRENT**
+- [One-surface speaker: next session](handoffs/one_surface_speaker_2026-12-27/06_NEXT_SESSION.md) - research lanes with sources. Replaced by the run sheet.
+- [One-surface speaker: report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md) - why the first six fronts did not blend up and down, spacing against mouth height. First round, corrected on 2026-12-29.
+- [One-surface speaker: results](evidence/one_surface_2026-12-27/README.md) - eight shapes, six solved as speakers, woofer waveguide sizes, a Boundary Lab project to open. **CURRENT**
+- [One-surface speaker: first plan](handoffs/one_surface_speaker_2026-12-27/03_PLAN.md) - zones, routes, shape test. Stopped, replaced by the next-session handoff.
 - [Queue review and speaker results, 2026-12-17](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md) - `wrap051` leads. **CURRENT**
 - [Decision record of the reference speaker](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md), [status 2026-12-16](evidence/reference_speaker_2026-12-14/STATUS_2026-12-16_1905.md). **REFERENCE**
 - [Component assembly preview](evidence/component_assembly_2026-12-16/README.md) - research only, not for ranking. **REFERENCE**
@@ -39,6 +46,7 @@
 
 **Goals and scoring**
 
+- [Scoring review for a whole speaker, 2026-12-27](handoffs/one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md) - papers and 32,442 stored horns; proposes limits plus one beam goal. A proposal, not in force. **CURRENT**
 - [Home goal, one constant angle](evidence/home_goal_2026-12-08/README.md) and its [brief and rules](evidence/home_goal_2026-12-08/FINAL_BRIEF_AND_RULES.md). **CURRENT**
 - [Product size policy](knowledge/SIZE_POLICY.md). **CURRENT**
 - [Loading score experiment](evidence/reference_speaker_2026-12-14/LOADING_SCORE_2026-12-16.md) - not the default. **REFERENCE**
@@ -116,6 +124,7 @@
 - [favl_canonical.md](knowledge/typologies/favl_canonical.md) — favL / `osse_rollback` (FAV-001 canonical). **CURRENT**
 - [klangfilm_lame.md](knowledge/typologies/klangfilm_lame.md) — Klangfilm–Lamé. **CURRENT**
 - [lecleach_iwata.md](knowledge/typologies/lecleach_iwata.md) — Le Cléac'h / JMLC and Iwata: provisional family note. **REFERENCE**
+- [woofer_waveguide.md](knowledge/typologies/woofer_waveguide.md) - Waveguide round a 10-15 inch woofer: sizes, rules, traps. With [raw research](research/typologies/WOOFER_WAVEGUIDE_RESEARCH_2026-12-27.md). **PROVISIONAL**
 - [meh.md](knowledge/typologies/meh.md) — Multiple-entry horns (MEH). **REFERENCE**
 - [multicell.md](knowledge/typologies/multicell.md) — Multicell. **REFERENCE**
 - [osse_ath.md](knowledge/typologies/osse_ath.md) — OS-SE / ATH. **REFERENCE**

@@ -1,0 +1,13 @@
+"""Picture of data/proportions_solved.csv: mouth height against spacing, mean of the four shapes whose horn lip is whole. chart_proportions.py OUT.png"""
+import csv, sys; from pathlib import Path; import numpy as np; import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.colors import LinearSegmentedColormap
+R = list(csv.DictReader(open(Path(__file__).resolve().parents[1]/"data"/"proportions_solved.csv"))); U = ("2_round", "3_blend", "5_guide", "7_guide_sides"); M = sorted({int(r["mouth_mm"]) for r in R}, reverse=True); X = sorted({int(r["spacing_mm"]) for r in R})
+Z = np.array([[np.mean([float(r["V 800-2000"]) for r in R if r["shape"] in U and int(r["mouth_mm"]) == m and int(r["spacing_mm"]) == x]) for x in X] for m in M]); INK, MUTE = "#1f1f1e", "#6b6a65"
+F, ax = plt.subplots(figsize=(9.6, 5.1), layout="constrained"); cm = LinearSegmentedColormap.from_list("b", ["#eef4fb", "#86b6ec", "#2a78d6", "#184f95"]); ax.imshow(Z, cmap=cm, vmin=.7, vmax=2.9, aspect="auto")
+for i in range(len(M)):
+    for j in range(len(X)): ax.text(j, i, f"{Z[i, j]:.1f}", ha="center", va="center", fontsize=12, color="white" if Z[i, j] > 1.75 else INK)
+ax.set_xticks(range(len(X)), [str(x) for x in X]); ax.set_yticks(range(len(M)), [f"{m}" for m in M]); ax.set_xticks(np.arange(-.5, len(X)), minor=True); ax.set_yticks(np.arange(-.5, len(M)), minor=True); ax.grid(which="minor", color="white", lw=2.5); ax.tick_params(which="both", length=0, labelsize=11); [s.set_visible(False) for s in ax.spines.values()]
+ax.set_xlabel("horn axis to woofer axis, mm", fontsize=11); ax.set_ylabel("height of the horn's mouth, mm", fontsize=11)
+fits = [next((j for j, x in enumerate(X) if x >= m/2+19+130+11.5-6), len(X)) for m in M]; P = []                 # first spacing that fits side by side, per row
+for i, j in enumerate(fits): P += [(j-.5, i-.5), (j-.5, i+.5)]
+ax.plot(*zip(*P), color="#eb6834", lw=3, solid_joinstyle="miter"); i, j = M.index(278), X.index(300); ax.add_patch(plt.Rectangle((j-.47, i-.47), .94, .94, fill=False, ec=INK, lw=2.6)); ax.text(j, i+.34, "we are here", ha="center", va="center", fontsize=8.5, color="white")
+ax.set_title("Bring the woofer closer, or make the mouth taller: both steady the vertical beam", loc="left", fontsize=13, fontweight="bold", color=INK, pad=38); ax.text(-.5, -.6, "dB off one steady beam, 800 to 2000 Hz, best filter at every frequency. Lower is better. Simulated fields, moved or scaled.\nOrange line: right of it horn and woofer fit side by side, left of it they have to overlap.", fontsize=9, color=MUTE); F.savefig(sys.argv[1], dpi=130)

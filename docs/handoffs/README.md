@@ -22,8 +22,10 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 | [two_way_six_2026-12-29](two_way_six_2026-12-29/README.md) | **Six horns for a two-way with a 10- or 12-inch woofer**: 11 speakers solved and ranked on the match with the woofer, three picks tuned toward the 12-inch. **Overtaken 2026-12-29 evening:** with the crossover free the steady horns B1 and long throat win, at 450 to 500 Hz ([result](../evidence/free_dsp_2026-12-29/README.md)). [Solve data](../evidence/two_way_solves_2026-12-29/README.md) |
 | [gpu_runs_2026-12-29](gpu_runs_2026-12-29/README.md) | **Done 2026-12-29**, 23 of 23, gate and `map_pilot` passed ([results](gpu_runs_2026-12-29/results/RESULTS.md)). 23 GPU jobs from the wall maps: confirm both wrapped horns, five new complete speakers, throat and mouth ladders, box positions, and a pilot that builds the wall map on the GPU |
 | [one_surface_speaker_2026-12-27](one_surface_speaker_2026-12-27/README.md) | **Kickoff for the next plan**: horn, cabinet and woofer as one surface, and a loading score in dB. Plan only, nothing built. With [loading evidence](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) and [research](one_surface_speaker_2026-12-27/02_ONE_SURFACE_RESEARCH.md) |
+| [one_surface_gpu_2026-12-29](one_surface_gpu_2026-12-29/README.md) | **One-surface speaker, start here.** Run sheet for the agent on the owner's PC: five GPU runs with commands, predictions and stop rules. [Theory, options, sources](one_surface_gpu_2026-12-29/01_BASIS.md) |
+| [one_surface_speaker_2026-12-27/05_REPORT](one_surface_speaker_2026-12-27/05_REPORT.md) | Report of the first day: what was built, why it does not blend up and down, what to do first ([numbers](../evidence/one_surface_2026-12-27/README.md)) |
 | [plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11](../plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) | The governing plan, Rev 6.2: whole loudspeaker first. Lane A idle since mid December |
-| [THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16](THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) | Planned scoring change. Not promoted, today's scoring stays. [New evidence of 2026-12-27](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) questions its formula |
+| [THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16](THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) | Planned scoring change. Not promoted, today's scoring stays. [New evidence of 2026-12-27](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) questions its formula. The [scoring review](one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md) proposes a limit in dB for one-surface work |
 | [qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22](qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md) | Diverse shortlists in the app: mapped, not built, owner decisions open |
 
 ## RULE
@@ -40,6 +42,10 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
+| [one_surface_speaker_2026-12-27/06_NEXT_SESSION](one_surface_speaker_2026-12-27/06_NEXT_SESSION.md) | Plan for a research session. Replaced by the run sheet of 2026-12-29. Its research lanes with sources stay useful |
+| [one_surface_speaker_2026-12-27/03_PLAN](one_surface_speaker_2026-12-27/03_PLAN.md) | First plan for the one-surface speaker. Stopped after part A and six complete speakers. Its zones, routes and the owner's answers stay useful, its steps do not |
+| [one_surface_speaker_2026-12-27/04_SCORING_REVIEW](one_surface_speaker_2026-12-27/04_SCORING_REVIEW.md) | Limits plus one beam goal, loading as a 1 dB limit. A proposal, not in force |
+| [one_surface_speaker_2026-12-27](one_surface_speaker_2026-12-27/README.md) | First kickoff, answered. With [loading evidence](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) and [research](one_surface_speaker_2026-12-27/02_ONE_SURFACE_RESEARCH.md) |
 | [boundary_lab_integration_2026-12-25](boundary_lab_integration_2026-12-25/README.md) | Built and merged 2026-12-26. Use the [guide](../guides/BOUNDARY_LAB_LINK.md). Architecture and tool comparison stay useful |
 | [COLLABORATOR_HANDOFF_2026-12-08](COLLABORATOR_HANDOFF_2026-12-08.md) | Setup and Design Intelligence walk-through. Its branch and status lines are old |
 | [HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16](HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16.md) | Every speaker page and button, before the 2026-12-24 refresh |
