@@ -3,7 +3,7 @@
 **In one line:** his published curves come out again from an independent rebuild, and one pass of his recipe takes our first waveshaper from 10.7 dB to 3.5 dB of unevenness at the slot, up to 16 kHz. That is about as good as his own part.
 
 Simulation only. No GPU, no project solver, no driver, no print, no measurement. Belongs to the [waveshaper and plates handoff](../../handoffs/waveshaper_and_plates_2026-12-30/README.md).
-Source: L. MacDonald, *Metric-based optimisation of acoustic lenses and waveguides*, University of Salford, 2022, [record](https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides). Read in full. The PDF is not in the repo. The repeat loop comes from the [2023 paper](../../handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md).
+Source: L. MacDonald, *Metric-based optimisation of acoustic lenses and waveguides*, University of Salford, 2022, [record](https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides). Read in full, [PDF](../../handoffs/waveshaper_and_plates_2026-12-30/library/MacDonald_2022_Metric-based_optimisation_of_acoustic_lenses_and_waveguides.pdf). The repeat loop comes from the [2023 paper](../../handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md).
 
 **Want to check this folder?** Run [verify.py](scripts/verify.py), then follow [06_VERIFY_AND_CONTINUE](../../handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md).
 

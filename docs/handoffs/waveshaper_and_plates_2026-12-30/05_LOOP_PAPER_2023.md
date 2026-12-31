@@ -3,7 +3,7 @@
 2026-12-31. Read in full, 8 pages, text and charts. Start page: [README](README.md).
 Labels: **V** read there, with page. **V~** read off a chart, so roughly. **C** calculated here. **I** inferred.
 
-> L. MacDonald, J. Oclee-Brown, M. Dodd, J. A. Hargreaves, *Iterative Metric-based Waveguide Optimization*, AES 155th Convention, Express Paper 146, October 2023. [AES page](https://aes.org/publications/elibrary-page/?id=22300). PDF from the owner. All rights reserved by the AES: **never put it or its figures in this public repo.** The paper itself says that only its synopsis was peer reviewed.
+> L. MacDonald, J. Oclee-Brown, M. Dodd, J. A. Hargreaves, *Iterative Metric-based Waveguide Optimization*, AES 155th Convention, Express Paper 146, October 2023. [AES page](https://aes.org/publications/elibrary-page/?id=22300). [The PDF](library/MacDonald_et_al_2023_AES155_Iterative_metric-based_waveguide_optimization.pdf) is in the [library](library/README.md), with [snips of its charts](library/README.md#the-2023-paper-chart-snips). Copyright AES. The paper itself says that only its synopsis was peer reviewed.
 
 ## In one minute
 

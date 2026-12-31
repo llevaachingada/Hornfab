@@ -1,4 +1,4 @@
-"""How data/his_chart_points.csv was made: curves picked out of the dissertation's charts by colour. Needs the PDF (not in the repo, ask the owner),
+"""How data/his_chart_points.csv was made: curves picked out of the dissertation's charts by colour. Needs the PDF (in the handoff's library folder),
 pdftoppm and Pillow. Axis positions were found by hand on pages rendered at 220 dpi.   read_his_charts.py DISSERTATION.pdf OUT.csv"""
 import sys, csv, glob, subprocess, tempfile, numpy as np; from PIL import Image
 CFG = {'half_sine': (87, (450, 1e3, 1443, 2e4), (1015, 0, 232, 25), dict(plain='blue', path='red', both='purple'), 415), 'channel_wedge': (93, (618.6, 2e3, 1368, 2e4), (2068.5, 0, 1428.7, 20), dict(plain='blue', path='yellow', both='red'), 1552),

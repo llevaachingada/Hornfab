@@ -78,7 +78,7 @@ New pages go in this folder as `07_...` and up. Keep them short. Open research q
 
 - **Show your understanding as a marked-up picture first.** Both corrections tonight came from computing a shape before the concept was agreed.
 - Keep plans to about ten lines. Wait for the owner's OK before big runs.
-- **This repo is public.** No Celestion photos, no papers, no personal details. Link instead.
+- **This repo is public.** No personal details. The two papers and the pictures in the [library](library/README.md) were put there at the owner's decision on 2026-12-31. Ask before adding more third-party files.
 - Do not call our part "Lensguide" or "Waveshaper" as a product name (rule R9). In text "the waveshaper" is fine as a description.
 - The [patents are live](../../research/typologies/lensguide_1p_2026-12-30/01_DOSSIER.md#patent-family-status-on-2026-12-30-google-patents-not-a-legal-opinion). Before anything is shared as a product or sold: a patent lawyer. Say so, do not advise.
 - Hard rule 2: no home-made solver or mesher in `hornlab_search/`. The scripts here are records of a study.
@@ -122,6 +122,7 @@ Then stop and show me a to-scale cut and the numbers in ten lines, and wait for 
 | [04_PLAN.md](04_PLAN.md) | The plan, waits for the owner |
 | [05_LOOP_PAPER_2023.md](05_LOOP_PAPER_2023.md) | Celestion's 2023 paper: the same device, its numbers and its limit, the repeat loop |
 | [06_VERIFY_AND_CONTINUE.md](06_VERIFY_AND_CONTINUE.md) | For the next agent: setup, claims with independent tests, weak spots, prompts |
+| [library/](library/README.md) | **Both papers as PDF, Celestion's pictures, chart snips, our renders** |
 | `data/` | [beam_runs.csv](data/beam_runs.csv), 514 rows, with the fields in `beam_runs_fields.npz`; [woofer_and_horn_widths.csv](data/woofer_and_horn_widths.csv) |
 | `figures/` | My own drawings. Files named `old_draft_*` show the draft **without** the waveshaper |
 | `scripts/` | Study scripts, tested from this folder on 2026-12-30 |

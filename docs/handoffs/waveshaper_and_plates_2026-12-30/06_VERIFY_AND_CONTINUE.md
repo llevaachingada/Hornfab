@@ -20,13 +20,7 @@ env/bin/python docs/evidence/macdonald_method_checks_2026-12-30/scripts/run_all.
 
 Tested on 2026-12-31 from a fresh clone with a fresh environment: every run passed and the numbers were identical. `scratch/` is git-ignored, put your environment there. Not needed for this: GPU, project `.venv`, PR 97. The horn solver for step 8 is a separate setup: [run it again](01_WHAT_WAS_TRIED.md#run-it-again).
 
-**Not in the repo, on purpose**
-
-| What | How to get it |
-|---|---|
-| MacDonald's dissertation, PDF, sha256 `c01de4ce...cbabb1` | Ask the owner to attach it. Full hash in [sources.yaml](../../knowledge/sources.yaml), `SRC-SALFORD-1319650` |
-| The 2023 AES paper, PDF, sha256 `2edca550...72aec1af` | Same, `SRC-AES-22300` |
-| Celestion's photos | [Links](01_WHAT_WAS_TRIED.md#the-photos-and-what-they-show) |
+**Papers, Celestion's pictures and every key chart** are in the [library](library/README.md), 2 PDFs and 45 pictures.
 
 ## What is claimed, and how to test it without my code
 
@@ -66,7 +60,7 @@ Verify a plan in the Hornfab repo. Do not continue the work and do not fix anyth
 
 git fetch origin claude/optimistic-euler-oj4max, work from that branch (draft PR 98).
 Read docs/handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md, then 04_PLAN.md,
-03_DISSERTATION_FINDINGS.md and 05_LOOP_PAPER_2023.md in the same folder. I will attach the two papers.
+03_DISSERTATION_FINDINGS.md and 05_LOOP_PAPER_2023.md in the same folder. Both papers are in the library folder there.
 
 1. Run verify.py, then test claims 1 to 8 your own way, without sheet.py as proof. Claims 3, 5 and 7 matter most.
 2. Compare the findings pages with the papers: page numbers, quotes, numbers, anything left out.

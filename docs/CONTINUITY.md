@@ -2,10 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-31 18:05 ET - Papers and pictures saved
+
+- Owner's decision: both MacDonald PDFs, Celestion's pictures, chart snips and our renders are in the repo, [library](handoffs/waveshaper_and_plates_2026-12-30/library/README.md), 2 PDFs and 45 pictures. Third-party rights stay with their owners.
+
 ## 2026-12-31 17:45 ET - 2023 paper read, handoff made verifiable, two numbers corrected
 
 - Owner asked that another agent can continue or verify the plan. New: [06_VERIFY_AND_CONTINUE](handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md) with setup, eight claims and independent tests, weak spots, prompts; [verify.py](evidence/macdonald_method_checks_2026-12-30/scripts/verify.py), 31 checks in half a minute. Cold start tested: fresh clone, fresh environment, same numbers.
-- Owner sent the makers' 2023 paper (AES Express Paper 146, not in the repo): [findings](handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md). It is our device, both parts optimized separately in about 8 rounds, **steady only to 12 to 13 kHz** (KH-067). A plain cone behind the slot spoils the driver load, so "no plates" is now judged on beam and load.
+- Owner sent the makers' 2023 paper (AES Express Paper 146): [findings](handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md). It is our device, both parts optimized separately in about 8 rounds, **steady only to 12 to 13 kHz** (KH-067). A plain cone behind the slot spoils the driver load, so "no plates" is now judged on beam and load.
 - The repeat loop rebuilt: works on their bend, **stalls on our shape after round 2**. Ripple length is the lever.
 - **Corrected:** first pass 3.5 dB, not 3.1 (121 frequencies instead of 40); 4 ripples on the thin sheet 3.6 dB, not 1.9; an error at the ends of two of the rebuilt bends, found by the new checks.
 - No GPU, no project code, no score change.

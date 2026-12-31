@@ -3,7 +3,7 @@
 2026-12-30. All 122 pages read, text, charts and appendix. Start page: [README](README.md). What we do with it: [04_PLAN](04_PLAN.md).
 Labels: **V** read there, with page. **C** calculated here, [checks](../../evidence/macdonald_method_checks_2026-12-30/README.md). **I** inferred.
 
-> Lewis MacDonald, *Metric-based optimisation of acoustic lenses and waveguides*, MScR Audio Acoustics, University of Salford, 2022. [Record](https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides). The PDF came from the owner. It is not in this public repo and must not be added.
+> Lewis MacDonald, *Metric-based optimisation of acoustic lenses and waveguides*, MScR Audio Acoustics, University of Salford, 2022. [Record](https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides). [The PDF](library/MacDonald_2022_Metric-based_optimisation_of_acoustic_lenses_and_waveguides.pdf) is in the [library](library/README.md).
 
 ## In one minute
 

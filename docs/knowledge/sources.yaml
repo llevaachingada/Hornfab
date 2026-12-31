@@ -167,7 +167,7 @@
   access_observations:
     - {level: metadata_only, on: 2026-11-30, note: "only a bare URL appears locally; no title or claim attached"}
     - {level: excerpt_seen, on: 2026-12-30, note: "search excerpts only: AES 155, No. 146, October 2023; metrics are relative path length and change of cross-section. AES, ResearchGate and IOA pages refuse automated reading"}
-    - {level: full_text_read, on: 2026-12-31, note: "owner-supplied PDF, 8 pages, text and all figures read. Copyright AES, all rights reserved: not stored in the repo. Only the synopsis was peer reviewed", proof: "sha256 2edca550ede439bc8b2591098203a987e51d02634dbfd027f6d436de72aec1af"}
+    - {level: full_text_read, on: 2026-12-31, note: "owner-supplied PDF, 8 pages, text and all figures read. Copyright AES. Stored in docs/handoffs/waveshaper_and_plates_2026-12-30/library by the owner's decision of 2026-12-31. Only the synopsis was peer reviewed", proof: "sha256 2edca550ede439bc8b2591098203a987e51d02634dbfd027f6d436de72aec1af"}
   dossier_refs:
     - docs/handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md
     - docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md#L215
@@ -209,7 +209,7 @@
   rights: unknown
   access_observations:
     - {level: excerpt_seen, on: 2026-12-30, note: "abstract sentences from search excerpts; the repository refuses automated reading"}
-    - {level: full_text_read, on: 2026-12-30, note: "owner-supplied PDF, 122 pages, text, all figures and Appendix A (Oclee-Brown, 'A method for numerically testing if an acoustical waveguide admits one-parameter waves') read. Not stored in the repo, not redistributable", proof: "sha256 c01de4cee59f9a60515cf5f8108549a0295bb7180d595d09c819400028cbabb1"}
+    - {level: full_text_read, on: 2026-12-30, note: "owner-supplied PDF, 122 pages, text, all figures and Appendix A (Oclee-Brown, 'A method for numerically testing if an acoustical waveguide admits one-parameter waves') read. Stored in docs/handoffs/waveshaper_and_plates_2026-12-30/library by the owner's decision of 2026-12-31", proof: "sha256 c01de4cee59f9a60515cf5f8108549a0295bb7180d595d09c819400028cbabb1"}
   dossier_refs:
     - docs/handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md
   corrections:

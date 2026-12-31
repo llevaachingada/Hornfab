@@ -21,7 +21,7 @@ Labels: **V** read in a source. **S** our simulation. **C** calculated by hand o
 
 ## The photos, and what they show
 
-Kept out of the repo because it is public. Open them:
+In the [library](library/README.md). Original links:
 
 | Picture | What to look at | Link |
 |---|---|---|

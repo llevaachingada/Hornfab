@@ -130,7 +130,7 @@ Questions: does the metric loop (2) alone reach the target, as its authors say? 
 | 2 | Dodd, Oclee-Brown, AES 153, 2022 | [AES 21894](https://aes.org/publications/elibrary-page/?id=21894) | The 1P waveguide idea by the inventors |
 | 3 | Dodd, Oclee-Brown, compression driver phase plugs with concentric channels | [IOA file, 404 for an agent](https://www.ioa.org.uk/system/files/proceedings/m_dodd_j_oclee-brown_a_new_methodology_for_the_acoustic_design_of_compression_driver_phase-plugs_with_conce.pdf) | Why equal paths alone are not enough |
 
-Put downloaded papers in `scratch/papers/`, which git ignores. **Never commit them, this repo is public.** Then raise the read level in [sources.yaml](../../knowledge/sources.yaml).
+Put downloaded papers in `scratch/papers/`, which git ignores. **This repo is public, ask the owner before committing one.** The two already read are in the [library](library/README.md). Then raise the read level in [sources.yaml](../../knowledge/sources.yaml).
 
 ### Search terms for Part A
 
