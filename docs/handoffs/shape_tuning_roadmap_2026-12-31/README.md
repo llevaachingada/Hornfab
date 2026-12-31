@@ -11,7 +11,7 @@ Labels: **M** solved by one of our branches (simulation), **C** calculated here,
 ## In one minute
 
 1. **Your two methods are one method.** The returned wave says *where* a push matters. The B-spline says *what* a smooth, buildable push looks like. The step chooser says *how far*. The wave-back code already moves the wall with B-spline bumps. Only the handle search still gets its numbers the slow way, one solve per handle.
-2. **`main` does not have this work.** 54 commits sit in four open pull requests: [#97][pr97] wave-back, [#95][pr95] one surface, [#96][pr96] SAWMOD and multiple entry, [#98][pr98] Lensguide. They clash only in log and index pages, not in code. This study read all four.
+2. **Four pull requests are combined here:** [#97][pr97] wave-back, [#95][pr95] one surface, [#96][pr96] SAWMOD and multiple entry, [#98][pr98] waveshaper, plates and Lensguide. They clashed only in notes, not in code.
 3. **The blended two-way is drawn: [6 and 7](02_ONE_SURFACE.md).** Horn shaped round a 12-inch at 265 mm or a 10-inch at 240 mm, mouth level with the cone, crossover 850 to 900 Hz, woofer delayed 0.68 ms. Estimate: 55 degrees up and down, +-4, from 800 Hz to 4 kHz. **Not solved, and the map below 800 Hz and outside the beam is not good yet.**
 4. **New: the two waves are also a port map.** One map of a horn shows, for every spot on its wall, how a woofer would sound from there and how much a hole there would hurt the treble. The math is published. Nobody has tried it on our horns yet.
 5. **Earlier pages said 475 Hz, then 700 to 750 Hz. Both were wrong.** They came from a score with blind spots and from forced equal slopes on a horn that was not shaped round its woofer. 800 to 1000 Hz works.
@@ -50,7 +50,7 @@ Details, evidence and tests: [01 One method](01_ONE_METHOD.md).
 
 ## Fast path to the blended two-way
 
-- [ ] **1. Merge** the four pull requests, #97 first, then #95, #96, #98.
+- [x] **1. Combine** the four pull requests. Done on 31 December in #99.
 - [ ] **2. Hold the PC run sheet waiting in #95.** It still tunes tucked bodies.
 - [ ] **3. Solve 6 and 7 as built,** after your yes.
 - [ ] **4. Get the centre-to-centre distance right** from the real acoustic centres, refit the lip.
@@ -78,7 +78,7 @@ Workflow, first candidate, cavity rules and what to write into the repo: [03 Mul
 
 | # | Question | My pick | What would change it |
 |---|---|---|---|
-| 1 | Merge the four pull requests? | **Yes, first.** Agents keep starting from an old `main` | A lane you want to drop |
+| 1 | Put the combined work (#99) on `main`? | **Yes,** as a merge commit. Agents keep starting from an old `main` | |
 | 2 | May I change the run sheet in #95, so no run uses a tucked body? | **Yes** | |
 | 3 | Solve 6 and 7? | **Yes,** two bodies, about 12 minutes each on a processor by the tool's own notes | |
 | 4 | ~~Does the rule also cover a horn that hangs in front?~~ | **Answered: yes.** The mouth stays level with the woofer | |

@@ -30,6 +30,8 @@
 | Woofer moved on paper, 6 crossed at 850 Hz | Wobble 3.2 at 220 mm, **2.9 at 240**, 3.6 at 265, 5.1 at 290 |
 | Same, 7 crossed at 900 Hz | 4.4 at 220 mm, **4.0 at 240**, 4.9 at 265 |
 
+**A second session came to the same rule on its own:** 0.6 to 0.7 of a wavelength at the crossover. It uses [300 to 340 mm at 700 Hz](../waveshaper_and_plates_2026-12-30/07_TWO_WAY.md#spacing-how-far-apart-axis-to-axis) for a horn that is not shaped round its woofer. 6 and 7 cross higher, so they need less. Compare the two before you change anything. Its [delay rule](../../knowledge/claims/KH-068_woofer_delay_is_the_horn_path.md) matches ours too.
+
 So 6 may want about 240 mm instead of 265. The lip has to rise about 25 mm more for that. But this is paper: it moves the old woofer field and leaves the front out. **Do this:** solve 6 and 7 as built, measure the acoustic centres of both sources from 500 Hz to 1.6 kHz, then sweep the distance (220, 240, 265 mm) with the lip refitted each time, and choose by the whole map. Treat 265 and 240 as start values, not as settled.
 
 ## The owner's rules, all binding
@@ -63,26 +65,19 @@ So 6 may want about 240 mm instead of 265. The lip has to rise about 25 mm more 
 
 ## Files and commands
 
-Needs two branches that are not on `main`: pull requests 95 and 97. Export them, do not merge:
+Everything is in one place now: pull requests 95 to 98 are merged into this branch. Nothing to export.
 
-```
-git fetch origin claude/nifty-bell-hrfrn9 claude/eloquent-mendel-inyaoo
-mkdir -p /tmp/pr95 /tmp/pr97
-git archive origin/claude/nifty-bell-hrfrn9 | tar -x -C /tmp/pr95
-git archive origin/claude/eloquent-mendel-inyaoo docs/evidence/two_way_solves_2026-12-29 | tar -x -C /tmp/pr97
-```
-
-`ONE` = `/tmp/pr95/docs/evidence/one_surface_2026-12-27`, `TUNE` = `/tmp/pr95/docs/evidence/one_surface_tuning_2026-12-29`, `ZIPS` = `/tmp/pr97/docs/evidence/two_way_solves_2026-12-29`. Run from this folder.
+`ONE` = `docs/evidence/one_surface_2026-12-27`, `TUNE` = `docs/evidence/one_surface_tuning_2026-12-29`, `ZIPS` = `docs/evidence/two_way_solves_2026-12-29`, `HERE` = this folder. Run from the top of the repository.
 
 | To | Command | State |
 |---|---|---|
-| Build the meshes for the solver | `python scripts/build_open.py ONE OUT/open12 open12 bands` (also `open10`, `open12_530`, `open10_530`) | Tested. Refuses a covered cone or a mouth in front |
-| Change a size | `python scripts/build_open.py ONE OUT open12 12 '{"S": 260}'` | Tested |
-| Delay and filters | `python scripts/time_align.py ZIPS` | Tested |
-| Distance check | `python scripts/spacing_check.py ZIPS` | Tested |
-| Pictures | `python scripts/pictures.py ZIPS TUNE` | Tested, needs pyvista |
+| Build the meshes for the solver | `python HERE/scripts/build_open.py ONE OUT/open12 open12 bands` (also `open10`, `open12_530`, `open10_530`) | Tested. Refuses a covered cone or a mouth in front |
+| Change a size | `python HERE/scripts/build_open.py ONE OUT open12 12 '{"S": 260}'` | Tested |
+| Delay and filters | `python HERE/scripts/time_align.py ZIPS` | Tested |
+| Distance check | `python HERE/scripts/spacing_check.py ZIPS` | Tested |
+| Pictures | `python HERE/scripts/pictures.py ZIPS TUNE` | Tested, needs pyvista |
 | **Solve, only after a yes** | `python ONE/scripts/speaker.py OUT open12 open10 --bands=low,mid` | It finds the meshes. About 12 minutes per body on 4 cores to 4 kHz, by its own notes. Not run |
-| Same ruler for the solve | `python scripts/time_align.py ZIPS OUT/open12 6` | Tested on a stored solve |
+| Same ruler for the solve | `python HERE/scripts/time_align.py ZIPS OUT/open12 6` | Tested on a stored solve |
 | Move the lip | `pull()` in `docs/evidence/reference_speaker_2026-12-14/scripts/pull_up.py` | Existing tool |
 | Tune the whole front | `ONE/scripts/tune_surface.py`, with `ahead=0` (default is 30 mm) | Loads 6 and 7, not run on them |
 
@@ -108,14 +103,15 @@ Sizes live in [layouts_open.json](bodies/layouts_open.json), in the format of th
 4. Quoting delays "from in step" as if they were real milliseconds.
 5. Trusting a beam number that starts at 800 Hz.
 6. Trusting `system_best.py` (pull request 97) for the crossover: its vertical term is the horn alone from 2 kHz up.
-7. The PC run sheet in pull request 95 still tunes tucked bodies. Do not start it.
+7. The older [PC run sheet](../one_surface_gpu_2026-12-29/README.md) tunes tucked bodies. Do not start it.
+8. Taking the 400 to 600 Hz of the [free DSP page](../../evidence/free_dsp_2026-12-29/README.md) as settled. See 6.
 
 ## Waiting for the owner
 
 - [ ] Yes to solve 6 and 7.
-- [ ] Yes to change the run sheet in pull request 95 to 6 and 7.
+- [ ] Yes to change the older PC run sheet to 6 and 7.
 - [ ] Yes to fix seven scripts that look only in `runs/2026*` and miss every solve from 2027 on ([list](../../ISSUES.md)).
-- [ ] Merge order of pull requests 95 to 99.
+- [ ] Yes to put pull request 99 on `main`. It carries 95 to 98. Use a merge commit, not a squash, so the other four close by themselves.
 - [ ] Before selling: the lip that follows the woofer is close to Meyer Sound's [US8406445][meyer], listed as active to December 2030. Not legal advice.
 
 ## Start prompt

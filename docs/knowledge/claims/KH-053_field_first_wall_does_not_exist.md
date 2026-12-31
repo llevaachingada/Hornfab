@@ -20,6 +20,7 @@ does_not_apply_when:
     - "flat, cylindrical and spherical waves: tubes, wedges and cones keep one rigid wall at all frequencies"
     - "the outer horn near the top of the band, where the leak falls to 3 to 8 %"
     - "a joint fit that allows an error in both beam and wall (works as a rough start, scratch tests only)"
+    - "thin channels between two walls, where one-parameter waves can be built: KH-060. This claim is about one open surface"
 evidence:
   - relation: supports
     ref: "docs/evidence/field_first_2026-12-29/LEDGER.md"

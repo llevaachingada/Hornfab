@@ -63,8 +63,8 @@ woofer, or if it does, it should be minimally."
   the cone is hidden. This holds for start shapes, tuned results, pictures and plans of one-surface and blended speakers.
 - **A tuner needs the rule as a limit inside its step.** Without one it pulled the lip of an *open* body 15 mm over the cone by itself. Check every step
   with `docs/handoffs/shape_tuning_roadmap_2026-12-31/scripts/free_view.py`.
-- **Out:** every layout with `fold: 1` (`tuck`, `tuck235`, `B`, `B265`, `B295`, `B115`, `W3`) and the runs on them in the one-surface run sheet of pull
-  request 95. This rule also wins over "250 mm with the horn's lower lip cut" in that request's one-surface amendment.
+- **Out:** every layout with `fold: 1` (`tuck`, `tuck235`, `B`, `B265`, `B295`, `B115`, `W3`) and the runs on them in the older one-surface run
+  sheet (`docs/handoffs/one_surface_gpu_2026-12-29`). This rule also wins over "250 mm with the horn's lower lip cut" in the one-surface amendment of 2026-12-27.
 - **A null near the crossover is no reason to tuck.** Set the distance first, shape the horn's lower lip round the woofer, then blend into the front. The
   owner wants to cross at 800 to 1000 Hz. [Configurations 6 and 7 and the handoff](docs/handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md).
 - Not covered, as the agent reads it: multiple-entry horns, where the cone plays into a closed chamber and out through ports, and a lip that runs round
@@ -96,7 +96,7 @@ Owner, on the [waveshaper two-way](docs/handoffs/waveshaper_and_plates_2026-12-3
 "forward and backwards relative to the woofer" means "we need to adjust the delay to compensate for that properly".
 
 - **New layouts of that speaker:** the horn's front edge is flush with or behind the front of the box. For this speaker it wins over the 2026-12-14 amendment, which
-  lets a horn hang in front. Whether it also covers other horns over a woofer: ask the owner.
+  lets a horn hang in front. **It covers every horn over a woofer:** the owner said so for the one-surface speakers the same day (rule above).
 - **Every layout, picture and comparison states the delay.** Move the horn, change the delay: 10 mm is 0.03 ms. Start from the sound path inside the horn, then fine-tune
   on the solved or measured phase ([rule and check](docs/knowledge/claims/KH-068_woofer_delay_is_the_horn_path.md)). Never compare positions with an uncorrected delay.
 
@@ -135,6 +135,8 @@ size policy and frozen contracts are unchanged.
 
 ## Owner amendment 2026-12-14: freestanding horn placement
 
+**Since 2026-12-31 the owner rules above win for new designs:** the mouth stays level with the woofer. This text still explains stored runs.
+
 A freestanding horn is a separate object that may hang in front of the cabinet, below
 its top edge, and overlap the woofer cone in front projection. Two-dimensional overlap
 (front-view silhouette, AABB, or cabinet-envelope overlap) is **not** a collision and
@@ -170,8 +172,9 @@ See the [implementation handoff and evidence](docs/coordination/installed_system
 For a speaker whose horn, woofer area and cabinet are **one closed surface** ([plan](docs/handoffs/one_surface_speaker_2026-12-27/03_PLAN.md)). Speakers with a separate horn keep every rule above.
 
 - **Placement:** the 2026-12-14 rule for freestanding horns does not apply, there is no gap. Behind the skin, the woofer's frame and magnet must still clear the horn.
-- **Spacing:** start at the distance where horn rim and woofer opening just clear each other (about 300 mm for a 12-inch), and at 250 mm with the horn's lower lip cut. Crossover about 825 Hz.
-- **Woofer area:** may be shaped as a waveguide, so the woofer's spread matches the horn's around the crossover. It must stay reusable: sizes follow from the base horn, the woofer, the crossover and the box.
+- **Replaced on 2026-12-31 by the owner rules above:** no tuck, no lip cut over the cone, mouth level with the woofer. Spacing and crossover now follow configurations 6 and 7.
+- ~~Spacing: start where horn rim and woofer opening just clear each other (about 300 mm for a 12-inch), and at 250 mm with the horn's lower lip cut. Crossover about 825 Hz.~~
+- **Woofer area** (a guide sets the cone back, which puts the mouth in front of it again: ask first)**:** may be shaped as a waveguide, so the woofer's spread matches the horn's around the crossover. It must stay reusable: sizes follow from the base horn, the woofer, the crossover and the box.
 - **Loading:** read as driver output in dB from 0.8 to 1.6 times the crossover, not as reflection. Starting limit 1 dB lost. Soft, never a gate. The scoring in force stays until a new one is validated and promoted.
 - **Budget:** 5 GPU hours and about 60 solves for part B of the plan. A search over the whole surface needs a new yes.
 

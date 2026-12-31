@@ -2,12 +2,38 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-31 18:20 ET - Waveshaper two-way
+
+- OPEN: the whole assembly has never been solved. Beam, load and crossover of our own horn are unknown ([five tests to do first](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md#test-these-five-first)).
+- OPEN: two yardsticks disagree on the crossover of B1 over the 12-inch, 440 against 700 Hz ([table](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md#the-numbers-to-beat-horn-b1-over-the-12-inch)).
+- OPEN: `place.py` of pull request 97 puts horns 30 to 105 mm ahead of the box, which the owner no longer wants for this speaker.
+- BUG: `tools/bassbox.py --driver` can't find the 12-inch woofers, they live in `examples/systems/driver_ts`. Way round in the [tool table](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md#tools).
+- NOTE: `phase_delay_tau` in `speaker_score.py` includes the quarter-turn of an ideal constant-acceleration source. Without making both ways flat first it gives 0.23 ms for B1 instead of 0.49.
+- ASK THE OWNER: does "horn edge not ahead of the box" hold for other horns over a woofer too?
+
+## 2026-12-31 17:45 ET - Waveshaper and plates, after the 2023 paper
+
+- OPEN: without plates the slot seems to load the driver very little below 2 kHz (0.10 at 800 Hz, one rough run). Check it on the full assembly, not on bare walls.
+- NOTE: the [library](handoffs/waveshaper_and_plates_2026-12-30/library/README.md) holds third-party files in a public repo, by the owner's decision. If a rights holder objects, they must be removed from the history too.
+- OPEN: nobody has shown more than 12 to 13 kHz with this kind of device, our goal is 16 ([KH-067](knowledge/claims/KH-067_makers_own_limit_is_half_wave_in_channel.md)).
+- OPEN: the repeat loop stalls on our shape after round 2. Averaging rule, shape family or ripple length ([table](handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md#the-loop)).
+- OPEN: driver load without plates, not modelled yet. The 2023 paper shows it can be poor.
+- OPEN: no independent check by a second agent yet. Everything runs through one code base ([where to attack](handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md#where-i-would-attack-first)).
+
+## 2026-12-30 21:45 ET - Waveshaper and plates, after the dissertation
+
+- OPEN, owner: OK for the [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), curved slot, "no plates" as a fair outcome, driver.
+- OPEN: at the top and bottom seam the ripples push the two halves of the waveshaper into each other. MacDonald's model leaves this out too ([plan, holes](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md#known-holes-and-risks)).
+- OPEN: the nose from a 36 mm round exit to the ring. Not in the dissertation, first ring mode at 11.6 kHz.
+- OPEN: evenly spaced ripples reflect like a grating, load 0.64 at 10 kHz with 5 ripples. Uneven spacing helps a little.
+- OPEN: is the plate part needed from a slot of 15 mm or less? Flat model says no ([KH-066](knowledge/claims/KH-066_narrow_slot_needs_no_plates_for_80_degrees.md)), 3D test is plan step 6.
+
 ## 2026-12-31 01:50 UTC - Shape tuning study
 
 - **OPEN, has a date: from 1 January 2027 UTC (31 December, 19:00 ET) seven scripts no longer find new solves.** They look for run folders that start with `2026`, and folder names carry the UTC date. A good solve then ends in "left no response". `tools/analysis/gp_calibration.py:78`, `docs/evidence/crowex_1in_loading_2026-12-14/scripts/archive_scan.py:10`, in `docs/evidence/reference_speaker_2026-12-14/scripts/` `wrap_speakers.py:32`, `speaker_loop.py:38`, `cma_night.py:61`, `wall_night.py:66`, and in pull request 97 `docs/handoffs/two_way_six_2026-12-29/scripts/two_way_set.py:92`. Fix: `20*` instead of `2026*`. Not changed here, this was a study.
 - **OPEN, first job:** the up-and-down beam map of horn plus woofer does not look good, and the owner doubts the centre-to-centre distance of configurations 6 and 7 (265 and 240 mm). [What is known, what to do](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md#start-with-these-two-the-owner-is-not-satisfied-with-them).
 - OPEN, owner: 6 and 7 are not solved. Needs a yes.
-- OPEN, owner: the PC run sheet in pull request 95 uses tucked bodies in all five runs; only layout `A` in run 4 is open. Do not start it as written. [New run list](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md#next-steps).
+- OPEN, owner: the older one-surface PC run sheet uses tucked bodies in all five runs; only layout `A` in run 4 is open. Do not start it as written. [New run list](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md#next-steps).
 - OPEN: `tune_surface.py` lets the skin come 30 mm forward and tucks an open body by itself. Set `ahead=0`.
 - CLOSED 2026-12-31: a horn that hangs in front of the woofer is out too (owner).
 - OPEN: the one-surface lane starts from horn `3c0f5201c601` and crosses at 800 Hz, the two-way lane found B1 and 400 to 600 Hz best. Neither page names the other.
@@ -15,9 +41,37 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN: side to side the bare woofer is wider than the horn. Estimate for the sum at the crossover: configuration 6 94 degrees, 7 99, the horn above it 80.
 - OPEN: the status of multiple-entry work (paused 2026-11-12) is written only in an old backlog page, the card and pull request 96.
 
+## 2026-12-30 18:55 ET - Waveshaper and plates
+
+- MOVED UP: slot shape, driver, make or buy.
+- OPEN: horn B1 at 12.7 kHz, 61 degrees in the CPU model against 70 in the GPU archive. Not cured by a finer throat. No ranking against B1 above 11 kHz until it is ([check](handoffs/waveshaper_and_plates_2026-12-30/01_WHAT_WAS_TRIED.md#trust-check-on-the-cpu-model)).
+- OPEN: no mesh route yet for a curved start or for thin plates. The pinned mesher stops with prohibited facet pairs.
+
 ## 2026-12-30 18:38 ET - Merge to main
 
+- 2026-12-31: pull requests 95 to 98 are combined in 99. OPEN, owner: yes for `main`.
+
 - OPEN, owner: the old side branches `claude/hungry-sinoussi-4bc609`, `docs/readme-refresh`, `fix/targeted-bo-preflight-2026-11-30`, `research/hf-speed-2026-12-11`, `task/08-home-reseed-2026-12-08` hold commits that are not in `main`. Review or drop them.
+
+## 2026-12-30 16:20 ET - Lensguide research
+
+- CLOSED: throat insert. Ceiling test run on the CPU, then the owner chose the whole device ([handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md)).
+- OPEN, owner, not urgent: two papers could not be read by an agent (AES 21894, IOA 2024). The Salford dissertation and AES 22300 came from the owner and are read.
+- OPEN, owner: the GP Acoustics patent is live in the US, UK, Japan and China, and Europe announced a grant on 2026-12-04. Ask a patent lawyer before an insert of this kind is shared or sold.
+- DONE 2026-12-31: added to KH-053 that it holds for one open surface, not for thin channels ([KH-060](knowledge/claims/KH-060_two_wall_fields_give_1p_in_thin_channels.md)).
+- CLOSED: was the R5 cap result a sign mistake? No ([KH-061](knowledge/claims/KH-061_convex_exit_front_narrows_in_slow_throat.md)).
+
+## 2026-12-29 19:30 ET - One-surface speaker: tuned bodies, GPU runs next
+
+- CLOSED: no builder could fold the front back under the horn's lip. `one_body.py` can now ([27 December entry](#2026-12-27-1405-et---one-surface-speaker-handed-over)).
+- CLOSED in simulation: does the pocket behind the lip ring? No, the woofer stays within 2 dB of the open one from 200 to 1200 Hz.
+- REPLACED 2026-12-31 by configurations 6 and 7, do not start: the [run sheet](handoffs/one_surface_gpu_2026-12-29/README.md) on the PC. 5 GPU hours and 60 solves, unused so far.
+- OPEN: finer meshes, box air, port and real motors. The loop ran on a 20 mm mesh up to 3.2 kHz and 7 mm from 4 to 8 kHz.
+- OPEN: at the crossover itself the vertical error stays at 1.4 to 1.6 dB. A lower crossover helps (700 Hz: 0.83 instead of 0.97). 700 Hz is the lowest the HF1440 allows.
+- OPEN: the tuned horn's top octaves, 4.6 to 8 kHz: 82 ±2.2 by 56 ±1.3 degrees. Up and down that is one degree over the 45 to 55 window. With plain filters the whole speaker sits at 57 from the crossover to 4 kHz, two over; the 650 mm body at 51. Tuned without those frequencies it opened to 89. Run 3 of the run sheet has to bring it back, at about 0.1 dB at the crossover.
+- OPEN: a narrow null 40 to 60 degrees below the axis near 800 Hz. It no longer has a lobe behind it.
+- OPEN: on one surface the better sum comes with a worse match of horn and woofer one by one, so the match score of the two-way work would rank these bodies the other way round.
+- NOTE: Meyer Sound's US8406445 (2013) covers a horn and woofer whose crossover controls the vertical beam. Check before selling anything like this.
 
 ## 2026-12-29 18:30 ET - Everything in the DSP free
 
@@ -97,6 +151,11 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN, small: `tools/horn_sections.py` warns when a centre stands out. A pinch at the centre is allowed on purpose and only printed; a pinch beside the centre is not measured at all. A string stretched around the whole slice shows both in mm ([ledger L21](evidence/field_first_2026-12-29/LEDGER.md)).
 - CLOSED in simulation: the working FAV-013 wobbles at the diagonal. Now +-1.9 at 45 and +-2.5 at 35 degrees; worst direction +-4.0 at 20.
 
+## 2026-12-29 01:30 ET - Handle lines and the diagonal
+
+- OPEN: `record_handles_v1` and `record_handles_lip_v1` keep their diagonal at 45 degrees, so it misses the corner whenever H and V differ. Moving the point is not enough, the blend must be stretched ([guide](knowledge/typologies/handle_lines_guide.md)).
+- OPEN: `home_w1_12k7_v1` hears only H and V. The working FAV-013 wobbles +-5.1 deg at 40 degrees around the axis; the search guard listens at 45 and allows 5.
+
 ## 2026-12-29 01:25 ET - Wave first, wall second: results on the working horn
 
 - CLOSED: a free wall beats the 15-handle FAV-013 on a real solve with the shape rules met, 0.755 -> 0.441 ([ledger L16](evidence/field_first_2026-12-29/LEDGER.md)). CPU check solver.
@@ -104,63 +163,6 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN: GPU confirmation, `configs/ff_w26.yaml` is ready and passes the dry run (replaced by `ff_w29`, see above) ([plan, stage 0](evidence/field_first_2026-12-29/PLAN.md)).
 - OPEN, owner: allow a listening-point source in the solver fork (plan, stage 1).
 - NOTE for the one-surface speaker: its kickoff leaves gradients out as "a solver project". For rigid walls two wall pressures are enough.
-
-## 2026-12-29 19:30 ET - One-surface speaker: tuned bodies, GPU runs next
-
-- CLOSED: no builder could fold the front back under the horn's lip. `one_body.py` can now ([27 December entry](#2026-12-27-1405-et---one-surface-speaker-handed-over)).
-- CLOSED in simulation: does the pocket behind the lip ring? No, the woofer stays within 2 dB of the open one from 200 to 1200 Hz.
-- OPEN, owner: start the [run sheet](handoffs/one_surface_gpu_2026-12-29/README.md) on the PC. 5 GPU hours and 60 solves, unused so far.
-- OPEN: finer meshes, box air, port and real motors. The loop ran on a 20 mm mesh up to 3.2 kHz and 7 mm from 4 to 8 kHz.
-- OPEN: at the crossover itself the vertical error stays at 1.4 to 1.6 dB. A lower crossover helps (700 Hz: 0.83 instead of 0.97). 700 Hz is the lowest the HF1440 allows.
-- OPEN: the tuned horn's top octaves, 4.6 to 8 kHz: 82 ±2.2 by 56 ±1.3 degrees. Up and down that is one degree over the 45 to 55 window. With plain filters the whole speaker sits at 57 from the crossover to 4 kHz, two over; the 650 mm body at 51. Tuned without those frequencies it opened to 89. Run 3 of the run sheet has to bring it back, at about 0.1 dB at the crossover.
-- OPEN: a narrow null 40 to 60 degrees below the axis near 800 Hz. It no longer has a lobe behind it.
-- OPEN: on one surface the better sum comes with a worse match of horn and woofer one by one, so the match score of the two-way work would rank these bodies the other way round.
-- NOTE: Meyer Sound's US8406445 (2013) covers a horn and woofer whose crossover controls the vertical beam. Check before selling anything like this.
-
-## 2026-12-31 18:20 ET - Waveshaper two-way
-
-- OPEN: the whole assembly has never been solved. Beam, load and crossover of our own horn are unknown ([five tests to do first](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md#test-these-five-first)).
-- OPEN: two yardsticks disagree on the crossover of B1 over the 12-inch, 440 against 700 Hz ([table](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md#the-numbers-to-beat-horn-b1-over-the-12-inch)).
-- OPEN: `place.py` of pull request 97 puts horns 30 to 105 mm ahead of the box, which the owner no longer wants for this speaker.
-- BUG: `tools/bassbox.py --driver` can't find the 12-inch woofers, they live in `examples/systems/driver_ts`. Way round in the [tool table](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md#tools).
-- NOTE: `phase_delay_tau` in `speaker_score.py` includes the quarter-turn of an ideal constant-acceleration source. Without making both ways flat first it gives 0.23 ms for B1 instead of 0.49.
-- ASK THE OWNER: does "horn edge not ahead of the box" hold for other horns over a woofer too?
-
-## 2026-12-31 17:45 ET - Waveshaper and plates, after the 2023 paper
-
-- OPEN: without plates the slot seems to load the driver very little below 2 kHz (0.10 at 800 Hz, one rough run). Check it on the full assembly, not on bare walls.
-- NOTE: the [library](handoffs/waveshaper_and_plates_2026-12-30/library/README.md) holds third-party files in a public repo, by the owner's decision. If a rights holder objects, they must be removed from the history too.
-- OPEN: nobody has shown more than 12 to 13 kHz with this kind of device, our goal is 16 ([KH-067](knowledge/claims/KH-067_makers_own_limit_is_half_wave_in_channel.md)).
-- OPEN: the repeat loop stalls on our shape after round 2. Averaging rule, shape family or ripple length ([table](handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md#the-loop)).
-- OPEN: driver load without plates, not modelled yet. The 2023 paper shows it can be poor.
-- OPEN: no independent check by a second agent yet. Everything runs through one code base ([where to attack](handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md#where-i-would-attack-first)).
-
-## 2026-12-30 21:45 ET - Waveshaper and plates, after the dissertation
-
-- OPEN, owner: OK for the [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), curved slot, "no plates" as a fair outcome, driver.
-- OPEN: at the top and bottom seam the ripples push the two halves of the waveshaper into each other. MacDonald's model leaves this out too ([plan, holes](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md#known-holes-and-risks)).
-- OPEN: the nose from a 36 mm round exit to the ring. Not in the dissertation, first ring mode at 11.6 kHz.
-- OPEN: evenly spaced ripples reflect like a grating, load 0.64 at 10 kHz with 5 ripples. Uneven spacing helps a little.
-- OPEN: is the plate part needed from a slot of 15 mm or less? Flat model says no ([KH-066](knowledge/claims/KH-066_narrow_slot_needs_no_plates_for_80_degrees.md)), 3D test is plan step 6.
-
-## 2026-12-30 18:55 ET - Waveshaper and plates
-
-- MOVED UP: slot shape, driver, make or buy.
-- OPEN: horn B1 at 12.7 kHz, 61 degrees in the CPU model against 70 in the GPU archive. Not cured by a finer throat. No ranking against B1 above 11 kHz until it is ([check](handoffs/waveshaper_and_plates_2026-12-30/01_WHAT_WAS_TRIED.md#trust-check-on-the-cpu-model)).
-- OPEN: no mesh route yet for a curved start or for thin plates. The pinned mesher stops with prohibited facet pairs.
-
-## 2026-12-30 16:20 ET - Lensguide research
-
-- CLOSED: throat insert. Ceiling test run on the CPU, then the owner chose the whole device ([handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md)).
-- OPEN, owner, not urgent: two papers could not be read by an agent (AES 21894, IOA 2024). The Salford dissertation and AES 22300 came from the owner and are read.
-- OPEN, owner: the GP Acoustics patent is live in the US, UK, Japan and China, and Europe announced a grant on 2026-12-04. Ask a patent lawyer before an insert of this kind is shared or sold.
-- OPEN: when PR 97 merges, add to its KH-053 that it holds for one open surface, not for thin channels ([KH-060](knowledge/claims/KH-060_two_wall_fields_give_1p_in_thin_channels.md)).
-- CLOSED: was the R5 cap result a sign mistake? No ([KH-061](knowledge/claims/KH-061_convex_exit_front_narrows_in_slow_throat.md)).
-
-## 2026-12-29 01:30 ET - Handle lines and the diagonal
-
-- OPEN: `record_handles_v1` and `record_handles_lip_v1` keep their diagonal at 45 degrees, so it misses the corner whenever H and V differ. Moving the point is not enough, the blend must be stretched ([guide](knowledge/typologies/handle_lines_guide.md)).
-- OPEN: `home_w1_12k7_v1` hears only H and V. The working FAV-013 wobbles +-5.1 deg at 40 degrees around the axis; the search guard listens at 45 and allows 5.
 
 ## 2026-12-29 00:55 ET - Wave first, wall second, 3D
 
@@ -179,6 +181,12 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN, owner, only if the wave fit is wanted in the project itself: hard rule 2 (no own solver or Green's function) would need an amendment.
 - NOTE: the HF18K plan put gradients off because they need solver derivatives. For rigid walls two surface pressures are enough (checked on round horns).
 
+## 2026-12-27 19:55 ET - Small SAWMOD or multiple-entry horn
+
+- OPEN, owner: which route, true small SAWMOD, two-way with ported 6.5s, or his module with 6.5s in the bays ([compare](handoffs/meh_method_2026-12-27/README.md#5-making-it-smaller-what-the-owner-asked-for)). MEH design work has been paused since 2026-11-12 and needs a go.
+- OPEN: at 65 % the throat is 16.5 mm, too small for a dome or a 1-inch driver, and a 6.5-inch frame does not fit the scaled box. A new throat with ports about 35 mm away is unstudied.
+- OPEN: slot-loaded bays on a wall are unsolved.
+
 ## 2026-12-27 14:05 ET - One-surface speaker: handed over
 
 - ANSWERED: does the better woofer match give a better complete speaker? Side to side yes (wobble ±6.7 to ±4.0 degrees with a filter tuned for the beam). Up and down no ([report](handoffs/one_surface_speaker_2026-12-27/05_REPORT.md)).
@@ -188,6 +196,13 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN: box air, port and motors on `main` need an inside mesh for our skin, as a half model. Not built. The method is known: Boundary Lab's SAWMOD example solves here, and HornFab pull request 96 builds one in code.
 - OPEN: the beam filters run the compression driver to about 570 Hz with a 2nd-order slope. Travel not checked, driver values guessed.
 - OPEN: 57 mm deep, the woofer guide lets the woofer's beam jump from 78 to 114 degrees near 1.5 kHz.
+
+## 2026-12-27 13:55 ET - SAWMOD Rev 1.03
+
+- CLOSED: the SAWMOD horns used guessed mouth and knuckle sizes. Replaced by the author's values ([dossier](research/typologies/SAWMOD_REV103_2026-12-27.md)). November results on the old ones do not describe the real horn.
+- OPEN, owner: run `tools\cad\sawmod.py all` on the PC and solve on the graphics card ([steps](handoffs/sawmod_2026-12-27/README.md)).
+- OPEN, owner: the SAWMOD whitepaper PDF has been in this public repo since November. His page allows personal use and says nothing about republishing.
+- OPEN: delays, levels and EQ for the Rev 1.03 box; the diyAudio thread could not be read by us.
 
 ## 2026-12-27 13:05 ET - One-surface speaker: score replay, other horns
 
@@ -210,19 +225,6 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN: `0523bad3409d`, the proposed host, was never solved above 8 kHz or checked against the owner's shape rules. The HF1440's depth is not in our files, and only 117 mm is left behind that horn.
 - OPEN: `L_spk` differs by about 0.08 between good speakers. The listening model behind it misses by 0.8. Do not rank good speakers by it.
 - OPEN: at 300 mm spacing the 12PR300 frame reaches 11 mm under the horn's lip, at 250 mm about 61 mm. The woofer needs rear mounting.
-
-## 2026-12-27 19:55 ET - Small SAWMOD or multiple-entry horn
-
-- OPEN, owner: which route, true small SAWMOD, two-way with ported 6.5s, or his module with 6.5s in the bays ([compare](handoffs/meh_method_2026-12-27/README.md#5-making-it-smaller-what-the-owner-asked-for)). MEH design work has been paused since 2026-11-12 and needs a go.
-- OPEN: at 65 % the throat is 16.5 mm, too small for a dome or a 1-inch driver, and a 6.5-inch frame does not fit the scaled box. A new throat with ports about 35 mm away is unstudied.
-- OPEN: slot-loaded bays on a wall are unsolved.
-
-## 2026-12-27 13:55 ET - SAWMOD Rev 1.03
-
-- CLOSED: the SAWMOD horns used guessed mouth and knuckle sizes. Replaced by the author's values ([dossier](research/typologies/SAWMOD_REV103_2026-12-27.md)). November results on the old ones do not describe the real horn.
-- OPEN, owner: run `tools\cad\sawmod.py all` on the PC and solve on the graphics card ([steps](handoffs/sawmod_2026-12-27/README.md)).
-- OPEN, owner: the SAWMOD whitepaper PDF has been in this public repo since November. His page allows personal use and says nothing about republishing.
-- OPEN: delays, levels and EQ for the Rev 1.03 box; the diyAudio thread could not be read by us.
 
 ## 2026-12-27 03:05 ET - FAV-013 handles, wider limits
 
