@@ -2,6 +2,10 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-31 20:15 ET - Waveshaper handoff points to main
+
+- Pull request 99 is on `main`, with 95 to 98. The waveshaper and plates pages still named the old branch and a script that was replaced. Corrected. Their 330 mm and 700 Hz are marked as start values. Words only, no solve, no code.
+
 ## 2026-12-31 20:00 ET - New first job: how to choose spacing, crossover and delay together
 
 - Owner: agents lock the crossover and guess the spacing although the project has tools for this. Correct. No list named them. Closest is `crossover_map.py` of 14 December: horn, box, spacing, position and crossover in one map, 126 of 134 verdicts right against real solves.

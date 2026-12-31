@@ -1,7 +1,7 @@
 # Waveshaper and plates
 
 **Updated 2026-12-31, evening. GO: the owner wants the next agent to start optimizing this and set it up as a two-way with a 12-inch.** The whole assembly is drawn, the papers are read, the tools are tested. Nothing is optimized or solved as a whole yet.
-**Parent integrator:** the agent thread that takes this over. It alone commits and pushes. This work sits on branch `claude/optimistic-euler-oj4max` (draft PR 98), not on `main`.
+**Parent integrator:** the agent thread that takes this over. It alone commits and pushes. **On `main` since 31 December** (PR 98, merged with 99). Start from the latest `main`, not from the old branch.
 
 ![The whole assembly, labelled](figures/assembly_labelled.png)
 
@@ -104,7 +104,7 @@ Work with the leans, marked "not confirmed". Ask when a picture goes to the owne
 ```text
 Continue the waveguide work in the Hornfab repo. Goal: optimize it and set it up as a two-way with a 12-inch.
 
-First: git fetch origin claude/optimistic-euler-oj4max and work from that branch (draft PR 98, not merged).
+First: start from the latest main and make your own branch. Older branch names in the pages are history.
 Read in docs/handoffs/waveshaper_and_plates_2026-12-30/: README.md, 07_TWO_WAY.md, 08_ASSUMPTIONS.md, 04_PLAN.md,
 05_LOOP_PAPER_2023.md, 03_DISSERTATION_FINDINGS.md. Look at the three assembly pictures in figures/.
 Set up as 06_VERIFY_AND_CONTINUE.md and the Tools section of 07 say, and reproduce the baseline numbers.
@@ -112,6 +112,8 @@ Set up as 06_VERIFY_AND_CONTINUE.md and the Tools section of 07 say, and reprodu
 The whole assembly is: driver, nose, waveshaper (rippled core in a rippled shell), slot, corrugated plates, walls and
 mouth, 12-inch below. Never leave a part out, and say so if a picture shows only some of them.
 Rules: horn edge flush with or behind the box front, woofer in the open, delay recalculated whenever the horn moves.
+Spacing and crossover are not locked: 330 mm and 700 Hz are start values. A second job looks for the right way to choose
+them: docs/handoffs/shape_tuning_roadmap_2026-12-31/06_FIND_THE_WORKFLOW.md. Read it before step 5.
 Working answers, not confirmed by me: slot curved 95 mm, plates stay if they win on beam or driver load, 1.4-inch round exit.
 
 Follow the workflow in 07, starting with step 1, the driver load of the whole chain. Then the waveshaper.
