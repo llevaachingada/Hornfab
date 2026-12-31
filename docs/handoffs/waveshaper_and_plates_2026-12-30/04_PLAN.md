@@ -1,13 +1,13 @@
 # Plan: one loop, two parts, one joint
 
-**PROPOSED 2026-12-30, revised 2026-12-31 after the 2023 paper. Waits for the owner's OK.** Built on [MacDonald's dissertation](03_DISSERTATION_FINDINGS.md), [Celestion's 2023 paper](05_LOOP_PAPER_2023.md) and [our rebuild](../../evidence/macdonald_method_checks_2026-12-30/README.md). To check it: [06_VERIFY_AND_CONTINUE](06_VERIFY_AND_CONTINUE.md).
+**GO, 2026-12-31: the owner wants the next agent to start optimizing and set it up as a two-way.** They were shown the whole assembly and asked for two changes, both done: horn edge flush with the box, delay that follows the geometry. No answer on record yet to decisions 1 to 3 below. Work with my leans, marked "not confirmed", and show the picture after steps 2, 3 and 6 of the [two-way workflow](07_TWO_WAY.md#workflow), which now leads. This page has the detail for the waveshaper and the plates. Built on [MacDonald's dissertation](03_DISSERTATION_FINDINGS.md), [Celestion's 2023 paper](05_LOOP_PAPER_2023.md) and [our rebuild](../../evidence/macdonald_method_checks_2026-12-30/README.md). To check it: [06_VERIFY_AND_CONTINUE](06_VERIFY_AND_CONTINUE.md).
 **Parent integrator:** the agent thread that takes this over. It alone commits and pushes.
 
 ![First pass at our size](../../evidence/macdonald_method_checks_2026-12-30/figures/first_pass.png)
 
 ## In ten lines
 
-1. **You** say yes to the picture and to the slot: 95 mm tall on a 50 degree arc, at most 15 mm wide.
+1. Slot: 95 mm tall on a 50 degree arc, at most 15 mm wide (not confirmed). **Load of the whole chain first,** [step 1 there](07_TWO_WAY.md#workflow).
 2. **Waveshaper as a thin sheet.** Area law first, driver to mouth, with a one-dimensional model. Then the smooth shape, then ripples. A few hundred tries.
 3. **Find the ripple length** that gets the slot even within 2 dB and 1 mm: sweep depth and count, then 5 to 8 rounds of his loop.
 4. **Real gap in 3D**, 40 or more frequencies. You see a to-scale cut.
@@ -16,7 +16,7 @@
 7. **Join** the waveshaper with short 80 x 50 walls, plates only if they earned it.
 8. **Horn walls and mouth** around it in the project's own solver, then the 12-inch.
 9. **Print the waveshaper alone.** Measure just outside the slot.
-10. After 4, 6 and 8 I stop, show pictures and numbers, and wait.
+10. After 4, 6 and 8: stop, show pictures and numbers, wait.
 
 ## Decisions for you
 

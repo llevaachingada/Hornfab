@@ -2,6 +2,15 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-31 18:20 ET - Waveshaper two-way
+
+- OPEN: the whole assembly has never been solved. Beam, load and crossover of our own horn are unknown ([five tests to do first](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md#test-these-five-first)).
+- OPEN: two yardsticks disagree on the crossover of B1 over the 12-inch, 440 against 700 Hz ([table](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md#the-numbers-to-beat-horn-b1-over-the-12-inch)).
+- OPEN: `place.py` of pull request 97 puts horns 30 to 105 mm ahead of the box, which the owner no longer wants for this speaker.
+- BUG: `tools/bassbox.py --driver` can't find the 12-inch woofers, they live in `examples/systems/driver_ts`. Way round in the [tool table](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md#tools).
+- NOTE: `phase_delay_tau` in `speaker_score.py` includes the quarter-turn of an ideal constant-acceleration source. Without making both ways flat first it gives 0.23 ms for B1 instead of 0.49.
+- ASK THE OWNER: does "horn edge not ahead of the box" hold for other horns over a woofer too?
+
 ## 2026-12-31 17:45 ET - Waveshaper and plates, after the 2023 paper
 
 - OPEN: without plates the slot seems to load the driver very little below 2 kHz (0.10 at 800 Hz, one rough run). Check it on the full assembly, not on bare walls.

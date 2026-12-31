@@ -495,6 +495,8 @@ routes:
     out_of_corpus_evidence:
       - "system_runs/system/crossover_study_2026-11-30/crossover_study_case-*.json"
       - "docs/handoffs/HORN_WOOFER_SCIENTIFIC_CORRECTION_2026-12-01.md"
+      - "docs/handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md"
+      - "docs/knowledge/claims/KH-068_woofer_delay_is_the_horn_path.md"
 
   - id: driver_nonlinear_and_hom_limits
     question: >

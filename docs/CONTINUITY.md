@@ -2,6 +2,15 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-31 18:20 ET - Whole assembly drawn, two-way baseline, assumptions with tests
+
+- Owner said yes to dropping the bare-wall test and drawing the full assembly, then to saving everything for a fresh agent. `slot_horn.py` is removed, it is in commit `c7f59f23`.
+- [Assembly pictures and two-way page](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md): driver, nose, waveshaper, slot, 16 rippled plates, walls, mouth, 12-inch below. First-pass sizes, not solved as a whole. Shape checker: no warnings.
+- Owner's corrections, both in: horn edge flush with the box, delay recalculated when the horn moves. New owner rule in [AGENTS.md](../AGENTS.md).
+- Spacing 300 to 340 mm near 700 Hz, 330 on today's box. Woofer delay about 0.65 ms plus the driver's own path. Rule checked on five solved speakers ([KH-068](knowledge/claims/KH-068_woofer_delay_is_the_horn_path.md)).
+- Existing two-way tools found and run, on `main` and in pull requests 97 and 99. The whole-speaker score wants B1 crossed at 440 Hz, the up-and-down beam at 700.
+- [Every assumption with a test](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md). Owner's go to optimize recorded in the plan. **Next: step 1 of the workflow, driver load of the whole chain.**
+
 ## 2026-12-31 18:15 ET - Two-way report started, side test parked
 
 - Paused by the owner. The two-way report is not written yet. A bare-wall side test (slot plus plain walls, no waveshaper, no plates) was started without asking and stopped: `slot_horn.py` in the handoff's scripts, parked.

@@ -7,7 +7,7 @@
 | Job | Do | Do not |
 |---|---|---|
 | **Verify** | Try to break the claims below. Report PASS, FAIL or NOT TESTED for each, with your own number | Fix things quietly. Reuse `sheet.py` as your proof |
-| **Continue** | [04_PLAN](04_PLAN.md) steps 2 to 4, once the owner has said yes | Start before the owner's yes. Rank against horn B1 above 11 kHz |
+| **Continue** | [Two-way workflow](07_TWO_WAY.md#workflow) from step 0. The owner said go on 2026-12-31 | Skip the picture stops. Rank against horn B1 above 11 kHz |
 
 ## Ten minutes to a working setup
 
@@ -18,9 +18,11 @@ env/bin/python docs/evidence/macdonald_method_checks_2026-12-30/scripts/verify.p
 env/bin/python docs/evidence/macdonald_method_checks_2026-12-30/scripts/run_all.py    # about 5 minutes, rewrites results/, git diff should stay empty
 ```
 
-Tested on 2026-12-31 from a fresh clone with a fresh environment: every run passed and the numbers were identical. `scratch/` is git-ignored, put your environment there. Not needed for this: GPU, project `.venv`, PR 97. The horn solver for step 8 is a separate setup: [run it again](01_WHAT_WAS_TRIED.md#run-it-again).
+Tested on 2026-12-31 from a fresh clone with a fresh environment: every run passed and the numbers were identical. `scratch/` is git-ignored, put your environment there. Not needed for this: GPU, project `.venv`, PR 97. For the two-way numbers and tools: [setup in 07](07_TWO_WAY.md#tools). The horn solver for step 8 is a separate setup: [run it again](01_WHAT_WAS_TRIED.md#run-it-again).
 
 **Papers, Celestion's pictures and every key chart** are in the [library](library/README.md), 2 PDFs and 45 pictures.
+
+**All assumptions, not only the eight below:** [08_ASSUMPTIONS](08_ASSUMPTIONS.md), with the five to test first.
 
 ## What is claimed, and how to test it without my code
 
@@ -52,6 +54,8 @@ Tested on 2026-12-31 from a fresh clone with a fresh environment: every run pass
 - Ten frequencies hid a 4.9 dB peak. Then 40 gave 3.1 dB where 121 give 3.5. Use 100 or more before you quote a worst case.
 - A kink in the drawing grid looked like a fault in his method. Compare with a known answer first: `verify.py known`.
 - Said a curved slot is four times easier. It is not, see claim 6.
+- Started a side test on bare walls without telling the owner, and showed its shape. It looked nothing like the assembly. Say what a picture is before you show it.
+- Compared spacings with the delay silently assumed right. Say the delay.
 
 ## Paste this to a verifying agent
 
@@ -60,15 +64,18 @@ Verify a plan in the Hornfab repo. Do not continue the work and do not fix anyth
 
 git fetch origin claude/optimistic-euler-oj4max, work from that branch (draft PR 98).
 Read docs/handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md, then 04_PLAN.md,
-03_DISSERTATION_FINDINGS.md and 05_LOOP_PAPER_2023.md in the same folder. Both papers are in the library folder there.
+03_DISSERTATION_FINDINGS.md, 05_LOOP_PAPER_2023.md, 07_TWO_WAY.md and 08_ASSUMPTIONS.md in the same folder.
+Both papers are in the library folder there.
 
 1. Run verify.py, then test claims 1 to 8 your own way, without sheet.py as proof. Claims 3, 5 and 7 matter most.
-2. Compare the findings pages with the papers: page numbers, quotes, numbers, anything left out.
-3. Say what is wrong or missing in the plan, and which step you would change.
+2. Test the assumptions in 08, the five at the top first. Rerun spacing_sweep.py and delay_check.py, then check
+   spacing and delay your own way.
+3. Compare the findings pages with the papers: page numbers, quotes, numbers, anything left out.
+4. Say what is wrong or missing in the plan and the two-way workflow, and which step you would change.
 
-Answer with a table: claim, PASS / FAIL / NOT TESTED, your number, why. Then your three biggest objections.
+Answer with a table: claim or assumption, PASS / FAIL / NOT TESTED, your number, why. Then your three biggest objections.
 ```
 
 ## Paste this to a continuing agent
 
-The prompt is on the [start page](README.md#paste-this-into-the-new-thread). It needs the owner's answers to the open decisions first.
+The prompt is on the [start page](README.md#paste-this-into-the-new-thread). The owner's go of 2026-12-31 is enough to start.
