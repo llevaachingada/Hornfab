@@ -237,7 +237,7 @@ concepts:
 
   - id: thin_channel_phase_plug
     label: Thin-channel / phase-plug / corrugated lens
-    aliases: ["ESP", "phase plug", "corrugated lens", "annular channel", "thin domain"]
+    aliases: ["ESP", "phase plug", "corrugated lens", "annular channel", "thin domain", "Lensguide", "waveshaper", "Planar eXit", "stretch and flare metrics"]
     tags: [construction, physical_mechanism, source]
     provenance: exact_published
     definition: >
@@ -247,10 +247,12 @@ concepts:
       - "phase-plug channel model == horn wall corrugation"
       - "mouth ripple/ridge geometry == fore-aft corrugation"
       - "thin-domain metric == a generic open-horn directivity law"
+      - "convex front at the driver exit == front carried in thin channels to the end of the turn"
+      - "one-parameter wave == any constant-directivity wave (a cylindrical one controls one plane only)"
     code_anchors:
       - {path: hornlab_search/driver/compression.py, symbol: "short lossless channels / phase_plug_model"}
       - {path: hornlab_search/driver/coupling.py, symbol: phase_plug_model}
-    claims: [KH-010]
+    claims: [KH-010, KH-060, KH-061, KH-062, KH-063, KH-064, KH-065, KH-066, KH-067]
 
   - id: dome_vs_compression_driver
     label: Dome radiator vs compression driver vs "bullet"

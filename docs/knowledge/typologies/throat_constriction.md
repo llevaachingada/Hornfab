@@ -73,6 +73,8 @@ The older R-OSSE knobs are coupled: side-wall angle also moves depth, lip and th
 
 **Longer throat** [published by the ATH author, not checked here]: a gently opening extension of about 100 mm between a 1-inch driver and a 1.4-inch horn raised throat resistance about ten times near 700 Hz (simulated) and gave a clear measured low-end gain, with **no change in directivity**. High-frequency width is set by the size at the end of the extension. See KH-049.
 
+**Where the wall turns matters as much as how narrow it gets** [calculated, 2026-12-30]: the wave has to be bent where the wall turns, and the path difference it needs there is half width x tan(half angle / 2). So turn early, at the waist [inferred]. Curving the source at the driver does not replace this and narrowed our R5 horn by 14 degrees at 12.7 kHz ([KH-061](../claims/KH-061_convex_exit_front_narrows_in_slow_throat.md), [research](../../research/typologies/lensguide_1p_2026-12-30/README.md)).
+
 **Against:**
 - Deep early waist: the vertical beam collapses, then balloons (KH-025, KH-042).
 - First seven solved true-pinch 1-inch horns, figures for the first five [measured, 8 solves each, not converged]: horizontal only 57-65 degrees at 12.7 kHz against 69 for our best **unpinched** horn (`88a8041e88b8`); vertical 72-100 degrees at 16 kHz; loading at 900 Hz 0.16-0.28 against 0.26. See KH-047.

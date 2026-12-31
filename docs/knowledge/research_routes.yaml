@@ -293,15 +293,15 @@ routes:
   - id: thin_channel_esp
     question: "A thin-channel / ESP / phase-plug / corrugated-lens request: does the open-horn law even apply?"
     triggers:
-      terms: ["ESP", "phase plug", "corrugated", "lens", "thin channel", "slot", "annular channel", "waveguide channel"]
-      symptoms: ["channel resonance", "path-length equalisation"]
+      terms: ["ESP", "phase plug", "corrugated", "lens", "thin channel", "slot", "annular channel", "waveguide channel", "Lensguide", "waveshaper", "single-parameter wave", "1P wave", "throat insert"]
+      symptoms: ["channel resonance", "path-length equalisation", "convex wavefront at the driver exit"]
     required_evidence:
       - "the confined-domain assumption stated explicitly (channel length, clearance, reference plane)"
       - "mode cut-on and geometry source/excitation separated"
       - "evidence that a thin-domain metric is not being extrapolated to an open horn"
-    required_source_ids: [SRC-GP-GB2588142A, SRC-GP-US11626098B2, SRC-AES-22300]
-    contrary_source_ids: []
-    historical_source_ids: [SRC-SALFORD-1318281]
+    required_source_ids: [SRC-GP-GB2588142A, SRC-GP-US11626098B2, SRC-SALFORD-1319650, SRC-AES-22300, SRC-PUTLAND-TEL01546159]
+    contrary_source_ids: [SRC-HARMAN-US20260149917A1]
+    historical_source_ids: [SRC-SALFORD-1318281, SRC-AES-21894, SRC-IOA-24004, SRC-WEYANT-FR2890481A1, SRC-HARMAN-US10382860B2, SRC-HEIL-US5163167A]
     code_anchors:
       - {path: hornlab_search/driver/compression.py, symbol: "short lossless channels / phase_plug_model"}
       - {path: hornlab_search/driver/coupling.py, symbol: phase_plug_model}
@@ -311,9 +311,11 @@ routes:
       - "mouth ridge/ripple == fore-aft corrugation"
       - "thin-domain metric == generic open-horn directivity law"
       - "ESP == a symbol that exists in this repo (it does not)"
-    next_step: "State the domain first. If the request is an open horn, this route does not apply; if it is a confined channel, the thin-domain caveats bind."
+      - "a convex front at the driver exit == a front carried in thin channels (KH-061, KH-062)"
+      - "a vendor claim about Lensguide == measured data (none is published)"
+    next_step: "State the domain first. If the request is an open horn, this route does not apply; if it is a confined channel, the thin-domain caveats bind. Then read docs/research/typologies/lensguide_1p_2026-12-30/README.md, and to design a part docs/handoffs/waveshaper_and_plates_2026-12-30/README.md."
     coverage: partial
-    coverage_note: "GP Acoustics patent family is absent locally; only the driver-side channel code and the mouth-ripple note are available."
+    coverage_note: "Dossier and CPU checks exist (2026-12-30). The GP Acoustics patent text was read, but its drawings are not in this checkout; MacDonald's dissertation was read in full and its method rebuilt (docs/evidence/macdonald_method_checks_2026-12-30), the makers' 2023 paper was read in full too, the 2022 and 2024 ones are at abstract level. 3D interior solves of a waveshaper exist, no measurement."
     authorization: none
     out_of_corpus_evidence:
       - "docs/evidence (no local thin-channel measurement found)"
@@ -523,6 +525,8 @@ routes:
     out_of_corpus_evidence:
       - "system_runs/system/crossover_study_2026-11-30/crossover_study_case-*.json"
       - "docs/handoffs/HORN_WOOFER_SCIENTIFIC_CORRECTION_2026-12-01.md"
+      - "docs/handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md"
+      - "docs/knowledge/claims/KH-068_woofer_delay_is_the_horn_path.md"
 
   - id: driver_nonlinear_and_hom_limits
     question: >

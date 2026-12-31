@@ -117,6 +117,46 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN: on one surface the better sum comes with a worse match of horn and woofer one by one, so the match score of the two-way work would rank these bodies the other way round.
 - NOTE: Meyer Sound's US8406445 (2013) covers a horn and woofer whose crossover controls the vertical beam. Check before selling anything like this.
 
+## 2026-12-31 18:20 ET - Waveshaper two-way
+
+- OPEN: the whole assembly has never been solved. Beam, load and crossover of our own horn are unknown ([five tests to do first](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md#test-these-five-first)).
+- OPEN: two yardsticks disagree on the crossover of B1 over the 12-inch, 440 against 700 Hz ([table](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md#the-numbers-to-beat-horn-b1-over-the-12-inch)).
+- OPEN: `place.py` of pull request 97 puts horns 30 to 105 mm ahead of the box, which the owner no longer wants for this speaker.
+- BUG: `tools/bassbox.py --driver` can't find the 12-inch woofers, they live in `examples/systems/driver_ts`. Way round in the [tool table](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md#tools).
+- NOTE: `phase_delay_tau` in `speaker_score.py` includes the quarter-turn of an ideal constant-acceleration source. Without making both ways flat first it gives 0.23 ms for B1 instead of 0.49.
+- ASK THE OWNER: does "horn edge not ahead of the box" hold for other horns over a woofer too?
+
+## 2026-12-31 17:45 ET - Waveshaper and plates, after the 2023 paper
+
+- OPEN: without plates the slot seems to load the driver very little below 2 kHz (0.10 at 800 Hz, one rough run). Check it on the full assembly, not on bare walls.
+- NOTE: the [library](handoffs/waveshaper_and_plates_2026-12-30/library/README.md) holds third-party files in a public repo, by the owner's decision. If a rights holder objects, they must be removed from the history too.
+- OPEN: nobody has shown more than 12 to 13 kHz with this kind of device, our goal is 16 ([KH-067](knowledge/claims/KH-067_makers_own_limit_is_half_wave_in_channel.md)).
+- OPEN: the repeat loop stalls on our shape after round 2. Averaging rule, shape family or ripple length ([table](handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md#the-loop)).
+- OPEN: driver load without plates, not modelled yet. The 2023 paper shows it can be poor.
+- OPEN: no independent check by a second agent yet. Everything runs through one code base ([where to attack](handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md#where-i-would-attack-first)).
+
+## 2026-12-30 21:45 ET - Waveshaper and plates, after the dissertation
+
+- OPEN, owner: OK for the [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), curved slot, "no plates" as a fair outcome, driver.
+- OPEN: at the top and bottom seam the ripples push the two halves of the waveshaper into each other. MacDonald's model leaves this out too ([plan, holes](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md#known-holes-and-risks)).
+- OPEN: the nose from a 36 mm round exit to the ring. Not in the dissertation, first ring mode at 11.6 kHz.
+- OPEN: evenly spaced ripples reflect like a grating, load 0.64 at 10 kHz with 5 ripples. Uneven spacing helps a little.
+- OPEN: is the plate part needed from a slot of 15 mm or less? Flat model says no ([KH-066](knowledge/claims/KH-066_narrow_slot_needs_no_plates_for_80_degrees.md)), 3D test is plan step 6.
+
+## 2026-12-30 18:55 ET - Waveshaper and plates
+
+- MOVED UP: slot shape, driver, make or buy.
+- OPEN: horn B1 at 12.7 kHz, 61 degrees in the CPU model against 70 in the GPU archive. Not cured by a finer throat. No ranking against B1 above 11 kHz until it is ([check](handoffs/waveshaper_and_plates_2026-12-30/01_WHAT_WAS_TRIED.md#trust-check-on-the-cpu-model)).
+- OPEN: no mesh route yet for a curved start or for thin plates. The pinned mesher stops with prohibited facet pairs.
+
+## 2026-12-30 16:20 ET - Lensguide research
+
+- CLOSED: throat insert. Ceiling test run on the CPU, then the owner chose the whole device ([handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md)).
+- OPEN, owner, not urgent: two papers could not be read by an agent (AES 21894, IOA 2024). The Salford dissertation and AES 22300 came from the owner and are read.
+- OPEN, owner: the GP Acoustics patent is live in the US, UK, Japan and China, and Europe announced a grant on 2026-12-04. Ask a patent lawyer before an insert of this kind is shared or sold.
+- OPEN: when PR 97 merges, add to its KH-053 that it holds for one open surface, not for thin channels ([KH-060](knowledge/claims/KH-060_two_wall_fields_give_1p_in_thin_channels.md)).
+- CLOSED: was the R5 cap result a sign mistake? No ([KH-061](knowledge/claims/KH-061_convex_exit_front_narrows_in_slow_throat.md)).
+
 ## 2026-12-29 01:30 ET - Handle lines and the diagonal
 
 - OPEN: `record_handles_v1` and `record_handles_lip_v1` keep their diagonal at 45 degrees, so it misses the corner whenever H and V differ. Moving the point is not enough, the blend must be stretched ([guide](knowledge/typologies/handle_lines_guide.md)).

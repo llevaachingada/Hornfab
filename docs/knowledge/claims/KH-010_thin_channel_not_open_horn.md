@@ -26,6 +26,10 @@ evidence:
   - relation: qualifies
     ref: docs/knowledge/research_routes.yaml
     locator: "route thin_channel_esp, coverage: partial"
+  - relation: supports
+    ref: docs/evidence/lensguide_checks_2026-12-30/README.md
+    locator: "checks 10 and 11"
+    note: "[calculated against stored solves] two thin-channel style metrics tried on open horns, neither ranks them (KH-063)"
 review: {by: parent, on: 2026-12-01, level: not_independently_checked}
 code_anchors:
   - {path: hornlab_search/driver/compression.py, symbol: phase_plug_model}
@@ -46,6 +50,8 @@ named separately, and a stated clearance and reference plane are prerequisites, 
 
 ## Limit
 
-The GP Acoustics patent family is **absent from this checkout**, so no construction detail, figure
-or numeric example from it may be quoted here. This claim records a category boundary, not a
-patent finding.
+This claim records a category boundary, not a patent finding.
+
+**Updated 2026-12-30:** the patent text has now been read in full. Its construction, numbers and limits are in the
+[Lensguide dossier](../../research/typologies/lensguide_1p_2026-12-30/README.md), with locators. The drawings are still not stored
+here. The boundary above held up when it was tested ([KH-063](KH-063_cheap_launch_metrics_do_not_rank_open_horns.md)).

@@ -354,7 +354,7 @@ unavailable:
 
   - target: {kind: route, id: thin_channel_esp}
     what: "local thin-channel / ESP evidence"
-    reason: "no local thin-channel measurement exists and the GP Acoustics family is absent locally (route coverage_note says the same); nothing to join."
+    reason: "no local thin-channel solve or measurement exists; the 2026-12-30 checks (docs/evidence/lensguide_checks_2026-12-30) are calculations outside M1 (route coverage_note says the same); nothing to join."
 
   - target: {kind: route, id: dome_bullet_tweeter}
     what: "local dome/bullet measurement"

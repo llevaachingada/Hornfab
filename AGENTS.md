@@ -90,6 +90,16 @@ together for the best complete speaker: give every horn-plus-woofer combination 
 crossover picked the wrong horns for a whole day ([what happened](docs/evidence/free_dsp_2026-12-29/README.md)). Tool: `system_best.py` of the
 [two-way handoff](docs/handoffs/two_way_six_2026-12-29/README.md). Say which compression driver a crossover needs, and what its maker rates it for.
 
+## OWNER RULE: horn edge not ahead of the box, delay follows the geometry (2026-12-31)
+
+Owner, on the [waveshaper two-way](docs/handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md): "the horn edge should not sit ahead of the box", and moving the horn
+"forward and backwards relative to the woofer" means "we need to adjust the delay to compensate for that properly".
+
+- **New layouts of that speaker:** the horn's front edge is flush with or behind the front of the box. For this speaker it wins over the 2026-12-14 amendment, which
+  lets a horn hang in front. Whether it also covers other horns over a woofer: ask the owner.
+- **Every layout, picture and comparison states the delay.** Move the horn, change the delay: 10 mm is 0.03 ms. Start from the sound path inside the horn, then fine-tune
+  on the solved or measured phase ([rule and check](docs/knowledge/claims/KH-068_woofer_delay_is_the_horn_path.md)). Never compare positions with an uncorrected delay.
+
 ## Owner amendment 2026-12-14: Home beamwidth screening
 
 For new Home shortlists, use **about 5° RMS per plane as a soft reference**. Report H and V separately in

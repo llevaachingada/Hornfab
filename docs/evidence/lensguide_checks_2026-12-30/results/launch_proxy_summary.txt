@@ -1,0 +1,8 @@
+H     8 kHz n79 | round model r0.08 bias+7 sd21 median miss 18 | KH-048 rule r0.40 bias+10 sd20 median miss 5
+H    10 kHz n79 | round model r0.08 bias+11 sd22 median miss 21 | KH-048 rule r0.11 bias+8 sd22 median miss 7
+H  12.7 kHz n79 | round model r-0.28 bias+13 sd26 median miss 23 | KH-048 rule r0.61 bias+2 sd14 median miss 9
+H    16 kHz n79 | round model r-0.10 bias+13 sd25 median miss 23 | KH-048 rule r0.53 bias-3 sd13 median miss 9
+V     8 kHz n79 | round model r0.57 bias+10 sd10 median miss 10 | KH-048 rule r0.19 bias+1 sd9 median miss 5
+V    10 kHz n79 | round model r0.66 bias+11 sd9 median miss 11 | KH-048 rule r0.36 bias-2 sd9 median miss 6
+V  12.7 kHz n79 | round model r0.41 bias+11 sd12 median miss 12 | KH-048 rule r0.45 bias-6 sd9 median miss 7
+V    16 kHz n79 | round model r0.23 bias-8 sd18 median miss 14 | KH-048 rule r0.17 bias-19 sd17 median miss 19

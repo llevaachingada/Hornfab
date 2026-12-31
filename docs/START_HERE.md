@@ -36,6 +36,8 @@ or heuristic across typologies.
 | Find the canonical validation interpreter / provisioning state | [handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md](handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md) |
 | Find a tool or exact command | [TOOLS.md](TOOLS.md) |
 | Find the code behind a concept | [CODE_MAP.md](CODE_MAP.md) |
+| Understand Lensguide, 1P waves, corrugated channels, or a curved front at the driver | [Lensguide research](research/typologies/lensguide_1p_2026-12-30/README.md) |
+| Design or research a waveshaper with rippled plates (Celestion type), or set it up over a 12-inch | [Handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md), [two-way: spacing, delay, tools, workflow](handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md), [assumptions](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md), [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), [verify or continue it](handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md) |
 | Find a guide | [INDEX.md](INDEX.md), section “Guides” |
 | Integrate QD shortlists into the GUI / reuse GUI seams | [QD GUI map (2026-12-22)](handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md), then [runbook](handoffs/qd_gui_integration_2026-12-17/00_RUNBOOK.md) + [design](handoffs/qd_gui_integration_2026-12-17/01_DESIGN.md) |
 | Work with Boundary Lab, the main window | [The link: install, use, contract](guides/BOUNDARY_LAB_LINK.md). Which tool owns a job: [what each tool has](handoffs/boundary_lab_integration_2026-12-25/02_WHAT_EACH_TOOL_HAS.md) |

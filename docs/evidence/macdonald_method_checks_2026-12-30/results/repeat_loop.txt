@@ -1,0 +1,37 @@
+60 frequencies from 2 to 20 kHz, thin sheet. Stretch error against round 1, averaged over one ripple
+bend n6 round 1 | stretch error 0.0 dB | to 16k worst 11.6 dB, middle 5.67 dB, path 24.5 mm | to 20k 14.4 dB | gap 1.00 to 1.00, path ratio up to 1.00
+bend n6 round 2 | stretch error -36.4 dB | to 16k worst 2.1 dB, middle 0.49 dB, path 0.7 mm | to 20k 2.1 dB | gap 0.84 to 1.21, path ratio up to 1.60
+bend n6 round 3 | stretch error -44.2 dB | to 16k worst 1.3 dB, middle 0.19 dB, path 0.4 mm | to 20k 1.3 dB | gap 0.84 to 1.21, path ratio up to 1.59
+bend n6 round 4 | stretch error -53.3 dB | to 16k worst 1.1 dB, middle 0.03 dB, path 0.3 mm | to 20k 1.1 dB | gap 0.84 to 1.21, path ratio up to 1.59
+bend n6 round 5 | stretch error -58.8 dB | to 16k worst 1.0 dB, middle 0.01 dB, path 0.3 mm | to 20k 1.0 dB | gap 0.84 to 1.21, path ratio up to 1.59
+bend n6 round 6 | stretch error -61.1 dB | to 16k worst 1.0 dB, middle 0.02 dB, path 0.3 mm | to 20k 1.0 dB | gap 0.84 to 1.21, path ratio up to 1.59
+ours lead 0 n4 round 1 | stretch error 0.0 dB | to 16k worst 10.8 dB, middle 2.04 dB, path 5.6 mm | to 20k 11.1 dB | gap 1.00 to 1.00, path ratio up to 1.00
+ours lead 0 n4 round 2 | stretch error -23.4 dB | to 16k worst 3.6 dB, middle 0.15 dB, path 1.2 mm | to 20k 3.6 dB | gap 0.90 to 1.06, path ratio up to 1.19
+ours lead 0 n4 round 3 | stretch error -26.3 dB | to 16k worst 3.8 dB, middle 0.11 dB, path 1.3 mm | to 20k 3.8 dB | gap 0.90 to 1.06, path ratio up to 1.17
+ours lead 0 n4 round 4 | stretch error -26.8 dB | to 16k worst 4.1 dB, middle 0.11 dB, path 1.4 mm | to 20k 4.1 dB | gap 0.90 to 1.06, path ratio up to 1.16
+ours lead 0 n4 round 5 | stretch error -26.5 dB | to 16k worst 4.3 dB, middle 0.09 dB, path 1.5 mm | to 20k 4.3 dB | gap 0.90 to 1.06, path ratio up to 1.17
+ours lead 0 n5 round 1 | stretch error 0.0 dB | to 16k worst 10.8 dB, middle 2.04 dB, path 5.6 mm | to 20k 11.1 dB | gap 1.00 to 1.00, path ratio up to 1.00
+ours lead 0 n5 round 2 | stretch error -24.9 dB | to 16k worst 2.0 dB, middle 0.09 dB, path 1.4 mm | to 20k 2.0 dB | gap 0.90 to 1.06, path ratio up to 1.19
+ours lead 0 n5 round 3 | stretch error -27.8 dB | to 16k worst 2.1 dB, middle 0.05 dB, path 1.3 mm | to 20k 2.1 dB | gap 0.90 to 1.06, path ratio up to 1.18
+ours lead 0 n5 round 4 | stretch error -28.5 dB | to 16k worst 2.2 dB, middle 0.08 dB, path 1.4 mm | to 20k 2.2 dB | gap 0.90 to 1.06, path ratio up to 1.17
+ours lead 0 n5 round 5 | stretch error -28.4 dB | to 16k worst 2.3 dB, middle 0.16 dB, path 1.4 mm | to 20k 2.3 dB | gap 0.90 to 1.06, path ratio up to 1.18
+ours lead 0 n6 round 1 | stretch error 0.0 dB | to 16k worst 10.8 dB, middle 2.04 dB, path 5.6 mm | to 20k 11.1 dB | gap 1.00 to 1.00, path ratio up to 1.00
+ours lead 0 n6 round 2 | stretch error -26.3 dB | to 16k worst 1.9 dB, middle 0.05 dB, path 1.1 mm | to 20k 1.9 dB | gap 0.90 to 1.06, path ratio up to 1.19
+ours lead 0 n6 round 3 | stretch error -29.3 dB | to 16k worst 2.0 dB, middle 0.04 dB, path 1.0 mm | to 20k 2.0 dB | gap 0.90 to 1.06, path ratio up to 1.18
+ours lead 0 n6 round 4 | stretch error -30.1 dB | to 16k worst 2.1 dB, middle 0.12 dB, path 1.1 mm | to 20k 2.1 dB | gap 0.90 to 1.06, path ratio up to 1.17
+ours lead 0 n6 round 5 | stretch error -30.1 dB | to 16k worst 2.1 dB, middle 0.19 dB, path 1.1 mm | to 20k 2.1 dB | gap 0.90 to 1.06, path ratio up to 1.18
+ours lead 0 n8 round 1 | stretch error 0.0 dB | to 16k worst 10.8 dB, middle 2.04 dB, path 5.6 mm | to 20k 11.1 dB | gap 1.00 to 1.00, path ratio up to 1.00
+ours lead 0 n8 round 2 | stretch error -28.7 dB | to 16k worst 0.7 dB, middle 0.02 dB, path 0.6 mm | to 20k 1.8 dB | gap 0.90 to 1.06, path ratio up to 1.19
+ours lead 0 n8 round 3 | stretch error -31.8 dB | to 16k worst 0.7 dB, middle 0.07 dB, path 0.6 mm | to 20k 2.0 dB | gap 0.90 to 1.06, path ratio up to 1.18
+ours lead 0 n8 round 4 | stretch error -32.8 dB | to 16k worst 0.6 dB, middle 0.12 dB, path 0.6 mm | to 20k 2.1 dB | gap 0.90 to 1.06, path ratio up to 1.18
+ours lead 0 n8 round 5 | stretch error -32.9 dB | to 16k worst 0.6 dB, middle 0.15 dB, path 0.7 mm | to 20k 2.2 dB | gap 0.90 to 1.06, path ratio up to 1.18
+ours lead 10 n6 round 1 | stretch error 0.0 dB | to 16k worst 11.5 dB, middle 1.93 dB, path 5.5 mm | to 20k 11.5 dB | gap 1.00 to 1.00, path ratio up to 1.00
+ours lead 10 n6 round 2 | stretch error -21.1 dB | to 16k worst 2.1 dB, middle 0.08 dB, path 1.2 mm | to 20k 2.1 dB | gap 0.96 to 1.04, path ratio up to 1.13
+ours lead 10 n6 round 3 | stretch error -27.2 dB | to 16k worst 2.3 dB, middle 0.03 dB, path 1.1 mm | to 20k 2.3 dB | gap 0.96 to 1.03, path ratio up to 1.12
+ours lead 10 n6 round 4 | stretch error -27.2 dB | to 16k worst 2.4 dB, middle 0.04 dB, path 1.2 mm | to 20k 2.4 dB | gap 0.96 to 1.04, path ratio up to 1.13
+ours lead 10 n6 round 5 | stretch error -26.7 dB | to 16k worst 2.5 dB, middle 0.06 dB, path 1.3 mm | to 20k 2.5 dB | gap 0.95 to 1.04, path ratio up to 1.13
+ours lead 20 n8 round 1 | stretch error 0.0 dB | to 16k worst 12.1 dB, middle 1.69 dB, path 5.3 mm | to 20k 12.1 dB | gap 1.00 to 1.00, path ratio up to 1.00
+ours lead 20 n8 round 2 | stretch error -24.6 dB | to 16k worst 2.7 dB, middle 0.02 dB, path 1.1 mm | to 20k 2.7 dB | gap 0.97 to 1.06, path ratio up to 1.13
+ours lead 20 n8 round 3 | stretch error -28.5 dB | to 16k worst 2.8 dB, middle 0.03 dB, path 1.1 mm | to 20k 2.8 dB | gap 0.97 to 1.06, path ratio up to 1.13
+ours lead 20 n8 round 4 | stretch error -28.7 dB | to 16k worst 2.8 dB, middle 0.03 dB, path 1.2 mm | to 20k 2.8 dB | gap 0.97 to 1.06, path ratio up to 1.13
+ours lead 20 n8 round 5 | stretch error -28.2 dB | to 16k worst 2.9 dB, middle 0.02 dB, path 1.2 mm | to 20k 2.9 dB | gap 0.97 to 1.06, path ratio up to 1.14
