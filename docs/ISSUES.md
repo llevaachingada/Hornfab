@@ -31,7 +31,10 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 ## 2026-12-31 01:50 UTC - Shape tuning study
 
 - **OPEN, has a date: from 1 January 2027 UTC (31 December, 19:00 ET) seven scripts no longer find new solves.** They look for run folders that start with `2026`, and folder names carry the UTC date. A good solve then ends in "left no response". `tools/analysis/gp_calibration.py:78`, `docs/evidence/crowex_1in_loading_2026-12-14/scripts/archive_scan.py:10`, in `docs/evidence/reference_speaker_2026-12-14/scripts/` `wrap_speakers.py:32`, `speaker_loop.py:38`, `cma_night.py:61`, `wall_night.py:66`, and in pull request 97 `docs/handoffs/two_way_six_2026-12-29/scripts/two_way_set.py:92`. Fix: `20*` instead of `2026*`. Not changed here, this was a study.
-- **OPEN, first job:** the up-and-down beam map of horn plus woofer does not look good, and the owner doubts the centre-to-centre distance of configurations 6 and 7 (265 and 240 mm). [What is known, what to do](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md#start-with-these-two-the-owner-is-not-satisfied-with-them).
+- **OPEN, first job:** no workflow varies spacing, crossover and delay together, and agents do not find the tools we have ([assignment](handoffs/shape_tuning_roadmap_2026-12-31/06_FIND_THE_WORKFLOW.md)).
+- OPEN: `alignment_study.py` gives 0.25 ms woofer delay at 900 Hz where geometry and flattened phase give 0.51, same speaker. Reconcile.
+- OPEN: `assembly-fit` and `alignment_refinement.py` refuse the stored two-way solves: installed case and horn-alone solve carry different design hashes.
+- **OPEN:** the up-and-down beam map of horn plus woofer does not look good, and the owner doubts the centre-to-centre distance of configurations 6 and 7 (265 and 240 mm). [What is known, what to do](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md#start-with-these-two-the-owner-is-not-satisfied-with-them).
 - OPEN, owner: 6 and 7 are not solved. Needs a yes.
 - OPEN, owner: the older one-surface PC run sheet uses tucked bodies in all five runs; only layout `A` in run 4 is open. Do not start it as written. [New run list](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md#next-steps).
 - OPEN: `tune_surface.py` lets the skin come 30 mm forward and tucks an open body by itself. Set `ahead=0`.

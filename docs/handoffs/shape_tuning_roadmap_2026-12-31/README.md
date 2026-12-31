@@ -4,7 +4,7 @@
 Parent integrator: the cloud Claude Code session on branch `claude/confident-pasteur-zvhwsf`. Whoever takes over writes their name here, commits, pushes, compares the remote SHA and lists leftovers.
 Labels: **M** solved by one of our branches (simulation), **C** calculated here, **P** published and read, **I** inferred.
 
-> **New here? Go straight to the [handoff](05_NEXT_AGENT.md).** The owner picked configurations 6 and 7. First job: the up-and-down beam map and the centre-to-centre distance.
+> **New here? Start with [assignment 06](06_FIND_THE_WORKFLOW.md), then the [handoff](05_NEXT_AGENT.md).** First job: find the right way to choose spacing, crossover and delay together, from our tools and from research. The owner picked configurations 6 and 7 as shapes, their spacing is open.
 >
 > **Owner's rules, 2026-12-31:** the woofer is never tucked, the horn's mouth never sits in front of the woofer, horn and woofer are truly time-aligned.
 
@@ -102,6 +102,7 @@ Workflow, first candidate, cavity rules and what to write into the repo: [03 Mul
 | [02 One surface](02_ONE_SURFACE.md) | Configurations 6 and 7: sizes, sections, beam maps, time alignment, why not tucked or forward |
 | [03 Multiple entry](03_MULTIPLE_ENTRY.md) | Port map, chamber and canal, ladder, repo set-up |
 | [04 Sources](04_SOURCES.md) | What was read, how deeply, and what it supports |
+| **[06 Assignment](06_FIND_THE_WORKFLOW.md)** | **First job:** audit of our tools and sessions, research, one workflow, how to make agents use it |
 | **[05 Handoff](05_NEXT_AGENT.md)** | **Start here to continue:** open doubts, rules, files, commands, next steps, start prompt |
 | [desk_numbers](desk_numbers.txt), [time_align](time_align.txt), [spacing_check](spacing_check.txt), [crossover_free](crossover_free.txt), `scripts/`, `bodies/` | The arithmetic, the pictures, the two bodies and how to build them |
 

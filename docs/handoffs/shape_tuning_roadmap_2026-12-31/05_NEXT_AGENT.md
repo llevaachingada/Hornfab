@@ -6,6 +6,10 @@
 
 ![6 and 7](figures/pursue.png)
 
+## Before anything else: [assignment 06](06_FIND_THE_WORKFLOW.md)
+
+The owner does not want another guess at spacing and crossover. First investigate what we did and which tools exist, research it, then propose one workflow that varies spacing, crossover and delay together, and how to make agents use it. [Everything known so far](06_FIND_THE_WORKFLOW.md). Treat 265, 240, 850 and 900 on this page as start values.
+
 ## Start with these two. The owner is not satisfied with them
 
 > Owner, 31 December: "the vertical isobar chart for the combined response does not look good. I still think that you are not getting the axis to axis or center line to center line distance between the horn and the woofer correct."
@@ -87,7 +91,8 @@ Sizes live in [layouts_open.json](bodies/layouts_open.json), in the format of th
 
 | # | Step | Solves | Go on when |
 |---|---|---:|---|
-| 1 | Ask the owner for a yes to solve 6 and 7 as built | 0 | Yes |
+| 0 | **[Assignment 06](06_FIND_THE_WORKFLOW.md):** audit, research, workflow, integration | 0 | The owner likes the proposal and the map |
+| 1 | Ask the owner for a yes to solve. Which layouts: the best of the map, 6 and 7 as drawn may lose | 0 | Yes |
 | 2 | Solve both, 200 Hz to 4 kHz. Beam maps and delay from the real field | 2 | Compared with the estimate, map shown to the owner |
 | 3 | **Acoustic centres and distance**, see the top. Refit the lip at 220, 240 and 265 mm | 2 to 4 | The map from 500 Hz up is clean, or the reason is known |
 | 4 | Width: 580 against 530 mm. On an older body a wider front made the woofer wider side to side, 150 against 130 degrees at 825 Hz | 1 | |
@@ -117,11 +122,18 @@ Sizes live in [layouts_open.json](bodies/layouts_open.json), in the format of th
 ## Start prompt
 
 ```
-Continue the HornFab one-surface two-way. Repo llevaachingada/Hornfab, branch claude/confident-pasteur-zvhwsf (pull request 99).
-Read AGENTS.md, then docs/handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md, and look at its pictures.
-Only configurations 6 and 7. Woofer never tucked, horn mouth never in front of the woofer, one smooth surface, crossover 800 to 1000 Hz, truly time-aligned.
-First job: the vertical beam map of horn plus woofer does not look good, and I think the centre-to-centre distance is wrong. Review how it was set, find the real acoustic centres, tell me what you would change.
-Check the earlier work, do not trust it. Ask me before any solve. Show me maps and sections, not only numbers.
+Continue the HornFab two-way work. Repo llevaachingada/Hornfab, branch claude/confident-pasteur-zvhwsf (pull request 99), which holds all recent work.
+
+Read AGENTS.md, then in docs/handoffs/shape_tuning_roadmap_2026-12-31: 06_FIND_THE_WORKFLOW.md first, 05_NEXT_AGENT.md second.
+
+Your job, in this order:
+1. Investigate what the recent agents did and which tools we already have (project code, app, scripts) for choosing horn-to-woofer spacing, crossover and delay. Say what is valid and what is not. Check it yourself, do not trust the pages.
+2. Research how this should be done.
+3. Propose one workflow that varies spacing, crossover, delay, slopes and level together, quickly, so we know what is worth solving. Nothing locked in advance.
+4. Propose how to build that into agent files, skills and start pages so every agent uses it.
+
+Extend an existing tool, do not write another one-off script. My rules stay: woofer never tucked, horn mouth never in front of the woofer, one smooth surface, truly time-aligned. Configurations 6 and 7 are start shapes, their spacing is not settled.
+No solve without my yes. Show me maps and pictures, keep it short and plain.
 ```
 
 [meyer]: https://patents.google.com/patent/US8406445B1/en

@@ -70,6 +70,13 @@ woofer, or if it does, it should be minimally."
 - Not covered, as the agent reads it: multiple-entry horns, where the cone plays into a closed chamber and out through ports, and a lip that runs round
   the woofer without covering it. A separate horn that hangs in front of the cone is out too: this wins over the 2026-12-14 amendment below.
 
+## Owner note 2026-12-31: do not lock the crossover or the spacing (interim, until the workflow is settled)
+
+Owner: agents "are kind of locking crossover settings instead of dynamically selecting or trying different spacing settings, and crossover settings".
+
+- **Before you propose a spacing, a crossover or a two-way solve:** vary spacing, crossover, delay, slopes and level together on stored fields, and show the map.
+- **Look for the existing tool first.** What we have, what works, what is missing: [assignment 06](docs/handoffs/shape_tuning_roadmap_2026-12-31/06_FIND_THE_WORKFLOW.md).
+
 ## Owner note 2026-12-29: does this score fit this horn's job? (a prompt to think, not a gate)
 
 Before you rank, tune or queue horns, say in one line what the horn is for and which score you are using, and consider whether the two fit.
