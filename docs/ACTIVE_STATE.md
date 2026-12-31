@@ -14,7 +14,7 @@ One page. **Written 2026-12-31.** A pointer, not proof: check with the commands 
 
 | Work | State | Open first |
 |---|---|---|
-| **One-surface speaker**: horn, cabinet and woofer as one shape | First bodies solved and the tuning loop works, both in pull request 95. **Owner, 2026-12-31: the woofer is never tucked.** That request's PC run sheet still tunes tucked bodies: do not start it as written. New open layout proposed, not built: horn B1, 12-inch 310 mm below, crossover 700 to 750 Hz | [Shape, evidence, new run list](handoffs/shape_tuning_roadmap_2026-12-31/02_ONE_SURFACE.md) |
+| **One-surface speaker**: horn, cabinet and woofer as one shape | **Owner picked configurations 6 and 7** (31 December): mouth level with the woofer, 12-inch at 265 mm or 10-inch at 240 mm, 850 to 900 Hz. Drawn and meshed, not solved. **Open: the up-and-down beam map and the centre-to-centre distance.** The PC run sheet in pull request 95 still tunes tucked bodies: do not start it | **[Handoff, start here](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md)** |
 | **Shape tuning roadmap**: one method, one surface, multiple entry | Study and proposal of 2026-12-31. No solve, nothing built | [Roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md) |
 | **Spline handles**: tune a finished horn with smooth wall and front-edge handles | Best result: FAV-013, 2.92 to 0.76, shape rules met. Its throat load fell to 0.43 at 841 Hz (was 0.69). Not yet solved with a woofer, a box or a real driver. Wider limits gave only 0.71 (L26), so the handles are used up on this horn. New layout proposed, not built: limits and spacing grow with distance from the driver, diagonal on the corner ([pictures](evidence/spline_handles_2026-12-26/research/handle_scaling.md), [line guide](knowledge/typologies/handle_lines_guide.md)) | [Ledger L24, L26](evidence/spline_handles_2026-12-26/LEDGER.md) |
 | **Boundary Lab link** | Built and merged. Final gate 87 of 87 | [Guide](guides/BOUNDARY_LAB_LINK.md) |
@@ -32,11 +32,11 @@ One page. **Written 2026-12-31.** A pointer, not proof: check with the commands 
 5. Three questions on [throat resonances](research/THROAT_RESONANCE_2026-12-24.md): fine sweeps, a soft score term, two extra frequencies in new goals.
 6. QD v2: review the shortlist, and allow the priced check solves or not.
 7. Lane A checks in every 6 hours and has had nothing to report since 2026-12-24. Pause it?
-8. [Seven decisions of the shape tuning roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md#decisions-for-you): merge the four pull requests, change the run sheet, driver, multiple-entry pause, shared tool, first print.
+8. [Decisions of the shape tuning roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md#decisions-for-you): merge the four pull requests, change the run sheet, solve 6 and 7, multiple-entry pause, shared tool, first print.
 
 ## Rules that catch people out
 
-- **The woofer is never tucked** under the horn's lip. Nothing sits in front of the cone ([owner rule](../AGENTS.md)).
+- **The woofer is never tucked, the horn's mouth never in front of it.** Both sources time-aligned ([owner rule](../AGENTS.md)).
 - A horn holds **one** constant angle. "Within 5 degrees" is where that angle may sit.
 - Never compare `J` between goals or score versions. A Boundary Lab speaker score includes box air, HornFab's does not. Never rank one against the other.
 - New v11+ searches need the [size policy](knowledge/SIZE_POLICY.md). Mesh: `rear_res_factor` 3 and a 5, 4 or 3 mm wall, whichever does not fold.

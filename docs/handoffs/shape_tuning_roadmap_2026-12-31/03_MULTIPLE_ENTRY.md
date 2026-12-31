@@ -59,7 +59,7 @@ Working names. Nothing here is solved.
 | Behind the cones | One sealed or ported box each, otherwise they push each other | The same |
 | Built examples | None known here | JW Sound DH350, two 6.5-inch at 1.0 to 1.2 kHz. SAWMOD, two 5-inch at 1.6 kHz, ports 53.5 mm from the throat plane (P) |
 
-**It has to beat the plain speaker:** B1 over a 12-inch in the open, crossed at 700 to 750 Hz, 53 to 56 degrees up and down, +-3 ([02](02_ONE_SURFACE.md#the-crossover-700-to-750-hz)). If it does not, multiple entry is only a matter of size and looks.
+**It has to beat the plain speaker:** configurations 6 and 7, crossed at 850 to 900 Hz ([02](02_ONE_SURFACE.md)). If it does not, multiple entry is only a matter of size and looks.
 
 **Before selling one:** Danley's Synergy patent [US8284976][syn] is listed as active to November 2029, Harman's [US7134523][rbi] as expired in 2022 (Google's status, not legal advice).
 

@@ -1,20 +1,22 @@
 # Shape tuning roadmap: one method, then one surface, then multiple entry
 
-**2026-12-31. A study: reading, outside research and planning. No solve, no change to solvers or scores. Status: proposal, waits for the owner.**
+**2026-12-31. A study: reading, outside research and planning. No solve, no change to solvers or scores. Status: handed off, 6 and 7 not solved.**
 Parent integrator: the cloud Claude Code session on branch `claude/confident-pasteur-zvhwsf`. Whoever takes over writes their name here, commits, pushes, compares the remote SHA and lists leftovers.
 Labels: **M** solved by one of our branches (simulation), **C** calculated here, **P** published and read, **I** inferred.
 
-> **Owner's rule, 2026-12-31: the woofer is never tucked under the horn's lip.** The one-surface lane had built it that way, and the first draft of this study carried it along. That was a mistake, and our own data shows why ([evidence](02_ONE_SURFACE.md#why-not-tucked)). Every plan here has the woofer in the open.
+> **New here? Go straight to the [handoff](05_NEXT_AGENT.md).** The owner picked configurations 6 and 7. First job: the up-and-down beam map and the centre-to-centre distance.
 >
-> **Corrected the same day: cross at 700 to 750 Hz, not 475.** The owner asked why the crossover can't stay between 700 and 1500 Hz and the geometry follow. It can, up to about 1000 Hz, and for one steady beam it is the better choice. My low pick came from a score that checks the vertical angle only from 2 kHz up and leaves out loading ([numbers](02_ONE_SURFACE.md#the-crossover-700-to-750-hz)).
+> **Owner's rules, 2026-12-31:** the woofer is never tucked, the horn's mouth never sits in front of the woofer, horn and woofer are truly time-aligned.
 
 ## In one minute
 
 1. **Your two methods are one method.** The returned wave says *where* a push matters. The B-spline says *what* a smooth, buildable push looks like. The step chooser says *how far*. The wave-back code already moves the wall with B-spline bumps. Only the handle search still gets its numbers the slow way, one solve per handle.
-2. **`main` does not have this work.** 47 commits sit in four open pull requests: [#97][pr97] wave-back, [#95][pr95] one surface, [#96][pr96] SAWMOD and multiple entry, [#98][pr98] Lensguide. They clash only in log and index pages, not in code. This study read all four.
-3. **The blended two-way needs a new start shape, not a new tool.** Horn B1, 12-inch in the open about 310 mm below, crossover 700 to 750 Hz. That holds 53 to 56 degrees up and down, +-3, from 800 Hz to 2 kHz, before any tuning (stored solves replayed, C from M). Crossed at 475 Hz the same speaker wanders: 70 +-14.
+2. **`main` does not have this work.** 54 commits sit in four open pull requests: [#97][pr97] wave-back, [#95][pr95] one surface, [#96][pr96] SAWMOD and multiple entry, [#98][pr98] Lensguide. They clash only in log and index pages, not in code. This study read all four.
+3. **The blended two-way is drawn: [6 and 7](02_ONE_SURFACE.md).** Horn shaped round a 12-inch at 265 mm or a 10-inch at 240 mm, mouth level with the cone, crossover 850 to 900 Hz, woofer delayed 0.68 ms. Estimate: 55 degrees up and down, +-4, from 800 Hz to 4 kHz. **Not solved, and the map below 800 Hz and outside the beam is not good yet.**
 4. **New: the two waves are also a port map.** One map of a horn shows, for every spot on its wall, how a woofer would sound from there and how much a hole there would hurt the treble. The math is published. Nobody has tried it on our horns yet.
-5. **Two jobs left for the geometry:** the bare woofer is still much wider side to side than the horn at 700 Hz, which an open flare and a wide, round front must fix. And B1 loads its driver lightly, 0.26 to 0.32 at the crossover (M; 1.0 is full).
+5. **Earlier pages said 475 Hz, then 700 to 750 Hz. Both were wrong.** They came from a score with blind spots and from forced equal slopes on a horn that was not shaped round its woofer. 800 to 1000 Hz works.
+
+![6 and 7](figures/pursue.png)
 
 ![One method](figures/one_method.png)
 
@@ -50,19 +52,14 @@ Details, evidence and tests: [01 One method](01_ONE_METHOD.md).
 
 - [ ] **1. Merge** the four pull requests, #97 first, then #95, #96, #98.
 - [ ] **2. Hold the PC run sheet waiting in #95.** It still tunes tucked bodies.
-- [ ] **3. Pick the compression driver.** Anything good from 700 Hz fits, the FaitalPRO HF1440 for one. No coaxial needed.
-- [ ] **4. Build the open body** round horn B1: lip flows into the front, cone flush, nothing in front of it. **You look at it before anything is solved.**
-- [ ] **5. One wall map** from 500 Hz to 2 kHz, crossing at 720 Hz. It shows which zones of the front matter.
-- [ ] **6. Three steps**, with the no-go zone on. You see the shape after each one.
-- [ ] **7. Ask the same map for the price of loading** at 750 Hz: a longer throat, paid back by the wall.
-- [ ] **8. Fine check to 12.7 kHz,** then real drivers and box air in Boundary Lab.
-- [ ] **9. Print and measure.**
+- [ ] **3. Solve 6 and 7 as built,** after your yes.
+- [ ] **4. Get the centre-to-centre distance right** from the real acoustic centres, refit the lip.
+- [ ] **5. One wall map,** then three steps, mouth limit 0 mm. You see the shape and the map after each.
+- [ ] **6. Fine check, real drivers, print, measure.**
 
-About 21 solves for steps 5 to 8. Shape, numbers and stop rules: [02 One surface](02_ONE_SURFACE.md).
+Details and stop signs: [handoff](05_NEXT_AGENT.md#next-steps).
 
 ## The same tools for a multiple-entry horn
-
-![One family](figures/one_family.png)
 
 - **One map answers the first two questions below for every spot of the wall.** Today each port position costs its own solve. Of the six shape knobs in our multiple-entry search, only the two horn angles would still need one (C).
 
@@ -73,7 +70,7 @@ About 21 solves for steps 5 to 8. Shape, numbers and stop rules: [02 One surface
 ![Entry zone](figures/entry_zone.png)
 
 - **The chamber and canal get tuned the same way,** with one change learned from published compression driver work: aim at the ideal smooth response, do not ask for "as loud as possible". Asking for loud left the resonances in (P).
-- **Honest limit:** up to about 900 Hz the ordinary two-way holds its beam without it. Multiple entry buys a crossover above 1000 Hz, a symmetric beam and a front without a woofer on it. So it comes second.
+- **Honest limit:** up to about 1000 Hz the ordinary two-way should do without it. Multiple entry buys a higher crossover, a symmetric beam and a front without a woofer on it. So it comes second.
 
 Workflow, first candidate, cavity rules and what to write into the repo: [03 Multiple entry](03_MULTIPLE_ENTRY.md).
 
@@ -83,8 +80,8 @@ Workflow, first candidate, cavity rules and what to write into the repo: [03 Mul
 |---|---|---|---|
 | 1 | Merge the four pull requests? | **Yes, first.** Agents keep starting from an old `main` | A lane you want to drop |
 | 2 | May I change the run sheet in #95, so no run uses a tucked body? | **Yes** | |
-| 3 | HF1440, or a 1.4-inch coaxial? | **HF1440,** or any 1.4-inch good from 700 Hz. Faital rates it from 700 Hz (P). The beam is steadier there than at 475 Hz | You want to play far below 700 Hz with the horn. Then a coaxial like the [DCX464][dcx], rated from 300 Hz (P), $762 at one US shop in a search result of 2026-12-31 |
-| 4 | Does "never tucked" also cover a separate horn that hangs in front of the cone? | **Yes.** In the open at 310 mm the beam holds just as well | Your rule of 14 December allows that overlap. I left it as it is until you say |
+| 3 | Solve 6 and 7? | **Yes,** two bodies, about 12 minutes each on a processor by the tool's own notes | |
+| 4 | ~~Does the rule also cover a horn that hangs in front?~~ | **Answered: yes.** The mouth stays level with the woofer | |
 | 5 | Lift the multiple-entry pause of 2026-11-12 for two desk stages? | **Yes,** the port map and its check only | |
 | 6 | Build the shared tool? | **Yes,** after the merge | |
 | 7 | Print B1 now, before more tuning? | **Yes** | |
@@ -92,8 +89,8 @@ Workflow, first candidate, cavity rules and what to write into the repo: [03 Mul
 ## Not proven
 
 - Everything is simulation. No print, no microphone, no real driver in any of these numbers.
-- **The open one-surface body with B1 has never been solved.** The case for it comes from B1 on a plain box at 280 mm (a real solve), the woofer moved another 30 mm on paper, and the first flush bodies.
-- **The whole-speaker score still prefers the low crossover,** 2.3 to 2.4 against about 3.0 at 700 Hz (M). No shape has been tuned for 700 Hz with the woofer in the open yet.
+- **6 and 7 have never been solved.** Their numbers come from the same horn and woofers as separate boxes, moved on paper. The new front is not in them.
+- **The centre-to-centre distance is in doubt** ([why](05_NEXT_AGENT.md#start-with-these-two-the-owner-is-not-satisfied-with-them)).
 - The port map is derived and has published support. It has not been checked on our horns. The check is stage 2 in [03](03_MULTIPLE_ENTRY.md#the-ladder).
 - I read what is on GitHub. Work that exists only on the PC is not in here.
 
@@ -102,14 +99,14 @@ Workflow, first candidate, cavity rules and what to write into the repo: [03 Mul
 | Page | For |
 |---|---|
 | [01 One method](01_ONE_METHOD.md) | The study: math, code, proof, improvements with tests |
-| [02 One surface](02_ONE_SURFACE.md) | The blended two-way: shape, why not tucked, which crossover, new run list, stop rules |
+| [02 One surface](02_ONE_SURFACE.md) | Configurations 6 and 7: sizes, sections, beam maps, time alignment, why not tucked or forward |
 | [03 Multiple entry](03_MULTIPLE_ENTRY.md) | Port map, chamber and canal, ladder, repo set-up |
 | [04 Sources](04_SOURCES.md) | What was read, how deeply, and what it supports |
-| [desk_numbers.txt](desk_numbers.txt), [crossover_replay.txt](crossover_replay.txt), `scripts/` | The arithmetic, the crossover comparison, the pictures, and `free_view.py`: is the woofer in the open? |
+| **[05 Handoff](05_NEXT_AGENT.md)** | **Start here to continue:** open doubts, rules, files, commands, next steps, start prompt |
+| [desk_numbers](desk_numbers.txt), [time_align](time_align.txt), [spacing_check](spacing_check.txt), [crossover_free](crossover_free.txt), `scripts/`, `bodies/` | The arithmetic, the pictures, the two bodies and how to build them |
 
 [pr95]: https://github.com/llevaachingada/Hornfab/pull/95
 [pr96]: https://github.com/llevaachingada/Hornfab/pull/96
 [pr97]: https://github.com/llevaachingada/Hornfab/pull/97
 [pr98]: https://github.com/llevaachingada/Hornfab/pull/98
 [ledger]: https://github.com/llevaachingada/Hornfab/blob/8d9062ab336529b337b05f307390eb0c3cc6562e/docs/evidence/field_first_2026-12-29/LEDGER.md
-[dcx]: https://www.bcspeakers.com/en/products/hf-driver/1-4/8/DCX464

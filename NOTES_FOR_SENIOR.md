@@ -3104,3 +3104,4 @@ the case directory and the verified request. No further decision is needed on th
 2. The spacing rule of 2026-12-15 (shortest spacing first, overhang allowed) was written for 900 to 1000 Hz. It stays, but is no reason to tuck.
 3. Left open on purpose: the amendment of 2026-12-14 lets a separate horn overlap the cone in front view. The owner has been asked whether the
    new rule covers that too. Until then ask before proposing one.
+4. Answered the same day: yes, the rule covers it. The horn's mouth stays level with the woofer. This wins over the 2026-12-14 amendment.

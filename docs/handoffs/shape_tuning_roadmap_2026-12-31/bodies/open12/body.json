@@ -1,0 +1,31 @@
+{
+ "shape": "open12",
+ "say": "Wrapped long-throat horn, 12-inch at 265 mm, cone flush and in the open, one closed skin. GEOMETRY ONLY, NOT SOLVED",
+ "horn": "long_throat_wrapped_wall.npy",
+ "size_mm": 12,
+ "p": {
+  "woofer": "12PR300",
+  "W": 580.0,
+  "H": 900.0,
+  "D": 420.0,
+  "top": 200.0,
+  "S": 265.0,
+  "port_y": -560.0,
+  "port_r": 30.0,
+  "a": 36.0,
+  "b": 150.0,
+  "a_low": 36.0,
+  "r_in": 84.0,
+  "d": 0.0,
+  "gx": 0.0,
+  "gt": 0.0,
+  "gb": 0.0,
+  "gn": 2.6,
+  "rm": 30.0,
+  "land": 8.0,
+  "r_cut": 10.0,
+  "L": 70.0,
+  "fold": 0,
+  "r_nose": 7.0
+ }
+}

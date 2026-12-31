@@ -2,10 +2,18 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-31 23:55 UTC (18:55 ET) - Handoff: one-surface configurations 6 and 7. Correction: 800 to 1000 Hz works
+
+- **Owner picked 6 and 7:** one smooth surface, horn shaped round the woofer, mouth level with it (0 mm forward). New rule in [AGENTS.md](../AGENTS.md). Built with the one-surface builder, closed, no crossings, cone 0 % hidden. **Not solved.**
+- The entry below (700 to 750 Hz) is replaced. 1000 Hz had looked impossible because of forced equal slopes and a horn that was not shaped round its woofer.
+- **Time alignment from the real geometry:** horn 244 mm deep, woofer waits 0.68 ms. Solved phase and tape measure agree within 0.03 ms on three stored speakers. My filter search had mixed two time conventions, fixed.
+- **Owner not satisfied:** the up-and-down beam map of the sum, and the centre-to-centre distance. Checked on stored fields: drawn 280 mm acts like 253 to 287 mm from 750 to 1130 Hz, but 300 to 430 below 650 Hz. First job in the [handoff](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md).
+- Arithmetic and geometry only, no solve, no change to solvers, scores or generators. Left over: solves, run sheet in pull request 95, year bug, all waiting for the owner.
+
 ## 2026-12-31 02:50 UTC (30 December, 21:50 ET) - Correction: the open two-way crosses at 700 to 750 Hz, not 475
 
 - Owner asked why the crossover can't stay between 700 and 1500 Hz with the geometry adjusted. It can, up to about 1000 Hz with a direct woofer. The study had steered to 450 to 500 Hz because of the whole-speaker score, which checks the vertical angle of the horn alone from 2 kHz up and has no loading term.
-- Stored solves replayed with an ideal crossover ([table](handoffs/shape_tuning_roadmap_2026-12-31/crossover_replay.txt), arithmetic only): B1 over the 12-inch in the open at 310 mm, beam up and down from 800 Hz to 2 kHz: 700 Hz 56 +-3 degrees, 750 Hz 53 +-3, 900 Hz 56 +-6, 1000 Hz 56 +-13, 475 Hz 70 +-14. The real solve at 280 mm says the same.
+- Stored solves replayed with an ideal crossover (arithmetic only, table replaced since): B1 over the 12-inch in the open at 310 mm, beam up and down from 800 Hz to 2 kHz: 700 Hz 56 +-3 degrees, 750 Hz 53 +-3, 900 Hz 56 +-6, 1000 Hz 56 +-13, 475 Hz 70 +-14. The real solve at 280 mm says the same.
 - Left for the geometry: at 700 to 750 Hz the bare 12-inch is 130 to 135 degrees wide side to side, the horn 90 to 92.
 - Rule of thumb found: spacing 0.6 to 0.75 of a wavelength at the crossover. From about 1000 Hz up that needs multiple entry with 5 to 6.5-inch mids.
 - Pages 02, 03 and the README of the [roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md) corrected. No solve, no code change.

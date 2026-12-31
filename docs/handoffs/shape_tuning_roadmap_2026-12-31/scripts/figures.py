@@ -1,4 +1,4 @@
-"""Draws the six figures of this folder. Pictures, textbook sums and numbers other branches solved. No solver.
+"""Draws the four drawn figures of this folder. The renderings, sections and isobars come from pictures.py. Pictures, textbook sums and numbers other branches solved. No solver.
     python figures.py            (needs matplotlib)
 The horn outline is horn B1 (ff_w29), top centre line, mm from the driver exit, read from
 docs/evidence/field_first_2026-12-29/data/walls/w29_wall.npy on branch claude/eloquent-mendel-inyaoo at 8d9062ab."""
@@ -69,25 +69,6 @@ def zones():
     b.text(0, 15.5, "Limit drawn here: the horn's section reaches a circle one\nwavelength round (rule from the Synergy patent).\nTextbook sums, no solve.", size=9.6, color=SOFT, va="center", linespacing=1.45); f.savefig(OUT / "entry_zone.png"); plt.close(f)
 
 
-def family():
-    f = plt.figure(figsize=(12, 8.2), dpi=200, facecolor="white"); f.text(.02, .963, "One family, one skin. The woofer plays in the open, or through ports. Never from under the lip", size=15, weight="bold", va="center")
-    names = (("Horn on a box", "Woofer in the open, 310 mm below the horn.\nA gap and two edges between them."), ("One surface, woofer in the open", "The lip keeps curving and becomes the front.\nCone flush, nothing in front of it."), ("Multiple entry", "The woofer plays into the horn through\na chamber, a canal and a port."))
-    low = ROLL[:27] * [1, -1]; rim = ROLL * [1, -1]; s = np.linspace(0, 1, 40); t = s * np.pi / 2
-    for i, (name, d) in enumerate(names):
-        a = f.add_axes([.015 + i * .333, .0, .315, .93]); a.set_xlim(-95, 315); a.set_ylim(-690, 200); a.axis("off"); a.set_aspect("equal", adjustable="box", anchor="N"); a.text(-90, -596, name, size=13.5, weight="bold", va="center"); a.text(-90, -648, d, size=10.3, color=SOFT, va="center", linespacing=1.4)
-        a.plot([0, 0], [-18, 18], color=BLUE, lw=5, solid_capstyle="butt"); ink = lambda *q: a.plot(*np.array(q, float).T, color=INK, lw=2, solid_joinstyle="round"); i == 1 or a.plot(*ROLL.T, color=INK, lw=2)
-        def cone(p, q, dep, core=32.): p, q = np.array(p, float), np.array(q, float); u = (q - p) / np.linalg.norm(q - p); n = np.array([u[1], -u[0]]); c = (p + q) / 2 + n * dep; a.add_patch(Polygon([p, c - u * core, c + u * core, q], closed=False, fill=False, ec=AQUA, lw=3.2, joinstyle="round"))
-        if i == 0: a.plot(*rim.T, color=INK, lw=2); ink((-60, -160), (200, -160), (200, -168.5)); ink((200, -451.5), (200, -540), (-60, -540)); cone((200, -168.5), (200, -451.5), 62)
-        if i == 1:
-            a.plot(*ROLL[:27].T, color=INK, lw=2); ink(*np.c_[168 + 70 * np.cos(t), 143 + 40 * np.sin(t)], (-60, 183)); a.plot(*low.T, color=INK, lw=2); ink(*np.c_[238 - 16 * (3 * s ** 2 - 2 * s ** 3), -143 - 25.5 * s]); cone((222, -168.5), (222, -451.5), 62); ink((222, -451.5), *np.c_[222 - 74 * (1 - np.cos(t)), -494 - 46 * np.sin(t)], (-60, -540))
-            a.plot([224, 306], [-166.5, -84.5], color=AQUA, lw=1.6, ls=(0, (4, 3))); a.text(246, -178, "free view,\n45\u00b0 or more", size=10.3, color=SOFT, ha="left", va="top", linespacing=1.3)
-        if i == 2:
-            z = low[:, 0]; ink(*low[z < 104], (104, -height(104.))); ink((136, -height(136.)), *low[z > 136]); a.plot(*rim[26:].T, color=INK, lw=2); u = np.array([.891, -.454]); n = np.array([-.454, -.891]); w = lambda q, off: np.array([q, -height(q)]) + n * off; p0 = w(66., 64); p1 = p0 + u * 200
-            ink(w(136., 0), w(136., 30) + u * 5, p1 - u * 14 + n * -24, p1); ink(w(104., 0), w(104., 30) - u * 5, p0 - n * 22, p0); cone(p0, p1, 46, 26)
-            for q, p, o in (("port", w(120., -3), (152, 22)), ("canal", w(121., 17), (196, -16)), ("chamber", w(172., 44), (246, -56))): a.annotate(q, tuple(p), o, size=10.5, color=SOFT, ha="center", va="center", arrowprops=dict(arrowstyle="-", color=SOFT, lw=1))
-    f.savefig(OUT / "one_family.png"); plt.close(f)
-
-
 #: up-and-down error after tuning, dB, from docs/evidence/one_surface_tuning_2026-12-29/data/tune_today.json and tune_tuck.json, last step, branch claude/nifty-bell-hrfrn9 at da9b8754
 HZ = [800, 850, 900, 1000, 1130, 1270, 1430, 1600, 1800, 2000]
 OPEN = [2.519, 2.545, 2.114, 1.403, 1.427, .993, .828, .75, .765, .786]
@@ -99,24 +80,9 @@ def tuck():
     a = f.add_axes([.055, .13, .60, .68]); a.axvspan(765, 1190, color=FILL, lw=0); a.plot(HZ, TUCK, color="#8a8a8a", lw=2, marker="o", ms=6, mec="white", mew=1.2); a.plot(HZ, OPEN, color=AQUA, lw=2.4, marker="o", ms=7, mec="white", mew=1.2)
     a.set_xscale("log"); a.set_xlim(765, 2060); a.set_ylim(0, 3); a.set_xticks([800, 1000, 1270, 1600, 2000]); a.set_xticklabels(["800 Hz", "1000", "1270", "1600", "2000"]); a.xaxis.minorticks_off(); a.set_yticks([0, 1, 2, 3]); a.grid(axis="y", color="#e6e6e6", lw=.8); a.set_axisbelow(True); a.tick_params(length=0, colors=SOFT, labelsize=10.5); [a.spines[k].set_visible(False) for k in ("top", "right", "left")]; a.spines["bottom"].set_color(LINE)
     a.text(905, 2.32, "Woofer in the open", size=11.5, weight="bold", va="bottom"); a.text(818, 1.06, "Tucked", size=11.5, color=SOFT, weight="bold", va="top"); a.text(1270, 1.3, "From here up: no real difference", size=10.5, color=SOFT, ha="left", va="center")
-    b = f.add_axes([.69, .13, .30, .72]); b.set_xlim(0, 100); b.set_ylim(0, 100); b.axis("off"); b.text(0, 92, "A slightly lower crossover does the job", size=12.5, weight="bold", va="center"); b.text(0, 84, "Horn B1, 12-inch in the open at 310 mm.\nBeam up and down, 800 Hz to 2 kHz:", size=10.8, color=SOFT, va="top", linespacing=1.5)
-    for y, k, v in ((62, "Cross at 700 Hz", "56\u00b0 \u00b1 3"), (53, "750 Hz", "53\u00b0 \u00b1 3"), (44, "900 Hz", "56\u00b0 \u00b1 6"), (35, "1000 Hz", "56\u00b0 \u00b1 13")): b.text(0, y, k, size=10.8, va="center"); b.text(84, y, v, size=10.8, va="center", ha="right", weight="bold"); b.plot([0, 84], [y - 4.5, y - 4.5], color="#e6e6e6", lw=.8)
-    b.text(0, 27, "Stored solves replayed, no tuning,\nwoofer moved 30 mm on paper.", size=9.8, color=SOFT, va="top", linespacing=1.45); f.savefig(OUT / "no_tuck.png"); plt.close(f)
+    b = f.add_axes([.69, .13, .30, .72]); b.set_xlim(0, 100); b.set_ylim(0, 100); b.axis("off"); b.text(0, 92, "Wrap the horn instead of tucking", size=12.5, weight="bold", va="center"); b.text(0, 84, "Mouth level with the woofer, 12-inch\nat 265 mm, 24 dB per octave, delay\nset right. Beam, 800 Hz to 4 kHz:", size=10.8, color=SOFT, va="top", linespacing=1.5)
+    for y, k, v in ((53, "Cross at 800 Hz", "57\u00b0 \u00b1 4"), (44, "850 Hz", "55\u00b0 \u00b1 4"), (35, "900 Hz", "54\u00b0 \u00b1 4"), (26, "1000 Hz", "52\u00b0 \u00b1 6")): b.text(0, y, k, size=10.8, va="center"); b.text(84, y, v, size=10.8, va="center", ha="right", weight="bold"); b.plot([0, 84], [y - 4.5, y - 4.5], color="#e6e6e6", lw=.8)
+    b.text(0, 18, "Estimate from stored solves, nothing tuned.", size=9.8, color=SOFT, va="top"); f.savefig(OUT / "no_tuck.png"); plt.close(f)
 
 
-#: full beam up and down, degrees, part F of crossover_replay.txt
-BHZ = [504, 534, 566, 599, 635, 673, 713, 755, 800, 848, 898, 951, 1008, 1068, 1131, 1199, 1270, 1345, 1425, 1510, 1600, 1695, 1796, 1903, 2016, 2136, 2263, 2397, 2540, 2691, 2851, 3020, 3200, 3390, 3592, 3805, 4032]
-B475 = [76, 72, 72, 74, 78, 80, 81, 116, 118, 81, 78, 75, 74, 74, 72, 70, 66, 64, 63, 60, 58, 58, 56, 56, 59, 60, 62, 60, 54, 54, 50, 52, 54, 54, 54, 55, 54]
-B700 = [177, 166, 106, 82, 68, 60, 58, 56, 55, 53, 50, 49, 52, 57, 58, 58, 57, 58, 58, 57, 56, 56, 55, 56, 58, 60, 62, 58, 54, 54, 50, 52, 54, 54, 54, 55, 54]
-B1000 = [180, 180, 180, 180, 152, 132, 114, 98, 88, 86, 62, 48, 39, 38, 42, 46, 50, 54, 58, 58, 57, 56, 56, 56, 59, 60, 62, 60, 54, 54, 50, 52, 54, 54, 54, 55, 54]
-
-
-def crossover():
-    f = plt.figure(figsize=(12, 5.6), dpi=200, facecolor="white"); f.text(.02, .945, "Crossing at 700 Hz holds one beam. 475 Hz wanders, 1000 Hz pinches", size=15, weight="bold", va="center"); f.text(.02, .885, "Full beam up and down, 6 dB down, degrees. Horn B1, 12-inch in the open 310 mm below. Stored solves replayed, nothing tuned", size=11, color=SOFT, va="center")
-    a = f.add_axes([.055, .11, .925, .72]); a.axhspan(45, 55, color=AQUA, alpha=.13, lw=0); a.plot(BHZ, B475, color="#9a9a9a", lw=2); a.plot(BHZ, B1000, color=ORANGE, lw=2); a.plot(BHZ, B700, color=AQUA, lw=3.2)
-    a.set_xscale("log"); a.set_xlim(462, 4200); a.set_ylim(0, 185); a.set_xticks([500, 700, 1000, 1500, 2000, 3000, 4000]); a.set_xticklabels(["500 Hz", "700", "1000", "1500", "2000", "3000", "4000"]); a.xaxis.minorticks_off(); a.set_yticks([0, 50, 100, 150]); a.grid(axis="y", color="#e6e6e6", lw=.8); a.set_axisbelow(True); a.tick_params(length=0, colors=SOFT, labelsize=10.5); [a.spines[k].set_visible(False) for k in ("top", "right", "left")]; a.spines["bottom"].set_color(LINE)
-    a.text(812, 121, "475 Hz", size=11.5, color=SOFT, weight="bold", va="bottom"); a.text(700, 128, "1000 Hz", size=11.5, weight="bold", va="center"); a.text(1085, 30, "pinches to 38\u00b0", size=10.5, color=SOFT, va="top"); a.text(548, 33, "700 Hz", size=11.5, weight="bold", va="center"); a.annotate("", (668, 58), (612, 40), arrowprops=dict(arrowstyle="-", color=SOFT, lw=1)); a.text(4120, 41, "your window, 45 to 55\u00b0", size=10.5, color=SOFT, ha="right", va="top")
-    f.savefig(OUT / "crossover.png"); plt.close(f)
-
-
-if __name__ == "__main__": OUT.mkdir(exist_ok=True); method(); ports(); zones(); family(); tuck(); crossover(); print("ok", OUT)
+if __name__ == "__main__": OUT.mkdir(exist_ok=True); method(); ports(); zones(); tuck(); print("ok", OUT)

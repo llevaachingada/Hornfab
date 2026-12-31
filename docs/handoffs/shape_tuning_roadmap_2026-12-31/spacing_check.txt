@@ -1,0 +1,70 @@
+A. CENTRE TO CENTRE, mm, from the solved phase
+  configuration 3, drawn 250: 500 Hz 432  600 Hz 299  636 Hz 271  673 Hz 253  714 Hz 241  756 Hz 233  801 Hz 231  849 Hz 239  899 Hz 258  952 Hz 276  1009 Hz 274  1069 Hz 257  1133 Hz 244  1200 Hz 236  1271 Hz 236  1347 Hz 242  1427 Hz 253  1512 Hz 258  1600 Hz 257
+  configuration 4, drawn 280: 504 Hz 428  534 Hz 412  566 Hz 370  599 Hz 328  635 Hz 299  673 Hz 277  713 Hz 261  755 Hz 253  800 Hz 254  848 Hz 263  898 Hz 278  951 Hz 287  1008 Hz 280  1068 Hz 269  1131 Hz 267  1199 Hz 271  1270 Hz 278  1345 Hz 282  1425 Hz 284  1510 Hz 284  1600 Hz 285
+  configuration 5, drawn 240: 500 Hz 400  600 Hz 385  636 Hz 336  673 Hz 287  714 Hz 251  756 Hz 232  801 Hz 225  849 Hz 226  899 Hz 230  952 Hz 237  1009 Hz 239  1069 Hz 231  1133 Hz 223  1200 Hz 222  1271 Hz 226  1347 Hz 233  1427 Hz 240  1512 Hz 240  1600 Hz 237
+
+B. SPACING, estimate. wavelengths | beam mean +-wobble (narrowest to widest) | lobe | tilt 500 to 700 Hz
+  6 160 mm cross  800 Hz  0.37 |  61 +- 7.4 ( 52 to  78) |  -3.2 dB |   -4 deg
+  6 160 mm cross  850 Hz  0.40 |  60 +- 7.1 ( 52 to  78) |  -2.8 dB |   -3 deg
+  6 160 mm cross  900 Hz  0.42 |  60 +- 7.2 ( 52 to  80) |  -2.5 dB |   -3 deg
+  6 160 mm cross 1000 Hz  0.47 |  58 +- 8.5 ( 52 to  82) |  -1.9 dB |   -2 deg
+  6 180 mm cross  800 Hz  0.42 |  60 +- 5.9 ( 52 to  74) |  -3.8 dB |   -4 deg
+  6 180 mm cross  850 Hz  0.45 |  59 +- 5.5 ( 52 to  74) |  -3.3 dB |   -4 deg
+  6 180 mm cross  900 Hz  0.47 |  58 +- 5.7 ( 52 to  75) |  -2.9 dB |   -3 deg
+  6 180 mm cross 1000 Hz  0.52 |  57 +- 7.3 ( 52 to  78) |  -2.2 dB |   -2 deg
+  6 200 mm cross  800 Hz  0.47 |  59 +- 4.6 ( 52 to  70) |  -4.4 dB |   -5 deg
+  6 200 mm cross  850 Hz  0.50 |  58 +- 4.3 ( 52 to  70) |  -3.9 dB |   -4 deg
+  6 200 mm cross  900 Hz  0.52 |  57 +- 4.5 ( 52 to  71) |  -3.4 dB |   -4 deg
+  6 200 mm cross 1000 Hz  0.58 |  55 +- 6.4 ( 49 to  75) |  -2.5 dB |   -2 deg
+  6 220 mm cross  800 Hz  0.51 |  58 +- 3.6 ( 52 to  66) |  -5.2 dB |   -5 deg
+  6 220 mm cross  850 Hz  0.55 |  57 +- 3.2 ( 52 to  66) |  -4.5 dB |   -5 deg
+  6 220 mm cross  900 Hz  0.58 |  56 +- 3.6 ( 52 to  68) |  -3.9 dB |   -4 deg
+  6 220 mm cross 1000 Hz  0.64 |  54 +- 5.9 ( 46 to  72) |  -2.8 dB |   -2 deg
+  6 240 mm cross  800 Hz  0.56 |  57 +- 3.3 ( 52 to  63) |  -6.1 dB |   -6 deg
+  6 240 mm cross  850 Hz  0.59 |  56 +- 2.9 ( 52 to  64) |  -5.2 dB |   -5 deg
+  6 240 mm cross  900 Hz  0.63 |  55 +- 3.4 ( 50 to  65) |  -4.4 dB |   -4 deg
+  6 240 mm cross 1000 Hz  0.70 |  53 +- 5.6 ( 44 to  69) |  -3.2 dB |   -2 deg
+  6 265 mm cross  800 Hz  0.62 |  57 +- 3.8 ( 51 to  64) |  -6.4 dB |   -6 deg
+  6 265 mm cross  850 Hz  0.66 |  55 +- 3.6 ( 48 to  62) |  -6.1 dB |   -5 deg
+  6 265 mm cross  900 Hz  0.70 |  54 +- 4.1 ( 46 to  61) |  -5.1 dB |   -4 deg
+  6 265 mm cross 1000 Hz  0.77 |  52 +- 6.0 ( 42 to  66) |  -3.5 dB |   -3 deg
+  6 290 mm cross  800 Hz  0.68 |  57 +- 5.1 ( 47 to  66) |  -6.0 dB |   -6 deg
+  6 290 mm cross  850 Hz  0.72 |  55 +- 5.1 ( 45 to  64) |  -6.2 dB |   -5 deg
+  6 290 mm cross  900 Hz  0.76 |  54 +- 5.4 ( 44 to  63) |  -5.7 dB |   -5 deg
+  6 290 mm cross 1000 Hz  0.85 |  52 +- 6.9 ( 39 to  62) |  -3.9 dB |   -3 deg
+  6 320 mm cross  800 Hz  0.75 |  56 +- 7.1 ( 44 to  69) |  -5.5 dB |   -7 deg
+  6 320 mm cross  850 Hz  0.79 |  55 +- 6.9 ( 42 to  66) |  -5.7 dB |   -5 deg
+  6 320 mm cross  900 Hz  0.84 |  54 +- 7.2 ( 40 to  64) |  -5.8 dB |   -5 deg
+  6 320 mm cross 1000 Hz  0.93 |  52 +- 8.2 ( 36 to  62) |  -4.2 dB |   -2 deg
+  7 160 mm cross  800 Hz  0.37 |  63 +- 7.8 ( 52 to  78) |  -1.6 dB |   -8 deg
+  7 160 mm cross  850 Hz  0.40 |  62 +- 7.9 ( 52 to  78) |  -1.0 dB |   -6 deg
+  7 160 mm cross  900 Hz  0.42 |  62 +- 8.1 ( 52 to  80) |  -0.6 dB |   -4 deg
+  7 160 mm cross 1000 Hz  0.47 |  61 +- 9.7 ( 50 to  84) |   0.2 dB |   +1 deg
+  7 180 mm cross  800 Hz  0.42 |  61 +- 6.5 ( 52 to  72) |  -2.1 dB |   -9 deg
+  7 180 mm cross  850 Hz  0.45 |  60 +- 6.3 ( 52 to  74) |  -1.5 dB |   -7 deg
+  7 180 mm cross  900 Hz  0.47 |  60 +- 6.6 ( 52 to  75) |  -0.9 dB |   -5 deg
+  7 180 mm cross 1000 Hz  0.52 |  59 +- 8.2 ( 50 to  80) |  -0.0 dB |   +0 deg
+  7 200 mm cross  800 Hz  0.47 |  60 +- 5.5 ( 52 to  68) |  -2.7 dB |  -10 deg
+  7 200 mm cross  850 Hz  0.50 |  59 +- 5.2 ( 52 to  69) |  -1.9 dB |   -9 deg
+  7 200 mm cross  900 Hz  0.52 |  58 +- 5.2 ( 52 to  70) |  -1.3 dB |   -6 deg
+  7 200 mm cross 1000 Hz  0.58 |  57 +- 6.9 ( 50 to  75) |  -0.3 dB |   -0 deg
+  7 220 mm cross  800 Hz  0.51 |  59 +- 5.0 ( 52 to  68) |  -3.3 dB |  -10 deg
+  7 220 mm cross  850 Hz  0.55 |  57 +- 4.3 ( 52 to  64) |  -2.4 dB |  -10 deg
+  7 220 mm cross  900 Hz  0.58 |  56 +- 4.4 ( 52 to  66) |  -1.6 dB |   -6 deg
+  7 220 mm cross 1000 Hz  0.64 |  55 +- 6.1 ( 48 to  72) |  -0.5 dB |   -4 deg
+  7 240 mm cross  800 Hz  0.56 |  58 +- 5.2 ( 52 to  68) |  -4.0 dB |  -11 deg
+  7 240 mm cross  850 Hz  0.59 |  56 +- 4.4 ( 52 to  66) |  -2.9 dB |  -10 deg
+  7 240 mm cross  900 Hz  0.63 |  55 +- 4.0 ( 50 to  64) |  -2.0 dB |   -7 deg
+  7 240 mm cross 1000 Hz  0.70 |  53 +- 5.6 ( 45 to  69) |  -0.7 dB |   -5 deg
+  7 265 mm cross  800 Hz  0.62 |  57 +- 6.0 ( 51 to  69) |  -4.8 dB |  -12 deg
+  7 265 mm cross  850 Hz  0.66 |  55 +- 5.4 ( 49 to  66) |  -3.5 dB |  -10 deg
+  7 265 mm cross  900 Hz  0.70 |  54 +- 4.9 ( 47 to  64) |  -2.4 dB |  -10 deg
+  7 265 mm cross 1000 Hz  0.77 |  52 +- 5.5 ( 42 to  66) |  -1.0 dB |   -5 deg
+  7 290 mm cross  800 Hz  0.68 |  57 +- 7.8 ( 48 to  70) |  -5.5 dB |  -13 deg
+  7 290 mm cross  850 Hz  0.72 |  55 +- 7.2 ( 46 to  68) |  -4.0 dB |  -10 deg
+  7 290 mm cross  900 Hz  0.76 |  53 +- 6.5 ( 44 to  67) |  -2.8 dB |  -11 deg
+  7 290 mm cross 1000 Hz  0.85 |  51 +- 6.5 ( 40 to  63) |  -1.2 dB |   -5 deg
+  7 320 mm cross  800 Hz  0.75 |  56 +- 9.9 ( 44 to  72) |  -5.6 dB |  -15 deg
+  7 320 mm cross  850 Hz  0.79 |  54 +- 9.3 ( 42 to  71) |  -4.4 dB |  -11 deg
+  7 320 mm cross  900 Hz  0.84 |  53 +- 9.1 ( 41 to  70) |  -3.1 dB |  -12 deg
+  7 320 mm cross 1000 Hz  0.93 |  50 +- 8.4 ( 38 to  66) |  -1.3 dB |   -5 deg

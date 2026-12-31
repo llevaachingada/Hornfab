@@ -1,0 +1,6 @@
+{
+ "open12": {"say": "Configuration 6: wrapped long-throat horn, 12-inch at 265 mm, mouth level with the woofer, box 580 mm wide", "horn": "docs/handoffs/shape_tuning_roadmap_2026-12-31/bodies/long_throat_wrapped_wall.npy", "p": {"a": 36, "b": 150, "a_low": 36, "r_in": 84, "S": 265, "d": 0, "W": 580, "top": 200, "H": 900, "port_y": -560}},
+ "open10": {"say": "Configuration 7: same horn, 10-inch at 240 mm, mouth level with the woofer, box 580 mm wide", "horn": "docs/handoffs/shape_tuning_roadmap_2026-12-31/bodies/long_throat_wrapped_wall.npy", "p": {"woofer": "10PR320", "a": 36, "b": 150, "a_low": 36, "r_in": 84, "S": 240, "d": 0, "W": 580, "top": 200, "H": 800, "port_y": -500}},
+ "open12_530": {"say": "Configuration 6 in a box 530 mm wide. The horn's curled-back lip is cut off the wall file, the front swallows it anyway", "horn": "docs/handoffs/shape_tuning_roadmap_2026-12-31/bodies/long_throat_wrapped_wall_no_curl.npy", "p": {"a": 36, "b": 150, "a_low": 36, "r_in": 84, "S": 265, "d": 0, "W": 530, "top": 200, "H": 900, "port_y": -560}},
+ "open10_530": {"say": "Configuration 7 in a box 530 mm wide", "horn": "docs/handoffs/shape_tuning_roadmap_2026-12-31/bodies/long_throat_wrapped_wall_no_curl.npy", "p": {"woofer": "10PR320", "a": 36, "b": 150, "a_low": 36, "r_in": 84, "S": 240, "d": 0, "W": 530, "top": 200, "H": 800, "port_y": -500}}
+}

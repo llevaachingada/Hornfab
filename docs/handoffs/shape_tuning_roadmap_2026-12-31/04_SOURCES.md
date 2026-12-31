@@ -43,7 +43,11 @@
 | [B&C DCX464](https://www.bcspeakers.com/en/products/hf-driver/1-4/8/DCX464) | Full page, 2026-12-31 | Mid section 300 Hz to 5.5 kHz, recommended crossover 300 Hz |
 | [audioXpress bench test of the DCX464 with its horn](https://audioxpress.com/article/test-bench-b-c-speakers-dcx464-high-power-coaxial-compression-driver-and-horn) | Sections | Prototype horn 445 mm deep, mouth 597 x 445 mm |
 | [FaitalPRO HF1440 data sheet](https://faitalpro.com/products/files/HF1440/8/HF1440_datasheet_8.pdf) | Sections | Lowest crossover 700 Hz, 124 mm across, 75 mm deep |
-| [Meyer Sound US8406445](https://patents.google.com/patent/US8406445B1/en) | Sections | Woofer overlapping the horn's cut-out lower edge, crossing below the horn's own cut-off. Listed as active to December 2030 |
+| [Meyer Sound US8406445](https://patents.google.com/patent/US8406445B1/en) | Full, with claims | Spacing first, then a cut-out in the horn's lower edge that follows the woofer's rim. Horn and woofer overlap below the horn's own cut-off and hold the beam together. Listed as active to December 2030 |
+| [JBL 4430 paper, Smith, Keele, Eargle 1983](https://pispeakers.com/AES_v31_n6_p408.pdf) | Full | 15-inch in the open, 1000 Hz crossover, 0.4 m spacing, holes at +-25 degrees, horn angle matched to the woofer at the crossover |
+| [JBL M2](https://jblpro.com/en/products/m2) | Maker page | 15-inch, 800 Hz crossover |
+| [JBL PD6212/95](https://jblpro.com/en/products/pd6212-95) | Maker page | 12-inch, 90 x 50 degrees, 850 Hz crossover |
+| [PURIFI on delay, acoustic centre and lobes](https://purifi-audio.com/blog/tech-notes-1/time-phase-alignment-acoustic-center-lobing-etc-14) | Full | How to find the acoustic centre and why the lobe leans when the delay is wrong |
 
 Patent status is Google's, not legal advice.
 

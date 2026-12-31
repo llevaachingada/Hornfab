@@ -5,12 +5,14 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 ## 2026-12-31 01:50 UTC - Shape tuning study
 
 - **OPEN, has a date: from 1 January 2027 UTC (31 December, 19:00 ET) seven scripts no longer find new solves.** They look for run folders that start with `2026`, and folder names carry the UTC date. A good solve then ends in "left no response". `tools/analysis/gp_calibration.py:78`, `docs/evidence/crowex_1in_loading_2026-12-14/scripts/archive_scan.py:10`, in `docs/evidence/reference_speaker_2026-12-14/scripts/` `wrap_speakers.py:32`, `speaker_loop.py:38`, `cma_night.py:61`, `wall_night.py:66`, and in pull request 97 `docs/handoffs/two_way_six_2026-12-29/scripts/two_way_set.py:92`. Fix: `20*` instead of `2026*`. Not changed here, this was a study.
-- OPEN, owner: the PC run sheet in pull request 95 uses tucked bodies in all five runs; only layout `A` in run 4 is open. Do not start it as written. [New run list](handoffs/shape_tuning_roadmap_2026-12-31/02_ONE_SURFACE.md#run-list-replaces-runs-1-to-5-of-the-sheet-in-95-if-you-agree).
-- OPEN: `tune_surface.py` has no no-go zone in front of the cone, so it tucks an open body by itself.
-- OPEN, owner: does "never tucked" also cover a separate horn that hangs in front of the cone? The amendment of 2026-12-14 allows the overlap.
+- **OPEN, first job:** the up-and-down beam map of horn plus woofer does not look good, and the owner doubts the centre-to-centre distance of configurations 6 and 7 (265 and 240 mm). [What is known, what to do](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md#start-with-these-two-the-owner-is-not-satisfied-with-them).
+- OPEN, owner: 6 and 7 are not solved. Needs a yes.
+- OPEN, owner: the PC run sheet in pull request 95 uses tucked bodies in all five runs; only layout `A` in run 4 is open. Do not start it as written. [New run list](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md#next-steps).
+- OPEN: `tune_surface.py` lets the skin come 30 mm forward and tucks an open body by itself. Set `ahead=0`.
+- CLOSED 2026-12-31: a horn that hangs in front of the woofer is out too (owner).
 - OPEN: the one-surface lane starts from horn `3c0f5201c601` and crosses at 800 Hz, the two-way lane found B1 and 400 to 600 Hz best. Neither page names the other.
-- OPEN: **the whole-speaker score with free DSP (`system_best.py`, pull request 97) prefers 400 to 600 Hz partly because of what it does not see.** Its beam term is the horn alone, up and down only from 2 kHz up, and it has no loading term (B1: 0.18 at 500 Hz, 0.32 at 755). Replayed, 700 to 750 Hz holds the vertical beam far better ([table](handoffs/shape_tuning_roadmap_2026-12-31/crossover_replay.txt)). Add the angle of the sum from the crossover up, and loading.
-- OPEN: at 700 to 750 Hz the bare 12-inch is 130 to 135 degrees wide side to side, the horn 90 to 92. No open flare has been solved with B1 yet.
+- OPEN: **the whole-speaker score with free DSP (`system_best.py`, pull request 97) prefers 400 to 600 Hz partly because of what it does not see.** Its beam term is the horn alone, up and down only from 2 kHz up, and it has no loading term (B1: 0.18 at 500 Hz, 0.32 at 755). Replayed, 800 to 900 Hz holds the vertical beam far better ([table](handoffs/shape_tuning_roadmap_2026-12-31/crossover_free.txt)). Add the angle of the sum from the crossover up, and loading.
+- OPEN: side to side the bare woofer is wider than the horn. Estimate for the sum at the crossover: configuration 6 94 degrees, 7 99, the horn above it 80.
 - OPEN: the status of multiple-entry work (paused 2026-11-12) is written only in an old backlog page, the card and pull request 96.
 
 ## 2026-12-29 01:30 ET - Handle lines and the diagonal
