@@ -313,9 +313,9 @@ routes:
       - "ESP == a symbol that exists in this repo (it does not)"
       - "a convex front at the driver exit == a front carried in thin channels (KH-061, KH-062)"
       - "a vendor claim about Lensguide == measured data (none is published)"
-    next_step: "State the domain first. If the request is an open horn, this route does not apply; if it is a confined channel, the thin-domain caveats bind. Then read docs/research/typologies/lensguide_1p_2026-12-30/README.md, and to design a part docs/handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md."
+    next_step: "State the domain first. If the request is an open horn, this route does not apply; if it is a confined channel, the thin-domain caveats bind. Then read docs/research/typologies/lensguide_1p_2026-12-30/README.md, and to design a part docs/handoffs/waveshaper_and_plates_2026-12-30/README.md."
     coverage: partial
-    coverage_note: "Dossier and CPU checks exist (2026-12-30). The GP Acoustics patent text was read, but its drawings are not in this checkout; MacDonald's dissertation was read in full and its method rebuilt (docs/evidence/macdonald_method_checks_2026-12-30), the 2022 to 2024 papers are at abstract level. 3D interior solves of a waveshaper exist, no measurement."
+    coverage_note: "Dossier and CPU checks exist (2026-12-30). The GP Acoustics patent text was read, but its drawings are not in this checkout; MacDonald's dissertation was read in full and its method rebuilt (docs/evidence/macdonald_method_checks_2026-12-30), the makers' 2023 paper was read in full too, the 2022 and 2024 ones are at abstract level. 3D interior solves of a waveshaper exist, no measurement."
     authorization: none
     out_of_corpus_evidence:
       - "docs/evidence (no local thin-channel measurement found)"

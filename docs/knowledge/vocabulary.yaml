@@ -252,7 +252,7 @@ concepts:
     code_anchors:
       - {path: hornlab_search/driver/compression.py, symbol: "short lossless channels / phase_plug_model"}
       - {path: hornlab_search/driver/coupling.py, symbol: phase_plug_model}
-    claims: [KH-010, KH-060, KH-061, KH-062, KH-063, KH-064, KH-065, KH-066]
+    claims: [KH-010, KH-060, KH-061, KH-062, KH-063, KH-064, KH-065, KH-066, KH-067]
 
   - id: dome_vs_compression_driver
     label: Dome radiator vs compression driver vs "bullet"

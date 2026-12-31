@@ -5,11 +5,11 @@ status: supported_with_scope
 kind: empirical_result
 statement: >
   One Laplace solve on the middle surface of a thin passage gives both corrections, ripple height from the front spacing and gap from
-  the strip width. Applied once, it cuts the level range over the outlet on four published shapes from 17 to 39 dB down to 0.7
-  to 3.7 dB between 2 and 20 kHz, and on a 95 mm curved-slot waveshaper of our size from 10.7 to 3.1 dB up to 16 kHz with a 4 mm gap.
+  the strip width. Applied once, it cuts the level range over the outlet on four published shapes from 17 to 36 dB down to 0.7
+  to 3.7 dB between 2 and 20 kHz, and on a 95 mm curved-slot waveshaper of our size from 10.7 to 3.5 dB up to 16 kHz with a 4 mm gap.
 scope:
   families: []
-  sources: [SRC-SALFORD-1319650, SRC-GP-US11626098B2]
+  sources: [SRC-SALFORD-1319650, SRC-AES-22300, SRC-GP-US11626098B2]
   mounting: [internal_to_driver_or_lens]
   band_hz: [2000, 20000]
   units: "dB, loudest minus quietest point over the outlet"
@@ -28,8 +28,16 @@ evidence:
   - relation: supports
     ref: "docs/evidence/macdonald_method_checks_2026-12-30/README.md"
     locator: "checks 1, 2, 5 and 6"
-    note: "[calculated] own code on scikit-fem. Median difference to his charts 0.1 to 0.9 dB over twelve curves; his ring-to-slot part 3.7 dB at worst in 3D"
-review: {by: parent, on: 2026-12-30, level: checked}
+    note: "[calculated] own code on scikit-fem. Median difference to his charts 0.1 to 1.0 dB over twelve curves; his ring-to-slot part 3.7 dB at worst in 3D"
+  - relation: supports
+    ref: "SRC-AES-22300"
+    locator: "pages 3 to 7, Figures 4, 6 and 12"
+    note: "[published, full text read] the same correction repeated: about 8 rounds on a wave-shaper and on a horn. Simulation, same group"
+  - relation: qualifies
+    ref: "docs/evidence/macdonald_method_checks_2026-12-30/README.md"
+    locator: "check 11"
+    note: "[calculated] repeating helps on the published bend and stalls after round 2 on our shape"
+review: {by: parent, on: 2026-12-31, level: checked}
 code_anchors: []
 supersedes: []
 ---

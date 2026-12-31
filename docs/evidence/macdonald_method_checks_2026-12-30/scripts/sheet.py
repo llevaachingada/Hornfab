@@ -104,7 +104,7 @@ class Sheet:
 
 def strip(line, width, n=241, m=41):
     """Flat channel of even width around a centre line given as (x(t), y(t)), t in 0..1."""
-    t = np.linspace(0, 1, n); x, y = line(t); dx, dy = np.gradient(x, t), np.gradient(y, t); q = np.hypot(dx, dy); o = np.linspace(-.5, .5, m) * width
+    t = np.linspace(0, 1, n); x, y = line(t); dx, dy = np.gradient(x, t, edge_order=2), np.gradient(y, t, edge_order=2); q = np.hypot(dx, dy); o = np.linspace(-.5, .5, m) * width
     return np.array([x[:, None] - dy[:, None] / q[:, None] * o, y[:, None] + dx[:, None] / q[:, None] * o, np.zeros((n, m))])
 
 

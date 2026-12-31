@@ -5,7 +5,7 @@ Labels: **V** read in a source. **S** our simulation. **C** calculated here. **I
 
 **How to use this page:** it holds questions, leads and starting numbers. It is not an answer. Where a lead turns out wrong, say so and replace it.
 
-**Update 21:30 ET:** the dissertation is read. It answers Q2, A1, A2, A4, A5, B1, B3 and most of B7 ([list](03_DISSERTATION_FINDINGS.md#questions-of-the-brief-answered)). Sections 4 and 5 below are replaced by [04_PLAN](04_PLAN.md). Still open: Q4, A3 nose, A6 distortion, A7 seam and mounting, B2, B4, B5, B6.
+**Update 2026-12-31:** the dissertation and the [2023 paper](05_LOOP_PAPER_2023.md) are read. It answers Q2, A1, A2, A4, A5, B1, B3 and most of B7 ([list](03_DISSERTATION_FINDINGS.md#questions-of-the-brief-answered)). Sections 4 and 5 below are replaced by [04_PLAN](04_PLAN.md). Still open: Q4, A3 nose, A6 distortion, A7 seam and mounting, B2, B5.
 
 ## 1. The joint: how to separate the parts
 
@@ -125,8 +125,8 @@ Questions: does the metric loop (2) alone reach the target, as its authors say? 
 |---|---|---|---|
 | **Done** | MacDonald, dissertation, Salford 2022 | [record](https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides) | Supplied by the owner, [read in full](03_DISSERTATION_FINDINGS.md) |
 | 3 | MacDonald, Oclee-Brown, Hargreaves, 2022, *Metric based development of acoustic lenses and waveguides* | [record](https://salford-repository.worktribe.com/output/1318281/metric-based-development-of-acoustic-lenses-and-waveguides) | Short version of the dissertation, no longer urgent |
-| **1** | MacDonald and others, Reproduced Sound 2024, *Iterative metric-based waveguide optimisation* | [IOA](https://www.ioa.org.uk/conference-proceeding/reproduced-sound-2024/l-macdonald-j-oclee-brown-m-dodd-j-hargreaves-iterative-metric-based-waveguide-optimisation) | **Now the most useful one:** how to repeat the loop, which the dissertation leaves open |
-| 2 | Same title, AES 155, 2023 | [AES 22300](https://aes2.org/publications/elibrary-page/?id=22300) | The loop, first published |
+| 2 | MacDonald and others, Reproduced Sound 2024, *Iterative metric-based waveguide optimisation* | [IOA](https://www.ioa.org.uk/conference-proceeding/reproduced-sound-2024/l-macdonald-j-oclee-brown-m-dodd-j-hargreaves-iterative-metric-based-waveguide-optimisation) | Later version of the 2023 paper. Useful if it says how corrections are averaged along a ripple |
+| **Done** | Same title, AES 155, 2023 | [AES 22300](https://aes2.org/publications/elibrary-page/?id=22300) | Supplied by the owner, [read in full](05_LOOP_PAPER_2023.md) |
 | 2 | Dodd, Oclee-Brown, AES 153, 2022 | [AES 21894](https://aes.org/publications/elibrary-page/?id=21894) | The 1P waveguide idea by the inventors |
 | 3 | Dodd, Oclee-Brown, compression driver phase plugs with concentric channels | [IOA file, 404 for an agent](https://www.ioa.org.uk/system/files/proceedings/m_dodd_j_oclee-brown_a_new_methodology_for_the_acoustic_design_of_compression_driver_phase-plugs_with_conce.pdf) | Why equal paths alone are not enough |
 
@@ -139,6 +139,6 @@ waveshaper, wave shaping waveguide, isophase or isophasic waveguide, planar wave
 ## 7. Traps in the literature
 
 - "Equal path length" is often only the **shortest** path, a ray idea. The area condition is what stops resonances.
-- Maker claims are not results. Celestion has published no polar plot, response or distortion figure.
+- Maker claims are not results. Celestion's 2023 paper has simulated beam and load charts of a 150 degree prototype. No measurement, and nothing on the product itself.
 - Line array limits assume many boxes. For one box the beam at each frequency is the test.
 - A paper about an open horn does not transfer to a thin channel, and the other way round ([KH-010](../../knowledge/claims/KH-010_thin_channel_not_open_horn.md)).

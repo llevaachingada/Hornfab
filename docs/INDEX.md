@@ -26,7 +26,7 @@
 **Horn shape and high frequencies**
 
 - [Spline handles on finished horns](evidence/spline_handles_2026-12-26/README.md) - plan, ledger, findings. **CURRENT**
-- [Waveshaper and plates, handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md) - the two parts of a Celestion-type waveguide: [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), [what MacDonald's dissertation gives us](handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md), [his method rebuilt](evidence/macdonald_method_checks_2026-12-30/README.md), what was tried, reading list. **CURRENT**
+- [Waveshaper and plates, handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md) - the two parts of a Celestion-type waveguide: [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), [what MacDonald's dissertation gives us](handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md), [Celestion's 2023 paper](handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md), [the method rebuilt](evidence/macdonald_method_checks_2026-12-30/README.md), [how to verify and continue](handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md), what was tried, reading list. **CURRENT**
 - [Lensguide and thin-channel wave shaping](research/typologies/lensguide_1p_2026-12-30/README.md) - why the top octave narrows, what corrugated channels do, what fits us; [checks](evidence/lensguide_checks_2026-12-30/README.md). **CURRENT**
 - [Throat resonances](research/THROAT_RESONANCE_2026-12-24.md) - shown in the app, scoring proposed only; [numbers](evidence/throat_resonance_2026-12-24/README.md). **CURRENT**
 - [Directional throat expansion](evidence/throat_archive_learning_2026-12-16/README.md) - 2,217 stored horns. **REFERENCE**

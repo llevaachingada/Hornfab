@@ -2,10 +2,18 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-31 17:45 ET - 2023 paper read, handoff made verifiable, two numbers corrected
+
+- Owner asked that another agent can continue or verify the plan. New: [06_VERIFY_AND_CONTINUE](handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md) with setup, eight claims and independent tests, weak spots, prompts; [verify.py](evidence/macdonald_method_checks_2026-12-30/scripts/verify.py), 31 checks in half a minute. Cold start tested: fresh clone, fresh environment, same numbers.
+- Owner sent the makers' 2023 paper (AES Express Paper 146, not in the repo): [findings](handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md). It is our device, both parts optimized separately in about 8 rounds, **steady only to 12 to 13 kHz** (KH-067). A plain cone behind the slot spoils the driver load, so "no plates" is now judged on beam and load.
+- The repeat loop rebuilt: works on their bend, **stalls on our shape after round 2**. Ripple length is the lever.
+- **Corrected:** first pass 3.5 dB, not 3.1 (121 frequencies instead of 40); 4 ripples on the thin sheet 3.6 dB, not 1.9; an error at the ends of two of the rebuilt bends, found by the new checks.
+- No GPU, no project code, no score change.
+
 ## 2026-12-30 21:45 ET - MacDonald's dissertation read, method rebuilt, plan for waveshaper and plates
 
 - Owner supplied the PDF (122 pages, not in the repo). It holds the recipe for both parts: steady-flow fronts, sine ripples where the way is short, gap trim, wave check. [Findings](handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md), [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), waits for the owner.
-- **Rebuilt on the CPU:** his twelve curves come out within 0.1 to 0.9 dB (median), his ring-to-slot part at 3.7 dB worst in 3D against his 3. [Checks](evidence/macdonald_method_checks_2026-12-30/README.md).
+- **Rebuilt on the CPU:** his twelve curves come out within 0.1 to 1.0 dB (median), his ring-to-slot part at 3.7 dB worst in 3D against his 3. [Checks](evidence/macdonald_method_checks_2026-12-30/README.md).
 - **At our size, one pass:** ring 40, slot 95 mm on a 50 degree arc, depth 85, 5 ripples, 4 mm gap: 10.7 to 3.1 dB up to 16 kHz. Ten frequencies had missed a 4.9 dB peak with 4 ripples; 40 are used now.
 - **Corrected:** "curving the slot cuts the waveshaper's job to a quarter" was wrong for a real ring. Curved needs about 8 mm of extra path, flat about 5.
 - **New:** a thick gap shortens a ripple's path (KH-065); from a 15 mm slot plain walls do as well as rippled plates to 18 kHz in a flat model (KH-066, hypothesis); method claim KH-064. His stretch formula is the reciprocal of his charts.

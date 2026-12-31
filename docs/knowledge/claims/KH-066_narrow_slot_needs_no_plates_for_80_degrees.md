@@ -8,7 +8,7 @@ statement: >
   about 15 kHz from 20 mm and to about 10 kHz from 30 mm. The slot width, not the plates, decides how much work is left.
 scope:
   families: []
-  sources: [SRC-SALFORD-1319650]
+  sources: [SRC-SALFORD-1319650, SRC-AES-22300]
   mounting: [internal_to_driver_or_lens]
   band_hz: [4000, 20000]
   units: "degrees, -6 dB full beam of the outlet arc in one plane"
@@ -18,6 +18,7 @@ does_not_apply_when:
   contexts:
     - "coverage well above 80 degrees: Lensguide is shown at up to 180"
     - "a slot wave that is not even"
+    - "the driver load: the flat model does not judge it"
     - "any claim about a finished horn"
 evidence:
   - relation: supports
@@ -28,7 +29,11 @@ evidence:
     ref: "docs/handoffs/waveshaper_and_plates_2026-12-30/01_WHAT_WAS_TRIED.md"
     locator: "table of front quality, row 'No plates, plain walls'"
     note: "[measured-here, simulation] 3D, 30 mm opening: 55, 45, 31 degrees at 12.7, 16, 18 kHz"
-review: {by: parent, on: 2026-12-30, level: checked}
+  - relation: qualifies
+    ref: "SRC-AES-22300"
+    locator: "pages 5 and 6, Figures 8 and 11"
+    note: "[published] a plain 150 degree cone behind an ordinary wave-shaper narrows from about 7 kHz and swings the driver load from 0.2 to above 2 below 3 kHz"
+review: {by: parent, on: 2026-12-31, level: checked}
 code_anchors: []
 supersedes: []
 ---

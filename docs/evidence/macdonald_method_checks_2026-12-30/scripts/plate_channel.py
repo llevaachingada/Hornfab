@@ -20,7 +20,7 @@ def sweep(slot, rad, n, F, R=.08):
 
 if __name__ == '__main__' and sys.argv[1] == 'csv':
     import csv
-    with open(sys.argv[2], 'w', newline='') as h: w = csv.writer(h); w.writerow(['slot_mm', 'ripples', 'hz', 'level_range_db', 'beam_deg']); [w.writerows(sweep(s, 12.5 if s <= 20 else 25., n, np.geomspace(4000, 20000, 25))) for s, n in ((10, 0), (15, 0), (20, 0), (30, 0), (20, 6), (30, 6))]
+    with open(sys.argv[2], 'w', newline='') as h: w = csv.writer(h, lineterminator='\n'); w.writerow(['slot_mm', 'ripples', 'hz', 'level_range_db', 'beam_deg']); [w.writerows(sweep(s, 12.5 if s <= 20 else 25., n, np.geomspace(4000, 20000, 25))) for s, n in ((10, 0), (15, 0), (20, 0), (30, 0), (20, 6), (30, 6))]
 elif __name__ == '__main__':
     slot, rad = float(sys.argv[1]), float(sys.argv[2]); F = [4000, 8000, 10000, 12700, 16000, 18000, 20000]; R = .08
     S = Sheet(channel_wedge(half=slot / 2e3, lead=.015, rad=rad * 1e-3, ang=40, out=R)); f = S.fronts(); X = f['X'][:, -1]; ap = X[0, 0] - R; ang = np.arctan2(X[1], X[0] - ap); fy = (np.linspace(0, 1, len(ang)), ang)

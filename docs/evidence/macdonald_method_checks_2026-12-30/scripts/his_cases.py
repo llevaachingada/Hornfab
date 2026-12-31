@@ -16,7 +16,7 @@ if __name__ == '__main__':
     if n:
         P, i = S.ripple(n, fr=f); Q, j = S.ripple(n, fr=f, gap='smooth'); r = [('plain', S), ('path', P), ('both', Q)]
         with open('%s/his_case_%s.csv' % (out, nm), 'w', newline='') as h:
-            w = csv.writer(h); w.writerow(['case', 'variant', 'hz', 'level_range_db', 'phase_range_mm'])
+            w = csv.writer(h, lineterminator='\n'); w.writerow(['case', 'variant', 'hz', 'level_range_db', 'phase_range_mm'])
             for v, q in r: o = q.wave(F); [w.writerow([nm, v, round(a), round(b, 3), round(c, 3)]) for a, b, c in zip(F, o[:, 0], o[:, 1])]; line += ' | %s worst %.1f dB' % (v, o[:, 0].max())
         g = P.fronts(); e = lambda q: float(((q['sn'].max(1, keepdims=True) * 0 + q['sn'] / q['sn'].mean(1, keepdims=True) - 1) ** 2).mean())
         line += ' | %d ripples, up to %.1f mm high | gap correction %.2f to %.2f | mean squared stretch error %.1e, after ripples %.1e' % (n, i['height_mm'], *j['gap_correction'], e(f), e(g))

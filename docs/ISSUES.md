@@ -2,6 +2,13 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-31 17:45 ET - Waveshaper and plates, after the 2023 paper
+
+- OPEN: nobody has shown more than 12 to 13 kHz with this kind of device, our goal is 16 ([KH-067](knowledge/claims/KH-067_makers_own_limit_is_half_wave_in_channel.md)).
+- OPEN: the repeat loop stalls on our shape after round 2. Averaging rule, shape family or ripple length ([table](handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md#the-loop)).
+- OPEN: driver load without plates, not modelled yet. The 2023 paper shows it can be poor.
+- OPEN: no independent check by a second agent yet. Everything runs through one code base ([where to attack](handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md#where-i-would-attack-first)).
+
 ## 2026-12-30 21:45 ET - Waveshaper and plates, after the dissertation
 
 - OPEN, owner: OK for the [plan](handoffs/waveshaper_and_plates_2026-12-30/04_PLAN.md), curved slot, "no plates" as a fair outcome, driver.
@@ -19,7 +26,7 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 ## 2026-12-30 16:20 ET - Lensguide research
 
 - CLOSED: throat insert. Ceiling test run on the CPU, then the owner chose the whole device ([handoff](handoffs/waveshaper_and_plates_2026-12-30/README.md)).
-- OPEN, owner: three papers could not be read by an agent (AES 21894 and 22300, IOA 2024). The 2024 one is the most useful now. The Salford dissertation came from the owner and is read.
+- OPEN, owner, not urgent: two papers could not be read by an agent (AES 21894, IOA 2024). The Salford dissertation and AES 22300 came from the owner and are read.
 - OPEN, owner: the GP Acoustics patent is live in the US, UK, Japan and China, and Europe announced a grant on 2026-12-04. Ask a patent lawyer before an insert of this kind is shared or sold.
 - OPEN: when PR 97 merges, add to its KH-053 that it holds for one open surface, not for thin channels ([KH-060](knowledge/claims/KH-060_two_wall_fields_give_1p_in_thin_channels.md)).
 - CLOSED: was the R5 cap result a sign mistake? No ([KH-061](knowledge/claims/KH-061_convex_exit_front_narrows_in_slow_throat.md)).

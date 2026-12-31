@@ -26,7 +26,7 @@ The brand covers **two devices in series** (booth panel, ISE 2026, photographed 
 - Booth screen: a "typical waveshaper" with standing waves at 1838 Hz next to a "mode-free" one about half as deep, roughly 0.09 against 0.17 m. **V** (screen photo, a simulation by the maker)
 - Pitch of the plates: about 12 mm if the stack is as tall as the 165 mm exit of the PXT6000. That puts the gap close to half a wavelength at 20 kHz. **I**
 
-**What is not published:** any polar plot, response, distortion figure, dimension or listening report for Lensguide. The 180 degree demonstration is a maker's statement. Nothing independent was found up to 2026-12-30.
+**Published after all (found 2026-12-31):** the makers' 2023 paper has simulated beam and load charts of a 150 degree prototype with 16 channels, steady to about 12 kHz ([findings](../../../handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md)). **Not published:** any measurement, distortion figure or listening report, and nothing on the product itself. The 180 degree demonstration is a maker's statement. Nothing independent was found up to 2026-12-30.
 
 ### Is it really this patent?
 
@@ -213,7 +213,7 @@ The owner's brief was a good map. These points changed after reading the sources
 | Lensguide is one internal structure | Two devices share the name: the shell and the plate stack |
 | GB2588142, 2021 | Filed 2019-10-09, published 2021-04-21, granted 2023-05-31 |
 | EP3806086A1 is the European counterpart | Right, and not granted yet: intention to grant 2026-12-04 |
-| The 2023 AES paper cites the patent | The quoted wording is in the abstract of the **2022** paper. The 2023 text was not reachable |
+| The 2023 AES paper cites the patent | The quoted wording is in the abstract of the **2022** paper. The 2023 abstract cites it too, read 2026-12-31 |
 | "Metric based development" covers triangular and sinusoidal corrugations | That sentence belongs to MacDonald's **thesis** (Salford, 2022). The paper is a separate conference item, DOI 10.25144/14152 |
 | Lensguide keeps 1P where horns cannot | True inside the thin channels. Outside them the wave is an ordinary one |
 | It "breaks" the trade between directivity and response | Celestion's claim, no data published. The physics supports it for one plane |
@@ -225,7 +225,7 @@ The owner's brief was a good map. These points changed after reading the sources
 - Does anything of this survive a real driver above 13 kHz? Needs a measured exit front.
 - How much do plate edges, print roughness and joints cost? Not in any source found.
 - Can one insert serve H and V with different path debts? Drawn in the patent, no data.
-- Full texts of the 2022, 2023 and 2024 papers. The dissertation has been read. If the owner can download the others, put them in `scratch/papers/`, which git ignores, and raise the read level in [sources.yaml](../../../knowledge/sources.yaml).
+- Full texts of the 2022 and 2024 papers. The dissertation and the 2023 paper have been read. If the owner can download the others, put them in `scratch/papers/`, which git ignores, and raise the read level in [sources.yaml](../../../knowledge/sources.yaml).
 
 ## 12. Sources
 
@@ -243,7 +243,7 @@ Read level and hashes are in [sources.yaml](../../../knowledge/sources.yaml). Al
 | MacDonald, Oclee-Brown, Hargreaves, Reproduced Sound 2022 | Abstract | https://doi.org/10.25144/14152 |
 | MacDonald and others, Reproduced Sound 2024 | Title; report below | https://doi.org/10.25144/24004 |
 | Institute of Acoustics, Reproduced Sound 2024 report | Section | https://www.ioa.org.uk/bulletins/2025-march-april-acoustics-bulletin/reproduced-sound-2024 |
-| MacDonald and others, AES 155, No. 146, 2023 | Search excerpt | https://aes.org/publications/elibrary-page/?id=22300 |
+| MacDonald and others, AES 155, No. 146, 2023 | **Full**, owner-supplied PDF | https://aes.org/publications/elibrary-page/?id=22300 |
 | Dodd, Oclee-Brown, AES 153, Express Paper 14, 2022 | Search excerpt | https://aes.org/publications/elibrary-page/?id=21894 |
 | MacDonald, dissertation, Salford 2022 | **Full**, owner-supplied PDF | https://salford-repository.worktribe.com/output/1319650/metric-based-optimisation-of-acoustic-lenses-and-waveguides |
 | Voishvillo, Thony, US20260149917A1 | Text up to the area equations, all plots | https://patents.google.com/patent/US20260149917A1/en |

@@ -10,7 +10,7 @@ Labels: **V** read there, with page. **C** calculated here, [checks](../../evide
 - **It is the recipe behind the teal part and the plates.** One loop makes both. He worked with the patent's inventors, Jack Oclee-Brown and Mark Dodd, "my colleagues, and mentors" (p. 3). **V**
 - **He solves our two parts as test cases.** "Circle to square converter" (7.6) is our waveshaper. "Channel-wedge" (6.3, 7.4.4) is one of our plate channels. **V**
 - **It works in simulation.** Unevenness at the outlet falls from 16 to about 3 dB for the first and from 19 to under 1 dB for the second, up to 20 kHz. **V**
-- **We rebuilt it and got his curves again**, then ran it once at our size: 10.7 dB becomes 3.1 dB up to 16 kHz with a real 4 mm gap. **C**
+- **We rebuilt it and got his curves again**, then ran it once at our size: 10.7 dB becomes 3.5 dB up to 16 kHz with a real 4 mm gap. **C**
 - **Nothing was built or measured.** One pass, no losses, no driver, no horn behind the part. He says so himself (p. 108 to 110). **V**
 
 ![His loop in five steps on our own waveshaper](../../evidence/macdonald_method_checks_2026-12-30/figures/loop_in_five_steps.png)
@@ -96,7 +96,7 @@ An agent who copies formulas will trip over these.
 - A stack: plate edges, plate thickness, slices joining again.
 - Losses in thin gaps. Ours: about 0.8 dB per 100 mm at 16 kHz in a 4 mm gap, 1.1 at 3 mm. **C**, [table](../../evidence/lensguide_checks_2026-12-30/results/losses_and_budget.txt)
 - The beam. He stops at the outlet.
-- More than one pass. That is the subject of the [2023](https://aes.org/publications/elibrary-page/?id=22300) and [2024](https://www.ioa.org.uk/conference-proceeding/reproduced-sound-2024/l-macdonald-j-oclee-brown-m-dodd-j-hargreaves-iterative-metric-based-waveguide-optimisation) papers. His own advice (p. 110): keep the sheet thin while you repeat, thicken once at the end. Otherwise the loop tries to remove its own ripples. **V**
+- More than one pass. That is the subject of the 2023 paper, now read: [05_LOOP_PAPER_2023](05_LOOP_PAPER_2023.md), and the [2024](https://www.ioa.org.uk/conference-proceeding/reproduced-sound-2024/l-macdonald-j-oclee-brown-m-dodd-j-hargreaves-iterative-metric-based-waveguide-optimisation) papers. His own advice (p. 110): keep the sheet thin while you repeat, thicken once at the end. Otherwise the loop tries to remove its own ripples. **V**
 
 ## Questions of the brief, answered
 
@@ -109,5 +109,6 @@ An agent who copies formulas will trip over these.
 | A4 How thin | 3 to 5 mm works. Ripple length rules, see above |
 | A5 Area growth | Free choice: gap = wanted area / width of the front (Eq 49) |
 | B1, B3 Channels and ripples | Gap 5 mm or less while there are ripples, so more channels than the 10 we had, or none |
-| B7 Are plates worth it | Depends on the slot width. Test early |
-| Open | A3 nose, A6 distortion, A7 seam and mounting, B2, B4, B5, B6, Q4 |
+| B7 Are plates worth it | Depends on the slot width for the beam, and on the driver load. Test early |
+| B4, B6 Fin edges and ends | From the [2023 paper](05_LOOP_PAPER_2023.md): cut off below 1 mm, the area jump at the end costs a dip in the load |
+| Open | A3 nose, A6 distortion, A7 seam and mounting, B2, B5, Q4 |

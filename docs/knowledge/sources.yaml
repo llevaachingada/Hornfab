@@ -162,15 +162,19 @@
     authors: L. MacDonald, J. Oclee-Brown, M. Dodd, J. Hargreaves
     landing_url: https://aes.org/publications/elibrary-page/?id=22300
     secondary_url: https://www.ioa.org.uk/system/files/publications/L%20MACDONALD%20J%20OCLEE-BROWN%20M%20DODD%20J%20HARGREAVES%20ITERATIVE%20METRIC-BASED%20WAVEGUIDE%20OPTIMISATION.pdf
-  access_status: excerpt_seen
+  access_status: full_text_read
   rights: unknown
   access_observations:
     - {level: metadata_only, on: 2026-11-30, note: "only a bare URL appears locally; no title or claim attached"}
     - {level: excerpt_seen, on: 2026-12-30, note: "search excerpts only: AES 155, No. 146, October 2023; metrics are relative path length and change of cross-section. AES, ResearchGate and IOA pages refuse automated reading"}
+    - {level: full_text_read, on: 2026-12-31, note: "owner-supplied PDF, 8 pages, text and all figures read. Copyright AES, all rights reserved: not stored in the repo. Only the synopsis was peer reviewed", proof: "sha256 2edca550ede439bc8b2591098203a987e51d02634dbfd027f6d436de72aec1af"}
   dossier_refs:
+    - docs/handoffs/waveshaper_and_plates_2026-12-30/05_LOOP_PAPER_2023.md
     - docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md#L215
   corrections: ["The 2023 AES convention paper and the 2024 IOA proceedings are related versions of one line of work, not independent studies."]
   independence_group: macdonald_oclee_brown_waveguide_line
+  what_source_actually_establishes: "The correction repeated in a loop on a thin sheet, about 8 rounds. A wave-shaper and a 16-channel, 150 degree corrugated horn for a 1.4-inch driver, optimized separately and simulated together: steady beam and load to about 12 kHz, better than an exponential and a conical horn."
+  what_it_does_not_establish: "No part built or measured, no losses, no driver. Sizes are only in the figures. Does not say how corrections are averaged along a ripple. Same group as the patent."
 
 - id: SRC-SALFORD-1318281
   type: conference_paper
