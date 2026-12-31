@@ -46,7 +46,7 @@ or heuristic across typologies.
 | Choose between a search, handles and the adjoint ("send the wave back") | [Decision tree](knowledge/ADJOINT_METHOD.md#decision-tree-search-handles-or-adjoint) |
 | Improve a good horn that has stopped improving | [Adjoint method](knowledge/ADJOINT_METHOD.md), then the [ledger](evidence/field_first_2026-12-29/LEDGER.md) |
 | Tune a finished horn with wall handles | [Spline handles](evidence/spline_handles_2026-12-26/README.md), last ledger entry first |
-| **Choose spacing, crossover and delay for a horn over a woofer** | [What tools we have, what works, what is missing](handoffs/shape_tuning_roadmap_2026-12-31/06_FIND_THE_WORKFLOW.md#existing-tools-checked-on-2026-12-31) |
+| **Choose spacing, crossover and delay for a horn over a woofer** | [The December map](evidence/crowex_1in_system_2026-12-14/README.md), closest existing tool. Then [what else we have, what works, what is missing](handoffs/shape_tuning_roadmap_2026-12-31/06_FIND_THE_WORKFLOW.md#existing-tools-checked-on-2026-12-31) |
 | Design horn, woofer and box as one surface | [Handoff, configurations 6 and 7](handoffs/shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md), [builder](evidence/one_surface_2026-12-27/README.md), [tuner](evidence/one_surface_tuning_2026-12-29/README.md) |
 | Work on complete speakers | [Speaker results](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md), [Rev 6.2 plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) |
 | Check the current GPU/queue state | [ACTIVE_STATE.md](ACTIVE_STATE.md) + [night_status.py](../tools/night_status.py) |

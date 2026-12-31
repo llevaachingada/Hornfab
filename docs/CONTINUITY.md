@@ -4,9 +4,10 @@ Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTI
 
 ## 2026-12-31 20:00 ET - New first job: how to choose spacing, crossover and delay together
 
-- Owner: agents lock the crossover and guess the spacing although the project has tools for this. Correct. No list named them, and none varies everything at once.
+- Owner: agents lock the crossover and guess the spacing although the project has tools for this. Correct. No list named them. Closest is `crossover_map.py` of 14 December: horn, box, spacing, position and crossover in one map, 126 of 134 verdicts right against real solves.
 - Existing tools checked on stored speakers, no solve: `alignment_study.py` runs but its delay (0.25 ms) disagrees with geometry (0.51); `assembly-fit` and `alignment_refinement.py` refuse for a missing link between case and horn-alone solve.
 - [Assignment for the next agent](handoffs/shape_tuning_roadmap_2026-12-31/06_FIND_THE_WORKFLOW.md): audit, research, one workflow, integration in agent files and skills. Interim note in [AGENTS.md](../AGENTS.md), rows in START_HERE. No new script on purpose.
+- All 92 GitHub branches compared by file content: nothing about this job is missing here. Worktrees on the PC could not be checked.
 
 ## 2026-12-31 19:30 ET - Pull requests 95 to 98 combined with 99
 

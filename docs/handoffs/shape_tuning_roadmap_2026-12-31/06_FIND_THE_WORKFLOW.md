@@ -19,6 +19,20 @@ Dictated, lightly cleaned up:
 - [ ] **3. Workflow.** One path from "horn plus woofer" to "these two or three layouts are worth a solve", fast, with a picture the owner can decide on.
 - [ ] **4. Integration.** Agent files, skill, start page, tools list, maybe the app, so that the next agents really use it. Show the owner the proposal before you rewrite rules.
 
+## Start here: the closest thing we already have
+
+**[`crossover_map.py`](../../evidence/crowex_1in_system_2026-12-14/scripts/crossover_map.py), 14 December.** It takes horn, box, spacing, forward position and crossover together, searches slope, delay and level at every point, and writes one map. Nobody used it again, and no list names it. I first wrote that nothing like it exists. That was wrong.
+
+| | |
+|---|---|
+| How it works | [`estimate.py`](../../evidence/crowex_1in_system_2026-12-14/scripts/estimate.py) moves a separately solved horn to a new place over a solved woofer. [`poses.py`](../../evidence/crowex_1in_system_2026-12-14/scripts/poses.py) finds the lowest legal places first |
+| How well it predicts | **126 of 134 pass or fail verdicts match real solves**, 31 speakers. Vertical dip within 0.3 to 0.8 dB. The misses sit near the limit, most of them at 900 Hz ([data](../../evidence/crowex_1in_system_2026-12-14/data/cross_validation.csv), [page](../../evidence/crowex_1in_system_2026-12-14/README.md)) |
+| Where it was checked | Horns with the mouth **flush**, which is what the owner wants, plus one raised position. Forward positions were never checked |
+| What limits it | Same corner for both filters. Fixed list of 800, 900, 1000, 1100, 1200 Hz. Judges the dip within +-20 degrees, not the whole map. Ignores the shadow of a horn over the woofer. No one-surface body yet |
+| To run it | Needs the solved cases in `system_runs/` on the owner's PC. Not run in the cloud |
+
+**First candidate to extend.** Neighbours worth reading: `predict_pose.py` (prediction frozen before the solve), `r6_spacing_estimate.py` and `spacing_sweep.py` (same estimate, finer spacing), `xo220.py`, `best220.py`, `overall220.py` (free corners, slopes, delay, level, checked at 25 tolerance points), `sizing.py` (start sizes for a one-surface speaker from horn, woofer and crossover).
+
 ## What went wrong, in my own sessions too
 
 | What we did | What we should have done |
@@ -59,7 +73,7 @@ Dictated, lightly cleaned up:
 | `docs/handoffs/waveshaper_and_plates_2026-12-30/scripts/spacing_sweep.py`, `delay_check.py` | Spacing at 700 Hz, delay rule | One horn, horn not wrapped |
 | `scripts/spacing_check.py`, `time_align.py`, `crossover_free.py` here | Spacing by four crossovers, delay from geometry, free filter search | Mine, one day old. Four fixed crossovers, one filter type in the spacing table |
 
-**What nobody has:** one tool that moves spacing, crossover, delay, slopes, level and polarity **together** and shows a map of it.
+**What is still missing:** the December map with free corners and a free crossover, judged on the whole beam map from 500 Hz up, for one-surface bodies, runnable without the PC, and known to every agent.
 
 ## What is probably valid, and what is not
 
@@ -67,7 +81,8 @@ Dictated, lightly cleaned up:
 |---|---|
 | Woofer delay = horn depth / 343 m/s, about 0.03 ms less | Two sessions found it independently, on three and five solved speakers, some of them the same. Simulation |
 | Spacing 0.6 to 0.7 of a wavelength at the crossover | Two sessions, but both used paper moves and nearly the same measure |
-| Moving a solved woofer up or down on paper | **Weakly checked.** One layout matched to 0.01 dB. B1 moved from 250 to 280 mm gave 2.22 dB where the solve says 1.90, at 1000 Hz 3.15 against 2.54. **Test this first, the fast sweep stands on it** |
+| Moving a solved **horn** over a solved woofer on paper, mouth flush | **Good evidence:** 126 of 134 verdicts, see above. For the dip within +-20 degrees, not for lobes further out |
+| Moving the **woofer** in a horn-plus-woofer solve, my method | **Weaker.** One layout matched to 0.01 dB, but B1 moved from 250 to 280 mm gave 2.22 dB where the solve says 1.90, at 1000 Hz 3.15 against 2.54. The December method is probably the better one. Compare them |
 | Drawn distance = acoustic distance | **Doubtful.** 280 mm drawn acts like 253 to 287 near the crossover, 300 to 430 below 650 Hz ([numbers](spacing_check.txt)) |
 | 265 and 240 mm for configurations 6 and 7 | **Start values only** |
 | 400 to 600 Hz is best | From a score that does not see the vertical sum near the crossover |
@@ -79,11 +94,23 @@ Dictated, lightly cleaned up:
 3. **Reconcile the delay:** 0.25 ms from `alignment_study.py` against 0.51 ms. Same speaker, one right answer.
 4. **Decide what "best combined response" means** before you search. Whole map from 500 Hz to 4 kHz, both planes, holes, lobes, tilt, on-axis level. Which existing score comes closest, what it misses.
 5. **Research.** Questions: how do makers trade spacing against crossover? When does the acoustic centre leave the drawn centre? Which measure predicts what listeners hear from a vertical hole? Start from the sources in [04](04_SOURCES.md).
-6. **Extend one existing tool, do not write an eleventh.** Candidate: a position loop round `assembly-fit` or `blend.py`. Say why you chose it.
+6. **Extend one existing tool, do not write an eleventh.** First candidate: `crossover_map.py`. Others: a position loop round `assembly-fit` or `blend.py`. Say why you chose it.
 7. **Show the owner a map:** spacing across, crossover up, colour = quality of the whole map, delay written in, the buildable limit as a line. Then the beam maps of the best three.
 8. **Only then propose solves,** and check afterwards how well the map predicted them.
 
 **Good enough when:** a new horn and woofer go in, the map comes out in about a minute, nothing in the DSP is locked, it says which layouts to solve and how sure it is, and it has predicted at least three stored solves it had not seen.
+
+## Branches and worktrees, checked on 2026-12-31
+
+All 92 branches on GitHub, by file content. **Nothing about this job is missing from the combined branch.**
+
+| Not merged, on purpose | What it is |
+|---|---|
+| `claude/system-v1-pass-a` (PR 77) | The one old branch with own code: case reader, job and permission layer. Closed on 8 December as replaced by the rebuilt system layer. No spacing or crossover tool in it |
+| `claude/adoring-ramanujan-1m4b3g` (PR 75) | A horn profile checker, `meridian_sanity.py`, and pictures. Not about this job |
+| About 20 others | Older versions of files we have, old plans, backups |
+
+**Not visible from the cloud:** worktrees and unsaved files on the owner's PC, and `runs/` and `system_runs/`. One session noted untracked STEP files in `hornfab-build-lane`. On the PC, run `git worktree list` and `git status` in each before you call this complete.
 
 ## Integration: options to weigh, not decided
 
