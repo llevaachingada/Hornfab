@@ -1,20 +1,21 @@
 # ACTIVE_STATE: what is true now
 
-One page. **Written 2026-12-29.** A pointer, not proof: check with the commands below. History: [CONTINUITY](CONTINUITY.md).
+One page. **Written 2026-12-31.** A pointer, not proof: check with the commands below. History: [CONTINUITY](CONTINUITY.md).
 
 ## In one minute
 
 - **Goal:** build speakers. Complete two-way speakers are the main line. Horn-only searches feed them.
 - **How we work:** [Boundary Lab](guides/BOUNDARY_LAB_LINK.md) is the main window and HornFab is the panel inside it. The browser app stays. Working on the owner's PC since 2026-12-26.
 - **Best complete speaker:** `wrap051`, speaker score 2.03 (lower is better). [Results](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md).
-- **Everything is on `main`.** Old branch names in older documents are history.
+- **`main` is behind.** 46 commits wait in four open pull requests: [97](https://github.com/llevaachingada/Hornfab/pull/97) wave-back tuning and the two-way, [95](https://github.com/llevaachingada/Hornfab/pull/95) one surface, [96](https://github.com/llevaachingada/Hornfab/pull/96) SAWMOD and multiple entry, [98](https://github.com/llevaachingada/Hornfab/pull/98) Lensguide (checked 2026-12-31). Read them before related work.
 - **Simulation only.** No horn has been printed and measured yet.
 
 ## Running or open
 
 | Work | State | Open first |
 |---|---|---|
-| **One-surface speaker**: horn, cabinet and woofer as one shape | Owner's new direction. Kickoff written, plan is next, nothing built | [Kickoff](handoffs/one_surface_speaker_2026-12-27/README.md) |
+| **One-surface speaker**: horn, cabinet and woofer as one shape | First bodies solved and the tuning loop works, both in pull request 95. **Owner, 2026-12-31: the woofer is never tucked.** That request's PC run sheet still tunes tucked bodies: do not start it as written. New open layout proposed, not built | [Shape, evidence, new run list](handoffs/shape_tuning_roadmap_2026-12-31/02_ONE_SURFACE.md) |
+| **Shape tuning roadmap**: one method, one surface, multiple entry | Study and proposal of 2026-12-31. No solve, nothing built | [Roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md) |
 | **Spline handles**: tune a finished horn with smooth wall and front-edge handles | Best result: FAV-013, 2.92 to 0.76, shape rules met. Its throat load fell to 0.43 at 841 Hz (was 0.69). Not yet solved with a woofer, a box or a real driver. Wider limits gave only 0.71 (L26), so the handles are used up on this horn. New layout proposed, not built: limits and spacing grow with distance from the driver, diagonal on the corner ([pictures](evidence/spline_handles_2026-12-26/research/handle_scaling.md), [line guide](knowledge/typologies/handle_lines_guide.md)) | [Ledger L24, L26](evidence/spline_handles_2026-12-26/LEDGER.md) |
 | **Boundary Lab link** | Built and merged. Final gate 87 of 87 | [Guide](guides/BOUNDARY_LAB_LINK.md) |
 | **Browser app refresh** | Built and merged | [What changed](evidence/gui_refresh_2026-12-24/README.md) |
@@ -31,9 +32,11 @@ One page. **Written 2026-12-29.** A pointer, not proof: check with the commands 
 5. Three questions on [throat resonances](research/THROAT_RESONANCE_2026-12-24.md): fine sweeps, a soft score term, two extra frequencies in new goals.
 6. QD v2: review the shortlist, and allow the priced check solves or not.
 7. Lane A checks in every 6 hours and has had nothing to report since 2026-12-24. Pause it?
+8. [Seven decisions of the shape tuning roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md#decisions-for-you): merge the four pull requests, change the run sheet, driver, multiple-entry pause, shared tool, first print.
 
 ## Rules that catch people out
 
+- **The woofer is never tucked** under the horn's lip. Nothing sits in front of the cone ([owner rule](../AGENTS.md)).
 - A horn holds **one** constant angle. "Within 5 degrees" is where that angle may sit.
 - Never compare `J` between goals or score versions. A Boundary Lab speaker score includes box air, HornFab's does not. Never rank one against the other.
 - New v11+ searches need the [size policy](knowledge/SIZE_POLICY.md). Mesh: `rear_res_factor` 3 and a 5, 4 or 3 mm wall, whichever does not fold.

@@ -3096,3 +3096,11 @@ the case directory and the verified request. No further decision is needed on th
    an A/B on the GPU and the owner's approval; nothing of it is in the code.
 4. `tools/analysis/throat_swing_report.py` borrows `load_match.py` from the 2026-12-14 evidence folder for the experimental loading
    cost L. If that script is promoted into the package, point the tool at the promoted version.
+
+### 2026-12-31 - owner rule against the tucked woofer, and the older rules it touches
+
+1. New owner rule in `AGENTS.md`: the woofer is never tucked under the horn's lip. It wins over the one-surface amendment in pull request 95
+   (250 mm spacing with the lower lip cut, crossover about 825 Hz). Whoever merges that request should mark those lines as replaced.
+2. The spacing rule of 2026-12-15 (shortest spacing first, overhang allowed) was written for 900 to 1000 Hz. It stays, but is no reason to tuck.
+3. Left open on purpose: the amendment of 2026-12-14 lets a separate horn overlap the cone in front view. The owner has been asked whether the
+   new rule covers that too. Until then ask before proposing one.

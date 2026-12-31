@@ -2,6 +2,16 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-31 01:50 UTC - Shape tuning study
+
+- **OPEN, has a date: from 1 January 2027 UTC (31 December, 19:00 ET) seven scripts no longer find new solves.** They look for run folders that start with `2026`, and folder names carry the UTC date. A good solve then ends in "left no response". `tools/analysis/gp_calibration.py:78`, `docs/evidence/crowex_1in_loading_2026-12-14/scripts/archive_scan.py:10`, in `docs/evidence/reference_speaker_2026-12-14/scripts/` `wrap_speakers.py:32`, `speaker_loop.py:38`, `cma_night.py:61`, `wall_night.py:66`, and in pull request 97 `docs/handoffs/two_way_six_2026-12-29/scripts/two_way_set.py:92`. Fix: `20*` instead of `2026*`. Not changed here, this was a study.
+- OPEN, owner: the PC run sheet in pull request 95 uses tucked bodies in all five runs; only layout `A` in run 4 is open. Do not start it as written. [New run list](handoffs/shape_tuning_roadmap_2026-12-31/02_ONE_SURFACE.md#run-list-replaces-runs-1-to-5-of-the-sheet-in-95-if-you-agree).
+- OPEN: `tune_surface.py` has no no-go zone in front of the cone, so it tucks an open body by itself.
+- OPEN, owner: does "never tucked" also cover a separate horn that hangs in front of the cone? The amendment of 2026-12-14 allows the overlap.
+- OPEN: the one-surface lane starts from horn `3c0f5201c601` and crosses at 800 Hz, the two-way lane found B1 and 400 to 600 Hz best. Neither page names the other.
+- OPEN: horn B1 has a throat resistance of 0.18 at 500 Hz. The whole-speaker measure with free DSP has no loading term, so nobody sees the price.
+- OPEN: the status of multiple-entry work (paused 2026-11-12) is written only in an old backlog page, the card and pull request 96.
+
 ## 2026-12-29 01:30 ET - Handle lines and the diagonal
 
 - OPEN: `record_handles_v1` and `record_handles_lip_v1` keep their diagonal at 45 degrees, so it misses the corner whenever H and V differ. Moving the point is not enough, the blend must be stretched ([guide](knowledge/typologies/handle_lines_guide.md)).

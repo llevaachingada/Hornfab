@@ -1,0 +1,64 @@
+Where may a woofer enter?  quarter wave from the diaphragm, and largest horn section (circle one wavelength round)
+    475 Hz   181 mm   415 cm2
+    600 Hz   143 mm   260 cm2
+    700 Hz   122 mm   191 cm2
+   1000 Hz    86 mm    94 cm2
+   1500 Hz    57 mm    42 cm2
+
+First sideways mode of a flat round chamber as wide as the cone, 1.841 c / (2 pi a)
+  6.5 in   1551 Hz   over the crossover: 475 Hz 3.26 x, 600 Hz 2.58 x, 1000 Hz 1.55 x
+  8 in     1215 Hz   over the crossover: 475 Hz 2.56 x, 600 Hz 2.02 x, 1000 Hz 1.21 x
+  10 in     959 Hz   over the crossover: 475 Hz 2.02 x, 600 Hz 1.60 x, 1000 Hz 0.96 x
+  12 in     774 Hz   over the crossover: 475 Hz 1.63 x, 600 Hz 1.29 x, 1000 Hz 0.77 x
+
+Port corner, two ports per cone, 12 mm wall
+  6.5 in  gap 8 mm: 7 % 894 Hz, 10 % 1008 Hz, 15 % 1151 Hz | gap 12 mm: 7 % 730 Hz, 10 % 823 Hz, 15 % 940 Hz
+  8 in    gap 8 mm: 7 % 825 Hz, 10 % 926 Hz, 15 % 1052 Hz | gap 12 mm: 7 % 674 Hz, 10 % 756 Hz, 15 % 859 Hz
+  10 in   gap 8 mm: 7 % 758 Hz, 10 % 848 Hz, 15 % 959 Hz | gap 12 mm: 7 % 619 Hz, 10 % 692 Hz, 15 % 783 Hz
+  12 in   gap 8 mm: 7 % 699 Hz, 10 % 779 Hz, 15 % 878 Hz | gap 12 mm: 7 % 571 Hz, 10 % 636 Hz, 15 % 717 Hz
+
+A canal seen from the horn: quarter-wave trap for the treble, c / 4 L, no end correction
+  8 mm 10719 Hz, 12 mm 7146 Hz, 20 mm 4288 Hz, 30 mm 2858 Hz, 50 mm 1715 Hz
+Air layer that rubs on a wall, sqrt(2 nu / w): 100 Hz 0.22 mm, 475 Hz 0.10 mm, 2000 Hz 0.05 mm
+
+Level at which the port air reaches 17 m/s peak, 1 m, half space
+  2 x 8 in   7 % =  30 cm2: 50 Hz 101 dB, 60 Hz 102 dB, 80 Hz 105 dB
+  2 x 8 in  10 % =  43 cm2: 50 Hz 104 dB, 60 Hz 105 dB, 80 Hz 108 dB
+  2 x 8 in  15 % =  64 cm2: 50 Hz 107 dB, 60 Hz 109 dB, 80 Hz 111 dB
+  2 x 10 in  7 % =  48 cm2: 50 Hz 105 dB, 60 Hz 106 dB, 80 Hz 109 dB
+  2 x 10 in 10 % =  69 cm2: 50 Hz 108 dB, 60 Hz 110 dB, 80 Hz 112 dB
+  2 x 10 in 15 % = 104 cm2: 50 Hz 111 dB, 60 Hz 113 dB, 80 Hz 116 dB
+
+Beam a flat mouth can hold at most, full angle, 2 asin(3.79 / (k d))
+  281 mm: 650 Hz 180, 826 Hz 126, 1000 Hz 95, 1200 Hz 76, 1570 Hz 56
+  311 mm: 650 Hz 180, 826 Hz 107, 1000 Hz 83, 1200 Hz 67, 1570 Hz 50
+  365 mm: 650 Hz 121, 826 Hz 87, 1000 Hz 69, 1200 Hz 56, 1570 Hz 42
+  540 mm: 650 Hz 72, 826 Hz 55, 1000 Hz 45, 1200 Hz 37, 1570 Hz 28
+
+Woofer in the open: smallest spacing = horn B1 half height to its lip 143 mm + opening radius + strip. Null = first angle below the axis where equal, in-step sources cancel
+  12 in: strip 15 mm 300 mm, strip 35 mm 320 mm, strip 55 mm 340 mm
+  10 in: strip 15 mm 273 mm, strip 35 mm 293 mm, strip 55 mm 313 mm
+  250 mm, half a wavelength at 686 Hz: 475 Hz none, 500 Hz none, 550 Hz none, 600 Hz none, 700 Hz 79 deg, 800 Hz 59 deg
+  275 mm, half a wavelength at 624 Hz: 475 Hz none, 500 Hz none, 550 Hz none, 600 Hz none, 700 Hz 63 deg, 800 Hz 51 deg
+  300 mm, half a wavelength at 572 Hz: 475 Hz none, 500 Hz none, 550 Hz none, 600 Hz 72 deg, 700 Hz 55 deg, 800 Hz 46 deg
+  340 mm, half a wavelength at 504 Hz: 475 Hz none, 500 Hz none, 550 Hz 67 deg, 600 Hz 57 deg, 700 Hz 46 deg, 800 Hz 39 deg
+  recess of 20 mm at 475 Hz: 1/36 of a wavelength; 57 mm at 1500 Hz: 1/4
+
+Wall step in wave terms, k x move
+   2000 Hz: 0.5 mm 0.02, 1 mm 0.04, 1.5 mm 0.05, 3 mm 0.11, 10 mm 0.37, 26 mm 0.95
+   8000 Hz: 0.5 mm 0.07, 1 mm 0.15, 1.5 mm 0.22, 3 mm 0.44, 10 mm 1.47, 26 mm 3.81
+  12699 Hz: 0.5 mm 0.12, 1 mm 0.23, 1.5 mm 0.35, 3 mm 0.70, 10 mm 2.33, 26 mm 6.05
+
+Full section of the horn, quarter wall w29_wall.npy
+   60 mm:   33 cm2, 72 wide, 52 high
+   80 mm:   63 cm2, 104 wide, 67 high
+   95 mm:   94 cm2, 129 wide, 82 high
+  100 mm:  106 cm2, 137 wide, 86 high
+  120 mm:  160 cm2, 172 wide, 105 high
+  135 mm:  216 cm2, 207 wide, 122 high
+  140 mm:  239 cm2, 221 wide, 128 high
+  145 mm:  264 cm2, 236 wide, 134 high
+  150 mm:  291 cm2, 251 wide, 140 high
+  160 mm:  351 cm2, 277 wide, 151 high
+  170 mm:  420 cm2, 298 wide, 163 high
+  180 mm:  503 cm2, 327 wide, 176 high

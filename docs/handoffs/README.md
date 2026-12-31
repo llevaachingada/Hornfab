@@ -66,6 +66,7 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
+| [shape_tuning_roadmap_2026-12-31](shape_tuning_roadmap_2026-12-31/README.md) | **Study and proposal:** handle search and wave-back are one method, what to improve, [the blended two-way with the woofer in the open](shape_tuning_roadmap_2026-12-31/02_ONE_SURFACE.md), [multiple entry: ports, chamber, ladder](shape_tuning_roadmap_2026-12-31/03_MULTIPLE_ENTRY.md). Covers pull requests 95 to 98. Its no-tuck rule is binding already and stands in [AGENTS.md](../../AGENTS.md) |
 | [plan/HF16K_TIER_PROPOSAL_2026-11-29](../plan/HF16K_TIER_PROPOSAL_2026-11-29.md) | Proposal for a 16 kHz tier in one lane. Never decided |
 | [plan/HF_SCREEN_10K_PROPOSAL_2026-11-28](../plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md) | Proposal to search to 10 kHz. Never decided; later searches to 12.7 kHz use their own score names |
 | [plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08](../plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08.md) | Written before a search that was not approved |

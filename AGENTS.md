@@ -47,6 +47,21 @@ Implementation is not complete until the integrator publishes the actual policy 
 - The old corridor rule is allowed only when the owner asks for it in the current conversation. Older briefs, plans and scores are not permission.
 - Full goal: `docs/evidence/home_goal_2026-12-08/README.md`.
 
+## OWNER RULE: the woofer is never tucked (2026-12-31)
+
+Owner, on the tuned one-surface bodies: "The woofer should not be tucked. It will create issues as seen here."
+
+- **Never place, tune or propose a woofer under or behind the horn's lip, or with any skin in front of its cone.** Seen from straight ahead, 0 % of
+  the cone is hidden. This holds for start shapes, tuned results, pictures and plans of one-surface and blended speakers.
+- **A tuner needs the rule as a limit inside its step.** Without one it pulled the lip of an *open* body 15 mm over the cone by itself. Check every step
+  with `docs/handoffs/shape_tuning_roadmap_2026-12-31/scripts/free_view.py`.
+- **Out:** every layout with `fold: 1` (`tuck`, `tuck235`, `B`, `B265`, `B295`, `B115`, `W3`) and the runs on them in the one-surface run sheet of pull
+  request 95. This rule also wins over "250 mm with the horn's lower lip cut" in that request's one-surface amendment.
+- **A null near the crossover is no reason to tuck.** Lower the crossover or take a smaller woofer. The 2026-12-15 spacing rule below was written for
+  900 to 1000 Hz. [Evidence and the open layout](docs/handoffs/shape_tuning_roadmap_2026-12-31/02_ONE_SURFACE.md).
+- Not covered, as the agent reads it: multiple-entry horns, where the cone plays into a closed chamber and out through ports, and a lip that runs round
+  the woofer without covering it. **Open, ask the owner first:** a separate horn that hangs in front of the cone (2026-12-14 amendment below).
+
 ## Owner amendment 2026-12-14: Home beamwidth screening
 
 For new Home shortlists, use **about 5° RMS per plane as a soft reference**. Report H and V separately in

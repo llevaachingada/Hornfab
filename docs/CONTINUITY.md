@@ -2,6 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-31 01:50 UTC (30 December, 20:50 ET) - Owner rule: the woofer is never tucked. Study: one tuning method for horns, one-surface speakers and multiple entry
+
+- **Owner rule:** no woofer under or behind the horn's lip, nothing in front of the cone. In [AGENTS.md](../AGENTS.md). Two agents had proposed the tuck, this one in its draft too.
+- What the stored results say: the tuck paid only from 800 to 1130 Hz, next to an 800 Hz crossover (up and down 2.4 against 1.5 dB, then 1.4 against 0.7; from 1270 Hz up 0.8 against 0.8). B1 scores 2.13 with the 12-inch 340 mm below and 2.20 at 250 mm, each at its own best crossover of 350 to 400 Hz. The tuner had pulled the lip of the *open* body 15 mm over the cone by itself.
+- **[Roadmap](handoffs/shape_tuning_roadmap_2026-12-31/README.md):** handle search and wave-back are the same method, only the slopes are found differently. Improvements in order, an open one-surface shape round horn B1 with a new run list, a port map for multiple-entry horns with a ladder, sources. Proposal, waits for the owner.
+- `main` lacks 46 commits in pull requests 95 to 98. Trial merges clash only in log and index pages.
+- Reading, arithmetic and geometry checks on stored meshes only. No solve, no change to solvers, scores or generators. Parent integrator: cloud session on `claude/confident-pasteur-zvhwsf`.
+
 ## 2026-12-29 01:30 ET - Guide: how many handle lines a horn needs, and where the diagonal goes
 
 - Owner was right that 45 degrees is wrong: on FAV-013 the corner is at 34 and the 45 line ends almost on the top edge. New [guide](knowledge/typologies/handle_lines_guide.md) and `tools/handle_lines.py`; 1, 2, 3, 5 or 8 lines by symmetry, diagonal from 45 at the driver to the corner.
