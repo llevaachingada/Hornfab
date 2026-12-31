@@ -566,3 +566,19 @@ concepts:
       - "waist cross-plane event == source (Psi01) excitation effect (onset is geometric; only its upper state is source-sensitive)"
     related: [throat_diagonal_and_modal, native_continuous_constriction]
 
+  - id: adjoint_shape_sensitivity
+    label: Adjoint shape sensitivity (returned-wave wall map)
+    aliases: ["adjoint", "adjoint method", "adjoint shape optimization", "send the wave back", "returned wave", "wave back", "wall map", "shape gradient", "shape derivative", "sensitivity map", "differentiable BEM", "wave first, wall second"]
+    tags: [optimizer, physical_mechanism]
+    provenance: exact_published
+    claims: [KH-052, KH-053]
+    definition: >
+      The effect of a small push at every spot of a rigid wall on the sound at a listening point or on the throat loading,
+      found from two wall pressures: driver playing, and a source at the listening point playing back into the horn. Used to
+      improve an existing horn step by step. Guide and decision tree: docs/knowledge/ADJOINT_METHOD.md.
+    forbidden_equivalences:
+      - "the returned wave alone == where to push (both waves are needed, except for throat loading)"
+      - "adjoint shape optimization == topology optimization (no material is added or removed anywhere)"
+      - "adjoint shape optimization == drawing the wall from a chosen wave (that wall does not exist, KH-053)"
+      - "nearest good shape == best horn"
+      - "scratch scripts == an implemented project optimizer"

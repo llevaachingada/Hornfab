@@ -2,9 +2,11 @@
 
 Owner's question: the movement limit should grow with a handle's distance from the centre of the driver exit, and the handles should sit closer together near the driver. Is there research for a formula? Labels: **M** measured in our stored solves, **P** published and read, **I** our inference.
 
-**Answer**
+**Answer** (built on 2026-12-29 as `record_handles_corner_v1`, ledger L29)
 
-- **Limits: the owner is right.** Today every wall handle gets the same ±10 mm. 1 mm does 2 to 4 times as much next to the driver as at the farthest handle, so equal limits are lopsided (M).
+> **Correction, 2026-12-29:** the first version of this note took the older handles at their word. Their bump peaks at 0.64 to 0.66 of the value, so "±10 mm" moved the wall about 6.6 mm. All millimetres below are now real movement. Ratios and the power law did not change.
+
+- **Limits: the owner is right.** In the older types every wall handle gets the same limit, ±6.6 mm in the last run. 1 mm does 2 to 4 times as much next to the driver as at the farthest handle, so equal limits are lopsided (M).
 - **Spacing: already graded, about 1.5 times per step, not even.** The real gaps: the outer 105 to 115 mm of wall has no handle of its own, the last one only fades out over it, and none sits closer than 47 mm to the driver (M).
 - **No paper found gives a millimetre rule for loudspeaker horns.** The principle is well supported, the two numbers below are ours.
 - **Do not expect the limits alone to beat 0.71 to 0.76 on FAV-013.** Its last search ended with no handle near a limit (ledger L26). New places are the better bet. Not solved yet.
@@ -26,7 +28,7 @@ Turn it yourself: [handles_layout_3d.html](../figures/handles_layout_3d.html).
 | Limit | `± 0.10 x R` | 3.7, 5.8, 9.1, 13.6, 19.0, 28 mm |
 | First nudge | one third of the limit | 1.2, 1.9, 3.0, 4.5, 6.3, 9.3 mm |
 
-- At 100 mm from the driver the limit is ±10 mm, as today. Closer handles get less, farther ones more.
+- At 66 mm from the driver the limit equals the old one. Closer handles get less, farther ones more.
 - The nudge is 5 to 9 % of the local radius at every place (M), so roughly 10 % of the local area. That is the range where Story found linear predictions to hold.
 - `handle_search.py` already measures every knob in twelfths of its own range. Nudges and trust region follow the limits without a code change.
 
@@ -36,15 +38,15 @@ Turn it yourself: [handles_layout_3d.html](../figures/handles_layout_3d.html).
 
 | Place today | Distance | dB per mm | 1-2 kHz | 8-12.7 kHz |
 |---|---:|---:|---:|---:|
-| 1 | 50 mm | 0.161 | 0.002 | 0.300 |
-| 2 | 78 mm | 0.115 | 0.021 | 0.173 |
-| 3 | 119 mm | 0.081 | 0.032 | 0.094 |
-| 4 | 171 mm | 0.057 | 0.040 | 0.066 |
+| 1 | 50 mm | 0.244 | 0.003 | 0.455 |
+| 2 | 78 mm | 0.174 | 0.032 | 0.262 |
+| 3 | 119 mm | 0.123 | 0.048 | 0.142 |
+| 4 | 171 mm | 0.089 | 0.062 | 0.103 |
 
 - **Effect falls as `R` to the power 0.82 ± 0.03.** Measured as beam width it is 0.64 ± 0.04. A straight proportion is therefore slightly generous at the mouth, never the wrong way round.
 - **Strongest against weakest handle at its limit:** 3.7 to 4.9 times apart with equal millimetres, 1.8 to 2.5 times with limits proportional to `R`.
 - Local radius, arc length or depth predict it about as well as `R`. `R` is the simplest.
-- **Where the two best horns (L24, L26, dense solves) still err in H:** 53 to 55 % of the squared error sits at 10-12.7 kHz, where the first two 45-degree handles act most (12 to 16 deg at ±10 mm, scaled up from the test nudge). Another 15 to 28 % sits at 0.9-1.6 kHz, where only places 3 and 4 and the mouth edge act (1 to 3 deg at their limits, places 1 and 2 only 0.1). That is why the proposal adds a place at both ends.
+- **Where the two best horns (L24, L26, dense solves) still err in H:** 53 to 55 % of the squared error sits at 10-12.7 kHz, where the first two 45-degree handles act most (12 to 16 deg at the old limit, scaled up from the test nudge). Another 15 to 28 % sits at 0.9-1.6 kHz, where only places 3 and 4 and the mouth edge act (1 to 3 deg at their limits, places 1 and 2 only 0.1). That is why the proposal adds a place at both ends.
 
 ![Effect against distance](../figures/handle_effect_vs_distance.png)
 
@@ -68,9 +70,9 @@ Turn it yourself: [handles_layout_3d.html](../figures/handles_layout_3d.html).
 ## Checks and warnings
 
 - **It builds.** On the working horn, 5 mm wall, shell mode `grid`: 40 of 40 random shapes at ±10 %, 35 of 40 at ±15 % (with the diagonal on the corner; 36 of 40 with it at 45). All handles at zero return the host exactly. About half of the random shapes break an owner shape rule, as with today's handles (19 of 40), so the bulge and lead costs stay on.
-- **±10 % can be too tight on a fresh horn.** The best FAV-013 used +7.5 mm at 51 mm and +9.9 mm at 81 mm on the 45-degree wall, 15 % and 12 %. Its follow-up run moved at most 2 %. From a raw horn use ±15 %, or freeze and restart halfway.
+- **±10 % is about what the best horn used.** The best FAV-013 moved the 45-degree wall 5.0 mm out at 51 mm and 6.5 mm at 81 mm, 10 % and 8 %. Its follow-up run moved at most 1.5 %. From a raw horn use ±15 %, or freeze and restart halfway.
 - **The mouth edge would also move in and out.** That is new and changes the horn's width and height. The size cost has to stay on.
-- **What works without new code:** separate `bounds` per handle, and `rows.knots`, up to four places and ±12 mm. Five places, larger limits and the in/out edge need a new module. The two existing ones are tied to saved recipes.
+- **Use it:** `scripts/corner_config.py OLD_CONFIG NEW_NAME [--share 0.10]` puts the new handles on any host of this folder.
 - **Cost:** 21 handles, so 22 solves before the first step. About 40 to 50 in total if it goes like the earlier runs (I). The cap is 60.
 - Everything here is simulation with a flat source.
 

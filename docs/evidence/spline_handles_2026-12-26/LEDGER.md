@@ -276,3 +276,11 @@ Append only, newest **last**. Correct an old entry with a new dated line. Number
 - **Found on the way:** the L24 beam holds +-2.4 deg in H and +-2.0 in V but +-5.1 at 40 degrees around the axis. The guard listened at 45 and allowed 5; the horn used all of it.
 - **How:** existing solves and shapes only (72 test nudges, 8 dense or search-grid balloons, 5 frozen horns). Beam numbers per angle in `data/beam_by_angle_L24.json`.
 - **Next, needs the owner's word:** the new module from L27 with this diagonal, listening at the corner angle with a limit below 5 degrees.
+
+## L29 - 2026-12-29 02:00 - Corner handles built (`record_handles_corner_v1`), FAV-013 search started
+- **Why:** the owner said build it and run one search on FAV-013 (after L27 and L28).
+- **What:** new module `record_handles_corner_family.py`, 21 handles: five places x side / corner / top, mouth edge forward / back and, new, in / out. Diagonal at 45 at the driver, on the corner (34.1 deg here) from half the wall on. Limits +-10 % of the distance to the driver. The two older modules are untouched, their digests are pinned in a test.
+- **Correction to L27 and its pictures:** the older handles are named in mm, but their bump peaks at 0.64 to 0.66 of the value. "+-10 mm" moved the wall about 6.6 mm. In the new type 1 mm is 1 mm. So the best horn needed about 10 % and 8 % of the distance on its two strongest handles, not 15 and 12, and +-10 % is not tight.
+- **Search:** `handle_search.py configs/c21_fav13.yaml --name c21_fav13 --solves 50 --bulge 8 --lead 2 --diag --diag-at 34.12 --diag-max 3`. Host = L24 horn `3c0f5201c601`. New option `--diag-at`: the guard listens at the corner, and its limit is 3 deg instead of 5. Score identity `home_w1_12k7_v1`, as before.
+- **Checked first:** zero = host exactly, 30 of 30 random shapes build at the full limits, mesh 4740 dofs, no shape warning on the host. Host wobble at the corner angle 5.04 deg, so it starts with a guard cost of 0.68 on top of 0.764.
+- **Forecast (before any result):** solve 0 within 0.01 of 0.764. Corner wobble falls to 3.0-3.6 deg. The plain score ends between 0.70 and 0.85, because it has to pay for that. H at 12.7 kHz 66 -> 68 to 72. Loading at 841 Hz stays near 0.44.

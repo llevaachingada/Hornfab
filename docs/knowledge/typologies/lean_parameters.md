@@ -26,7 +26,7 @@ Loading at 900 Hz hardly moves with any of them. That is why two controls were a
 Research module `scripts/proven_family.py`, in-process only. At its seed values it is the proven horn `088231143735` (largest wall distance 0.09 mm). 0 of 120 random horns in the box were refused.
 
 - `waist`: half-width of the narrowest place, mm. The wall narrows from the driver face; the start angle varies as cos^4 round the axis and is solved for the asked width. It fades out by 90 % of the depth. 12.7 = none.
-- `throat`: extra length, spread over the first 80 mm of the throat curve (v1 and v2 put a straight tube there; do not go back).
+- `throat`: extra length, spread over the first 80 mm of the throat curve (v1 and v2 put a straight tube there; since 2026-12-29 allowed only with a [fine sweep](throat_constriction.md#rules-for-a-correct-build)).
 - `front`: 0 keeps the natural front edge (corners 43 mm ahead of the top); 1 gives the owner's front edge (top and bottom 14 mm ahead of the sides).
 
 A search needs about 25 solves per knob to be worth comparing: 250 for ten knobs, against 500 or more for the 21-knob wall law.

@@ -1,0 +1,11 @@
+"""mkcase.py NAME: write my complete-speaker solve and my horn-alone solve in the project's own file formats, so the project's own score reads them."""
+import sys, json; from inst import *
+def write(name):
+    d = CS / name; Z = [np.load(d / f'part{k}.npz') for k in range(4)]; f = np.concatenate([z['f'] for z in Z]); i = np.argsort(f); f = f[i]; p = np.concatenate([z['p'] for z in Z])[i]; g = json.load(open(GPU / 'case.json')); gz = np.load(GPU / 'fields.npz'); c = json.load(open(d / 'case.json'))
+    pr = np.zeros((len(f), 3, 2, 73), np.complex64); ba = np.zeros((len(f), 3, len(BAL)), np.complex64); pr[:, :2, 0], pr[:, :2, 1], ba[:, :2] = p[:, :, :73], p[:, :, 73:146], p[:, :, 146:]
+    np.savez(d / 'fields.npz', freqs_hz=f, angles_deg=ANG, channel_tags=np.array([2, 3, 4]), pressure=pr, balloon_dirs=BAL, balloon_pressure=ba, impedance=np.zeros((len(f), 3, 3), complex), meta=gz['meta']); P, T, t = ss.read_mesh(d / 'mesh.msh'); A = ss.triangle_area(P, T)
+    c.update(status='solved', distance_m=10.0, solver_meta=g['solver_meta'], tag_areas_m2={str(k): 2 * float(A[t == k].sum()) for k in (2, 3, 4)}, seconds=0., note='CPU scratch solve, cloud session'); json.dump(c, open(d / 'case.json', 'w'), indent=1)
+    h = d / 'horn_alone'; h.mkdir(exist_ok=True); Z = [np.load(SW / f'{name}_{k}.npz') for k in 'abcd']; f = np.concatenate([z['f'] for z in Z]); i = np.argsort(f); o = np.concatenate([z['obs'] for z in Z])[i]; z_ = np.concatenate([z['z'] for z in Z])[i]; f_ = f[i]; p_ = np.concatenate([z['p'] for z in Z])[i]; low = f_ < 4000; h_, u_, d_ = p_[:, :37], p_[:, 37:74], p_[:, 74:111]; o = o.copy(); o[low, :73] = np.c_[h_[:, :0:-1], h_][low]; o[low, 73:146] = np.c_[d_[:, :0:-1], u_][low]; o[low, 146:] = np.abs(o[low, 36:37]); db = lambda a: 20 * np.log10(np.abs(a) * (1 / 2 ** .5) / 2e-5 + 1e-30)
+    # below 4 kHz only the two cuts of the horn alone are used (beam width), its sphere is a filler there
+    np.savez(h / 'response.npz', freqs_hz=f[i], h_angles_deg=ANG, v_angles_deg=ANG, p_h=o[:, :73], p_v=o[:, 73:146], p_balloon=o[:, 146:], balloon_dirs=BAL, spl_h_db=db(o[:, :73]), spl_v_db=db(o[:, 73:146]), z_throat=z_, meta=json.dumps(dict(balloon_layout=g['solver_meta']['balloon_layout'], angle_convention=g['solver_meta']['angle_convention'], distance_m=10.0))); return d, h
+if __name__ == "__main__": print(*write(sys.argv[1]))

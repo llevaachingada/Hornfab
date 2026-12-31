@@ -262,7 +262,7 @@ bempp_cpu) → `metrics` (beamwidth, ripple, DI, impedance) → `objective` (sca
 
 ## Spline handles on a finished horn (2026-12-26)
 
-Spline handles: `design/generators/record_handles_family.py` (`record_handles_v1`), optimizer `docs/evidence/spline_handles_2026-12-26/scripts/handle_search.py`, tests `tests/test_record_handles_family.py`. With front-edge handles: `record_handles_lip_family.py` (`record_handles_lip_v1`), `tests/test_record_handles_lip_family.py`. [Plan and ledger](evidence/spline_handles_2026-12-26/README.md).
+Spline handles: `design/generators/record_handles_family.py` (`record_handles_v1`), optimizer `docs/evidence/spline_handles_2026-12-26/scripts/handle_search.py`, tests `tests/test_record_handles_family.py`. With front-edge handles: `record_handles_lip_family.py` (`record_handles_lip_v1`), `tests/test_record_handles_lip_family.py`. Newest, diagonal on the corner: `record_handles_corner_family.py` (`record_handles_corner_v1`), `tests/test_record_handles_corner_family.py`. [Plan and ledger](evidence/spline_handles_2026-12-26/README.md).
 
 ## Boundary Lab link (2026-12-25)
 

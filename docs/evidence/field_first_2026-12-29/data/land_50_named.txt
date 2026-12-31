@@ -1,0 +1,4 @@
+cone             cost  89.49   44.0 +- 5.8  12.7k 48  depth 298 mouth 383 narrowest 36.0  load min 0.61  11 solves 13 s
+hyperbola        cost  89.51   44.0 +- 5.9  12.7k 48  depth 296 mouth 383 narrowest 36.0  load min 0.60  15 solves 23 s
+exponential      cost  89.49   44.1 +- 5.8  12.7k 48  depth 297 mouth 383 narrowest 36.0  load min 0.61  23 solves 33 s
+pinched          cost  89.85   44.2 +- 5.9  12.7k 48  depth 339 mouth 382 narrowest 30.7  load min 0.17  28 solves 45 s

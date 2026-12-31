@@ -1,0 +1,1026 @@
+{
+ "schema": "two-way-solves-1",
+ "made": "2026-12-29",
+ "zips": {
+  "step2/W3_12p": {
+   "sha256": "7f334ef27e6d7f0e7d0b708e7d714357518fc18e2fefcf41e150a7c5474debcf",
+   "bytes": 3343262,
+   "files": {
+    "runs/20261229T173014Z-screen-41789d/config.yaml": "87fc71be99548da51977539f20e83f88da49704a493ab12622b8836479eb0085",
+    "runs/20261229T173014Z-screen-41789d/designs/42af790c70dd/design.json": "b3a8b2398cc6101544aa3fddde54a603cacb34b159163ee6f5efb1e57addaaa5",
+    "runs/20261229T173014Z-screen-41789d/designs/42af790c70dd/mesh.msh": "523a86aaf81a1cef328417e97417b266ef17494bf376d02562c1a5a65c4a4575",
+    "runs/20261229T173014Z-screen-41789d/designs/42af790c70dd/mesh_meta.json": "0637290cb1788ed8867897bf9069dbc20292cd1509ff169823a1d8177ee7504b",
+    "runs/20261229T173014Z-screen-41789d/designs/42af790c70dd/metrics.json": "5a936d83fbe0993bf20428757c7a1b8a05164952c14f8b3cc8ba7568583902ca",
+    "runs/20261229T173014Z-screen-41789d/designs/42af790c70dd/response.npz": "553961bff82b9ac8755be31e08c1a550d74b4209c3aac43b5e1c2e7ef1aebb68",
+    "runs/sloop_tw_W3_12p/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tw_W3_12p/config.yaml": "8f11d63f5fca7b6fe4ec35ded971108ba6eb7d59ef6de4f885e67df39bdd4998",
+    "runs/sloop_tw_W3_12p/horn_full.msh": "4abe5ab725181018c3c3c041497af7c9fc970ded581d7cccc8049d6fca75e00d",
+    "runs/two_way_six_2026-12-29/spec/W3_12p.auto.done.json": "e92f1956de516cc400b9ce366bb7339f6e23dea3e2d75667069f71e732c491d3",
+    "runs/two_way_six_2026-12-29/spec/W3_12p.auto.json": "d7250f338c576d9be3189dfca8667dfa6dbc3af406773f7a5dc5fd72f477e646",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_12p/case/case.json": "5884adb3fae56d668bac73feec58a4e83530bb440d9b9fc87ad30b2c3412d89e",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_12p/case/fields.npz": "e32c1246d42df6d47e4ffab3b5c0b585ffe2928aa0132ef3dadc84314bf6053b",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_12p/case/mesh.msh": "e47bac2d2c9aac5eac573e9cedc988025ef39b850f55af0549e4897bb64754c0",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_12p/case/mesh_meta.json": "d39ec1f40f6f1334750cf66acf2082957d5513247d36ef4e33dad00e9ca14818"
+   }
+  },
+  "step2/W3_12w": {
+   "sha256": "2b5a82480340f7f2f17efc9b98681fab37033d06649932ac90a4928e780cbf2b",
+   "bytes": 3466772,
+   "files": {
+    "runs/20261229T173352Z-screen-be7912/config.yaml": "d4ac634ae17ba5904043034d6c7061c1b5bac1af03aa60ccc56869298f4ee4b8",
+    "runs/20261229T173352Z-screen-be7912/designs/945d313a3fe5/design.json": "445f8acf5f6378d21bae940b67ecbd2f997bedea5bfc55158465cc07b5e14e22",
+    "runs/20261229T173352Z-screen-be7912/designs/945d313a3fe5/mesh.msh": "e81bc1ef15b77382bd64cd74b4673626b3b88116115c7a917d4b6a8307f07779",
+    "runs/20261229T173352Z-screen-be7912/designs/945d313a3fe5/mesh_meta.json": "537f13cd9456bc3ed7bfd1b3cc0dc7fd4976226fc9ae002fdc7c7af7cf347753",
+    "runs/20261229T173352Z-screen-be7912/designs/945d313a3fe5/metrics.json": "0bc84cea05a6e621d804efbaa4881e54914db3d5833f93e21ae287366904f5fd",
+    "runs/20261229T173352Z-screen-be7912/designs/945d313a3fe5/response.npz": "aff293648cfde01fced4765e4340751bde7aab9672d3a2e05e6cdf2b3927f06d",
+    "runs/sloop_tw_W3_12w/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tw_W3_12w/config.yaml": "5712b97d324dd651d72e370e8ce26e24ef53abfe53abf2f5e2778fe711d85ac7",
+    "runs/sloop_tw_W3_12w/horn_full.msh": "0e8f24b6d31842ca6d3de4a3a3ac7bf49e73aab5c7b2892bf68ade79cfd3b26b",
+    "runs/two_way_six_2026-12-29/spec/W3_12w.auto.done.json": "3c6762d587d7f9e4f0b94bb0da3c754ac2e9cb3e54713ee661d93d8eaf6893a1",
+    "runs/two_way_six_2026-12-29/spec/W3_12w.auto.json": "b1a4fbfb6c64cf7306f93b16c1f3ed3c4d66ba9fcacd350e1d6629b8fe847c41",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_12w/case/case.json": "9c827f03b4aeb55cc6abbb118efcfc26cd7095ee7a951adc48740fe0cb4c9c33",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_12w/case/fields.npz": "aad8404ac4f34b888c0deb23606dfcb3259499ddec8187df28741d66aa1d479f",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_12w/case/mesh.msh": "fb3c09de4f30d3a5f8e392e1e7e5c5ebc6a573971cb5a4f5ad8781a3a8901917",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_12w/case/mesh_meta.json": "2532b5b2112cf36c99991655d7c059d7fceed2116a45b25c38697c188a0ff08a"
+   }
+  },
+  "step2/W1_12w": {
+   "sha256": "b3d0c3beb62eb8833e774dede5cd511d3602e23438c3d83e287370439c697157",
+   "bytes": 4064544,
+   "files": {
+    "runs/20261229T173613Z-screen-6050b2/config.yaml": "8773363a3108bebd073786e4f3b776b7bc2c84de6f9a397c5e886f5e8ac185bf",
+    "runs/20261229T173613Z-screen-6050b2/designs/015fc02c2eff/design.json": "685e37b19161dcd763f946b3cce6227cbc41ad164317ab3276d46d3971725439",
+    "runs/20261229T173613Z-screen-6050b2/designs/015fc02c2eff/mesh.msh": "5d74aeaf0d5b237d1abddb200a90bc64217cf2972a946ef41b96dab01f221cf4",
+    "runs/20261229T173613Z-screen-6050b2/designs/015fc02c2eff/mesh_meta.json": "e979052af5fc2bd852a325c35207241e7645b86a0195f86de468b3dadc553fb0",
+    "runs/20261229T173613Z-screen-6050b2/designs/015fc02c2eff/metrics.json": "22357b13657942a348d7f25467a8b80a8eda16c3a3c8231cc505ca6987f92946",
+    "runs/20261229T173613Z-screen-6050b2/designs/015fc02c2eff/response.npz": "c2b0a964a7562eeef1f1f00c58148549b2779af66e6f5a43cf753fb607a7b95c",
+    "runs/sloop_tw_W1_12w/brief.yaml": "ae4f638462f8597fe84837a5e4732cf591ed81952fd6005c00da99cac7b4d9aa",
+    "runs/sloop_tw_W1_12w/config.yaml": "6f7104998cc0b888c5ad2c2b3b9a55848d63ea8a9c362808cf18834fd974d9e8",
+    "runs/sloop_tw_W1_12w/horn_full.msh": "a2113798f604691ddf7c72211c1aa2d9a6c1b21720f42345868367ca33c9fca4",
+    "runs/two_way_six_2026-12-29/spec/W1_12w.auto.done.json": "82b7bd20526dc74796b66178c7a9a63214ff63c7dab87679acf7e8861f3af440",
+    "runs/two_way_six_2026-12-29/spec/W1_12w.auto.json": "f407cbeec44031c85ea93e8a619d88a44c341e0b1e15ae65d1219d06566ff129",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W1_12w/case/case.json": "03715c1ddac02c21e1339d4702f6bf00432a1de138b8f41eaf6a699e91670825",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W1_12w/case/fields.npz": "dbdd6fe6b673d4af0ef81e53cf77d9794b57bff657b56a820ecaa595b8e3ea67",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W1_12w/case/mesh.msh": "eafe5037f210f1a6808c4448924c6ec32688a103aae10a1bb864eef1eecdb75f",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W1_12w/case/mesh_meta.json": "a1a376ac025064a2134621506d3999c4e2b1c877eaffd2255a2713d32182ec92"
+   }
+  },
+  "step2/W2_12w": {
+   "sha256": "b90998eee6935ef8750d7e16c3775a1a5d47ef57698b06e8b03ebc3e383f165d",
+   "bytes": 4180520,
+   "files": {
+    "runs/20261229T173828Z-screen-ab8d1a/config.yaml": "faec1ccd29f63d25be8fabaa4641adb61ae843d50b7558173794ba7e6bf50a76",
+    "runs/20261229T173828Z-screen-ab8d1a/designs/a5000ca00576/design.json": "42a2dcfc3a38b059d4218dab4f72ce085549c16e204233a62912bb573c5ce81b",
+    "runs/20261229T173828Z-screen-ab8d1a/designs/a5000ca00576/mesh.msh": "271cbf7f4b7fcf99712265ce1fc86861055b5401fa90731cce4b29ff2307ec56",
+    "runs/20261229T173828Z-screen-ab8d1a/designs/a5000ca00576/mesh_meta.json": "5c4b3ee9b24dba4f64f71f13ac7f15b87c5d40c399147cc3f2b6bcc3deb03207",
+    "runs/20261229T173828Z-screen-ab8d1a/designs/a5000ca00576/metrics.json": "6ebf6961c651217116a362b2b0127e84c059d69bc7eb760b7881bf6781b5c32a",
+    "runs/20261229T173828Z-screen-ab8d1a/designs/a5000ca00576/response.npz": "19e8bd23f33696dc48d29ea2eb82ca7d72a79a3e4a43803dc50cf5249614b635",
+    "runs/sloop_tw_W2_12w/brief.yaml": "ae4f638462f8597fe84837a5e4732cf591ed81952fd6005c00da99cac7b4d9aa",
+    "runs/sloop_tw_W2_12w/config.yaml": "29454104ae38c7362fa5d5ae2d318ff62d468a07a04a61e660c607388422bfbc",
+    "runs/sloop_tw_W2_12w/horn_full.msh": "72a525f744843756994bff13494538615a77837882ad23582889c405780c9e8e",
+    "runs/two_way_six_2026-12-29/spec/W2_12w.auto.done.json": "9e6793a85fb68bf1772b98a5467e58e4b44acd26079127e04da5c10ca5e3d4c9",
+    "runs/two_way_six_2026-12-29/spec/W2_12w.auto.json": "fbb9844e6880c21502f002eaf2c485629cab3100a2d4950315fad334f47183a7",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W2_12w/case/case.json": "b556d2519aad7a0b4ab2ae3529efe070def32ede0bfae7704bf55a04776b93cb",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W2_12w/case/fields.npz": "67d9d5d8d0683ed84a9975ee4e55b6b785b138da5db3cb5916a1d4fd714282cd",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W2_12w/case/mesh.msh": "0d2b600e8290a5cfa8f17b64901470b13f5f030a62aca306174c77cc60237672",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W2_12w/case/mesh_meta.json": "4e3ef75ae1f49b982f0fb014d3c8208a3dc210b0a1bc09f0eb36145b049b025c"
+   }
+  },
+  "step2/B1_12p": {
+   "sha256": "6fa3dd70c57f3e0efc91a6d2d256e66ca5df6d5eff2deaa6118a53c8ef6e0da2",
+   "bytes": 3837042,
+   "files": {
+    "runs/20261229T174101Z-screen-d7e5ab/config.yaml": "ec35a0a156bb18dd38311f3d9812e6eb132a35c2cddcc7a53a9f1cc5b6821373",
+    "runs/20261229T174101Z-screen-d7e5ab/designs/68b3c14d0923/design.json": "1e0ecb3f649264a6b9644a1bcbe0549f714a6151f619536aa96532ab511c0030",
+    "runs/20261229T174101Z-screen-d7e5ab/designs/68b3c14d0923/mesh.msh": "abdbd6b4cdf1c1be540b591ed5df75ad4e8ff36bc1ba6d32e09fb471e7528f82",
+    "runs/20261229T174101Z-screen-d7e5ab/designs/68b3c14d0923/mesh_meta.json": "7442bb998b9f27031a7016ba6cc6020451b5695ac62e05f1fe216b46f1060ea0",
+    "runs/20261229T174101Z-screen-d7e5ab/designs/68b3c14d0923/metrics.json": "d77a1f02d03484032f1006cb45269dc563295a8551d0a661eac9e9f8a72ca77f",
+    "runs/20261229T174101Z-screen-d7e5ab/designs/68b3c14d0923/response.npz": "dc85a64795606de3c84ba24cc56ffd4082b4f42504ece27d68596301796155ff",
+    "runs/sloop_tw_B1_12p/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tw_B1_12p/config.yaml": "f35d4f61a2bc9856d30d4321a2f8efa757bb5cfaa49becbaec53ce7d558596c3",
+    "runs/sloop_tw_B1_12p/horn_full.msh": "8eb8cc4b001f4f53839cf9496549da3dd2b4e997d6b26f8a0c25f72dbec8f482",
+    "runs/two_way_six_2026-12-29/spec/B1_12p.auto.done.json": "501ea94098c57de7c4986ccdc910287a488d64717b4ff20fd93d332670966bb7",
+    "runs/two_way_six_2026-12-29/spec/B1_12p.auto.json": "857223673a6d520c026603fd3c88aa7cc28543e03c7279155bb2728cdef56db2",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_12p/case/case.json": "ca8f0d599c3a57b88c4ebd904e278a35bc8e1bc22b22b30e6b387184431e440a",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_12p/case/fields.npz": "2eeb8ca668259958c462ded178d674dadf03835b90463bf73e453f12e3ed3053",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_12p/case/mesh.msh": "f47a660bc5dbf72a03d8ec98e12a1f5f32ad7be0df55e25ad1d4bcc63c774cb3",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_12p/case/mesh_meta.json": "6ef196d7abef1067d5f771e0cc76108c9b5bd1b949de98f78b5866fb7796e650"
+   }
+  },
+  "step2/B1_12w": {
+   "sha256": "6e9e3b5d3f8fbe65297c251b160855489b6060e90c06688d055c4203ff018885",
+   "bytes": 4240530,
+   "files": {
+    "runs/20261229T174531Z-screen-8c9c2a/config.yaml": "43ea474a50028bed8186a1e49f8d01a2160693655f1729c416b1e67684ab72b7",
+    "runs/20261229T174531Z-screen-8c9c2a/designs/7bf686ddaa63/design.json": "e6cb8fad2a8a17aed95848649c6ac2b909ec1cb7f7baf3994b677f99fe052b1b",
+    "runs/20261229T174531Z-screen-8c9c2a/designs/7bf686ddaa63/mesh.msh": "841bfc3c39e582c9ee2920ccaec54ce26521ee3e313e816a455d478053e89a6c",
+    "runs/20261229T174531Z-screen-8c9c2a/designs/7bf686ddaa63/mesh_meta.json": "58deccd4dfc036210dc74a3c8497263a4fe69e52588fba221501f2313c856c46",
+    "runs/20261229T174531Z-screen-8c9c2a/designs/7bf686ddaa63/metrics.json": "27af50e11f6cdb03d77800730cadec339eb06dc63c9b10324b15db3b2cd50f1e",
+    "runs/20261229T174531Z-screen-8c9c2a/designs/7bf686ddaa63/response.npz": "9d6554c3b5940d20202c0eae3b8781f6e9c3a2ae86e7f893bfa7ad4c23673aab",
+    "runs/sloop_tw_B1_12w/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tw_B1_12w/config.yaml": "a1958ee97635aae50f5a804c18d3413b536f91c3dd5bcc5bf942b475f401720a",
+    "runs/sloop_tw_B1_12w/horn_full.msh": "16d105cd98644c13741d7b1f4d38223aca749ce033b45db9b640657b00736537",
+    "runs/two_way_six_2026-12-29/spec/B1_12w.auto.done.json": "68af5627457b299ac3f474e6b675ae731822e1c55a854da8e9689bd2e8ce920a",
+    "runs/two_way_six_2026-12-29/spec/B1_12w.auto.json": "20d5c0c5793b70f302217ea4778e3e9ee3d74063e9a89e7798b279ce4576f7a5",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_12w/case/case.json": "a605879e64fe416afab4e6da73a4797dd720f4243cce114f7a0064ad8f5494f2",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_12w/case/fields.npz": "5a6d58447962acb70a7226c3b493c97d6670c6f1faaf5180cc210c29467b93ce",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_12w/case/mesh.msh": "bb4b2293ce59973170ffb6a792ea4ac042aa90923c55d8a5247c9fa8a8588580",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_12w/case/mesh_meta.json": "4648de5e8669ecaf2293b912941686052ebe80b61304b47df1900fe3580196bd"
+   }
+  },
+  "step2/W3_10p": {
+   "sha256": "392b79184347f5c1e31fe4989d23cffacdd45941e8af59199276da53fe2bbc4d",
+   "bytes": 3265268,
+   "files": {
+    "runs/20261229T174825Z-screen-a43832/config.yaml": "2244aab922b80f6901f9c5b2c9375aad34f35274a91c8a814b1ae9ef506efb39",
+    "runs/20261229T174825Z-screen-a43832/designs/b6dc5ad1ea83/design.json": "20984d1e0bdafcd22519a6d8df964d3299fc569db2b5e25ec9f79a1e54a293f9",
+    "runs/20261229T174825Z-screen-a43832/designs/b6dc5ad1ea83/mesh.msh": "523a86aaf81a1cef328417e97417b266ef17494bf376d02562c1a5a65c4a4575",
+    "runs/20261229T174825Z-screen-a43832/designs/b6dc5ad1ea83/mesh_meta.json": "2a41002d9179e00bb0c4054e399e7a9d2630ad8cb834133174438c2dddf65b77",
+    "runs/20261229T174825Z-screen-a43832/designs/b6dc5ad1ea83/metrics.json": "6af6b3b157d6af6d35f677e49ba2212486cef87bbcfd6463afe21b4be73f5449",
+    "runs/20261229T174825Z-screen-a43832/designs/b6dc5ad1ea83/response.npz": "859c540a0a357fff33c3eb1baba0672f5865e93716863e6ae85a8d067af4332c",
+    "runs/sloop_tw_W3_10p/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tw_W3_10p/config.yaml": "30013acf2228549c89e6e332c5556525d8e29054404ab35fd4be851da5fda3e5",
+    "runs/sloop_tw_W3_10p/horn_full.msh": "4abe5ab725181018c3c3c041497af7c9fc970ded581d7cccc8049d6fca75e00d",
+    "runs/two_way_six_2026-12-29/spec/W3_10p.auto.done.json": "ce17c7ba111b6c653c7344c5d81e2555d727e8e82a32ea8d462745ae6bbb7131",
+    "runs/two_way_six_2026-12-29/spec/W3_10p.auto.json": "be6809d4637d26fb6e5ef4406e3472c23179a959b39c317ecde17d16b6d9b1da",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_10p/case/case.json": "7d4d4c028d0513be56572dd808fb9e71b61446b7863d912a273db3f12ba9121f",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_10p/case/fields.npz": "464a46e04b5f0e9260024153c8687866972c6e43dffd4a6c69944ca0833c4abd",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_10p/case/mesh.msh": "b273ea64872bb260186e780d6b5854376e85afb211c24d793825722dfd0a3018",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_10p/case/mesh_meta.json": "18efd2f42e0821a47911fb1721f57c5f2ff8dbcd38752295d7bb2f6b7be2fe3f"
+   }
+  },
+  "step2/W3_10w": {
+   "sha256": "6eed2475646f958e77db2d9c17b5013eae11c41b37e9efe06e231d979b03ba72",
+   "bytes": 3392462,
+   "files": {
+    "runs/20261229T175011Z-screen-2f820d/config.yaml": "1ca5a9bbd01d9ae69337de8730c13e39a61d2eb5020b8d0b410440c2a6690a74",
+    "runs/20261229T175011Z-screen-2f820d/designs/2f30afba62c3/design.json": "32a7e32723a879c6b3d9737a18428a9a968f956c7492f2c9e02c8c26b5f91024",
+    "runs/20261229T175011Z-screen-2f820d/designs/2f30afba62c3/mesh.msh": "ffbe8c4fd5a70dfa98d960927c5484b2ac000373fec01ab45776164d24ea282d",
+    "runs/20261229T175011Z-screen-2f820d/designs/2f30afba62c3/mesh_meta.json": "c89cf63e12286bca7f072f46a7155c5a4dea59968ba5d64cbfc2ac87b0c28292",
+    "runs/20261229T175011Z-screen-2f820d/designs/2f30afba62c3/metrics.json": "35e95d68b4510179a992f40d7bd04663f61536e7795f62d5ff50689e9fed15cf",
+    "runs/20261229T175011Z-screen-2f820d/designs/2f30afba62c3/response.npz": "bee739dbb97ccc1572f80236abb007c96ef80ee67ce80f5c9206d1d1e0faf3ea",
+    "runs/sloop_tw_W3_10w/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tw_W3_10w/config.yaml": "31d3303c1b4d6d2f5b4d8509e117bd506f36f0b0ad993af32cae424168e02f20",
+    "runs/sloop_tw_W3_10w/horn_full.msh": "0731219df3f2bcde4632f2696116c3cde4492ac3b78e95b69457109c2af9b020",
+    "runs/two_way_six_2026-12-29/spec/W3_10w.auto.done.json": "d7e0c47f6e8552535b7398be13c13e7daf5bd89ef13719c13b80444c9d498bd9",
+    "runs/two_way_six_2026-12-29/spec/W3_10w.auto.json": "33a9ee5c0d03ab37e2162128822080950f7bc676c18390a9b064b763a05fa5da",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_10w/case/case.json": "3674b86d0cd913c04c655f07f3a2214c3664c418e51913a6e500739a71998996",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_10w/case/fields.npz": "532e342e67c070a2e48b60c4b7fb4c47ffd84eb22e9e922020fced18f675358b",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_10w/case/mesh.msh": "6935c640ca3e44c82a06093c81a801075a2b2aecff64f819666632eef476b60f",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W3_10w/case/mesh_meta.json": "a2ed2f605bfe57104b69a22f11771358170f1092b10b5a99e79c40f8be9a4f3b"
+   }
+  },
+  "step2/W1_10w": {
+   "sha256": "c6707acc5706b8cc8fdbe2708a1d4e968587704ea1150f2af2563d681c82069b",
+   "bytes": 3997282,
+   "files": {
+    "runs/20261229T175158Z-screen-0558ca/config.yaml": "3006790d8ce96b1710bf22c19b86dbb1254f9a195d029eb6079b51cb90624786",
+    "runs/20261229T175158Z-screen-0558ca/designs/d0fcbdda76ae/design.json": "1e7b588e24268c43a6c667f9aab71a705598fe627fd4792fa0f42116daf18b19",
+    "runs/20261229T175158Z-screen-0558ca/designs/d0fcbdda76ae/mesh.msh": "1f9321c815331cfa0f4fc014941edc91413edf0b3cc251e15524d2987eb1d2e0",
+    "runs/20261229T175158Z-screen-0558ca/designs/d0fcbdda76ae/mesh_meta.json": "d122220084c95977a7a5db2abf91dbc268cc8dbfeacbc67727c37a269165cf7c",
+    "runs/20261229T175158Z-screen-0558ca/designs/d0fcbdda76ae/metrics.json": "9635146eebb8a6ee3d0b56bc386350cfa4d7bb1e38e02cfdbd41e255ffe14505",
+    "runs/20261229T175158Z-screen-0558ca/designs/d0fcbdda76ae/response.npz": "e201ee4372faf614c8ccdb7ca99b08a54c5a673e622a0f5a55d6cc4c7d967aa4",
+    "runs/sloop_tw_W1_10w/brief.yaml": "ae4f638462f8597fe84837a5e4732cf591ed81952fd6005c00da99cac7b4d9aa",
+    "runs/sloop_tw_W1_10w/config.yaml": "0aa50b2d0dc4ea0ac6d477f4d4c70d1dc4e104240d7fb489f0aa8e6e3bf7ba1d",
+    "runs/sloop_tw_W1_10w/horn_full.msh": "ed37430b466f09e4c2459740be3d5902264bd4ca7f1cd9065a1040205bf05894",
+    "runs/two_way_six_2026-12-29/spec/W1_10w.auto.done.json": "83994fa4ee8cfc149fec9ab8a0c635753e422b6ee5f019dde06c9585ecbd0e90",
+    "runs/two_way_six_2026-12-29/spec/W1_10w.auto.json": "a817aaf5db9e4cd383c48d994ae51b348422ba5034334de4e76e879f3faa8845",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W1_10w/case/case.json": "40e365cc8cb51f6d72953966857bb9e96fb893bb52d3bcea7258ca7876470d72",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W1_10w/case/fields.npz": "8b0082b00db60485179809e6b89e559496302d0e54fae8a2f3b41044d5c16dc1",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W1_10w/case/mesh.msh": "d2b8ada0601b87719de57bedb6d37abaf2d93bcd815402d7ee5b3a1268e7201b",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_W1_10w/case/mesh_meta.json": "e26eccc10bc2e712005a5661124e02c147db452dd0e7c693f41993345fa14ec1"
+   }
+  },
+  "step2/B1_10p": {
+   "sha256": "67d72ad76aa53d6e3fde4df494e3c056f289a926d6ebd3e284003da41bd2b732",
+   "bytes": 3757382,
+   "files": {
+    "runs/20261229T175345Z-screen-20280a/config.yaml": "2e97ef624b2f58dbca639a22b280b3983a0c297f9a4523f32dc78d2dec68953f",
+    "runs/20261229T175345Z-screen-20280a/designs/adfb457d7e8d/design.json": "ff373cef0fad76d5260fb194fa64908202f8f2f6def341cb5c8e8730841a00eb",
+    "runs/20261229T175345Z-screen-20280a/designs/adfb457d7e8d/mesh.msh": "abdbd6b4cdf1c1be540b591ed5df75ad4e8ff36bc1ba6d32e09fb471e7528f82",
+    "runs/20261229T175345Z-screen-20280a/designs/adfb457d7e8d/mesh_meta.json": "1e1d23f3f590b4324a84f8227fda545c2646361695fc00728e4df1ec67e8ce89",
+    "runs/20261229T175345Z-screen-20280a/designs/adfb457d7e8d/metrics.json": "c108d6cea2b13179b0765077da94d87cc8834a97356e2af0d2aa85be68d1a6bd",
+    "runs/20261229T175345Z-screen-20280a/designs/adfb457d7e8d/response.npz": "e00b8d1cff62c4a7c8c3b86a83b80da4516a93ce2c3561d16b1dcf54f25a3001",
+    "runs/sloop_tw_B1_10p/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tw_B1_10p/config.yaml": "83df2f6836f93100d5bd755a1d77c83e2f6f8bf6f671924f13d2be2af3fca952",
+    "runs/sloop_tw_B1_10p/horn_full.msh": "8eb8cc4b001f4f53839cf9496549da3dd2b4e997d6b26f8a0c25f72dbec8f482",
+    "runs/two_way_six_2026-12-29/spec/B1_10p.auto.done.json": "278213eec41ac8349744187a85446d75de676541f1c7003b09f0d895a354007c",
+    "runs/two_way_six_2026-12-29/spec/B1_10p.auto.json": "89065efac84bfa093e6e13d0920232153942b36543e0e2b2f8fc706888005ef8",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_10p/case/case.json": "a967a53d379ac4db7699b5903c30b24df62b3647421eb89906c3123070769ec8",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_10p/case/fields.npz": "0362180b126b351a912c9c9120f932f58fdf31a004434b0d0148362b241a99bf",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_10p/case/mesh.msh": "9d4b99e67cc9973598641322b93aaa7908a80153958724f983724874beac4adb",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_10p/case/mesh_meta.json": "a56c7325d4b82e606699a88ae75d131c68db2f87be7fa87e0b0a8fcc3a6f108c"
+   }
+  },
+  "step2/B1_10w": {
+   "sha256": "3c01ee57306594014bf0bbbdb67d72c233e4e562045ff1e85ff6a97051eb94e6",
+   "bytes": 4176816,
+   "files": {
+    "runs/20261229T175730Z-screen-ef0b07/config.yaml": "a9fb79a19bca8e66f5a4571d71a4f7ea20e19947fe9be446c16e027e5ce5b6c3",
+    "runs/20261229T175730Z-screen-ef0b07/designs/81b01035160d/design.json": "87e49ed2d98434a6767c81353ec1a6f499bc34dacca669fbd3bb0dd497125133",
+    "runs/20261229T175730Z-screen-ef0b07/designs/81b01035160d/mesh.msh": "aa540bff30b5c9d6f618f6c3690775fe86ea1f07854b9aa00aa113b6330175f1",
+    "runs/20261229T175730Z-screen-ef0b07/designs/81b01035160d/mesh_meta.json": "6bc9a737f8fcea721959df6ea21426e8880bc1a300cc86345c6a7ca04dfb7d68",
+    "runs/20261229T175730Z-screen-ef0b07/designs/81b01035160d/metrics.json": "7d2162b2755bebd482521b5322e08f0a0a767c93d34f535ddbf2e0c40f97d8d8",
+    "runs/20261229T175730Z-screen-ef0b07/designs/81b01035160d/response.npz": "07f8e95f63249e3db6d4914319ad6203dbb01c1008e872602835469a561d87cd",
+    "runs/sloop_tw_B1_10w/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tw_B1_10w/config.yaml": "d02c8018aa21ee2f86d18d924829f6437a695304511021e196f1f09528944090",
+    "runs/sloop_tw_B1_10w/horn_full.msh": "8d6ef4882c3ba6dd8f3f5931fef4fca4c959b2eebae0f78141ebf692245f1fa5",
+    "runs/two_way_six_2026-12-29/spec/B1_10w.auto.done.json": "c40588ad5214b878a063870f25e63a1f2ed31db6e2b080334029eb77641bdbc3",
+    "runs/two_way_six_2026-12-29/spec/B1_10w.auto.json": "68978a6245ff305d2bfb5b502db5a3cdb19c6a8ab2d58133de951308251cc25e",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_10w/case/case.json": "28f53c7a05b9232fbb20dd3d18fc11e7c550bcb6fcd3f3608912b276fd4b2a5e",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_10w/case/fields.npz": "a72e1428631d05b5450b0168031cb28a80d64c94f8968d7892210ecd706719ad",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_10w/case/mesh.msh": "45cf6c58f425770e6425c864c45fbb1deebfd84c36913c9b2a556ef91b380251",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tw_B1_10w/case/mesh_meta.json": "b25f5d045fa6b8873ec69425a8527f8655f747f2334e15693e71441d535b98db"
+   }
+  },
+  "tune/w1_1": {
+   "sha256": "bd1d3ec027174e0bef1980fa6ef637acb534b5b12532366160ef92729964e1ac",
+   "bytes": 4089601,
+   "files": {
+    "runs/20261229T191834Z-screen-664956/config.yaml": "70694aa8e1adee6365bd8bcb5eb08572f8288d8a6f863a9006b4af4158c6122b",
+    "runs/20261229T191834Z-screen-664956/designs/26a3c1d75d22/design.json": "858fdd7f5b07f241fec139eee66b03f45e66fa8818733f70bc5ae3527a7df349",
+    "runs/20261229T191834Z-screen-664956/designs/26a3c1d75d22/mesh.msh": "5ca656b6be7ead98a3abef30c620eb063bdba3da83346660a2d9050be984b5d3",
+    "runs/20261229T191834Z-screen-664956/designs/26a3c1d75d22/mesh_meta.json": "8cd9e4d5d81ff1a166168bb2f11c8b054dae9f9e47c55dfab0aed73fcbb5db36",
+    "runs/20261229T191834Z-screen-664956/designs/26a3c1d75d22/metrics.json": "457d63e66944f4ad5ac38d42618ec45daaa4dd73e888a4210b0cdcfba2879871",
+    "runs/20261229T191834Z-screen-664956/designs/26a3c1d75d22/response.npz": "973691bed3f70481897679f679d848f80dc692b4def66a3247ea64b6198aa07c",
+    "runs/sloop_tune_w1_1/brief.yaml": "ae4f638462f8597fe84837a5e4732cf591ed81952fd6005c00da99cac7b4d9aa",
+    "runs/sloop_tune_w1_1/config.yaml": "7259b772c19a7a07319f12ea2add6db1e77bc07044156c744cf312474edee113",
+    "runs/sloop_tune_w1_1/horn_full.msh": "cb936c4b60da409f374606d6da096321f6e0c153f8b031f364fa962f4a0c0a62",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_1/case/case.json": "584576886c94130ecaebacc2699b003527ad1ee7baa3bdb91d89648eddd3af82",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_1/case/fields.npz": "ae348fc15c13a885d476d4e84718d1467d97ddde162f3683316b7e08879c71ca",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_1/case/mesh.msh": "e601dd9c0227538be8b3663b043ceb0425f216897facdf9213ed53867a9080ed",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_1/case/mesh_meta.json": "ad432f649849f72ef52688b737e3cbe42c00782730591b66383dd140004ea878"
+   }
+  },
+  "tune/w1_2": {
+   "sha256": "b08faab3c4b1fcb7ee809dcf6174faac6b200181b8c111f11e0e0fd5544891ce",
+   "bytes": 4102923,
+   "files": {
+    "runs/20261229T194258Z-screen-e47c4a/config.yaml": "16407aecacd0b0cee6de2cffcf040ca747e188ff1a7a8866942bc45b6192ba97",
+    "runs/20261229T194258Z-screen-e47c4a/designs/0abbe4e6475b/design.json": "6365af360779cd91b14fa72735c8b0618e38c2d21ceb3a8cd762dcf542329562",
+    "runs/20261229T194258Z-screen-e47c4a/designs/0abbe4e6475b/mesh.msh": "5006d9034ce4ce2dc1c8e8375dc28261e897b81a21e66467f266dcccea794900",
+    "runs/20261229T194258Z-screen-e47c4a/designs/0abbe4e6475b/mesh_meta.json": "6b840df0f5067d033f0d445e81207928f6219f25a5b8a12cb410a0f41078280b",
+    "runs/20261229T194258Z-screen-e47c4a/designs/0abbe4e6475b/metrics.json": "66f9069b36deacf98d1b943e6b5bd4578df260d24f25ba267626ab272187ce0d",
+    "runs/20261229T194258Z-screen-e47c4a/designs/0abbe4e6475b/response.npz": "c8c6b25850a0ba495458626246e1463de20f9c7c3f083d8713fffaeba46359f7",
+    "runs/sloop_tune_w1_2/brief.yaml": "ae4f638462f8597fe84837a5e4732cf591ed81952fd6005c00da99cac7b4d9aa",
+    "runs/sloop_tune_w1_2/config.yaml": "a09944884bfc7759739498eec64b4c4e5ae6efd755bb360dd6406e98bd2f94e1",
+    "runs/sloop_tune_w1_2/horn_full.msh": "94aa650840e09773b27e60dcf5872a06133ddf11d377f5c975318ea1ad7d22cb",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_2/case/case.json": "65b0a2b6efdfe83c6b3073b0ebe167da5a522cae3d328e4452052afa431995e5",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_2/case/fields.npz": "2c0130959bd159ee328562ae98f46b806ba9bbe31db939671a3c4fc5808f4655",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_2/case/mesh.msh": "c0f06eb426b890e6dc585b0dd9ede5b9796ab0b149f8e9e4498531692d517f60",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_2/case/mesh_meta.json": "053946349f5973b8f98c3fb176ce602772ab6cb580f428b60211ffd0a2d39588"
+   }
+  },
+  "tune/w2_1": {
+   "sha256": "41a602cdefc81e4d180c7e5fc1a35845b9881f06b8e10828676048904657a2d3",
+   "bytes": 4188856,
+   "files": {
+    "runs/20261229T205309Z-screen-ef8b52/config.yaml": "c894b8a46f2d355e667494b9a531946a6baec8dd56bb3e9115a1653cdbc68ec7",
+    "runs/20261229T205309Z-screen-ef8b52/designs/4a6a4fdd879b/design.json": "b31fa4622cf28573818e1f670b00455a69ff4c388f95a0cd769d7fa6280b5103",
+    "runs/20261229T205309Z-screen-ef8b52/designs/4a6a4fdd879b/mesh.msh": "2693d4c627322e997b847beca94af2f9d5c952a2580e8dbe0bd23dad6442c9cd",
+    "runs/20261229T205309Z-screen-ef8b52/designs/4a6a4fdd879b/mesh_meta.json": "7a5df5ef31da77009ded5e10990dc6eb3ea0c09c807b790d05ad505245efbe18",
+    "runs/20261229T205309Z-screen-ef8b52/designs/4a6a4fdd879b/metrics.json": "2a57ca0cd8041db82514a729a73cfbf4b48c561b45960112ea52b0ce7b11652d",
+    "runs/20261229T205309Z-screen-ef8b52/designs/4a6a4fdd879b/response.npz": "53585805bd3a19898677825d59d6674483e559ceb4eb9354c369b55f26084f0e",
+    "runs/sloop_tune_w2_1/brief.yaml": "ae4f638462f8597fe84837a5e4732cf591ed81952fd6005c00da99cac7b4d9aa",
+    "runs/sloop_tune_w2_1/config.yaml": "44eb1f01ffc4ef2fbe1ad6d8fd18760ac587f565cd129bd98be05f8b594e8906",
+    "runs/sloop_tune_w2_1/horn_full.msh": "bd135885621c65b6c648749dab201fc47ac47fd0a7ee165c2f11c85b5e05568a",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w2_1/case/case.json": "f118066eed21490e0df274a1efb0bace360958847688535f4727710408519734",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w2_1/case/fields.npz": "f20a0b1bbfd93b42a733ac9bde69ed2ba3dbf3a48efb334e74151e4f8e633fa5",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w2_1/case/mesh.msh": "9aae9226c525be32d9cb0801dee1e1aa9cfd62ec25d8a3d715e9def807cc6914",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w2_1/case/mesh_meta.json": "4d4d873b172d299927a969161a8b7fceae6b59b529c05453512bf2133e13c2fa"
+   }
+  },
+  "tune/w1_3h": {
+   "sha256": "ca47a204b0a2ccb978103ca8adbb26609ff71bfcaa08546fa77e2795756e4199",
+   "bytes": 4111697,
+   "files": {
+    "runs/20261229T205530Z-screen-671f89/config.yaml": "5603cfb03fea3303657bb822566928dbd97efd29c5850568d2d107e11c131035",
+    "runs/20261229T205530Z-screen-671f89/designs/b3467851f06c/design.json": "b579fa4b9563345b57bc28ec3878fea1285067c5d54ce47849c754750f443dc5",
+    "runs/20261229T205530Z-screen-671f89/designs/b3467851f06c/mesh.msh": "f27122e386751e218edfe0364e5964f11de3300ecec5fa90cb7d8f55a37dddd6",
+    "runs/20261229T205530Z-screen-671f89/designs/b3467851f06c/mesh_meta.json": "5c67d9f40352b4233a7b41440debba40d26095e5f5baa2b6054d1755159bb64a",
+    "runs/20261229T205530Z-screen-671f89/designs/b3467851f06c/metrics.json": "5904132524548062a0482acbb8b3537606ffb50384dff645459cce6620149476",
+    "runs/20261229T205530Z-screen-671f89/designs/b3467851f06c/response.npz": "95a1d154fe859e1fbe5abec2b404f90007e1f01ba84512a29214f377d25b1d85",
+    "runs/sloop_tune_w1_3h/brief.yaml": "ae4f638462f8597fe84837a5e4732cf591ed81952fd6005c00da99cac7b4d9aa",
+    "runs/sloop_tune_w1_3h/config.yaml": "44de231f2f46acdf53653f1ffc8fc106aa22fcff6e441da3f3c5d3dfc5ac557f",
+    "runs/sloop_tune_w1_3h/horn_full.msh": "6333d0a243c92ee3b30b4c15b8f8f7d7ac68e88a9795c0418b018b9d4b11f0b4",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_3h/case/case.json": "4d2f22ebd082105c54b7d91091a9f024e8da2b03f98503d2aa6b94e2c6b584e6",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_3h/case/fields.npz": "d7ff4b770398897264ee3e3f361789599c5f855ca56f64f87a4f51559cb9b796",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_3h/case/mesh.msh": "bb641b66e79006ca2c6c222e83898df785cdbb46f74edc0d5042a6d6ed1cf7f9",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w1_3h/case/mesh_meta.json": "ca4689888b25031cc19f3e5a81ce084496d0a1722b64b1e456bfd72763f00528"
+   }
+  },
+  "tune/w3_1": {
+   "sha256": "34f4a00a11705f6b2338a38ea20a92a5c0357646bceb9051bf58cc1d5ba771d8",
+   "bytes": 3503984,
+   "files": {
+    "runs/20261229T205746Z-screen-014945/config.yaml": "2b830624d4b9381ffcf630300afe349f33b3dee04d97107efca7774569da3dea",
+    "runs/20261229T205746Z-screen-014945/designs/1163d81a2086/design.json": "edfc51cb47c52e6e1683d69c6285682d37190ba8a6bbb4a616fb2374dc23f812",
+    "runs/20261229T205746Z-screen-014945/designs/1163d81a2086/mesh.msh": "a533b1ec440208109ebcc06e1546ec116257c522721f7005a27b820113e5ad71",
+    "runs/20261229T205746Z-screen-014945/designs/1163d81a2086/mesh_meta.json": "5822b4476ebcd3170c19f0e3f145ab5f7537ff94bce41a51845e189e0f4e79f2",
+    "runs/20261229T205746Z-screen-014945/designs/1163d81a2086/metrics.json": "84463d63dfdfe7f1f13845e72e9e0ae569850c41687151ce3dc01d88f2898e43",
+    "runs/20261229T205746Z-screen-014945/designs/1163d81a2086/response.npz": "a27f65bac0b397200128043eb16ee607d6492a24524b827dae141f109410c81f",
+    "runs/sloop_tune_w3_1/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tune_w3_1/config.yaml": "d1cc7709279ae6b853e447a4d9142866f54df10fe0b67a868071c1430f6bebae",
+    "runs/sloop_tune_w3_1/horn_full.msh": "ce9668e6453654fc3ee874961fad8d065fc36078419e478f91823df99bb5b5bf",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_1/case/case.json": "9533c288ef25964310f9ec721b21f8f3e54edf0b012b2294d53be8156ddd9d90",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_1/case/fields.npz": "5b359c64a7d06affc92646a60d8b8b05d13bee13765ff2f283df3e0a324213e9",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_1/case/mesh.msh": "9d7118b19f41da51ea07c62a4fe19d33614201946e18583ec7cd1c8d05e89a5c",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_1/case/mesh_meta.json": "9c115e4a4aee65aaa4b5fc550eca9dcaab4b11cfc27f6821827fd14598db2298"
+   }
+  },
+  "tune/w3_2": {
+   "sha256": "a29e28aaf7b7ad9ae167cb00a2170031c22993fa707ff90f025c9887ae245a0b",
+   "bytes": 3501403,
+   "files": {
+    "runs/20261229T210252Z-screen-e5bc99/config.yaml": "5554ec28c7815c570765ca4ba3313871cdc521fea1e7b0febfa6db2abd005b87",
+    "runs/20261229T210252Z-screen-e5bc99/designs/8bf81c0b4c6a/design.json": "a9b903e9fa422fb2e3fd99b0ef2b2ab8aeb82e134be66a255d0f97c6160c1439",
+    "runs/20261229T210252Z-screen-e5bc99/designs/8bf81c0b4c6a/mesh.msh": "a85e9cfee69a938655c0ee250d6c3f350a6e0e6e89a07016514c22204298dc22",
+    "runs/20261229T210252Z-screen-e5bc99/designs/8bf81c0b4c6a/mesh_meta.json": "df6b832557e8b38e0e24966a6a3af9f37aa6328ce7ec2db8ce08150dd62499b3",
+    "runs/20261229T210252Z-screen-e5bc99/designs/8bf81c0b4c6a/metrics.json": "e055b011cea91b9b83b45604e1c31e3efd475ea782ea1565033259256e61a5e4",
+    "runs/20261229T210252Z-screen-e5bc99/designs/8bf81c0b4c6a/response.npz": "1ad5656cc99238c3d6e5b19e4832f9babcd2e698459bbda23ccd4b97134622c7",
+    "runs/sloop_tune_w3_2/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tune_w3_2/config.yaml": "b1de758380ae6267b4002dbf14832580842e9224e635871160802957658f4878",
+    "runs/sloop_tune_w3_2/horn_full.msh": "607797da1c312fc46c602073d7d3a9d0d11e353a393001b7accf2e42358befee",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2/case/case.json": "f7d470a9a43ef83747feb5a987b683e90cac665cc7f1531e954a48e14f82feef",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2/case/fields.npz": "fd83a79890b301274b038640ff77de838664b35c5cc4cbe7eddc051d021d0c0a",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2/case/mesh.msh": "7e21e82b1b78596bf3f2e1e077abd513666549e060e8b0d50053e95c47a795fd",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2/case/mesh_meta.json": "93e5dda15a6c21d6de154a78b53a2933db4dbb335cebcd22d1736d095e20214d"
+   }
+  },
+  "tune/w3_2S220": {
+   "sha256": "25391187a809c35cb5488a17425bc74a13b914f5dc5ad6c65fd27c42a45c25d1",
+   "bytes": 3502372,
+   "files": {
+    "runs/20261229T220843Z-screen-6bb048/config.yaml": "544fa8c2a35621907b5d6e89acdc6ca60b3ab417bb6b0583cd9664dc49b404ad",
+    "runs/20261229T220843Z-screen-6bb048/designs/b8733c739557/design.json": "bf5a749c8ec640df34f5e7a2917e73ffca9cc1c94c633162ae93cacc7e6f245c",
+    "runs/20261229T220843Z-screen-6bb048/designs/b8733c739557/mesh.msh": "a85e9cfee69a938655c0ee250d6c3f350a6e0e6e89a07016514c22204298dc22",
+    "runs/20261229T220843Z-screen-6bb048/designs/b8733c739557/mesh_meta.json": "265415f18f2f1df21d2cd5314c1de263637ce28f1e66e833afde6b367fe8e5a3",
+    "runs/20261229T220843Z-screen-6bb048/designs/b8733c739557/metrics.json": "afceffa3618c02b1be98b40621e4b2d67b3fb8b9ff687a1a021478d0aeb2bd7b",
+    "runs/20261229T220843Z-screen-6bb048/designs/b8733c739557/response.npz": "3579e11e38834ef3f8a9bc877ea7bc3311f413c3aab673c66b5e7498966b0d92",
+    "runs/sloop_tune_w3_2S220/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tune_w3_2S220/config.yaml": "260d1510a54f092d1cfefb7e5b7f4ca5f5d0e5c7418b6845563e2adea1a4996c",
+    "runs/sloop_tune_w3_2S220/horn_full.msh": "607797da1c312fc46c602073d7d3a9d0d11e353a393001b7accf2e42358befee",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2S220/case/case.json": "297c784122b579d6d633324eb4aee7370de3e855fbe7e058e07964d39abf92d7",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2S220/case/fields.npz": "733af4b9c33133bde3b3edb60438425145e742919d2c0057a81226685b6bb717",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2S220/case/mesh.msh": "8fa4afcee5c7f259572c6f5c2f462c1b917b43588ba204cde97e70f5a8889fb1",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2S220/case/mesh_meta.json": "93e5dda15a6c21d6de154a78b53a2933db4dbb335cebcd22d1736d095e20214d"
+   }
+  },
+  "tune/w3_2T190": {
+   "sha256": "8a28ea6f725b037315b52f550f01baead586892f5cf1e402d9dafd16fb4b8372",
+   "bytes": 3424555,
+   "files": {
+    "runs/20261229T221115Z-screen-78fc37/config.yaml": "330193a02d4828749d0b6f6a45fd26ef5ab0c1978b16cef96e3a301ac60fb132",
+    "runs/20261229T221115Z-screen-78fc37/designs/93f2df530b9e/design.json": "d4b51209a30452e33839e31cbcfb776f69c1fbf938b3d8e8d697ca773d8910ba",
+    "runs/20261229T221115Z-screen-78fc37/designs/93f2df530b9e/mesh.msh": "a85e9cfee69a938655c0ee250d6c3f350a6e0e6e89a07016514c22204298dc22",
+    "runs/20261229T221115Z-screen-78fc37/designs/93f2df530b9e/mesh_meta.json": "198aad7a5d61263392f3b5a61136ca46a9dd1743bbccbedee716a4a18363350a",
+    "runs/20261229T221115Z-screen-78fc37/designs/93f2df530b9e/metrics.json": "03fb128fe8c62631b5e451e5ebf2c2acdfe71055b3947ced87cbf2b57a3ee9b9",
+    "runs/20261229T221115Z-screen-78fc37/designs/93f2df530b9e/response.npz": "7369c15425c5be88905d793a398f44564b63e59349c7dd0048b7919f2f65b597",
+    "runs/sloop_tune_w3_2T190/brief.yaml": "d911546ad99007a5638c2b5a223af3938bf115866e4ba271f5a95ede2b0dcde5",
+    "runs/sloop_tune_w3_2T190/config.yaml": "5822107936ffc82da9b013a8d971f3246fb9f00ecfaab1d53db89e2254ffa4d1",
+    "runs/sloop_tune_w3_2T190/horn_full.msh": "607797da1c312fc46c602073d7d3a9d0d11e353a393001b7accf2e42358befee",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2T190/case/case.json": "98409a97a18ee5f020a561775074f1e8b417fb498092d560d6101135004616af",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2T190/case/fields.npz": "89511178c1d839f4a3fbd8aecd4b634fee0e6592880422cec650446eed00dedd",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2T190/case/mesh.msh": "021de43bb829167ef1b6ee39b58a650d4e2d38d8a8ca6e06084070fa278516f3",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_tune_w3_2T190/case/mesh_meta.json": "308098f8be503b46dabf15da9b5d8b624ef90b7f74feb0aca10b4877bb2e4773"
+   }
+  },
+  "tune/shapes_b1": {
+   "sha256": "426aa34b9fe21fe5032938040b197d3f0fea0b75049e08cc1c52eabfc86d1175",
+   "bytes": 254863,
+   "files": {
+    "runs/two_way_six_2026-12-29/tune/b1_0/curves.npz": "b46f55e7b437e6279f8f1a3d20dd2e286fb108ed2065f7169e3884d880342495",
+    "runs/two_way_six_2026-12-29/tune/b1_0/curves_fine.npz": "1a712e07ecb417977db4897e1e7e34a9f612874a6ad09704709c6b0dabc8abba",
+    "runs/two_way_six_2026-12-29/tune/b1_0/meta.json": "1470ffb38fc2b3fd39ab567191ff341fe5ab3bd8829515cb894dfdaf616dbf06",
+    "runs/two_way_six_2026-12-29/tune/b1_0/wall.npy": "c65f5122d5652723afdc833f5555968216fa32e83f54ee003e80ed36a0793db9"
+   }
+  },
+  "tune/shapes_lt": {
+   "sha256": "f47457d2cc8a2a1744ea8dfa0bfb4f2c38010d850e7675f830b7247feff716e3",
+   "bytes": 193531,
+   "files": {
+    "runs/two_way_six_2026-12-29/tune/lt_0/curves.npz": "1feb01738bcbe29bff50620566c400025486f58cc91908b1ce2a6975947f8ea7",
+    "runs/two_way_six_2026-12-29/tune/lt_0/curves_fine.npz": "5959acc3e2b012aa28904a1ca1b216317984fc8b64dd2dd950a7538be53ed484",
+    "runs/two_way_six_2026-12-29/tune/lt_0/meta.json": "b3c9e0c8be6dde45a7aead6643f4e7451a52b30ddb9598aa6eac88519576f5ff",
+    "runs/two_way_six_2026-12-29/tune/lt_0/wall.npy": "7c657a6924515863f16f23098624ef21335b399ffdfcec2be2b283e827c01b8b"
+   }
+  },
+  "tune/shapes_w1": {
+   "sha256": "d42e7166daeb03c7e6a7ae51f8ebff9e9c3728c87c18df957f19abb60acfc2bc",
+   "bytes": 8195702,
+   "files": {
+    "runs/20261229T173613Z-screen-6050b2/designs/015fc02c2eff/response.npz": "c2b0a964a7562eeef1f1f00c58148549b2779af66e6f5a43cf753fb607a7b95c",
+    "runs/20261229T192308Z-screen-8668c6/designs/c0f943167610/response.npz": "70ce774325247a81062c95abac644ef5c7b167e362c3161348bd0d874f3cdba4",
+    "runs/20261229T194636Z-screen-93a40d/designs/45a9a2351d63/response.npz": "a65d8c48599fd54b288d3cf83900bd3fea75c6e21a4c8638aa485aa7d60d0361",
+    "runs/two_way_six_2026-12-29/tune/w1_0/curves.npz": "9f4d1c1a7565de6efc16f1cb983b8aacfcddbd6430291343ebbb905a0ee1f203",
+    "runs/two_way_six_2026-12-29/tune/w1_0/map.npz": "1eee951bb6ac6c384a3c68765488aae054b51ca704097c5ccb9ce6cd8f34eab6",
+    "runs/two_way_six_2026-12-29/tune/w1_0/meta.json": "17d3f86c9092ab3d17a66a9a99eddd8914ae6bac5fbd8cc2a092758f401af338",
+    "runs/two_way_six_2026-12-29/tune/w1_0/wall.npy": "99264499b7e7b14e6997bb91f71b5f2eee368a465b576b890b317d6a504dd4e0",
+    "runs/two_way_six_2026-12-29/tune/w1_1/curves.npz": "39f967917d048e2b3132a6ffd758c26d0f9526c2d01ae74fb9c8b5c22b3d58c7",
+    "runs/two_way_six_2026-12-29/tune/w1_1/meta.json": "cdff8d6b089dea78125d035019a57f4e4ea5cd311d799bfa8622e36dc352ddb8",
+    "runs/two_way_six_2026-12-29/tune/w1_1/wall.npy": "147454b09f40af1db15cd9d94b6840df9a3531ea29cbafe2fc717763bdea149d",
+    "runs/two_way_six_2026-12-29/tune/w1_2/curves.npz": "cde400aed56dd0466cb92d3e9b41831c03a8c89a931c5274c37130ee9f0484d9",
+    "runs/two_way_six_2026-12-29/tune/w1_2/curves_fine.npz": "21af460e9c8712fd0ebd4ad37b7c9be54cd914b639426188fa28044de55d9ff6",
+    "runs/two_way_six_2026-12-29/tune/w1_2/meta.json": "68e0642356d4e549d8fdcd5a541deda0a6c09dcbb09e96ec7f17244bcaca8cf8",
+    "runs/two_way_six_2026-12-29/tune/w1_2/wall.npy": "4d24a2f79babd62eb4933f7db876b07ad573f54569374773851448771fe86b8d",
+    "runs/two_way_six_2026-12-29/tune/w1_2h/curves.npz": "7a6ef5baeaf8fc6e3e74bbd45840ae5165da014d9dc645f3eda0ef527a5657fe",
+    "runs/two_way_six_2026-12-29/tune/w1_2h/curves_fine.npz": "f1208572406428f0123a35e36ebbe9cb57945a6a921daeeae866ea7e263fa5a0",
+    "runs/two_way_six_2026-12-29/tune/w1_2h/map.npz": "6eda3c1615a97cd5d4b0a3d3735b79b39f2e3b4934faec0027b6f104f68876f6",
+    "runs/two_way_six_2026-12-29/tune/w1_2h/meta.json": "5e1a8153500495af3f1658409c51ed0cf35749e012dc3d59dfbd4c93e20b750a",
+    "runs/two_way_six_2026-12-29/tune/w1_2h/wall.npy": "227eb0f3e4dd254fe1d989b31285d470bdf0c337ba4cf8e4c5f22dcd062f19eb",
+    "runs/two_way_six_2026-12-29/tune/w1_3/curves.npz": "78629f52b8e0685a33f0c62252ee7c139e2d46074b1cccd93346a216610eeba9",
+    "runs/two_way_six_2026-12-29/tune/w1_3/meta.json": "1c5cda43d29e478a316a7b72961a1dc5d121ab1caeebd710aa59c99869176fea",
+    "runs/two_way_six_2026-12-29/tune/w1_3/wall.npy": "9860eb122d9f95327080394ee6fc1667e96a459297eac61e643e6060a9fe70fa",
+    "runs/two_way_six_2026-12-29/tune/w1_3h/curves.npz": "7839dca8adc61c01260c890b0f8abb0e5364c9639afe614047db04976dc574b0",
+    "runs/two_way_six_2026-12-29/tune/w1_3h/curves_fine.npz": "e4957638bb89c9c5e06c969706c676c2eedef8f7c5b05d2397d9436e486e1ec9",
+    "runs/two_way_six_2026-12-29/tune/w1_3h/meta.json": "0f22dec958a7f19d9f05d85dc437dceb53149c8946418e668b6eb28d6fd6f027",
+    "runs/two_way_six_2026-12-29/tune/w1_3h/wall.npy": "2ef2ed11b09fb1bb7dc19866f7ebfc19d7c4170bd1e426c2625c2406058615c0",
+    "runs/two_way_six_2026-12-29/tune/w1_a/curves.npz": "9665fd78004249ba343fc0a59faa7e1a306b64612fd2f15c6fedd89f3e707da4",
+    "runs/two_way_six_2026-12-29/tune/w1_a/curves_fine.npz": "85ff72da9829da748dbdd2ba095ee5093924c07bf81028f57ed36254cf8dd8cb",
+    "runs/two_way_six_2026-12-29/tune/w1_a/meta.json": "d9d3ff685101c87436844c00b193360a587dd73bc83f4d1e5018209ec2d3ed50",
+    "runs/two_way_six_2026-12-29/tune/w1_a/wall.npy": "79e7404910a3880a04c6c1998aa84e1681ae1730b7c3dd100986d2e09d6cc818",
+    "runs/two_way_six_2026-12-29/tune/w1_b/curves.npz": "cf226603320ba58efa5a8175da1041adf4dba5c5c1117a3b4fca638dedfa246a",
+    "runs/two_way_six_2026-12-29/tune/w1_b/meta.json": "5b27c427aa8285f43bf12561f36731235339214d4ec031c3b3aa4622c55ea1d5",
+    "runs/two_way_six_2026-12-29/tune/w1_b/wall.npy": "11a2b9783295b7f82b680f1a9a03d2aded27c7d043163671594e34fb6278a928",
+    "runs/two_way_six_2026-12-29/tune/w1aL15/curves.npz": "98ba72110d43b6d2046edbc861162fbcbfb749b97975947cc6ad14c64884cfff",
+    "runs/two_way_six_2026-12-29/tune/w1aL15/curves_fine.npz": "228eee4256e7a3306b9080a06708971aecec3812f016053bf46c82f876be553e",
+    "runs/two_way_six_2026-12-29/tune/w1aL15/map.npz": "fe189c159122a8e870ef4709e100af439f15f65ec5574f1141ab514981c4678a",
+    "runs/two_way_six_2026-12-29/tune/w1aL15/meta.json": "7aced7bbdfb274323e910ec95dc5157272e809f86790244df016edf6993db8ce",
+    "runs/two_way_six_2026-12-29/tune/w1aL15/wall.npy": "4a861c876eb11d50bae5a950e9b98fefad5a29b44a589f530079d449ec95da29",
+    "runs/two_way_six_2026-12-29/tune/w1aL25/curves.npz": "d284559b1746907779e7ae18f55fc6c1c5d66c49571b95878e41ef02a6121cae",
+    "runs/two_way_six_2026-12-29/tune/w1aL25/meta.json": "d811ff5ad1eb0d9e12858b1749bf4d3a63d17e484cad830a28fe699a9cf30001",
+    "runs/two_way_six_2026-12-29/tune/w1aL25/wall.npy": "dd96cd7017e2b2afa5058a507a3e277572d186a17b52954b8cc2fa1d37e0d598",
+    "runs/two_way_six_2026-12-29/tune/w1aL35/curves.npz": "7efe75525c388daf813d7c58d7267be41a3b5c30cb49778a5311cfe44c359558",
+    "runs/two_way_six_2026-12-29/tune/w1aL35/meta.json": "c3964aaf12d9c7ff0fbb8e55d6d54e52a29d30d024b250413e687f1ceb1740a5",
+    "runs/two_way_six_2026-12-29/tune/w1aL35/wall.npy": "dac5d29b26abf1035a0a082240c5a901732b600a6524c7356ba3f197885127da",
+    "runs/two_way_six_2026-12-29/tune/w1aM15/curves.npz": "9f71b4590a5c28aabab0bb1b85244be32ca8093d2db87ef9d512c4e4f3466aaa",
+    "runs/two_way_six_2026-12-29/tune/w1aM15/meta.json": "adaf94671886004d74eb39f44c504ea2311a24d33a3a89ca591b75e2d397483d",
+    "runs/two_way_six_2026-12-29/tune/w1aM15/wall.npy": "11a0c40427075082624911746df59ea800bba3f337082b973c89c54430109184",
+    "runs/two_way_six_2026-12-29/tune/w1aM20/curves.npz": "b9431e1878b61670f90d7bc95127da6af5eeb0a486b53ee12665c4cdf00d0c01",
+    "runs/two_way_six_2026-12-29/tune/w1aM20/meta.json": "581abe845409d14df4f8af73c1b2fe281babb9ced46b6f7c091330f2f02acd31",
+    "runs/two_way_six_2026-12-29/tune/w1aM20/wall.npy": "e1fcb9596b1ec44633a36bc013e14f6c379eafe2611293a8f54db6a08c846e71",
+    "runs/two_way_six_2026-12-29/tune/w1aU15/curves.npz": "3cccc7758799bba135e1a94258a71f7d184beeb1fd604be72731e31f8498a923",
+    "runs/two_way_six_2026-12-29/tune/w1aU15/curves_fine.npz": "96eb9fac47c67301bac7a7a9ea5716b29c9577ab4bad38acb4fd8501c3091fc8",
+    "runs/two_way_six_2026-12-29/tune/w1aU15/meta.json": "2d8df3596f2b7fdbf5de6d89400eb8150adde841b6d13b827a3d9957bb9b843a",
+    "runs/two_way_six_2026-12-29/tune/w1aU15/wall.npy": "e8875c1d4c1f590dccc2b7d20ca03006fa6083421d42431b2dca0a9af70e974d",
+    "runs/two_way_six_2026-12-29/tune/w1aU22/curves.npz": "a376b89a1454b757977afc7b75824a9de518e27f59bb7cf37fab2725526a162e",
+    "runs/two_way_six_2026-12-29/tune/w1aU22/curves_fine.npz": "e74634d49e44e93720b8498aae1f3d78b790c877af44a8139a8625bd06750f6b",
+    "runs/two_way_six_2026-12-29/tune/w1aU22/meta.json": "6958a5c4d92d7d25c15264c2ba4bf957c3f7e2994f2082186beec58e5d0522fc",
+    "runs/two_way_six_2026-12-29/tune/w1aU22/wall.npy": "9bbeaa64e1a9767fc26dccc1f85cc83c4755733838cedcc405a0b7536f371ad9"
+   }
+  },
+  "tune/shapes_w2": {
+   "sha256": "1889fd752c9b6f07d06f5bdf48641f0a7967e5d8598e69a461badfcd874ebfff",
+   "bytes": 3466531,
+   "files": {
+    "runs/20261229T194023Z-screen-3e0a03/designs/471b9aab795e/response.npz": "18107e37bf1583da35a11d7454f77228997e07c95a8b4d7a4c1fb80e5a69b8fc",
+    "runs/two_way_six_2026-12-29/tune/w2L10/meta.json": "82792e43c68d7bb2d19cad4246f19c24b09802abd2ea2f57525499bfebcaa7e1",
+    "runs/two_way_six_2026-12-29/tune/w2L10/wall.npy": "bee9cf1141bfebe5459092f0aaa578b659071a177547693f359a77326d6b4a97",
+    "runs/two_way_six_2026-12-29/tune/w2L15/curves.npz": "f9593ff8dc322c6b14d700c95e296fd16ef3d731223e6427fce441d459f73364",
+    "runs/two_way_six_2026-12-29/tune/w2L15/map.npz": "7e448b77576eef4b9999f9a8f02b438c2f5dcb5591040e4c49f372d3b1d99580",
+    "runs/two_way_six_2026-12-29/tune/w2L15/meta.json": "146c2b599de39c0385839949106c7bd1de1bdce885d02bcca4c4f0075124f0ba",
+    "runs/two_way_six_2026-12-29/tune/w2L15/wall.npy": "3ce3e4829cc5cd34f9f2f4bacb0696a3098e94f262d8f1db69dd920313776c0b",
+    "runs/two_way_six_2026-12-29/tune/w2_0/curves.npz": "a946ad5fddac4cf0f39b6e4fd423d87cda170fcf99f39ea407978035500e4c41",
+    "runs/two_way_six_2026-12-29/tune/w2_0/meta.json": "06e45b29e36730e60141563976d3b0da97e2c4da7fb5f56a264c1334e234ee5b",
+    "runs/two_way_six_2026-12-29/tune/w2_0/wall.npy": "4249e34c40413d3869db8f13afe10a5a51f463072ff8197dc0743aff1fa95339",
+    "runs/two_way_six_2026-12-29/tune/w2_1/curves.npz": "4f9666ec6c138013c0710db07e2fc2cd3043fc6b4597b75814001a3a48ac3ab6",
+    "runs/two_way_six_2026-12-29/tune/w2_1/curves_fine.npz": "515a89dc276d27bed051c25f892840944b1fcdc2d4aff4a571a14825339de651",
+    "runs/two_way_six_2026-12-29/tune/w2_1/meta.json": "2dddb82d0d4baa3a0bf051ef8420c20868ba1513c868963ef39290fcd09a707f",
+    "runs/two_way_six_2026-12-29/tune/w2_1/wall.npy": "8917a1fc2660a73e2c211201e6eec484955efbe2633afe91538c9113423cf3f5",
+    "runs/two_way_six_2026-12-29/tune/w2_1h/curves.npz": "58b691f85e719aa049bac6a84582fa66fefe3988b1b471acb8ba062caf82e166",
+    "runs/two_way_six_2026-12-29/tune/w2_1h/meta.json": "94ebd858dae8b5cd63fc9c56026cf688b666907c76c139964c123c6a174ea957",
+    "runs/two_way_six_2026-12-29/tune/w2_1h/wall.npy": "5a1210d7ace80f659be59851e0075bfeb9122f317e680696986159e3965e7a52",
+    "runs/two_way_six_2026-12-29/tune/w2e184/curves.npz": "eae4da9c4cfa0d495b291e14bf87c1b72866e6efdf94dc3064824b89abb4dff9",
+    "runs/two_way_six_2026-12-29/tune/w2e184/meta.json": "0aab78c51ac4aa48bc5503166971ebc12c09b0483f24cfb7c53f0bca2ee42d59",
+    "runs/two_way_six_2026-12-29/tune/w2e184/wall.npy": "b800a965bcb084b093611d3c27cb9f3e017afc32c6495687ff70621cf7541634",
+    "runs/two_way_six_2026-12-29/tune/w2e191/curves.npz": "bb209aafc3e42b2becd5f1806e999482ae5586e8b534042ea6f92b8ef5a5e481",
+    "runs/two_way_six_2026-12-29/tune/w2e191/meta.json": "a8b49b1e75f1dea1574c1f2af6a5b1aca75003e8e288bc48bda82e95ff47f3ea",
+    "runs/two_way_six_2026-12-29/tune/w2e191/wall.npy": "1bd77ac9e5ab26528c1ad8361bf1936754a0e4e9897d8686356d83f4aaf100bb",
+    "runs/two_way_six_2026-12-29/tune/w2e191b/curves.npz": "c43095abee6447d7601c23f0e89f70da6718db2e490a99b780437ce52b632fee",
+    "runs/two_way_six_2026-12-29/tune/w2e191b/meta.json": "664e145f406052e0eb31d82c2a272a44d27398cb74b0ac9c38eebd114b42e088",
+    "runs/two_way_six_2026-12-29/tune/w2e191b/wall.npy": "6dbd3fea1a7084ee9a7925ee882ab18519f49565ada09406864e87a299b338b7"
+   }
+  },
+  "tune/shapes_w3": {
+   "sha256": "f7fb97196013cddcbc055cac26938d7908e13cc56920075b6df899f99d9bd062",
+   "bytes": 2215529,
+   "files": {
+    "runs/20261229T173352Z-screen-be7912/designs/945d313a3fe5/response.npz": "aff293648cfde01fced4765e4340751bde7aab9672d3a2e05e6cdf2b3927f06d",
+    "runs/two_way_six_2026-12-29/tune/w3_0/curves.npz": "451e2208c3e23c77ef8c0d3b87b1621a7faf7089d78c038fde3232584737f133",
+    "runs/two_way_six_2026-12-29/tune/w3_0/map.npz": "d6e042da1d29763d3c3c68cddbded92e454d2ec8ff02ca3be2008706eb8d6b77",
+    "runs/two_way_six_2026-12-29/tune/w3_0/meta.json": "b1e69249ec1dd3ab676941fc135676969a42c1b5eb63f630dc953cd0058f63eb",
+    "runs/two_way_six_2026-12-29/tune/w3_0/wall.npy": "7176e2a3e9ddc7587bc2150b87e309b05fc8e98a67304f1233c9b4226569a60a",
+    "runs/two_way_six_2026-12-29/tune/w3_1/curves.npz": "04978663cc2264a06ce36aef9567f936d30e9bb4eba81abc99a8431973f88c66",
+    "runs/two_way_six_2026-12-29/tune/w3_1/curves_fine.npz": "ab0e8486aada60df302171906ddffd018671b71957007c09f5abc7be0c79d175",
+    "runs/two_way_six_2026-12-29/tune/w3_1/meta.json": "b71f61d769c2764c1b486a419e35b4b623c926a1f3cfeb6fc6d417dbc2df311f",
+    "runs/two_way_six_2026-12-29/tune/w3_1/wall.npy": "6fe50574bccab896403aeda44a7509b127907c875a1d1b3d0b68bff36ee1b6e4",
+    "runs/two_way_six_2026-12-29/tune/w3_1h/curves.npz": "0fe3ad85fe6bbdb1fc60b3030e3a2578a92219250cc99c413bf6bff2a02f2499",
+    "runs/two_way_six_2026-12-29/tune/w3_1h/meta.json": "c29b30f38485200fb282c1eb1d0983423b1c8e5c117911601d3758842a6a2b4e",
+    "runs/two_way_six_2026-12-29/tune/w3_1h/wall.npy": "143a4d49ad61a248acfba3535470f87fb829f4142866fcf5ddf05888aa51b1b7",
+    "runs/two_way_six_2026-12-29/tune/w3_2/curves.npz": "dd1eb4ee644440d0aac1471c421574d6c438d8251b080b40d825ad46504469a9",
+    "runs/two_way_six_2026-12-29/tune/w3_2/curves_fine.npz": "c869e06aaf0d788c4c29e582bae63d7fe085d6e1de9d6470041aa10622830dfd",
+    "runs/two_way_six_2026-12-29/tune/w3_2/meta.json": "6974fa6dd6b4b5ac1b392695c711d7be42c0fbbaafc12d9b2de3a20c0b7269e4",
+    "runs/two_way_six_2026-12-29/tune/w3_2/wall.npy": "6f22b44ee375a601548a510115d2b2872b596c60a5b124c0cfa317a4f8159622",
+    "runs/two_way_six_2026-12-29/tune/w3_2S220/curves.npz": "ce5498e03ce3a884c6a60e0bd94f8cd62662b9346230dae3ab62348ccf17dc33",
+    "runs/two_way_six_2026-12-29/tune/w3_2S220/meta.json": "11e194fb8ee0bb889f303b46f9336bca390b86dbbcf87f2e97f0f4964bb09a5d",
+    "runs/two_way_six_2026-12-29/tune/w3_2S220/wall.npy": "6f22b44ee375a601548a510115d2b2872b596c60a5b124c0cfa317a4f8159622",
+    "runs/two_way_six_2026-12-29/tune/w3_2T190/curves.npz": "a6fbb1348d1ef889b836943982849ce590d7d2637f9f225bc4123d3738c120c6",
+    "runs/two_way_six_2026-12-29/tune/w3_2T190/meta.json": "419f86109acad4e37b15ddf423b3fe0d70e663c1c09e8ddfef18b41f41ae1fb7",
+    "runs/two_way_six_2026-12-29/tune/w3_2T190/wall.npy": "6f22b44ee375a601548a510115d2b2872b596c60a5b124c0cfa317a4f8159622"
+   }
+  },
+  "place/B1_12p_12_280__0_full": {
+   "sha256": "b0930a2ce3d032485a1bb82345f5d4ede9941ff16436f0a98ea4b14c1d031a9e",
+   "bytes": 3625569,
+   "files": {
+    "runs/20261229T174101Z-screen-d7e5ab/config.yaml": "ec35a0a156bb18dd38311f3d9812e6eb132a35c2cddcc7a53a9f1cc5b6821373",
+    "runs/20261229T174101Z-screen-d7e5ab/designs/68b3c14d0923/design.json": "1e0ecb3f649264a6b9644a1bcbe0549f714a6151f619536aa96532ab511c0030",
+    "runs/20261229T174101Z-screen-d7e5ab/designs/68b3c14d0923/metrics.json": "d77a1f02d03484032f1006cb45269dc563295a8551d0a661eac9e9f8a72ca77f",
+    "runs/20261229T174101Z-screen-d7e5ab/designs/68b3c14d0923/response.npz": "dc85a64795606de3c84ba24cc56ffd4082b4f42504ece27d68596301796155ff",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_B1_12p_12_280__0_full/case/case.json": "89e2e626cc81f6f7aba792c94a78e220d9014d1916b23acbca9467cbb6bf7824",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_B1_12p_12_280__0_full/case/fields.npz": "649fe3c7aea172b69be4290e5f3ceb1fdb979a4fa47a9206a0482578837e4537",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_B1_12p_12_280__0_full/case/mesh.msh": "bd6474dc06896623069928a72008223589b2a47caf6ac52c2744e1e35f902986",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_B1_12p_12_280__0_full/case/mesh_meta.json": "6ef196d7abef1067d5f771e0cc76108c9b5bd1b949de98f78b5866fb7796e650"
+   }
+  },
+  "place/spk_lt_load_12_280__0_full": {
+   "sha256": "934fd01265ad74badbcd978dab0a109dc073086f819526be7f45eefeaf4378c9",
+   "bytes": 3566735,
+   "files": {
+    "runs/20261229T161656Z-screen-297419/config.yaml": "3deac596cb238814bf5d7efcd44a97f6c7e1b0b21faafb59d0be4b88dad23050",
+    "runs/20261229T161656Z-screen-297419/designs/1f281e82bf3e/design.json": "f8b17e8663266c1aafb251471cfafbabe8a5c8b4928a526a0a586ba163df1819",
+    "runs/20261229T161656Z-screen-297419/designs/1f281e82bf3e/metrics.json": "ff756df5a1480c0934a118c01fbc4b3b8037aab290584b076772e898535ac78a",
+    "runs/20261229T161656Z-screen-297419/designs/1f281e82bf3e/response.npz": "077c59ad402a0aec0a4f75fe8b7295a73f99882245cc3ba6da40ef49942dbad8",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_spk_lt_load_12_280__0_full/case/case.json": "4db2a1001244ea4b687d963d114a60faec135d23583b94aa137b45eae282c424",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_spk_lt_load_12_280__0_full/case/fields.npz": "cd2bc8b65f954c26ca26e362687868aaeeb9809b62aa8c70fecb8eff9a09d847",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_spk_lt_load_12_280__0_full/case/mesh.msh": "6fe1d05bd1f46311500af00aa827193ede48405f2fa8700fe6ebd5f2c8bd9570",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_spk_lt_load_12_280__0_full/case/mesh_meta.json": "50fc58fe3405de292cfb4b7509856fdd363876ee38a28b84caeb2df8aa6bac7b"
+   }
+  },
+  "place/tune_w2_1_12_250__0_full": {
+   "sha256": "9ec4fd978babf387a56d6c1bc27bc296c20922b695aa580c6565552f76640fac",
+   "bytes": 4195004,
+   "files": {
+    "runs/20261229T205309Z-screen-ef8b52/config.yaml": "c894b8a46f2d355e667494b9a531946a6baec8dd56bb3e9115a1653cdbc68ec7",
+    "runs/20261229T205309Z-screen-ef8b52/designs/4a6a4fdd879b/design.json": "b31fa4622cf28573818e1f670b00455a69ff4c388f95a0cd769d7fa6280b5103",
+    "runs/20261229T205309Z-screen-ef8b52/designs/4a6a4fdd879b/metrics.json": "2a57ca0cd8041db82514a729a73cfbf4b48c561b45960112ea52b0ce7b11652d",
+    "runs/20261229T205309Z-screen-ef8b52/designs/4a6a4fdd879b/response.npz": "53585805bd3a19898677825d59d6674483e559ceb4eb9354c369b55f26084f0e",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_tune_w2_1_12_250__0_full/case/case.json": "bd0889d75b2c65aa9b012e0738da158ddb015131af171618493aefd5229087aa",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_tune_w2_1_12_250__0_full/case/fields.npz": "3e201102524407f613e2d5de0740c5fc70a128d4a9526d4a32ccbda9fcf25530",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_tune_w2_1_12_250__0_full/case/mesh.msh": "1bb2e69e5bf91b4b0355c3895deebbc8ce4f6ef26f0d8c3182fddb0d67aed373",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_pl_tune_w2_1_12_250__0_full/case/mesh_meta.json": "4d4d873b172d299927a969161a8b7fceae6b59b529c05453512bf2133e13c2fa"
+   }
+  },
+  "december/sloop_q10_88a8041e88b8_220_0": {
+   "sha256": "fb0a9343058585d7bcca0518d0fbd9b693b158b06612e45a0eb5fe373c7d0efe",
+   "bytes": 3504655,
+   "files": {
+    "runs/20261216T135407Z-screen-fa137e/config.yaml": "b402339c586f184d8afdf4cad5d6cabbff0c9ac9e56f00b7b0da814544a14100",
+    "runs/20261216T135407Z-screen-fa137e/designs/59e439151221/design.json": "2564d4c84d1f6a21cb7e73dd2a86edb466f11cb6498c2ebf062d31e6c5506534",
+    "runs/20261216T135407Z-screen-fa137e/designs/59e439151221/metrics.json": "c96f6873385ec41713b15077297607780a62e996179e8f222987f2dc85b61dba",
+    "runs/20261216T135407Z-screen-fa137e/designs/59e439151221/response.npz": "98ffac55ecd8aff1fd0df31bc25e0b145a67e7acf7ee13de758966f197e87e6c",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q10_88a8041e88b8_220_0/case/case.json": "e2678ed6e6e965378af7e9f441821428420c21e718e0c620980c7ec0f20768d3",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q10_88a8041e88b8_220_0/case/fields.npz": "1903ce9b3b1adda162f8e6319fffcabc31dc0b0ec9bb41a8179f8a33a876cd5c",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q10_88a8041e88b8_220_0/case/mesh.msh": "9194b8d46f63d7c4b7e1819c6952f2d376e758b83d5d0b3d7d8aad300fe06b56",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q10_88a8041e88b8_220_0/case/mesh_meta.json": "d568013f134475edc6a7e92e92a82786285ec1e89a4393d42f8429a169f388e5"
+   }
+  },
+  "december/sloop_q12_88a8041e88b8_250_0": {
+   "sha256": "4414970320860da18429c8eeec70113d81ff4a94002a8b266b69f5503aaad557",
+   "bytes": 3585207,
+   "files": {
+    "runs/20261216T135407Z-screen-fa137e/config.yaml": "b402339c586f184d8afdf4cad5d6cabbff0c9ac9e56f00b7b0da814544a14100",
+    "runs/20261216T135407Z-screen-fa137e/designs/59e439151221/design.json": "2564d4c84d1f6a21cb7e73dd2a86edb466f11cb6498c2ebf062d31e6c5506534",
+    "runs/20261216T135407Z-screen-fa137e/designs/59e439151221/metrics.json": "c96f6873385ec41713b15077297607780a62e996179e8f222987f2dc85b61dba",
+    "runs/20261216T135407Z-screen-fa137e/designs/59e439151221/response.npz": "98ffac55ecd8aff1fd0df31bc25e0b145a67e7acf7ee13de758966f197e87e6c",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q12_88a8041e88b8_250_0/case/case.json": "958b3b7823f7ecba1b6efd524f42c6cb54fc455b7f337079196371e55cdcf1e4",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q12_88a8041e88b8_250_0/case/fields.npz": "69e0f08c843929a8639e1ac254bc08fbcd1b8c9881b099f1115a0e4abbdd34e2",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q12_88a8041e88b8_250_0/case/mesh.msh": "bd74e18c1d7009605d6ca82429682adf4c6005e669fd3e85cdb079e6c410791d",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q12_88a8041e88b8_250_0/case/mesh_meta.json": "0509d57f11827bbc1b060694da506ef3b9f420ea6b71ca67104868dc1a0da5f0"
+   }
+  },
+  "december/sloop_q10_0c3b7f992827_220_0": {
+   "sha256": "bcf352a2c59bd37db6cd059d343f321b508996a8fa3627ecf80948e441ecdaea",
+   "bytes": 3542719,
+   "files": {
+    "runs/20261216T134843Z-screen-733732/config.yaml": "27223f5541ce920c4b53d2f702fa418bfa73203407444901536aa0e6de72ef96",
+    "runs/20261216T134843Z-screen-733732/designs/be3333a6bd3b/design.json": "c17361a390a738c81fc266e652a6e8aedc42e594b0ff925c53d814c83214a94f",
+    "runs/20261216T134843Z-screen-733732/designs/be3333a6bd3b/metrics.json": "25fe6ba0863770b590cea923a3562293d2a42d0673909cf6abe454c7e57eee15",
+    "runs/20261216T134843Z-screen-733732/designs/be3333a6bd3b/response.npz": "743c58379c3cc7aabdad552010873f4049d50129a710d7a23fbd3514776dcd50",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q10_0c3b7f992827_220_0/case/case.json": "f0b4de19aae64fbb549edb0d3884b85c636e8b24b17beecae704f5c66930c9a0",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q10_0c3b7f992827_220_0/case/fields.npz": "9b6b7e149352fa5d7cbb5dfa997803703eaee6942c6b948da39d272a31b07593",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q10_0c3b7f992827_220_0/case/mesh.msh": "cbf24a9be0d039a0b90537851d1412eb9992c2f30041df329bf6cb0f464fdafc",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q10_0c3b7f992827_220_0/case/mesh_meta.json": "855477c09943c1f5609ad3b3f1932313c5eea68cc318f943be49bfaad9c1c36c"
+   }
+  },
+  "december/sloop_q12_0c3b7f992827_250_0": {
+   "sha256": "a804483d3cb43aa099a8628b639f37e638dacae511c37eabc57f24c97d318004",
+   "bytes": 3616673,
+   "files": {
+    "runs/20261216T134843Z-screen-733732/config.yaml": "27223f5541ce920c4b53d2f702fa418bfa73203407444901536aa0e6de72ef96",
+    "runs/20261216T134843Z-screen-733732/designs/be3333a6bd3b/design.json": "c17361a390a738c81fc266e652a6e8aedc42e594b0ff925c53d814c83214a94f",
+    "runs/20261216T134843Z-screen-733732/designs/be3333a6bd3b/metrics.json": "25fe6ba0863770b590cea923a3562293d2a42d0673909cf6abe454c7e57eee15",
+    "runs/20261216T134843Z-screen-733732/designs/be3333a6bd3b/response.npz": "743c58379c3cc7aabdad552010873f4049d50129a710d7a23fbd3514776dcd50",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q12_0c3b7f992827_250_0/case/case.json": "555cd75202f630fc12d29d4bec3ac3310593f163bd4f950119872be165d40da9",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q12_0c3b7f992827_250_0/case/fields.npz": "f1dee65c75a12d7586b74c8b47fdc6f43d8efa5f1a40ded6f96653204650543f",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q12_0c3b7f992827_250_0/case/mesh.msh": "27802aab95542469fc04d09c21db9264c2eb5138077208cbef9530cecb798e41",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_q12_0c3b7f992827_250_0/case/mesh_meta.json": "fa4aeeda61b12747b63cb41238d387ee2b104d60a39f3da9509ef2b216736618"
+   }
+  },
+  "december/sloop_wrap051": {
+   "sha256": "96bbfedbbfc595e4b8082c143daff13d3020684c281d0ca0308fa034558b89ca",
+   "bytes": 2703514,
+   "files": {
+    "runs/20261217T082301Z-screen-9c004b/config.yaml": "61c87ecb801bae7cbdfe500d868af12a30bcac6f1844db123e62e931a63f025d",
+    "runs/20261217T082301Z-screen-9c004b/designs/20c6d4bc5aec/design.json": "03c433a6c11797d2c566b0c010ba0fbfe91349378d428c9dd1e0c3a2c150a57a",
+    "runs/20261217T082301Z-screen-9c004b/designs/20c6d4bc5aec/metrics.json": "f2a3f807ee9ef968ad383514d97ba5dcf94501fe72fc627aae586c10924727f8",
+    "runs/20261217T082301Z-screen-9c004b/designs/20c6d4bc5aec/response.npz": "b645cab212146dee9a9220337bd4f777411127b01b9489cd7f78ed87e3c1b43b",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap051/case/case.json": "bec7f6a9ff014104d13ea22a270d007f310b68f254cfb6391d1085cef38c22c2",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap051/case/fields.npz": "5bd7c1b5d91b633dc0f19651700cdf353cefcd9cb4a3df82535ba73c63467af6",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap051/case/mesh.msh": "eeeae4ad6100565109ff4704890487808417b08a3b883f6ab1e61209df943bf6",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap051/case/mesh_meta.json": "ccf76bf80f10d6b8824d9aaf2b1948d3b351012f6a9191c142b0e84a6b4050be",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap051/crossovers.json": "c0ff76ade12bc6243a6c36e4192a8a6728f487f8435dd9a442db3085f62c0424"
+   }
+  },
+  "december/sloop_wrap054": {
+   "sha256": "028794cdab2465682d795a1ff9f4c5527f612a73f2cedf91ebbca36280e33fd1",
+   "bytes": 2685059,
+   "files": {
+    "runs/20261217T083402Z-screen-046b0b/config.yaml": "0cdfbce4510f65f28122eb29fb491ab1477cb1f9b72a1e42c0f3784025dbf7ca",
+    "runs/20261217T083402Z-screen-046b0b/designs/689ce4b2251f/design.json": "78019117c68d48ddbf855979265d945f5c5422a878e9fca22b50d06ba66959bd",
+    "runs/20261217T083402Z-screen-046b0b/designs/689ce4b2251f/metrics.json": "8c87496b3a70b12c47b12ae30937001ace2d523a29c5b7159d305bccf841b24d",
+    "runs/20261217T083402Z-screen-046b0b/designs/689ce4b2251f/response.npz": "d696e08bc19ee8ffb34bd036456ac6f27541304280dc0684a4fceaf0a96d6d11",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap054/case/case.json": "da1231357178fcac527e12597cd7d8d192ba55a5df16335d000d6f049ea467d6",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap054/case/fields.npz": "3a66d1d88718d4af1c3e9614b5c7aa0253d8c6c4848b4056e355f2ec07ee8c7e",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap054/case/mesh.msh": "c414b2d12ab8287f2005ea6d5710086715a7e0eb24e43e657506aa31384f2c2b",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap054/case/mesh_meta.json": "7a132b4b699db7a3c4588da095c7b4ae353c6e7f88838609e06e6298a37a1bef",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap054/crossovers.json": "fec3f18f235173919e5e1c0dcd130a7f8fcbeb4f800164dd3c78fa5d9f32b928"
+   }
+  },
+  "december/sloop_wrap027": {
+   "sha256": "cad6d1993892a315c22dbe92de11d5b2f0b2da3a1a8f1123dcccb419ade2bdd4",
+   "bytes": 2763641,
+   "files": {
+    "runs/20261217T065004Z-screen-19c1a6/config.yaml": "31759e05deebe85d9fa08807e87916a16d745ac122513b9a5cd896ef1d62431c",
+    "runs/20261217T065004Z-screen-19c1a6/designs/afac24f9d5e6/design.json": "4a770afd86039ff2eea7d2c6e60e1df3c6978fad2c24e8f1788ad2727c3c8ec2",
+    "runs/20261217T065004Z-screen-19c1a6/designs/afac24f9d5e6/metrics.json": "d376d071bdfcb4094705fc59b0e8335f6319a5b4207a616ada75efa5a8895e90",
+    "runs/20261217T065004Z-screen-19c1a6/designs/afac24f9d5e6/response.npz": "9bc10e6706db88a33b453efb2726db4282ca3f4b7c22da22829944e006708476",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap027/case/case.json": "f73f9a7db598808d464aac5ff4ae3018e513df2363dee35bbfb1aa3be9e1a457",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap027/case/fields.npz": "486b456527108f5f59409905509ec71e55105ca5006691bd5160ef9673ebdbe4",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap027/case/mesh.msh": "da1f43b695b71146f05c3638a11e594f2b0e721a5466ec5ea92f6983020ca6bf",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap027/case/mesh_meta.json": "84e6aa56652860ddca71ad2621133651626b0de4ed822db2529a9bf7ab66c6e0",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_wrap027/crossovers.json": "0c48946ae1ee1978f6bce3bbd47430a6fbff7a8aabed58e01e1a591327645509"
+   }
+  },
+  "step1/spk_long_back10": {
+   "sha256": "ffab7e63ac03ca3745e52ab9259ea5e92dd7dbdac554b1cfe00ed186b9e50832",
+   "bytes": 1522276,
+   "files": {
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_back10/case/case.json": "f5cb81ddc6f49d4047dba9176a309873c68de9a8ac1643c16efee48c8e603ee9",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_back10/case/fields.npz": "0ec0e997ef3c96501c831bfa3c5fa384b4452dac252262ce59bc833dd2bde5b8",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_back10/case/mesh.msh": "55be6d16e187ef34e4e71903a0c196c1954c5b232b35f4ca835c91deb9bd40f2",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_back10/case/mesh_meta.json": "303e2d3e59c5ce847b1da26da5241a593c64d5c37b57855947728f7fc873517f"
+   }
+  },
+  "step1/spk_long_fwd15": {
+   "sha256": "a5c35b74419b7f419511d6949c905931b80f4bea35828f688d8d63b8c398b0a6",
+   "bytes": 1522709,
+   "files": {
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_fwd15/case/case.json": "bea4d397e0a3af786cbebe7e076a1473b7cee39715e5707a18bb3a58067f9e26",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_fwd15/case/fields.npz": "4111c08d1071d209124b602c3141f0c85cebd43630d045c53eecde083f49efc4",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_fwd15/case/mesh.msh": "df7eb4ff97f647bd7dccc86df2696e0a9f79b597e5f1da0e04ecf5a1341a1dd5",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_fwd15/case/mesh_meta.json": "303e2d3e59c5ce847b1da26da5241a593c64d5c37b57855947728f7fc873517f"
+   }
+  },
+  "step1/spk_long_S230": {
+   "sha256": "1b88fed4aba2706e18565796882825247da43f574c5b76ee6e37ecd7e7da2597",
+   "bytes": 1522062,
+   "files": {
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_S230/case/case.json": "53a8ab9b0b48a4ff4bdaab2f40e62bdc2904804f434eba9776bc68c75bca9a0e",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_S230/case/fields.npz": "3cd4b8b2f02bec23885fe6f5d996147522a021c7c0ad03784a928447b0de0375",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_S230/case/mesh.msh": "0b94a2883accb204be034c370c433f4734465543cc078f605af62ec15ba6d705",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_S230/case/mesh_meta.json": "303e2d3e59c5ce847b1da26da5241a593c64d5c37b57855947728f7fc873517f"
+   }
+  },
+  "step1/spk_long_S240": {
+   "sha256": "76dc4d37ac4bdc9cdc8a2b9e08ef07231ec3d8e8551ad2e0573ed2e3e4ce5052",
+   "bytes": 1521504,
+   "files": {
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_S240/case/case.json": "c4c0e5813d8f41b5dca8cbf5d814174175d678998864928343c8f0dea519af31",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_S240/case/fields.npz": "1a2be1114508a34718dba6443379a7582ec98554062552e9ee481a4079668fc7",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_S240/case/mesh.msh": "7a99c616a5899e0e1a7e93dc78583dc241aa2c5e04968e461a1113afa59b65cb",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_S240/case/mesh_meta.json": "303e2d3e59c5ce847b1da26da5241a593c64d5c37b57855947728f7fc873517f"
+   }
+  },
+  "step1/spk_long_throat": {
+   "sha256": "974977e1a9b97f19239a6958687e899f9e1a8fe5c1cddca9bfa389f7cabd9a2b",
+   "bytes": 1522627,
+   "files": {
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_throat/case/case.json": "1d226f4d5bc50d4c68b1ab1c8c9398232607e53d73db4a79c61d9cc0392ac5d3",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_throat/case/fields.npz": "169fa6449e04e294b69b908c3225f6234f882b174b87335b9fdd2f379b033c3a",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_throat/case/mesh.msh": "44e34206c51572a32172a6f37a42b23b27a8d678e5db18a1982bcf81151329c9",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_long_throat/case/mesh_meta.json": "303e2d3e59c5ce847b1da26da5241a593c64d5c37b57855947728f7fc873517f"
+   }
+  },
+  "step1/spk_lt_big": {
+   "sha256": "c8023349efb15fa3f9050b5120c0551109b325b572ac1d3a90b059070e4b88fe",
+   "bytes": 1552867,
+   "files": {
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_big/case/case.json": "76de089f2e9c190ac19e5fab9497473e806091a844b54ac3ab54f66fa86bd621",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_big/case/fields.npz": "67e5b48de3e0d08e1dbf7a0c241a44dd7a069e90db17381fcbd9591f8e1b633c",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_big/case/mesh.msh": "95421fcccb283d37a33daf777a1286f28da4b7758cd10b4342f995f5dd492636",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_big/case/mesh_meta.json": "f470902bde69672346d46ec98cc8e047ddb166da15bd8ce470c9394209d57a5e"
+   }
+  },
+  "step1/spk_lt_load": {
+   "sha256": "1001dbbf1e721aca43c94ae0fd18212fc81719c7218f5939ff6f859a7379d406",
+   "bytes": 1536879,
+   "files": {
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_load/case/case.json": "52bec8d409c7d324e7a976455b6a63ef336a8b95e3f063eeb71f0e2ada81e582",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_load/case/fields.npz": "ceb410910ed4d94a09d07d42a64d73a3520d1883ed075b60f1d95bbbb5625ff8",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_load/case/mesh.msh": "dfd2668dda4fa7d82558a19564f9b402fe3899fcc866a56cdf78a97db4e0f2a2",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_load/case/mesh_meta.json": "40b28503583a05bf12dc8dcb767345c157da4178ee5353aaa07b00e36cf60f9d"
+   }
+  },
+  "step1/spk_lt_vert": {
+   "sha256": "68da37a23a63be19b2746c5a7d2df9e57cb3db46d1e27ef6137e43bc1f50a699",
+   "bytes": 1544647,
+   "files": {
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_vert/case/case.json": "a204db1e3ce234f6be83d18fd3529f083d777da058a85773e391056269475673",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_vert/case/fields.npz": "5fdb5b081af584bb484786682ff38879ad441006e0ac1f6558ab943be7ead8d6",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_vert/case/mesh.msh": "d815f29506873de105e6eae0002736ac2348b90cee792eb542814a1fd4e19e70",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_vert/case/mesh_meta.json": "a8b07bc647623b554e0b569ecef57cee583ea7192fefe1573cb5844c8b9561a5"
+   }
+  },
+  "step1/spk_lt_xo": {
+   "sha256": "acfdaf68d419b8e494b7031e47d02a95ace47c99bc99f9b5d1216f85401d726f",
+   "bytes": 1585099,
+   "files": {
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_xo/case/case.json": "c86d823a62a5172d19d674d648e50ed423f39f4ba07f3c9cda1c25b4620da814",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_xo/case/fields.npz": "07b1357afecee8355492ee69636d2838df10136a71f491c3e293381dca336aa4",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_xo/case/mesh.msh": "d4ff394036534641e5a49c0a01be0d5b852a5b7598f3976708b8d02d82ea3b34",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_lt_xo/case/mesh_meta.json": "972a0fb8b69cee23abd9296e10ec87299ff197ae19f2f329d831be0ff0e98728"
+   }
+  },
+  "step1/spk_sh_score": {
+   "sha256": "c5e4758c24eaa9702f557fa8213ddbfecd3eb6e7443288e283b63fbf5c7ce9bd",
+   "bytes": 1534925,
+   "files": {
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_sh_score/case/case.json": "ccb36db2d34f14c3215c46f9db4976f8dcc92babc669fcc6b64494b966579794",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_sh_score/case/fields.npz": "d1c17ccf0276041d236c70a6565aa357a7d55d4a02bb88f3dc92374ace252d95",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_sh_score/case/mesh.msh": "0c0fe1233656469e1cd3eff43187075b6bfc437469cebc1165a65af1c7a800a8",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_sh_score/case/mesh_meta.json": "af902fb2ea61dbd128be5fd35e2c533d9404119c8c895cf7e434725f729e699e"
+   }
+  },
+  "step1/spk_short": {
+   "sha256": "89de813d8c85331d657ceb77f2700833a94a195fef2352fcd5165dec6dc11e36",
+   "bytes": 1453903,
+   "files": {
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_short/case/case.json": "f73664ed3d0e0045cc7b432d07ef69031098faeeca43137b4ab580455e1676ae",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_short/case/fields.npz": "61f76bdd2a8e54e43996c0e42544f30a11142c9c94a9f6f97b1b8428ca50b7ba",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_short/case/mesh.msh": "85494910d8ff5f243dd373c1cea8f07e97e32fb387cba6b96162ddc078917c7e",
+    "system_runs/campaign_home_2026-12-11_epw8/cases/sloop_gb29_spk_short/case/mesh_meta.json": "c70652f61e0219c6320292ef71043a3604f23a776fa588dd91e148b05abfb90e"
+   }
+  },
+  "step1/horn_wr_long_throat_score": {
+   "sha256": "20800000e3f6d3a1aee21781700400f64bbd38ab7f1dd7b44a06b65fda8d17c9",
+   "bytes": 936201,
+   "files": {
+    "runs/20261229T154423Z-screen-375266/designs/ba2a6c492b53/design.json": "6e923a6802cf248c46e8217d62f8c34770d3fcac02fa6e0e6fa938716281441d",
+    "runs/20261229T154423Z-screen-375266/designs/ba2a6c492b53/metrics.json": "aed77b4932ca0238c56993a1050e84206afb3d6a61bd8a5fcc5bb2a458773932",
+    "runs/20261229T154423Z-screen-375266/designs/ba2a6c492b53/response.npz": "85ab5ae7c2d9ed60b08c0eedb42c03befc19c7a8b94247b18b783c3a52878a7b"
+   }
+  },
+  "step1/horn_wr_long_throat_fine": {
+   "sha256": "70bdacebc7f4061abb9c0b62b82db91c1986024e41ccd480fdbb57ad018c460f",
+   "bytes": 1626457,
+   "files": {
+    "runs/20261229T155613Z-screen-31c130/designs/ba2a6c492b53/design.json": "6e923a6802cf248c46e8217d62f8c34770d3fcac02fa6e0e6fa938716281441d",
+    "runs/20261229T155613Z-screen-31c130/designs/ba2a6c492b53/metrics.json": "3b5a29a31b7acab8a7dd584908856c4cae3422fe2e1f5a06a4a0a98bfd5085c1",
+    "runs/20261229T155613Z-screen-31c130/designs/ba2a6c492b53/response.npz": "79d5fc62eebd5e6466ea738b1c2023142a97081348e0cb3f9f5d4325fcc57aa6"
+   }
+  },
+  "step1/horn_wr_short_score": {
+   "sha256": "85e9624c9a2d7223a5adb6922cebffc8188b8795052d5fbb7f16f02085138e65",
+   "bytes": 934292,
+   "files": {
+    "runs/20261229T155034Z-screen-86b210/designs/ad90e769f38b/design.json": "83b8f7e4e3e9e77b337d677539562ba380771bb9c8f14a4659af37420752cabd",
+    "runs/20261229T155034Z-screen-86b210/designs/ad90e769f38b/metrics.json": "c6fda7dd2f6b3bb1e0a642d57ba0ec97ccb33aa66252ab733a738ef63eea075e",
+    "runs/20261229T155034Z-screen-86b210/designs/ad90e769f38b/response.npz": "39e443e80b2921fa90504db0e3af91884b81ca3bbe5c75509c72ebd685738fd0"
+   }
+  },
+  "step1/horn_wr_short_fine": {
+   "sha256": "951dacebca4bca8f7565a83a6103d4e103a761de56b692f8a00f6c41b7b7891d",
+   "bytes": 1624610,
+   "files": {
+    "runs/20261229T160015Z-screen-219630/designs/ad90e769f38b/design.json": "83b8f7e4e3e9e77b337d677539562ba380771bb9c8f14a4659af37420752cabd",
+    "runs/20261229T160015Z-screen-219630/designs/ad90e769f38b/metrics.json": "15e10013ad67a36d1f072f7d638ff81699a4e89b301849687d4ff97856925190",
+    "runs/20261229T160015Z-screen-219630/designs/ad90e769f38b/response.npz": "7217f80d110656546d5ab78574487085f946dc6d3bd7454fda2c79602f789e47"
+   }
+  },
+  "step1/horn_lt_vert_score": {
+   "sha256": "c78c658e5d28c455409fbbd828423ee19cc5dd99b0498cfa22dc645705c19f77",
+   "bytes": 935653,
+   "files": {
+    "runs/20261229T160405Z-screen-c87216/designs/fa051c1272c6/design.json": "6cad37660e68b99350a130b28c16524d6d2683305431230cd54d6a9e8c13b76e",
+    "runs/20261229T160405Z-screen-c87216/designs/fa051c1272c6/metrics.json": "0ad472f4eb892b3106b40e5b48a5b4af7e364fe272ffde46085bdd394fe4f955",
+    "runs/20261229T160405Z-screen-c87216/designs/fa051c1272c6/response.npz": "ac7c99cf71a776352607e8fec6210c25838283b5bcefefd3b4b1bfd477bbbefd"
+   }
+  },
+  "step1/horn_lt_big_score": {
+   "sha256": "d32c577f5cf832ab33d5bc101161ef4d96bcc48e2cef4d1d65a82f1292d8b9ea",
+   "bytes": 936482,
+   "files": {
+    "runs/20261229T162304Z-screen-f7fcc8/designs/664596341f63/design.json": "338830f8e12e6d0b4ad80c87d5be3ce9b8065509c94d32c45a0a2894ae2f1de3",
+    "runs/20261229T162304Z-screen-f7fcc8/designs/664596341f63/metrics.json": "02bff0ac5ab18c08a43c2f6a42a8f46a3ab108fd287ca8c5edaab5006b1d58b4",
+    "runs/20261229T162304Z-screen-f7fcc8/designs/664596341f63/response.npz": "4d8f1812f4076bec138ae9911c614d74c0761e77b1d6f4242112af7f0d4458b9"
+   }
+  },
+  "step1/horn_lt_load_score": {
+   "sha256": "559c073358e896fa72efec79d366bc9d3faa2106f1b66b5c896a1faa4cfc8215",
+   "bytes": 935510,
+   "files": {
+    "runs/20261229T161656Z-screen-297419/designs/1f281e82bf3e/design.json": "f8b17e8663266c1aafb251471cfafbabe8a5c8b4928a526a0a586ba163df1819",
+    "runs/20261229T161656Z-screen-297419/designs/1f281e82bf3e/metrics.json": "ff756df5a1480c0934a118c01fbc4b3b8037aab290584b076772e898535ac78a",
+    "runs/20261229T161656Z-screen-297419/designs/1f281e82bf3e/response.npz": "077c59ad402a0aec0a4f75fe8b7295a73f99882245cc3ba6da40ef49942dbad8"
+   }
+  },
+  "step1/horn_lt_xo_score": {
+   "sha256": "bc0a531a50b53dc3e527a67a0ab6e7703ec7dfc13c84067819c420bb40b58f5b",
+   "bytes": 935741,
+   "files": {
+    "runs/20261229T161022Z-screen-86ca04/designs/12675e27b0c3/design.json": "8749a993e7528ec0c0c64b5ff9d41d7f0d2b8862746fd69dfe864e0198286c47",
+    "runs/20261229T161022Z-screen-86ca04/designs/12675e27b0c3/metrics.json": "8172e91634d6ac1266b4ecfbf27e21a3069902e4388d449875e446b355f55017",
+    "runs/20261229T161022Z-screen-86ca04/designs/12675e27b0c3/response.npz": "21c12e6cfba4f0294a70da188380710ab00e17cc6114bd1dacf513611f09baf1"
+   }
+  },
+  "step1/horn_lt_round_score": {
+   "sha256": "39cc17e05214d3bfb5036ec88a1daee822e4bee7b57074e2b4e6930ccbe3e223",
+   "bytes": 935856,
+   "files": {
+    "runs/20261229T163516Z-screen-1570ef/designs/e24797ebc2cf/design.json": "0d985e339c9c70ad1b2d8d7ace41397e9a5d06646e5e38e4ab7524ff6e709ede",
+    "runs/20261229T163516Z-screen-1570ef/designs/e24797ebc2cf/metrics.json": "1d6bdef49a3641b0ab4eb2e80c3d8c44253e8b40f3feccccbaf0306c9ddaabc0",
+    "runs/20261229T163516Z-screen-1570ef/designs/e24797ebc2cf/response.npz": "b287ec9b74105e40f16a13bd463f49146d8b3b6336d403ca7d42364010b28f96"
+   }
+  },
+  "step1/horn_sh_score_score": {
+   "sha256": "68db75f8b4d1368188a01a444251cf8883f0d0bc723789be901ba2063cd812e0",
+   "bytes": 934319,
+   "files": {
+    "runs/20261229T162921Z-screen-89856f/designs/a9997eb69e9f/design.json": "8a9ce28dea7702cc15df926ef5c2d19f852c063a5eaa99cec803e9fac8203665",
+    "runs/20261229T162921Z-screen-89856f/designs/a9997eb69e9f/metrics.json": "60933a26e96b57905a879f7eeafd8960725238acd2e28e69233d816c16521c6f",
+    "runs/20261229T162921Z-screen-89856f/designs/a9997eb69e9f/response.npz": "a301c7c5d8bccff9d3fa95a16033765a875591c305048b2201413b2f1a8273aa"
+   }
+  },
+  "step1/horn_sh_beam_score": {
+   "sha256": "71e7a3f3bc65facd6cec6769ff53bc67e4ff5cc558465b8631eea2ae97856459",
+   "bytes": 933444,
+   "files": {
+    "runs/20261229T163734Z-screen-1c12bd/designs/558fd1a19ad0/design.json": "95974d8e3ddfc1bb76c2c302d558a8d631221cf3693a148949d8bee836c03973",
+    "runs/20261229T163734Z-screen-1c12bd/designs/558fd1a19ad0/metrics.json": "5371350d0f24d2b349160f1b88c4d582bb5d7ff5d21515d77a0a1c5aa1086564",
+    "runs/20261229T163734Z-screen-1c12bd/designs/558fd1a19ad0/response.npz": "095ebf91ab01a82626afa076dae66e9e311a8c14d802b1410bd97e644afd9786"
+   }
+  },
+  "step1/horn_len_m15_score": {
+   "sha256": "f705e43dd878436c3ce7fb34cf8f94ca651641be64b4354fe2d3d22344a83ecc",
+   "bytes": 934932,
+   "files": {
+    "runs/20261229T165950Z-screen-3665eb/designs/f1ecc28fa266/design.json": "28998203ef836d28567eb0841dc785905674ab4b6b163e921e9cb6eee8513626",
+    "runs/20261229T165950Z-screen-3665eb/designs/f1ecc28fa266/metrics.json": "3b7585a268976774e773daad8221206bdee72fe85ff60f7cbb5aedd9a2907187",
+    "runs/20261229T165950Z-screen-3665eb/designs/f1ecc28fa266/response.npz": "581ea8a41e8c7bf0657422d5e9855488ac1d04b1569a45b896d2badfb724b4bd"
+   }
+  },
+  "step1/horn_len_p15_score": {
+   "sha256": "c0dcd25d64f7973f2bff005a3591a57ed2f72016da58aaa73c788c3ab2cb6c22",
+   "bytes": 936728,
+   "files": {
+    "runs/20261229T170208Z-screen-1e4c1c/designs/18ffe5ccab90/design.json": "fd0f319b0595f489c22e5c018c82337d9d29d2439a46837597b65663572aadb5",
+    "runs/20261229T170208Z-screen-1e4c1c/designs/18ffe5ccab90/metrics.json": "abd100b032c73dbd49b28adf96fb6eaa30197fa390285fe240f315fe874f14d3",
+    "runs/20261229T170208Z-screen-1e4c1c/designs/18ffe5ccab90/response.npz": "6c59664ad2c659ba5b320f0335e0275501ec589c8c89298642f7249b120be7b9"
+   }
+  },
+  "step1/horn_len_p30_score": {
+   "sha256": "ad9c197119caa1b26b50ad8f661c288db29316e0512b0fec4eab6c90e4c25b3a",
+   "bytes": 936182,
+   "files": {
+    "runs/20261229T170427Z-screen-356420/designs/4e9ee464e4dc/design.json": "928214faa733ceafe8eb726b12b3d0687a93f6aa59f691555e14a6c534347fa5",
+    "runs/20261229T170427Z-screen-356420/designs/4e9ee464e4dc/metrics.json": "03ac691be3c2debcf572a291717f869aa278ecf8dd7d45f7e6b768c34dccb647",
+    "runs/20261229T170427Z-screen-356420/designs/4e9ee464e4dc/response.npz": "47b843e46abe3ff4f8ba06d5ad9f02231b0cd8c12b013dc1632153bf5aaf5a70"
+   }
+  },
+  "step1/horn_top_p15_score": {
+   "sha256": "358bbee0a633744a09c81dfb49e37f4caf4bdd6f580a1ec0853940fc82294ec8",
+   "bytes": 937003,
+   "files": {
+    "runs/20261229T170644Z-screen-333690/designs/3e17af5e5915/design.json": "a3f9ee0cc9da4de888c189a37b1ec279a3a615b68cafe73db629d258b6e1aa36",
+    "runs/20261229T170644Z-screen-333690/designs/3e17af5e5915/metrics.json": "ec5d02e611a7934f957a54df8f56a34c26b322fee7829106009136c1054ce6f5",
+    "runs/20261229T170644Z-screen-333690/designs/3e17af5e5915/response.npz": "68841238e399c49d2ecb8c145909701f5e0c385fa2b44a6373272b98a46f5d39"
+   }
+  },
+  "step1/horn_top_p30_score": {
+   "sha256": "71072b6f604eb75b3c2b3a093014a0a892dcb3251bd9fe4fc15e5561476cd1db",
+   "bytes": 937819,
+   "files": {
+    "runs/20261229T170914Z-screen-1a402e/designs/292aedfa309e/design.json": "c669acc23dfd3668be2f14d61f2be9d85c72d7ceba88f656602d1e30223710a7",
+    "runs/20261229T170914Z-screen-1a402e/designs/292aedfa309e/metrics.json": "636d54b98e181c2aafda1e9a7da3bd0bc8f1bf240f74faf29393b33cea11b9d0",
+    "runs/20261229T170914Z-screen-1a402e/designs/292aedfa309e/response.npz": "0d924bdf1bcffc1bf9d1cabc9b3bfe0b03dbf90889848024969845e58067dce9"
+   }
+  },
+  "step1/horn_fa_beam_score": {
+   "sha256": "2f4b68cad27137be967797d49e7e1b62fb257c120079481ddda7ae3f54cfdb64",
+   "bytes": 840436,
+   "files": {
+    "runs/20261229T164111Z-screen-e3c13a/designs/c33f948eae80/design.json": "8c3cd2bf46b813d436a9f6f771da40cc60cba1a1d49ae8836e0c0bb10435101b",
+    "runs/20261229T164111Z-screen-e3c13a/designs/c33f948eae80/metrics.json": "3c5b3a024809d22677fbee9c996f6e2f86425962af5d8182a744778ea386ff91",
+    "runs/20261229T164111Z-screen-e3c13a/designs/c33f948eae80/response.npz": "9e88f2e356693dd6807b6dac9fca80e9b3bf42121ff95a16656809e84e64e398"
+   }
+  },
+  "step1/horn_fa_load_score": {
+   "sha256": "51d6a7c59c59e12cbd1a7f570ee96378e765c38e5f5a92258822e8a5bd69be83",
+   "bytes": 840283,
+   "files": {
+    "runs/20261229T163945Z-screen-e1bcb0/designs/2ab18321cd58/design.json": "a2fe29ffcaf8efb215df69011772d624cf2d08200af253a1873216aba7a4b981",
+    "runs/20261229T163945Z-screen-e1bcb0/designs/2ab18321cd58/metrics.json": "768534c752a7d90cdac28d8f25991631d6fc32387ab0d9e01503647eb7b2d2f1",
+    "runs/20261229T163945Z-screen-e1bcb0/designs/2ab18321cd58/response.npz": "73b49e2dde0a07deb9d96b0e0e1d506b882a442fd67843a1d836558069d7874d"
+   }
+  },
+  "horns/W1": {
+   "sha256": "bd42f0fa281e109b444b25aa3aab2e5abc324e1d71f32c09901c726c4db44e22",
+   "bytes": 1205889,
+   "files": {
+    "runs/20261216T135407Z-screen-fa137e/config.yaml": "b402339c586f184d8afdf4cad5d6cabbff0c9ac9e56f00b7b0da814544a14100",
+    "runs/20261216T135407Z-screen-fa137e/designs/59e439151221/design.json": "2564d4c84d1f6a21cb7e73dd2a86edb466f11cb6498c2ebf062d31e6c5506534",
+    "runs/20261216T135407Z-screen-fa137e/designs/59e439151221/metrics.json": "c96f6873385ec41713b15077297607780a62e996179e8f222987f2dc85b61dba",
+    "runs/20261216T135407Z-screen-fa137e/designs/59e439151221/response.npz": "98ffac55ecd8aff1fd0df31bc25e0b145a67e7acf7ee13de758966f197e87e6c"
+   }
+  },
+  "horns/W2": {
+   "sha256": "9a678231084529a668e5fc28cf609eeceb07ce2b8bdc9038b095b576ad2c56a1",
+   "bytes": 1208563,
+   "files": {
+    "runs/20261216T134843Z-screen-733732/config.yaml": "27223f5541ce920c4b53d2f702fa418bfa73203407444901536aa0e6de72ef96",
+    "runs/20261216T134843Z-screen-733732/designs/be3333a6bd3b/design.json": "c17361a390a738c81fc266e652a6e8aedc42e594b0ff925c53d814c83214a94f",
+    "runs/20261216T134843Z-screen-733732/designs/be3333a6bd3b/metrics.json": "25fe6ba0863770b590cea923a3562293d2a42d0673909cf6abe454c7e57eee15",
+    "runs/20261216T134843Z-screen-733732/designs/be3333a6bd3b/response.npz": "743c58379c3cc7aabdad552010873f4049d50129a710d7a23fbd3514776dcd50"
+   }
+  },
+  "horns/W3": {
+   "sha256": "d2fbd684b9dc26f1cce9749f8c6194b1fcaa52281457515b9876cafbd424cbf3",
+   "bytes": 577886,
+   "files": {
+    "runs/20261212T060645Z-screen-54599b/config.yaml": "64f6632cc596334e6800c808e9419fade16869081e02852e68e31a127ad907ba",
+    "runs/20261212T060645Z-screen-54599b/designs/7e305d5ec4c2/design.json": "4aea2c289a56def10f00d374c123fe532d5a77ba34d7f69acb646788f3544aab",
+    "runs/20261212T060645Z-screen-54599b/designs/7e305d5ec4c2/metrics.json": "139f47774dd4fdb048c459fde81fc4e8e170cccad5b04d4c111f4ffcdaa08c22",
+    "runs/20261212T060645Z-screen-54599b/designs/7e305d5ec4c2/response.npz": "ada116b1eebddb64c23f767cc778f8e2fa84907dddc7af3b737489debf66e2ec"
+   }
+  },
+  "horns/B1": {
+   "sha256": "f79a0600a18e42dfbc983f97058ef624cf18481aebf62673b651fcac5a8abbb6",
+   "bytes": 922918,
+   "files": {
+    "runs/20261229T074646Z-screen-d111b8/config.yaml": "f41770863064dfb34129ba2decac6d0db81b9468ba17081068b0a24039fbb12d",
+    "runs/20261229T074646Z-screen-d111b8/designs/5e0c072158b8/design.json": "820cf594e38990471fe7073495aa6846452b93fa8c36967b4ac4748360ab3741",
+    "runs/20261229T074646Z-screen-d111b8/designs/5e0c072158b8/metrics.json": "641c9e567358bca34583a0cdadbcbfc2f5afbfb4ed48b9ec979df75bf8f140e0",
+    "runs/20261229T074646Z-screen-d111b8/designs/5e0c072158b8/response.npz": "765d40e4958cc42cdcf90e68755c1109fe336ae3c0a5ef60da119b647ce3c2f0"
+   }
+  },
+  "horns/A1": {
+   "sha256": "a28feabecd7a9342adcf44ae34b0e5a0a8556d4c43e09311b37ebc0be1c02c52",
+   "bytes": 1252787,
+   "files": {
+    "runs/20261217T082301Z-screen-9c004b/config.yaml": "61c87ecb801bae7cbdfe500d868af12a30bcac6f1844db123e62e931a63f025d",
+    "runs/20261217T082301Z-screen-9c004b/designs/20c6d4bc5aec/design.json": "03c433a6c11797d2c566b0c010ba0fbfe91349378d428c9dd1e0c3a2c150a57a",
+    "runs/20261217T082301Z-screen-9c004b/designs/20c6d4bc5aec/metrics.json": "f2a3f807ee9ef968ad383514d97ba5dcf94501fe72fc627aae586c10924727f8",
+    "runs/20261217T082301Z-screen-9c004b/designs/20c6d4bc5aec/response.npz": "b645cab212146dee9a9220337bd4f777411127b01b9489cd7f78ed87e3c1b43b"
+   }
+  },
+  "horns/A2": {
+   "sha256": "a3bde09f969258306247284aca8ad22bad64874da017d256e4f7e5e99aaa1c78",
+   "bytes": 1253489,
+   "files": {
+    "runs/20261217T065004Z-screen-19c1a6/config.yaml": "31759e05deebe85d9fa08807e87916a16d745ac122513b9a5cd896ef1d62431c",
+    "runs/20261217T065004Z-screen-19c1a6/designs/afac24f9d5e6/design.json": "4a770afd86039ff2eea7d2c6e60e1df3c6978fad2c24e8f1788ad2727c3c8ec2",
+    "runs/20261217T065004Z-screen-19c1a6/designs/afac24f9d5e6/metrics.json": "d376d071bdfcb4094705fc59b0e8335f6319a5b4207a616ada75efa5a8895e90",
+    "runs/20261217T065004Z-screen-19c1a6/designs/afac24f9d5e6/response.npz": "9bc10e6706db88a33b453efb2726db4282ca3f4b7c22da22829944e006708476"
+   }
+  },
+  "shared/tables": {
+   "sha256": "4593c4b3d8028264c1f2b3026a357da6501282894c481a0c4e5e2899ae2dc67c",
+   "bytes": 386226,
+   "files": {
+    "runs/pinched_cma_2026-12-16/positions.ndjson": "1baa29ba3ffd9da622c6dbd0b5d5f4be86b3945affcd2362e86d07f409c75e4c",
+    "runs/two_way_six_2026-12-29/old_own_eq.json": "888218fb7ac511f9fc51838e8fe784540e3ca55c320b91ebd6132917cabba17d",
+    "runs/two_way_six_2026-12-29/place.ndjson": "f840634d02df3c549d47cca4f12dc239a42bfb0699ac04facecafdabf54f3107",
+    "runs/two_way_six_2026-12-29/results.ndjson": "a477a1fcbc6f529956ef7b4f31367d407b72aac6599a961ebab77cbddc46b614"
+   }
+  },
+  "shared/cabinets": {
+   "sha256": "ed2e581272937545ec50796d367ec0b137e3c9b1774bf70e70bfe591efaf0a27",
+   "bytes": 575848,
+   "files": {
+    "system_runs/two_way_library/cabinets/10in_28L/exterior.msh": "195bd73ea3c6f3848d9c4f3f47ead633f7b30b320c27cec4ab740345e25cadb6",
+    "system_runs/two_way_library/cabinets/12in/exterior.msh": "b3b5df2d07fd98432f77a958d3581c05f3e74a5e96b1167b4004342cba82be23"
+   }
+  }
+ }
+}

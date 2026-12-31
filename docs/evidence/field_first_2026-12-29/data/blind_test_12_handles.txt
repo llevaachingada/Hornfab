@@ -1,0 +1,21 @@
+base: F here 2.784 {'w1_h_mean_deg': 72.98, 'w1_h_rms_deg': 8.18, 'w1_v_mean_deg': 48.22, 'w1_v_rms_deg': 4.41, 'fit_load': 0.0} reciprocity worst 2.6e-02
+archive host F 2.924
+probe:g_d1   largest handle 2.0 mm | dF archive +0.491 predicted +0.476 (re/im +0.474) | H wobble archive +0.87 predicted +0.88 | V wobble +0.60 +0.59
+probe:g_d2   largest handle 2.0 mm | dF archive -0.253 predicted -0.239 (re/im -0.235) | H wobble archive -0.75 predicted -0.74 | V wobble -0.13 -0.07
+probe:g_d3   largest handle 2.0 mm | dF archive -0.326 predicted -0.332 (re/im -0.332) | H wobble archive -0.65 predicted -0.70 | V wobble -0.50 -0.48
+probe:g_d4   largest handle 2.0 mm | dF archive +0.026 predicted +0.024 (re/im +0.024) | H wobble archive +0.30 predicted +0.28 | V wobble +0.09 +0.08
+probe:g_h1   largest handle 2.0 mm | dF archive -0.089 predicted -0.068 (re/im -0.068) | H wobble archive -0.58 predicted -0.60 | V wobble +0.45 +0.44
+probe:g_h2   largest handle 2.0 mm | dF archive -0.174 predicted -0.161 (re/im -0.163) | H wobble archive -0.23 predicted -0.26 | V wobble -0.23 -0.19
+probe:g_h3   largest handle 2.0 mm | dF archive -0.077 predicted -0.071 (re/im -0.070) | H wobble archive +0.21 predicted +0.18 | V wobble -0.06 -0.06
+probe:g_h4   largest handle 2.0 mm | dF archive -0.018 predicted -0.011 (re/im -0.012) | H wobble archive +0.30 predicted +0.30 | V wobble +0.14 +0.15
+probe:g_v1   largest handle 2.0 mm | dF archive +0.491 predicted +0.493 (re/im +0.489) | H wobble archive +1.43 predicted +1.47 | V wobble +0.75 +0.78
+probe:g_v2   largest handle 2.0 mm | dF archive +0.340 predicted +0.318 (re/im +0.320) | H wobble archive +0.45 predicted +0.45 | V wobble -0.05 +0.03
+probe:g_v3   largest handle 2.0 mm | dF archive +0.162 predicted +0.169 (re/im +0.171) | H wobble archive -0.06 predicted -0.01 | V wobble -0.52 -0.46
+probe:g_v4   largest handle 2.0 mm | dF archive -0.175 predicted -0.183 (re/im -0.184) | H wobble archive -0.54 predicted -0.57 | V wobble -0.28 -0.28
+step         largest handle 4.0 mm | dF archive -1.375 predicted -1.305 (re/im -1.332) | H wobble archive -3.35 predicted -3.27 | V wobble -2.23 -2.16
+step         largest handle 5.0 mm | dF archive -1.740 predicted -1.534 (re/im -1.566) | H wobble archive -4.94 predicted -4.86 | V wobble -1.22 -0.66
+step         largest handle 6.0 mm | dF archive -1.815 predicted -1.589 (re/im -1.624) | H wobble archive -5.59 predicted -5.37 | V wobble -1.12 -0.64
+step         largest handle 6.0 mm | dF archive -1.842 predicted -1.637 (re/im -1.606) | H wobble archive -5.19 predicted -4.77 | V wobble -1.50 -1.04
+step         largest handle 6.0 mm | dF archive -1.853 predicted -1.626 (re/im -1.631) | H wobble archive -5.25 predicted -4.92 | V wobble -1.40 -0.92
+step         largest handle 6.0 mm | dF archive -1.872 predicted -1.625 (re/im -1.603) | H wobble archive -5.35 predicted -4.69 | V wobble -1.43 -1.12
+12 probes: correlation 0.999, slope 0.98, rms miss 0.012 (rms change 0.269)

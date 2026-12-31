@@ -1,0 +1,6 @@
+12699 Hz, 10493 triangles, 50 s per solve; reciprocity miss relative to the loudest angle 0.0264
+g_h1   change per mm 0.0075 of the field | miss: plain map 0.238, sharper map 0.039 | loading per mm 0.0001, miss 0.553 -> 0.421
+g_v2   change per mm 0.0122 of the field | miss: plain map 0.397, sharper map 0.032 | loading per mm 0.0003, miss 0.831 -> 0.053
+g_d3   change per mm 0.0115 of the field | miss: plain map 0.575, sharper map 0.037 | loading per mm 0.0002, miss 1.067 -> 0.036
+g_h4   change per mm 0.0034 of the field | miss: plain map 0.670, sharper map 0.053 | loading per mm 0.0000, miss 3.848 -> 1.100
+mix    change per mm 0.0147 of the field | miss: plain map 0.251, sharper map 0.040 | loading per mm 0.0003, miss 0.675 -> 0.323

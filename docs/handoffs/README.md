@@ -19,6 +19,8 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 
 | File | Note |
 |---|---|
+| [two_way_six_2026-12-29](two_way_six_2026-12-29/README.md) | **Six horns for a two-way with a 10- or 12-inch woofer**: 11 speakers solved and ranked on the match with the woofer, three picks tuned toward the 12-inch. **Overtaken 2026-12-29 evening:** with the crossover free the steady horns B1 and long throat win, at 450 to 500 Hz ([result](../evidence/free_dsp_2026-12-29/README.md)). [Solve data](../evidence/two_way_solves_2026-12-29/README.md) |
+| [gpu_runs_2026-12-29](gpu_runs_2026-12-29/README.md) | **Done 2026-12-29**, 23 of 23, gate and `map_pilot` passed ([results](gpu_runs_2026-12-29/results/RESULTS.md)). 23 GPU jobs from the wall maps: confirm both wrapped horns, five new complete speakers, throat and mouth ladders, box positions, and a pilot that builds the wall map on the GPU |
 | [one_surface_speaker_2026-12-27](one_surface_speaker_2026-12-27/README.md) | **Kickoff for the next plan**: horn, cabinet and woofer as one surface, and a loading score in dB. Plan only, nothing built. With [loading evidence](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) and [research](one_surface_speaker_2026-12-27/02_ONE_SURFACE_RESEARCH.md) |
 | [plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11](../plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) | The governing plan, Rev 6.2: whole loudspeaker first. Lane A idle since mid December |
 | [THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16](THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) | Planned scoring change. Not promoted, today's scoring stays. [New evidence of 2026-12-27](one_surface_speaker_2026-12-27/01_THROAT_LOADING.md) questions its formula |
@@ -67,6 +69,7 @@ New plan or handoff: add its line here in the same commit. When it is finished o
 | File | Note |
 |---|---|
 | [shape_tuning_roadmap_2026-12-31](shape_tuning_roadmap_2026-12-31/README.md) | **[Active handoff: one-surface two-way, configurations 6 and 7](shape_tuning_roadmap_2026-12-31/05_NEXT_AGENT.md).** Not solved. Open: vertical beam map, centre-to-centre distance. Also the study behind it: one tuning method, [multiple entry](shape_tuning_roadmap_2026-12-31/03_MULTIPLE_ENTRY.md). Its no-tuck and mouth-level rules are binding, see [AGENTS.md](../../AGENTS.md) |
+| [low_wide_horn_2026-12-29](low_wide_horn_2026-12-29/README.md) | **Low, wide 1.4-inch horn 185 mm from a 12-inch**, crossover 750 Hz. Set aside the same evening: with a 450 Hz crossover the horn does not need to sit close |
 | [plan/HF16K_TIER_PROPOSAL_2026-11-29](../plan/HF16K_TIER_PROPOSAL_2026-11-29.md) | Proposal for a 16 kHz tier in one lane. Never decided |
 | [plan/HF_SCREEN_10K_PROPOSAL_2026-11-28](../plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md) | Proposal to search to 10 kHz. Never decided; later searches to 12.7 kHz use their own score names |
 | [plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08](../plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08.md) | Written before a search that was not approved |

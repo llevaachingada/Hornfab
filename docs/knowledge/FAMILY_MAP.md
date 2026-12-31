@@ -15,6 +15,7 @@ This page is an index. It proves nothing about acoustics, and a card for a group
 | Choose which knobs to search | [lean parameters](typologies/lean_parameters.md): what each knob does, from 1,873 solved horns; limits are score costs, not refusals |
 | Design a wide 80 x 50-60 horn | [design rules from solved horns](typologies/wide_horn_design_rules.md): working mouth, top and bottom lead, side flare |
 | Change a throat, or make a hybrid | [throat constriction guide](typologies/throat_constriction.md) → [geometry log](GEOMETRY_LOG.md) (what was tried, what happened) → shape checks and renders → **add your own log entry**, and update it when the solve returns |
+| Improve a solved horn of any type | [adjoint method](ADJOINT_METHOD.md): decision tree first. It keeps the type and moves the whole wall a few millimetres |
 | Choose search seeds | `hornlab-archive-selection`; score alone is not a reason |
 
 **OpenCode:** `horn-geometry` builds, `horn-research` finds sources, `horn-verifier` checks. **Claude Code:** agents with the same names in `.claude/agents/`.
@@ -66,6 +67,7 @@ Source of truth: `hornlab_search/design/generators/family_registry.py`. Almost a
 | `canonical_record_v2` | [record route](typologies/experimental_morphs.md) | replays a stored point body; optional `row_span: "half"` (x >= 0, phi -90..+90, quadrants "14", span-bearing digest) was added 2026-12-14; quarter bytes/digest unchanged; not a shape law and has no knobs | module docstring |
 | `record_handles_v1` | [record route](typologies/experimental_morphs.md) | any finished quarter horn as a point grid plus 12 spline handles in mm (4 places along the wall x H / 45 / V, normal to the wall, driver ring and lip fixed); zero = host bit for bit | [plan and ledger](../evidence/spline_handles_2026-12-26/README.md) |
 | `record_handles_lip_v1` | [record route](typologies/experimental_morphs.md) | `record_handles_v1` plus 3 knobs that move the front edge along the axis (H, 45, V; width kept, driver ring and entry angle fixed); zero = host bit for bit | [ledger L22](../evidence/spline_handles_2026-12-26/LEDGER.md) |
+| `record_handles_corner_v1` | [record route](typologies/experimental_morphs.md) | 21 handles on any finished quarter horn: five places x side / corner / top along the normals, mouth edge forward / back and in / out; the diagonal follows the corner (`rows.corner_deg`); 1 unit = 1 real mm; zero = host bit for bit | [line guide](typologies/handle_lines_guide.md), [ledger L29](../evidence/spline_handles_2026-12-26/LEDGER.md) |
 
 `lecleach_swept_hv.py` is also in the registry lists, but its own docstring says it is an experimental kernel and not a solver-ready generator. See [Le Cleac'h / Iwata](typologies/lecleach_iwata.md).
 

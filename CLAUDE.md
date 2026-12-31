@@ -1,5 +1,7 @@
 # CLAUDE.md — hornlab-search
 
+**Which score?** Before ranking, tuning or queueing horns, consider whether the score fits the horn's job (a horn over a 12-inch should match that woofer near the crossover, H and V). Unsure: ask the owner. See [AGENTS.md](AGENTS.md#owner-note-2026-12-29-does-this-score-fit-this-horns-job-a-prompt-to-think-not-a-gate).
+
 ## Publication checkpoint (owner amendment 2026-12-16)
 
 Follow [AGENTS.md](AGENTS.md#owner-publication-amendment-2026-12-16): every plan names the parent integrator and includes commit, push, remote-SHA verification and final dirty-file reconciliation before handback. WIP may be published on the development branch with explicit validation status; main still requires its release gates.

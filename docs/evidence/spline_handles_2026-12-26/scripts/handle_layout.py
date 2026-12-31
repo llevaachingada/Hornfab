@@ -5,7 +5,7 @@
 CPU only, no solve. Host = the L24 horn, frozen in configs/h15_fav13_wide.yaml. Writes figures/handles_*.png and
 figures/handles_layout_3d.html. The proposed diagonal follows the corner (tools/handle_lines.py, ledger L28). ``--effects`` reads the stored probe solves in runs/ again (not in git) and rewrites
 data/handle_effects.json. ``--fold-test`` builds random shapes of the proposal and checks walls and owner shape rules.
-The proposal is a drawing with a fold test, not a generator: nothing here changes a recipe.
+The proposal is built as record_handles_corner_v1 (ledger L29); nothing here changes a recipe.
 """
 import argparse, json, sys
 from pathlib import Path
@@ -13,11 +13,11 @@ import numpy as np, yaml
 ROOT = Path(__file__).resolve().parents[4]; EV = Path(__file__).resolve().parents[1]; RUN = ROOT / "runs/spline_handles_2026-12-26"
 sys.path.insert(0, str(ROOT))
 from scipy.interpolate import BSpline
-from hornlab_search.design.generators import lame_shell, record_handles_family as W, record_handles_lip_family as L
+from hornlab_search.design.generators import lame_shell, record_handles_corner_family as C, record_handles_family as W, record_handles_lip_family as L
 from tools import handle_lines as HL
 
 SHARE = 0.10                                                    # proposal: limit = this share of the distance to the driver centre
-KNOTS = (.018, .045, .085, .145, .24, .39, .59, .78, .93)       # five places, each about 1.5 x farther out than the last
+KNOTS = C.KNOTS                                                 # five places, each about 1.5 x farther out than the last
 WALLS = (("h", "Side wall"), ("d", "Diagonal"), ("v", "Top / bottom wall"))
 BLUE, ORANGE, INK, MUTED = "#257de0", "#f47230", "#191919", "#666666"
 
@@ -39,6 +39,9 @@ def mouth(P): tip = P[np.arange(len(P)), P[:, :, 2].argmax(1)]; return HL.mouth_
 def on_wall(P, q, u, deg):
     """field ``q`` of the wall at share ``u`` of its length and ``deg`` degrees around the axis (row parameter)"""
     s = arc(P); j = np.clip(deg / 90 * (len(P) - 1), 0, len(P) - 1); k = min(int(j), len(P) - 2); row = lambda i: np.array([np.interp(u * s[i, -1], s[i], q[i, :, c]) for c in range(3)]); return row(k) * (k + 1 - j) + row(k + 1) * (j - k)
+
+
+def peaks(kn): return basis(np.linspace(0, 1, 20001), kn).max(0)
 
 
 def nodes(P, kn, corner=45.0):
@@ -64,7 +67,7 @@ def edges(P, corner=45.0):
 
 def layouts():
     P, kn, bd = host(); c = mouth(P); now, new = nodes(P, kn), nodes(P, KNOTS, c)
-    for n in now: n["lim"] = float(bd["g_" + n["name"]]["hi"])
+    for n in now: n["lim"] = float(bd["g_" + n["name"]]["hi"]) * peaks(kn)[n["i"]]      # the older bumps peak at about 0.66 of the value
     for n in new: n["lim"] = SHARE * n["R"]
     A = [dict(q, dir=np.array([0, 0, 1.0]), lim=float(bd["g_l" + q["wall"]]["hi"]), kind="forward / back") for q in edges(P)]
     B = [dict(q, dir=d, lim=SHARE * q["R"], kind=k) for q in edges(P, c) for d, k in ((q["radial"], "in / out"), (np.array([0, 0, 1.0]), "forward / back"))]
@@ -137,7 +140,7 @@ def picture(P, lay, key, cam, out):
     plt.rcParams["font.family"] = ["Segoe UI", "DejaVu Sans"]; wall, edge, diag = lay[key]; new = key == "proposed"
     fig = plt.figure(figsize=(16, 9), facecolor="white"); ax = fig.add_axes([.01, .085, .60, .775]); V = camera(*cam); draw3d(ax, P, wall, edge, diag, cam)
     q = (P.reshape(-1, 3) * [1, -1, 1]) @ V.T; x0, y0, x1, y1 = *(q[:, :2].min(0) - [22, 30]), *(q[:, :2].max(0) + [44, 34]); ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)      # same frame for both pictures
-    fig.text(.02, .945, "Proposed: movement grows with distance from the driver" if new else "Today: every wall handle gets the same ±10 mm", fontsize=23, color=INK, weight="bold", va="center")
+    fig.text(.02, .945, "New: movement grows with distance from the driver" if new else "Before: every wall handle got the same ±6.6 mm", fontsize=23, color=INK, weight="bold", va="center")
     q = [h for h in wall if h["wall"] == "h"]
     sub = (f"Limit = ±{SHARE:.0%} of the distance. Five places per line plus the mouth edge, each about 1.5 times farther out. The diagonal follows the corner." if new else
            f"Four places per wall, already closer together near the driver ({q[0]['R']:.0f}, {q[1]['R']:.0f}, {q[2]['R']:.0f}, {q[3]['R']:.0f} mm on the side wall). The outer part has none.")
@@ -167,7 +170,7 @@ def lines_picture(P, B, out):
     plt.rcParams["font.family"] = ["Segoe UI", "DejaVu Sans"]; fig = plt.figure(figsize=(16, 8.2), facecolor="white"); c = mouth(P); ax = fig.add_axes([.03, .09, .50, .73]); h = as_half(P); tip = P[np.arange(len(P)), P[:, :, 2].argmax(1)]; z0 = min(tip[0, 2], tip[-1, 2])
     for k, z in enumerate((3, 37, 65, 93, 121, 149, 175)): q = section(h, z); q = q[len(q) // 2:]; q = q[~np.isnan(q).any(1)]; ax.plot(q[:, 0], q[:, 1], color=("#b9b5ab", "#a5a197", "#918d83")[min(k // 3, 2)], lw=1.4, zorder=2)
     ax.plot(tip[:, 0], tip[:, 1], color=INK, lw=2.2, zorder=3)
-    for l, col, w, lab, at, off in ((diagonal(P, 45.0), MUTED, 2.2, "today: fixed at 45°,\nends almost on the top edge", .80, (-97, 0)), (diagonal(P, c), BLUE, 3.4, f"proposed: follows the corner,\n45° at the driver, {c:.0f}° at the mouth", .62, (14, -40))):
+    for l, col, w, lab, at, off in ((diagonal(P, 45.0), MUTED, 2.2, "before: fixed at 45°,\nends almost on the top edge", .80, (-97, 0)), (diagonal(P, c), BLUE, 3.4, f"new: follows the corner,\n45° at the driver, {c:.0f}° at the mouth", .62, (14, -40))):
         l = l[: l[:, 2].argmax() + 1]; ax.plot(l[:, 0], l[:, 1], color=col, lw=w, ls="-" if col == BLUE else (0, (5, 3)), zorder=4); ax.plot(*l[-1, :2], "o", ms=11, color=col, mec="white", mew=1.6, zorder=5); q = l[int(at * len(l))]; ax.annotate(lab, q[:2], (q[0] + off[0], q[1] + off[1]), fontsize=13.5, color=INK, ha="left", va="center", bbox=dict(fc="white", ec="none", pad=3), arrowprops=dict(arrowstyle="-", color=col, lw=1), zorder=6)
     ax.plot([0, tip[0, 0]], [0, 0], color=INK, lw=1.2, zorder=1); ax.plot([0, 0], [0, tip[-1, 1]], color=INK, lw=1.2, zorder=1); ax.text(tip[0, 0] + 5, 0, "side (H)", fontsize=12.5, color=MUTED, va="center"); ax.text(0, tip[-1, 1] + 5, "top (V)", fontsize=12.5, color=MUTED, ha="center"); ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-14, 238); ax.set_ylim(-8, 154)
     bx = fig.add_axes([.60, .17, .375, .60]); x, y = B["angles_deg"], B["wobble_deg"]; bx.plot(x, y, color=BLUE, lw=2.6, zorder=3); 
@@ -190,33 +193,22 @@ def viewer(P, lay, out):
 
 
 # ---------- does the proposal build? ----------
-def fold_test(P, wall, count=40):
-    """random proposed shapes: wall handles along the normal, mouth edge in/out and forward/back, 5 mm wall, shell mode grid"""
+def fold_test(P, lay, count=40):
+    """random shapes of the proposal, built with the real module (record_handles_corner_v1), 5 mm wall, shell mode grid"""
     from hornlab_search.design.generators.registry import GeneratorError
     from tools.horn_sections import check
-    R = np.array([[next(h["R"] for h in wall if h["name"] == f"{a}{i + 1}") for a in "hdv"] for i in range(5)]); E = np.array([e["R"] for e in edges(P, mouth(P))]); ph = np.linspace(0, np.pi / 2, len(P)); az = HL.weights(ph, 3, mouth(P))
-    u = np.linspace(0, 1, 20001); pk = basis(u, KNOTS).max(0); tip = P[:, :, 2].argmax(1)
-    def shape(C, out, fwd):
-        z0 = P[:, :1, 2]; dp = P[np.arange(len(P)), tip, 2][:, None] - z0; sh, rate = L.shift_law(np.where(np.arange(P.shape[1]) >= tip[:, None], 1.0, np.clip((P[:, :, 2] - z0) / dp, 0, 1))); mv = (az @ fwd)[:, None]
-        if (1 + mv / dp * rate).min() < L.MIN_STRETCH: raise ValueError("front edge moved too far")
-        Q = P.copy(); Q[:, :, 2] += mv * sh; s = arc(Q); t = np.clip((s / s[np.arange(len(P)), tip][:, None] - .35) / .65, 0, 1); d = (az @ out)[:, None] * t**3 * (10 - 15 * t + 6 * t * t)
-        phi = np.arctan2(P[:, -1, 1], P[:, -1, 0])[:, None]; Q[..., 0] += d * np.cos(phi); Q[..., 1] += d * np.sin(phi); Q[0, :, 1] = Q[-1, :, 0] = 0
-        s = arc(Q); u_ = s / s[:, -1:]; d = np.einsum("psi,psj,ij->ps", basis(u_, KNOTS) / pk, HL.weights(np.broadcast_to(ph[:, None], u_.shape), 3, HL.corner_along(u_, mouth(P))), C); Q = Q + (lame_shell.offset_quarter_surface(Q, 1.0)[0] - Q) * d[..., None]; Q[0, :, 1] = Q[-1, :, 0] = 0; return Q
-    def ok(Q):
-        if np.any(W._turns(Q) > W._turns(P)): return False
-        try: W._shell(Q, 5.0, "grid"); return True
-        except (GeneratorError, ValueError): return False
-    zero = shape(np.zeros((5, 3)), np.zeros(3), np.zeros(3)); print("all zero = host:", float(np.abs(zero - P).max()), "mm")
+    wall, edge, _ = lay["proposed"]; R = {"g_" + h["name"]: h["R"] for h in wall}
+    for e in edge: R[("g_o" if e["kind"] == "in / out" else "g_l") + e["wall"]] = e["R"]
+    def ok(x):
+        try: Q = C.deform(P, x)
+        except ValueError: return None
+        if np.any(W._turns(Q) > W._turns(P)): return None
+        try: W._shell(Q, 5.0, "grid"); return Q
+        except (GeneratorError, ValueError): return None
+    zero = {k: 0.0 for k in C.KNOBS}; print("all zero = host:", np.array_equal(ok(zero), P))
     for share in (.10, .15):
-        rng = np.random.default_rng(1); good = warn = 0
-        for _ in range(count):
-            try: Q = shape(rng.uniform(-1, 1, (5, 3)) * R * share, rng.uniform(-1, 1, 3) * E * share, rng.uniform(-1, 1, 3) * E * share); g = ok(Q)
-            except ValueError: g = False
-            good += g; warn += bool(g and check(Q)["warnings"])
-        one = 0
-        for k in range(21):
-            for sg in (-1, 1): x = np.zeros(21); x[k] = sg * share; one += ok(shape(x[:15].reshape(5, 3) * R, x[15:18] * E, x[18:] * E))
-        print(f"limit {share:.0%} of distance: {good}/{count} random shapes build, {warn} with a shape warning; one handle at its limit: {one}/42 build")
+        rng = np.random.default_rng(1); q = [ok({k: float(rng.uniform(-1, 1)) * R[k] * share for k in C.KNOBS}) for _ in range(count)]; one = sum(ok({**zero, k: sg * share * R[k]}) is not None for k in C.KNOBS for sg in (-1, 1))
+        print(f"limit {share:.0%} of distance: {sum(x is not None for x in q)}/{count} random shapes build, {sum(x is not None and bool(check(x)['warnings']) for x in q)} with a shape warning; one handle at its limit: {one}/42 build")
 
 
 # ---------- measured effect ----------
@@ -233,7 +225,7 @@ def effects():
         for r in rows:
             k = r["kind"].removeprefix("probe:")
             if not r["kind"].startswith("probe:") or not r["ok"] or k not in N: continue
-            i = keys.index(k); mm = r["x"][i] - rows[0]["x"][i]; q = cuts(r)[1]; e = np.sqrt(sum(np.sum(w * np.mean(((q[c] - b[c])[m] / mm) ** 2, 1)) for c in (0, 1)) / 2)
+            i = keys.index(k); mm = (r["x"][i] - rows[0]["x"][i]) * peaks(kn)[N[k]["i"]]; q = cuts(r)[1]; e = np.sqrt(sum(np.sum(w * np.mean(((q[c] - b[c])[m] / mm) ** 2, 1)) for c in (0, 1)) / 2)
             T.append(dict(run=name, handle=k, wall=k[2], distance_mm=round(N[k]["R"], 1), radius_mm=round(N[k]["r"], 1), db_per_mm=round(float(e), 4)))
     x, y = np.log([t["distance_mm"] for t in T]), np.log([t["db_per_mm"] for t in T]); g = [t["run"] + t["wall"] for t in T]; G = np.array([[a == b for b in sorted(set(g))] for a in g], float); X = np.c_[x, G]
     c = np.linalg.lstsq(X, y, rcond=None)[0]; res = y - X @ c; se = float(np.sqrt(res @ res / (len(y) - X.shape[1]) * np.linalg.inv(X.T @ X)[0, 0])); c1 = np.polyfit(x, y, 1)
@@ -262,5 +254,5 @@ if __name__ == "__main__":
     viewer(P, lay, fig / "handles_layout_3d.html"); f = EV / "data/beam_by_angle_L24.json"; dense = ROOT / "runs/20261227T020256Z-screen-a3004d/designs/e3f715270e27/response.npz"
     if a.effects or not f.exists(): g = list(range(0, 91, 5)); q = beam_by_angle(dense, g); f.write_text(json.dumps(dict(what=beam_by_angle.__doc__, design="3c0f5201c601, dense solve e3f715270e27", angles_deg=g, width_deg=[round(x[0], 1) for x in q], wobble_deg=[round(x[1], 2) for x in q])) + "\n")
     lines_picture(P, json.loads(f.read_text()), fig / "handle_lines.png")
-    if a.fold_test: fold_test(P, lay["proposed"][0])
+    if a.fold_test: fold_test(P, lay)
     f = EV / "data/handle_effects.json"; E = effects() if a.effects or not f.exists() else json.loads(f.read_text()); effect_chart(E, fig / "handle_effect_vs_distance.png"); print("power", E["power"], "+-", E["power_se"], "rows", len(E["rows"]))

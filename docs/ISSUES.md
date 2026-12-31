@@ -15,14 +15,117 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN: side to side the bare woofer is wider than the horn. Estimate for the sum at the crossover: configuration 6 94 degrees, 7 99, the horn above it 80.
 - OPEN: the status of multiple-entry work (paused 2026-11-12) is written only in an old backlog page, the card and pull request 96.
 
+## 2026-12-30 18:38 ET - Merge to main
+
+- OPEN, owner: the old side branches `claude/hungry-sinoussi-4bc609`, `docs/readme-refresh`, `fix/targeted-bo-preflight-2026-11-30`, `research/hf-speed-2026-12-11`, `task/08-home-reseed-2026-12-08` hold commits that are not in `main`. Review or drop them.
+
+## 2026-12-29 18:30 ET - Everything in the DSP free
+
+- OPEN, owner: a 1.4-inch coaxial driver (rated from 300 Hz), or stay with the HF1440 and 700 Hz? It decides which horn wins ([page](evidence/free_dsp_2026-12-29/README.md)).
+- OPEN: the long throat's lower lip is shaped for a 10-inch. B1's last octave is 70 degrees. Finer mesh of both not run.
+- OPEN: the usual 28 frequencies have only four below 600 Hz. Solve with `place.py ...:full` when the crossover is below 700 Hz.
+- NOTE: conclusions from today that assume 833 Hz are overtaken: ranking W2, W1, W3, the 185 mm horn, spacing first.
+
+## 2026-12-29 17:00 ET - Null up and down at the crossover
+
+- CLOSED 17:30 ET for the two-way work: `crossover40.py` looks out to 40 degrees and limits the axis too ([result](evidence/vertical_null_2026-12-29/README.md#checked-new-crossovers-and-two-solves)). OPEN: December's `final220` and `best220` still look at +-20 only, and `two_way_set.py` still uses them.
+- CLOSED 17:30 ET: tuned W3 solved with the 12-inch at 220 mm and the 10-inch at 190 mm. The null moves to 50 to 60 degrees below the axis, it does not go away.
+- SET ASIDE 18:30 ET: the [low, wide horn](handoffs/low_wide_horn_2026-12-29/README.md) at 185 mm. Not needed with a crossover near 450 Hz.
+- OPEN: at 220 mm and closer the driver body needs a step in the cabinet top (15 to 20 mm for W3, about 50 mm for the low horn). The solves do not contain the driver body.
+- OPEN: a mouth in front of the cone makes the woofer spread wider and costs 1 to 2 dB of match.
+- NOTE: the 12-inch speakers of the two-way work kept 250 mm. The owner's spacing-first rule was not applied.
+
+## 2026-12-29 12:55 ET - Throat length rule
+
+- FIXED: the 0.6 degrees per mm rule for longer throats was too general ([ledger L40](evidence/field_first_2026-12-29/LEDGER.md)).
+- OPEN: 15 mm more throat on the long-throat horn, then a wall refit. Only worth it after the target is settled (match with the woofer).
+
+## 2026-12-29 12:15 ET - Scores and the woofer match
+
+- CLOSED 14:24 ET: `tune12.py` aims at the woofer really used, H and V, with listening points to 60 degrees. Proven on W1: predicted 2.537, solved 2.540 ([ledger L41](evidence/field_first_2026-12-29/LEDGER.md)). A 3 mm step failed above 9 kHz.
+- OPEN: `two_way_match_r1` weights (dB / 2, both planes equal) are choices, not validated. The speaker loss does not react to the match, so it cannot confirm them.
+- CLOSED, owner, 2026-12-29: the nearly straight 20 mm throat of tuned W1 and W2 is accepted, the performance counts ([ledger L43](evidence/field_first_2026-12-29/LEDGER.md)). The old "no cylinder first" rule is replaced: allowed if a fine sweep shows the beam holds to the top of the band ([rule 7](knowledge/typologies/throat_constriction.md#rules-for-a-correct-build)). OPEN: tuned W2 has two soft folds in its lower half.
+- OPEN: at a 980 Hz crossover the longer throats lose more than the short ones (3.2 and 3.6 against 2.5). Not looked into; 830 to 880 Hz is unchanged.
+- OPEN: W1 and W2 are too wide up and down below 1 kHz, B1 and the wrapped horns too narrow. Outside sources disagree on the vertical: JBL goes wide with the woofer, Parham and Meyer Sound stay near 40 to 50 degrees because of the driver spacing. The owner's rule is followed: match the woofer.
+- NOTE: runs still print `home_w1_12k7_v1`. Do not read it as a ranking for horns over a woofer.
+
+## 2026-12-29 12:10 ET - Adjoint method in the knowledge base
+
+- FIXED: three plans said adjoint gradients need changes inside the solver. Not for rigid walls (KH-052).
+- FIXED: `SRC-CAD-2021103126` was listed as a geometry lead. It is an adjoint paper.
+- OPEN, owner: build the wall map into the project as a module? Today it is scratch code. Job `map_pilot` of the [GPU batch](handoffs/gpu_runs_2026-12-29/README.md) passed, so it can now be decided.
+- OPEN, small: Udawalpola and Berggren 2008, the closest older work on beam and loading together, is read as abstract only.
+
+## 2026-12-29 09:54 ET - Six horns for a two-way
+
+- CLOSED 13:00 ET: 11 speakers solved ([result](handoffs/two_way_six_2026-12-29/README.md)). `7e305d5ec4c2` (W3) opens up and loads well, but its beam closes from 80 to about 50 degrees above 8 kHz.
+- IN PROGRESS, owner said go 13:52 ET: tune W1_12w first, then W2_12w and W3_12w. The woofer target has to be built into the tuning code first (12:15 entry).
+- OPEN: both tuning routes aim at 80 degrees from 900 Hz and would close a horn that should open toward the woofer. The woofer target exists (`home_handoff_12k7_r3v50`) but is not wired to either.
+- NOTE: the speaker loss does not see the beam narrowing to 58 degrees at 1.1 kHz in `wrap051`. Read the hand-over plot next to it.
+
+## 2026-12-29 06:45 ET, updated 09:45 ET - Wrapped speaker horn, ready for the GPU
+
+- CLOSED 12:28 ET: the [GPU batch of 23 jobs](handoffs/gpu_runs_2026-12-29/README.md) ran without a failure and confirms both wrapped horns ([ledger L39](evidence/field_first_2026-12-29/LEDGER.md)).
+- CLOSED: `speaker.py` and `gpu_map.py` have now run through real GPU solves. `map_pilot` passed.
+- FOUND, not changed: `wrap_speakers.py` looks for solved horns only in `runs/2026*`, so it fails from 1 January 2027. The batch uses its own lookup.
+- OPEN, owner: which one leads, the short horn (1.80 by the December score, weak loading) or the long throat (resistance 0.39, December score 2.48)? Recommendation: the long throat.
+- OPEN, small: free-wall steps add up to waves of 0.5 to 0.8 mm along the top and bottom line. Halving them is free, removing them is not ([ledger L36](evidence/field_first_2026-12-29/LEDGER.md)).
+
+## 2026-12-29 05:45 ET - The complete-speaker score punishes throat loading
+
+- OPEN, owner: `speaker_score` flattens the whole speaker with one shared EQ limited to +-6 dB and an ideal driver. A horn with three times the throat resistance is 5 to 7 dB louder from 850 Hz to 1.4 kHz at the same diaphragm motion, runs into that limit and loses 0.4 points. All 60 December speakers were ranked that way. Suggestion: report a second number with the horn channel flattened first ([ledger L33](evidence/field_first_2026-12-29/LEDGER.md)). Nothing changed. The long throat scores 2.46 one way and 1.97 the other, its parent 2.21 and 2.30 ([L35](evidence/field_first_2026-12-29/LEDGER.md)).
+
+## 2026-12-29 05:10 ET - Wrapped speaker horn with the wall map
+
+- OPEN: the exact shape of `wrap051` is only in `runs/wrap_speakers_2026-12-17/spec/wrap051.json` on the owner's PC. Work goes on with its rebuilt parent.
+- OPEN: loading of the wrapped horn. A 1-inch exit in a 190 mm deep body cannot exceed about 0.17 at 826 Hz. A 40 mm longer throat gives 0.375 (CPU solve, [ledger L30](evidence/field_first_2026-12-29/LEDGER.md)). After two wall steps it keeps 0.38 with a steadier beam than the parent ([L34](evidence/field_first_2026-12-29/LEDGER.md)); GPU check still to come.
+
+## 2026-12-29 03:00 ET - Corner handles WIP
+
+- OPEN: finish or restart the `c21_fav13` search (config `configs/c21_fav13.yaml`, up to 60 solves) and record its result in [spline ledger L29](evidence/spline_handles_2026-12-26/LEDGER.md). The code and docs are committed as WIP; no GPU solve completed.
+- NOTE: `PR_BODY.md` is an unrelated untracked leftover from `task/rev55-sci-2026-12-11`, not part of this lane.
+
+## 2026-12-29 02:55 ET - Stage 0 GPU confirmation
+
+- CLOSED: GPU confirmation of `ff_w29` on the owner's PC. 0.454 (28 points) and 0.463 (55 points) against 0.762 for the working horn L24; 45 degrees +-1.9, lowest Re z 0.56 ([ledger L28](evidence/field_first_2026-12-29/LEDGER.md)).
+- OPEN, owner: stages 1 to 4 of [PLAN.md](evidence/field_first_2026-12-29/PLAN.md), and the look of the slices (see 02:05 entry).
+
+## 2026-12-29 02:05 ET - Wave first, wall second: hand-over horn
+
+- OPEN: GPU confirmation, now `configs/ff_w29.yaml` (replaces `ff_w26`). Passes dry run, size, shape and section checks ([plan, stage 0](evidence/field_first_2026-12-29/PLAN.md)).
+- OPEN, owner: the look. The pinch near the driver is 3.0 mm deep instead of 6.3, but the slices from 80 to 150 mm have more, shallower dips ([picture](evidence/field_first_2026-12-29/figures/working_horn_sections.png)).
+- OPEN, small: `tools/horn_sections.py` warns when a centre stands out. A pinch at the centre is allowed on purpose and only printed; a pinch beside the centre is not measured at all. A string stretched around the whole slice shows both in mm ([ledger L21](evidence/field_first_2026-12-29/LEDGER.md)).
+- CLOSED in simulation: the working FAV-013 wobbles at the diagonal. Now +-1.9 at 45 and +-2.5 at 35 degrees; worst direction +-4.0 at 20.
+
+## 2026-12-29 01:25 ET - Wave first, wall second: results on the working horn
+
+- CLOSED: a free wall beats the 15-handle FAV-013 on a real solve with the shape rules met, 0.755 -> 0.441 ([ledger L16](evidence/field_first_2026-12-29/LEDGER.md)). CPU check solver.
+- CLOSED for this solver: "H at 12.7 kHz stays at 65-66 deg, needs the driver ring or exit size" (2026-12-27). 72 solved with the same driver ring.
+- OPEN: GPU confirmation, `configs/ff_w26.yaml` is ready and passes the dry run (replaced by `ff_w29`, see above) ([plan, stage 0](evidence/field_first_2026-12-29/PLAN.md)).
+- OPEN, owner: allow a listening-point source in the solver fork (plan, stage 1).
+- NOTE for the one-surface speaker: its kickoff leaves gradients out as "a solver project". For rigid walls two wall pressures are enough.
+
 ## 2026-12-29 01:30 ET - Handle lines and the diagonal
 
 - OPEN: `record_handles_v1` and `record_handles_lip_v1` keep their diagonal at 45 degrees, so it misses the corner whenever H and V differ. Moving the point is not enough, the blend must be stretched ([guide](knowledge/typologies/handle_lines_guide.md)).
 - OPEN: `home_w1_12k7_v1` hears only H and V. The working FAV-013 wobbles +-5.1 deg at 40 degrees around the axis; the search guard listens at 45 and allows 5.
 
+## 2026-12-29 00:55 ET - Wave first, wall second, 3D
+
+- CLOSED: the returned-wave wall map holds on FAV-013 (the first question below). [Ledger L11, L12](evidence/field_first_2026-12-29/LEDGER.md).
+- NOTE for anyone who builds it: with 6 elements per wavelength the plain formula is 7 to 40 % off at 8 kHz. Use the sharper reading in `scripts/three_d/map3.py`.
+- OPEN: does a free wall (50 or more handles) beat the 15-handle FAV-013 (0.762) on a real solve, with the shape rules met?
+- OPEN: GPU confirmation. The owner's PC does not offer `Hrns` to cloud sessions, so it has to run there.
+
 ## 2026-12-29 00:30 ET - Handle limits and spacing
 
 - OPEN, owner: all wall handles share one limit in mm although those near the driver act 2 to 4 times as strongly, and no handle covers the first 47 mm or the outer third of the wall. Proposal in [ledger L27](evidence/spline_handles_2026-12-26/LEDGER.md); it needs a new module.
+
+## 2026-12-29 00:25 ET - Wave first, wall second
+
+- OPEN: does the returned-wave wall map hold on a real 3D horn (FAV-013) with the check solver? [Ledger, next steps](evidence/field_first_2026-12-29/LEDGER.md). If yes, a handle search needs far fewer solves to learn its handles.
+- OPEN, owner, only if the wave fit is wanted in the project itself: hard rule 2 (no own solver or Green's function) would need an amendment.
+- NOTE: the HF18K plan put gradients off because they need solver derivatives. For rigid walls two surface pressures are enough (checked on round horns).
 
 ## 2026-12-27 03:05 ET - FAV-013 handles, wider limits
 

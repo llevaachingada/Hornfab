@@ -44,7 +44,7 @@ repeat. A vendor's coined name is an alias, not a scientific synonym.
 
 Verified flags only: `--root --db --limit --route --family --metric --json
 --allow-stale --require-ready`. Route IDs live in `docs/knowledge/research_routes.yaml`
-(18 routes). Pass `--route`/`--family`/`--metric` only when you already know the ID from
+(19 routes). Pass `--route`/`--family`/`--metric` only when you already know the ID from
 step 2, and never invent one. `--require-ready` exits **4** when the packet is not
 certifiable (stale index, missing required source, unverified bridge edge, warning);
 `--allow-stale` exits 0 while still printing the STALE line.

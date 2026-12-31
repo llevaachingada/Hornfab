@@ -30,6 +30,18 @@ evidence:
     ref: "docs/knowledge/GEOMETRY_LOG.md"
     locator: "2026-12-16 12:40 N01-N10, design N04"
     note: "[measured-here] one ideal-source solve: 30 mm longer throat, Re z at 830 Hz 0.22 to 0.60, beam widths within 3 deg to 10 kHz, 6 deg narrower at 12.7 kHz"
+  - relation: supports
+    ref: "docs/evidence/field_first_2026-12-29/LEDGER.md"
+    locator: "L31"
+    note: "[measured-here, CPU] wrapped speaker horn, throat 40 mm longer: resistance at 826 Hz 0.13 to 0.37"
+  - relation: contradicts
+    ref: "docs/evidence/field_first_2026-12-29/LEDGER.md"
+    locator: "L31, L32, L36"
+    note: "[measured-here, CPU] same change without refitting the wall narrowed H at 12.7 kHz from 78 to 52 degrees, about 0.6 degrees per mm; three adjoint wall steps brought it back to 70 and kept 0.39. So the directivity half of this claim does not carry over to our wrapped horn"
+  - relation: qualifies
+    ref: "docs/evidence/field_first_2026-12-29/LEDGER.md"
+    locator: "L39, L40"
+    note: "[measured-here, GPU] on the refitted long-throat horn, 15 and 30 mm more length did NOT narrow the top octave (H at 12.7 kHz 69 to 71 and 68). They lowered the mean H angle (76.2 to 74.5 and 72.8) and raised its wobble. So 0.6 degrees per mm is not a general rule"
 review: {by: inherited, on: 2026-12-16, level: not_independently_checked}
 code_anchors: []
 supersedes: []

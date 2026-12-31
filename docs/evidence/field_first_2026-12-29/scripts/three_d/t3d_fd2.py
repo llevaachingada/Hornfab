@@ -1,0 +1,10 @@
+"""3D check 2 again, both map versions against the same really-moved walls. Saves everything needed to re-judge offline."""
+import sys, time; from walls import *; from fast3 import *; from map2 import *; from hornlab_bempp_bem.mesh import load_mesh
+fm, f, amp = float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]); names = sys.argv[4].split(','); h = Horn(); L = load_mesh(h.path(fm=fm, tag=f'fdb_{int(fm)}_{int(f)}_{names[0]}'), native_symmetry_plane='yz+xz'); g = L.grid; V, T = np.asarray(g.vertices).T.copy(), np.asarray(g.elements).T.copy()
+q = Fast(V, T, L.physical_tags); P = far_points(np.arange(0, 91, 5.)); q.factor(f); a = q.at(P); q.back(P); S1, S2 = q.wallmap(), wallmap2(q); Z1, Z2 = (m(q, q.p[:, None])[..., 0] / RHO for m in (Fast.wallmap, wallmap2)); J = lambda s: (s.A[s.drv][:, None] / 3 * s.p[s.dof[s.drv]]).sum(); J0 = J(q); av = .5 * (q.q + np.asarray(q.avg @ q.q)); b1 = q.recip()
+c = Carry(V, h.host, h.t); A = archive_fields(h); rng = np.random.default_rng(1); mx = np.abs(a).max(); print(f'{f:.0f} Hz, {len(T)} triangles, {q.sec:.0f} s per solve; reciprocity miss relative to the loudest angle {np.abs(b1 - a).max() / mx:.4f}', flush=True)
+for n in names:
+    w = np.eye(12)[h.knobs.index(n)] if n in h.knobs else rng.uniform(-1, 1, 12); D = c(np.tensordot(w, A, 1)); dn = np.einsum('tic,tc->ti', D[T], q.n); p1, p2 = (np.einsum('ti,tij->j', dn, S) for S in (S1, S2)); z1, z2 = np.sum(dn * Z1), np.sum(dn * Z2); out = []
+    for s in (1, -1): r = Fast(V + s * amp * D, T, L.physical_tags); r.factor(f); out.append((r.at(P), J(r)))
+    re = (out[0][0] - out[1][0]) / (2 * amp); rz = (out[0][1] - out[1][1]) / (2 * amp); N = np.linalg.norm(re); np.savez(f'fd2_{int(fm)}_{int(f)}_{n}.npz', re=re, p1=p1, p2=p2, a=a, rz=rz, z1=z1, z2=z2, J0=J0)
+    print(f"{n:6s} change per mm {N / np.linalg.norm(a):.4f} of the field | miss: plain map {np.linalg.norm(p1 - re) / N:.3f}, sharper map {np.linalg.norm(p2 - re) / N:.3f} | loading per mm {abs(rz / J0):.4f}, miss {abs(z1 - rz) / abs(rz):.3f} -> {abs(z2 - rz) / abs(rz):.3f}", flush=True)

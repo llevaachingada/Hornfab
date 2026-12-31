@@ -32,6 +32,8 @@ the claim.
 
 ## 2. Crossover and directivity
 
+**Does the score fit the horn's job? (owner, 2026-12-29)** Consider it before ranking, tuning or queueing, and ask the owner when unsure. A horn over a woofer should match that woofer's spread near the crossover, H and V; `home_w1_12k7_v1` marks that down. Table: `docs/knowledge/SCORING_REFERENCE.md`, "Which score fits the job?".
+
 - Route the question through `docs/knowledge/research_routes.yaml` IDs
   `system_crossover_phase_centre`, `driver_nonlinear_and_hom_limits`,
   `measurement_claim_and_standards` when applicable, then verify locally

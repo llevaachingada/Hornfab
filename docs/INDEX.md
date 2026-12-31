@@ -25,6 +25,11 @@
 
 **Horn shape and high frequencies**
 
+- [Wave first, wall second](evidence/field_first_2026-12-29/README.md) - send the wanted beam back into the horn and read where to push the wall; one solve for any number of handles, [findings and options](evidence/field_first_2026-12-29/FINDINGS.md), [runbook](evidence/field_first_2026-12-29/PLAN.md), [wrapped speaker horn](evidence/field_first_2026-12-29/WRAPPED_HORN.md). First horn confirmed on the GPU, wrapped horn on CPU
+- **[Everything in the DSP free](evidence/free_dsp_2026-12-29/README.md)** - best complete two-way: every speaker with its own best crossover. 400 to 600 Hz for all, B1 and the long throat over the 12-inch win. **Read this before ranking horns for a speaker**
+- [Null up and down at the crossover](evidence/vertical_null_2026-12-29/README.md) - lobing between horn and woofer: cause, spacing against crossover frequency, new crossover search, W3 solved at 220 and 190 mm
+- [Low, wide horn for the 12-inch](handoffs/low_wide_horn_2026-12-29/README.md) - set aside: 350 x 195 mm, 1.4-inch driver, 185 mm spacing, 750 Hz
+- [Two-way speaker solve data](evidence/two_way_solves_2026-12-29/README.md) - fields, meshes and shapes of 37 speakers and their horns, wall maps of the tuned ones, checksummed, one command to restore. **Start here to work on the two-way without the owner's PC**
 - [Spline handles on finished horns](evidence/spline_handles_2026-12-26/README.md) - plan, ledger, findings. **CURRENT**
 - [Throat resonances](research/THROAT_RESONANCE_2026-12-24.md) - shown in the app, scoring proposed only; [numbers](evidence/throat_resonance_2026-12-24/README.md). **CURRENT**
 - [Directional throat expansion](evidence/throat_archive_learning_2026-12-16/README.md) - 2,217 stored horns. **REFERENCE**
@@ -66,6 +71,7 @@
 ## Acoustic knowledge
 
 - [knowledge/README.md](knowledge/README.md) — canonical navigation and applicability guidance for acoustic, geometry, scoring and optimization decisions. **CURRENT**
+- [knowledge/ADJOINT_METHOD.md](knowledge/ADJOINT_METHOD.md) - adjoint shape optimization ("send the wave back"): decision tree against search and handles, math, rules, limits, sources. **CURRENT**, scratch code
 - [knowledge/typologies/handle_lines_guide.md](knowledge/typologies/handle_lines_guide.md) - how many lines a horn needs for shape handles and at which angles, for every symmetry; calculator `tools/handle_lines.py`. **PROVISIONAL**
 - [knowledge/typologies/throat_constriction.md](knowledge/typologies/throat_constriction.md) - how to build a true throat constriction, known wrong builds, evidence so far. **PROVISIONAL**
 - [knowledge/typologies/wide_horn_design_rules.md](knowledge/typologies/wide_horn_design_rules.md) - wide 80 x 50-60 horns: rules learned from 755 solved horns and Keele. **PROVISIONAL**

@@ -3105,3 +3105,11 @@ the case directory and the verified request. No further decision is needed on th
 3. Left open on purpose: the amendment of 2026-12-14 lets a separate horn overlap the cone in front view. The owner has been asked whether the
    new rule covers that too. Until then ask before proposing one.
 4. Answered the same day: yes, the rule covers it. The horn's mouth stays level with the woofer. This wins over the 2026-12-14 amendment.
+
+## 2026-12-29 - Adjoint gradients do not need solver changes for rigid walls
+
+1. `00_ORCHESTRATOR.md` ("Differentiable BEM / adjoint: requires modifying BEAT") and `12_RESEARCH_BASIS.md` (Method D) now carry a dated
+   correction. For rigid walls the gradient needs two wall pressures, which `surface_traces` already returns. Claim KH-052, evidence in
+   docs/evidence/field_first_2026-12-29. No contract, scoring or code change.
+2. Still for the owner: a project module for the wall map. Nothing of it is in `hornlab_search/`; the scratch scripts hold their own
+   assembly code and must not be copied in (hard rule 2).

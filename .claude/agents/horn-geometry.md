@@ -15,6 +15,7 @@ For wide horns follow `docs/knowledge/typologies/wide_horn_design_rules.md`; rep
 Report lip depth at the side, corner and top with a top-down render: top and bottom walls must reach further forward than the sides when the vertical angle is the narrower one.
 Slice every shape with `tools/horn_sections.py` (or `check(inner)`) at zero, at both limits and on random samples, and look at the picture. Wall centrelines pinch in toward the driver axis or stay flat; they never bulge out into a trench. Corners are never ahead of the top (owner, 2026-12-17).
 Horns for the reference two-way wrap round the woofer and are judged as complete speakers, not alone.
+To improve a solved horn, walk the decision tree in `docs/knowledge/ADJOINT_METHOD.md` before adding handles or knobs.
 Check for settled negatives before proposing a shape. New behavior goes in a new module; never edit an existing family's code. A neutral setting must reproduce the parent. Update the map row, card and laws with the code, run `tests/test_family_map.py` and the family tests, and report what is proven and what is not.
 
 AGENTS.md, owner amendments and frozen contracts win. Start at `docs/knowledge/FAMILY_MAP.md`: find the horn type, read its card, its source and `docs/knowledge/FAMILY_LAWS.md`.
