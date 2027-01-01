@@ -85,7 +85,7 @@ Starting numbers, **C**: half wavelength 10.7 mm at 16 kHz and 8.6 at 20. Growth
 | 4 | Full 3D of one part with an open end | The real evenness and impedance | minutes | The horn |
 | 5 | Both parts and the horn | Beam, load, woofer match | tens of minutes, half model | Driver, print errors |
 
-Questions: does the metric loop (2) alone reach the target, as its authors say? When does an adjoint pay off? Bernland and Berggren used one on phase plugs; our own page for open walls is `docs/knowledge/ADJOINT_METHOD.md` on the PR 97 branch. Which score: path error first, then level, then impedance? Which numbers stop the loop?
+Questions: does the metric loop (2) alone reach the target, as its authors say? When does an adjoint pay off? Bernland and Berggren used one on phase plugs; our own page for open walls is [`docs/knowledge/ADJOINT_METHOD.md`](../../knowledge/ADJOINT_METHOD.md) on `main`. Which score: path error first, then level, then impedance? Which numbers stop the loop?
 
 ## 5. Workflow to confirm or replace (replaced by [04_PLAN](04_PLAN.md#in-ten-lines))
 

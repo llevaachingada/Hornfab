@@ -105,35 +105,33 @@ Solved at 280 mm, 60 mm ahead of the box, 420 x 620 x 420 mm. Full angles, 6 dB 
 
 ## Tools
 
-**Run** = I ran it on 2026-12-31 on Linux. Pull request 97 and 99 are not merged, unpack them next to the repo:
+**Run** = tested on Linux from `main` (pull requests 95 to 99 are merged — do not unpack old branches; run directly from the repo root):
 
 ```
-git fetch origin claude/eloquent-mendel-inyaoo claude/confident-pasteur-zvhwsf
-mkdir -p scratch/pr97 scratch/pr99
-git archive origin/claude/eloquent-mendel-inyaoo docs AGENTS.md tools hornlab_search | tar -x -C scratch/pr97
-git archive origin/claude/confident-pasteur-zvhwsf docs AGENTS.md | tar -x -C scratch/pr99
-python scratch/pr97/docs/evidence/two_way_solves_2026-12-29/solves.py restore
+python docs/evidence/two_way_solves_2026-12-29/solves.py restore
+python docs/handoffs/waveshaper_and_plates_2026-12-30/scripts/spacing_sweep.py docs/evidence/two_way_solves_2026-12-29
+python docs/handoffs/waveshaper_and_plates_2026-12-30/scripts/delay_check.py .
 ```
 
-Packages: `numpy scipy matplotlib scikit-fem pandas pyvista pyyaml`. **Tested the same evening from a fresh copy with a fresh environment:** the scripts here, `verify.py`, `match.py`, `crossover_replay.py`, `system_best.py`, the box and the shape check all ran, numbers identical. Only `place.py check` also needs the project's own mesher ([how](01_WHAT_WAS_TRIED.md#run-it-again)).
+Packages: `numpy scipy matplotlib scikit-fem pandas pyvista pyyaml`. **Tested from a fresh environment (`scratch/env`) on `main`:** the scripts here, `verify.py`, `match.py`, `crossover_replay.py`, `system_best.py`, the box and the shape check all run from the repo root, numbers identical. Only `place.py check` also needs the project's own mesher ([how](01_WHAT_WAS_TRIED.md#run-it-again)).
 
 | Question | Tool | Lives in | State | Watch out |
 |---|---|---|---|---|
-| Spacing and crossover | [spacing_sweep.py](scripts/spacing_sweep.py) `ZIPS` | here | Run | Moves a solved field, no new solve |
-| Same, more cases | `crossover_replay.py ZIPS` | PR 99 | Run, output identical to theirs | |
-| Delay | [delay_check.py](scripts/delay_check.py) `scratch/pr97` | here | Run | Needs numpy, scipy, pandas |
-| Is the place legal? | `place.py check HORN 12 310 330` | PR 97 | Run | Puts the horn 30 to 105 mm **ahead** of the box. Not allowed any more |
-| Same on `main` | `tools/system/pose.py` | main | Read, not run | Wants a full mesh of the horn |
-| Is the cone in the open? | `free_view.py` | PR 99 | Read, not run | Takes one-surface bodies only. Ours is in `assembly.json` |
-| Does the horn match the woofer, both planes? | `match.py` | PR 97 | Run, 2 s | 800 to 1500 Hz only |
-| Quick check with a real woofer | `quick_two_way.match` | main | Run | Its loading limit of 0.7 suggests 883 Hz for B1 |
-| Box, bass, port | `quick_two_way.bass` | main | Run | `tools/bassbox.py --driver` can't find the 12-inch files. Load them with `load_woofer(name, directory='examples/systems/driver_ts')` |
-| Best DSP for a solved speaker | `system_best.py run NAME` | PR 97 | Run, 30 s per search. Gives 2.42 for B1 as stored | Read the two yardsticks above |
-| Shape rules | `tools/horn_sections.py`, `check(inner)` | main | Run | |
-| Solve a complete speaker | `place.py solve` on the PC, or the CPU route in `field_first_2026-12-29/scripts/wrap/` | PR 97 | Not run | The PC route needs its GPU |
-| Which wall spot does what | [ADJOINT_METHOD](https://github.com/llevaachingada/Hornfab/blob/claude/eloquent-mendel-inyaoo/docs/knowledge/ADJOINT_METHOD.md), `tune12.py` | PR 97 | Not run | Steps of 1 mm near the driver |
-| Level-only match, slopes of the beam | `compatibility.screen_xo_bands`, `angular_match` | main | Loaded, not run | Ideal piston as woofer |
-| Crossover studies, assembly preview | `python -m hornlab_search.system.cli --help` | main | Help only | Screening, never a pass |
+| Spacing and crossover | [spacing_sweep.py](scripts/spacing_sweep.py) `docs/evidence/two_way_solves_2026-12-29` | here | Run | Moves a solved field, no new solve |
+| Same, more cases | `crossover_replay.py ZIPS` | `docs/handoffs/shape_tuning_roadmap_2026-12-31/scripts/` | Run, output identical | |
+| Delay | [delay_check.py](scripts/delay_check.py) `.` | here | Run | Needs numpy, scipy, pandas, and `solves.py restore` |
+| Is the place legal? | `place.py check HORN 12 310 330` | `docs/handoffs/two_way_six_2026-12-29/scripts/` | Run | Puts the horn 30 to 105 mm **ahead** of the box. Not allowed any more |
+| Same on `main` | `tools/system/pose.py` | `tools/system/` | Read, not run | Wants a full mesh of the horn |
+| Is the cone in the open? | `free_view.py` | `docs/handoffs/shape_tuning_roadmap_2026-12-31/scripts/` | Read, not run | Takes one-surface bodies only. Ours is in `assembly.json` |
+| Does the horn match the woofer, both planes? | `match.py` | `docs/handoffs/two_way_six_2026-12-29/scripts/` | Run, 2 s | 800 to 1500 Hz only |
+| Quick check with a real woofer | `quick_two_way.match` | `hornlab_search/system/` | Run | Its loading limit of 0.7 suggests 883 Hz for B1 |
+| Box, bass, port | `quick_two_way.bass` | `hornlab_search/system/` | Run | `tools/bassbox.py --driver` can't find the 12-inch files. Load them with `load_woofer(name, directory='examples/systems/driver_ts')` |
+| Best DSP for a solved speaker | `system_best.py run NAME` | `docs/handoffs/two_way_six_2026-12-29/scripts/` | Run, 30 s per search. Gives 2.42 for B1 as stored | Read the two yardsticks above |
+| Shape rules | `tools/horn_sections.py`, `check(inner)` | `tools/` | Run | |
+| Solve a complete speaker | `place.py solve` on the PC, or the CPU route in `docs/evidence/field_first_2026-12-29/scripts/wrap/` | `main` | Not run | The PC route needs its GPU |
+| Which wall spot does what | [ADJOINT_METHOD](../../knowledge/ADJOINT_METHOD.md), `tune12.py` | `docs/knowledge/` | Not run | Steps of 1 mm near the driver |
+| Level-only match, slopes of the beam | `compatibility.screen_xo_bands`, `angular_match` | `hornlab_search/system/` | Loaded, not run | Ideal piston as woofer |
+| Crossover studies, assembly preview | `python -m hornlab_search.system.cli --help` | `hornlab_search/system/` | Help only | Screening, never a pass |
 
 ## How to split the work
 
@@ -143,9 +141,9 @@ Nobody can solve 4 mm gaps, 16 plates and a box in one go. Cut it at three surfa
 |---|---|---|---|
 | 1 | Driver exit to slot | Thin sheet, then 3D gap ([scripts](../../evidence/macdonald_method_checks_2026-12-30/README.md)) | Level and timing along the slot |
 | 2 | Slot to plate ends | Same method, one channel, then all | Level and timing over the curved front |
-| 3 | Plate ends to the room, with walls, mouth, box and 12-inch | Boundary elements ([beam_run.py](scripts/beam_run.py) for the horn alone, PR 97 for the speaker) | Beam, and the load going back |
+| 3 | Plate ends to the room, with walls, mouth, box and 12-inch | Boundary elements ([beam_run.py](scripts/beam_run.py) for the horn alone, `two_way_six_2026-12-29` for the speaker) | Beam, and the load going back |
 
-The load travels backward: piece 3 gives it to 2, 2 to 1, 1 to the driver. A one-dimensional model of the whole chain does that in a second and agrees with Celestion's full model below 10 kHz (published). Format for `system_best.py` and `match.py`: `fields.npz` as described in PR 97's [solve bundle](https://github.com/llevaachingada/Hornfab/blob/claude/eloquent-mendel-inyaoo/docs/evidence/two_way_solves_2026-12-29/README.md).
+The load travels backward: piece 3 gives it to 2, 2 to 1, 1 to the driver. A one-dimensional model of the whole chain does that in a second and agrees with Celestion's full model below 10 kHz (published). Format for `system_best.py` and `match.py`: `fields.npz` as described in the [solve bundle](../../evidence/two_way_solves_2026-12-29/README.md).
 
 ## Workflow
 

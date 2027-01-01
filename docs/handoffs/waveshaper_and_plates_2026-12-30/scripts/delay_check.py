@@ -1,4 +1,4 @@
-"""How much delay between horn and woofer, and what a wrong one does.   python delay_check.py R97 [OUT.csv]       (needs numpy, scipy, pandas and the PR 97 branch unpacked at R97 with its solves restored)
+"""How much delay between horn and woofer, and what a wrong one does.   python delay_check.py . [OUT.csv]       (needs numpy, scipy, pandas, and solves.py restore run on main)
 1. Five solved speakers: each channel is first made flat on the axis (minimum phase, as a DSP does it). What is left between them is pure delay. It is compared with the drawing: driver exit to box front, divided by the speed of sound.
 2. B1 over the 12-inch at 330 mm: the horn is moved to and fro. With the delay corrected, and with the old delay left in.
 3. The delay for our own assembly from its sound path. Simulation and geometry, no real driver."""

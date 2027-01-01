@@ -1,7 +1,7 @@
 # Waveshaper and plates
 
 **Updated 2026-12-31, evening. GO: the owner wants the next agent to start optimizing this and set it up as a two-way with a 12-inch.** The whole assembly is drawn, the papers are read, the tools are tested. Nothing is optimized or solved as a whole yet.
-**Parent integrator:** the agent thread that takes this over. It alone commits and pushes. This work sits on branch `claude/optimistic-euler-oj4max` (draft PR 98), not on `main`.
+**Parent integrator:** the agent thread that takes this over (`task/101-lensguide-two-way`). It alone commits and pushes. Pull requests 95 to 99 are merged into `main`; start from `origin/main` on your own branch (do not check out old branches or unpack PR 97/99).
 
 ![The whole assembly, labelled](figures/assembly_labelled.png)
 
@@ -104,13 +104,13 @@ Work with the leans, marked "not confirmed". Ask when a picture goes to the owne
 ```text
 Continue the waveguide work in the Hornfab repo. Goal: optimize it and set it up as a two-way with a 12-inch.
 
-First: git fetch origin claude/optimistic-euler-oj4max and work from that branch (draft PR 98, not merged).
-Read in docs/handoffs/waveshaper_and_plates_2026-12-30/: README.md, 07_TWO_WAY.md, 08_ASSUMPTIONS.md, 04_PLAN.md,
-05_LOOP_PAPER_2023.md, 03_DISSERTATION_FINDINGS.md. Look at the three assembly pictures in figures/.
-Set up as 06_VERIFY_AND_CONTINUE.md and the Tools section of 07 say, and reproduce the baseline numbers.
+First: git fetch origin main and make your own branch from origin/main (pull requests 95 to 99 are merged).
+Read in docs/handoffs/waveshaper_and_plates_2026-12-30/: README.md, 07_TWO_WAY.md, 08_ASSUMPTIONS.md, 09_VERIFICATION_2026-12-31.md,
+04_PLAN.md, 05_LOOP_PAPER_2023.md, 03_DISSERTATION_FINDINGS.md. Look at the assembly pictures in figures/.
+Set up as 06_VERIFY_AND_CONTINUE.md and the Tools section of 07 say, and reproduce the baseline numbers from the repo root.
 
 The whole assembly is: driver, nose, waveshaper (rippled core in a rippled shell), slot, corrugated plates, walls and
-mouth, 12-inch below. Never leave a part out, and say so if a picture shows only some of them.
+mouth, 12-inch or 10-inch below. Never leave a part out, and say so if a picture shows only some of them.
 Rules: horn edge flush with or behind the box front, woofer in the open, delay recalculated whenever the horn moves.
 Working answers, not confirmed by me: slot curved 95 mm, plates stay if they win on beam or driver load, 1.4-inch round exit.
 
@@ -137,7 +137,8 @@ After steps 2, 3 and 6 stop, show me a to-scale picture and the numbers in ten l
 | [06_VERIFY_AND_CONTINUE.md](06_VERIFY_AND_CONTINUE.md) | For the next agent: setup, claims with independent tests, weak spots, prompts |
 | [07_TWO_WAY.md](07_TWO_WAY.md) | **Assembly, spacing, delay, baseline, tools, workflow** |
 | [08_ASSUMPTIONS.md](08_ASSUMPTIONS.md) | **Every assumption and how to test it** |
+| [09_VERIFICATION_2026-12-31.md](09_VERIFICATION_2026-12-31.md) | **Job 1 independent verification: all 28 assumptions + 8 claims tested, three objections, figures** |
 | [library/](library/README.md) | **Both papers as PDF, Celestion's pictures, chart snips, our renders** |
 | `data/` | [beam_runs.csv](data/beam_runs.csv), 514 rows, with the fields in `beam_runs_fields.npz`; [woofer_and_horn_widths.csv](data/woofer_and_horn_widths.csv); [assembly.json](data/assembly.json), [spacing_sweep.csv](data/spacing_sweep.csv), [delay_check.txt](data/delay_check.txt) |
-| `figures/` | My own drawings. **`assembly_*` is the current design.** Files named `old_draft_*` show the draft **without** the waveshaper |
+| `figures/` | My own drawings. **`assembly_*` and `job1_*` are current.** Files named `old_draft_*` show the draft **without** the waveshaper |
 | `scripts/` | Current: `assembly_shape.py`, `assembly_draw.py`, `spacing_sweep.py`, `delay_check.py`. The rest: study scripts of 2026-12-30 |

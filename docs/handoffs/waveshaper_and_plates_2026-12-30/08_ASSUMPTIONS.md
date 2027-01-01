@@ -53,8 +53,8 @@
 | C1 | Load before beam | Beam has a known fix (walls, plates). Load decides plates, slot width and crossover | A7 turns out harmless |
 | C2 | Split at slot and plate ends | One model of everything is too large | Strong reflections between the pieces. Compare one joined case at 2 to 6 kHz |
 | C3 | B1 is the one to beat | Best solved horn here | Its CPU and GPU results differ at 12.7 kHz, 61 against 70 degrees, unexplained. **Do not rank against it above 11 kHz** |
-| C4 | Work continues on this branch | Pull requests 95, 97, 98 and 99 are all open, each with its own piece | They get merged. Then use `main` and drop the unpacking |
+| C4 | Work continues on `main` (was: old PR 98 branch) | Pull requests 95 to 99 merged into `main` on 2026-12-31 | Branch directly from `origin/main`, no unpacking |
 
 ## If you are the verifier
 
-Give each row PASS, FAIL or NOT TESTED, your number and one line why. Do not use [sheet.py](../../evidence/macdonald_method_checks_2026-12-30/scripts/sheet.py) as proof of A5 or A6. Do not fix things quietly. The prompt is in [06](06_VERIFY_AND_CONTINUE.md#paste-this-to-a-verifying-agent).
+Give each row PASS, FAIL or NOT TESTED, your number and one line why. Do not use [sheet.py](../../evidence/macdonald_method_checks_2026-12-30/scripts/sheet.py) as proof of A5 or A6. Do not fix things quietly. The prompt is in [06](06_VERIFY_AND_CONTINUE.md#paste-this-to-a-verifying-agent). Completed independent verification report: [09_VERIFICATION_2026-12-31.md](09_VERIFICATION_2026-12-31.md).

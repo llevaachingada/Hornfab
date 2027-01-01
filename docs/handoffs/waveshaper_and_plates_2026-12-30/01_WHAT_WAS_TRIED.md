@@ -129,25 +129,24 @@ Horn B1, stored GPU answer against this model, side to side x up and down. **S**
 
 ## Run it again
 
-The solver scripts need the data and scratch assembly of [PR 97](https://github.com/llevaachingada/Hornfab/pull/97), which is not merged.
+The solver scripts use the solve bundle and scratch assembly merged into `main` in PR 99 (no branch unpacking needed; set `R97=.` from the repo root):
 
 ```
-git fetch origin claude/eloquent-mendel-inyaoo
-export R97=$SCRATCH/pr97; mkdir -p $R97; git archive origin/claude/eloquent-mendel-inyaoo | tar -x -C $R97
-python $R97/docs/evidence/two_way_solves_2026-12-29/solves.py restore
-uv venv --python 3.12 env
-uv pip install --python env/bin/python bempp-cl==0.4.2 numba "gmsh<5" meshio scipy matplotlib pyvista pyyaml cma jinja2
+export R97=.
+python docs/evidence/two_way_solves_2026-12-29/solves.py restore
+uv venv --python 3.12 scratch/bem_env
+uv pip install --python scratch/bem_env/bin/python bempp-cl==0.4.2 numba "gmsh<5" meshio scipy matplotlib pyvista pyyaml cma jinja2
 ```
 
 Then install the two pinned packages from `pyproject.toml`: `hornlab-bempp-bem` at `8e69106` and `hornlab-waveguide-mesher` at `55da4f4`. Both are public. On a bare Linux box add `libglu1-mesa`, and `libosmesa6 libegl1` for renders.
 
-| Script | Needs `R97` | Does |
+| Script | Needs `R97=.` | Does |
 |---|---|---|
 | `shape.py`, `build.py` | no | Old draft: paths, gaps, areas |
 | `draw_cuts.py OUT vertical,horizontal,zoom` | no | To-scale cuts |
 | `render_cut.py OUT side,close`, `make_stl.py` | no | Renders, STL solids |
 | `chart_beam.py OUT`, `throat_load.py`, `sketch_waveshaper.py OUT` | no | Figures and the load estimate |
 | `beam_run.py CASE f1,f2` | yes | Beam runs. Cases: `B1`, `draftfront`, `draftnoplates`, `LT_472_317_59` |
-| `check_b1.py f1,f2`, `mesher_refusal.py`, `woofer_widths.py $R97` | yes | Trust check, mesher test, woofer widths |
+| `check_b1.py f1,f2`, `mesher_refusal.py`, `woofer_widths.py .` | yes | Trust check, mesher test, woofer widths |
 
-Time on 2 cores: 40 s to warm up, then 3 s per frequency to 6 kHz, 15 s at 12.7, 30 to 50 s at 16 and 18 kHz. `fast3.py` in the PR 97 folder is scratch assembly, not project code.
+Time on 2 cores: 40 s to warm up, then 3 s per frequency to 6 kHz, 15 s at 12.7, 30 to 50 s at 16 and 18 kHz. `fast3.py` in `docs/evidence/field_first_2026-12-29/scripts/three_d/` is scratch assembly, not project code.

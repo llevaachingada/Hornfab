@@ -1,6 +1,6 @@
-"""Scratch helper: quarter-model exterior solve with the project's pinned Bempp check solver (fast assembly from the PR 97 evidence folder)."""
+"""Scratch helper: quarter-model exterior solve with the project's pinned Bempp check solver (fast assembly in docs/evidence/field_first_2026-12-29)."""
 import sys, os, time, numpy as np
-R97=os.environ.get('R97','')      # an unpacked copy of the PR 97 branch, see 01_WHAT_WAS_TRIED.md, "Run it again"
+R97=os.environ.get('R97', os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../..')))
 sys.path.insert(0,R97+'/docs/evidence/field_first_2026-12-29/scripts/three_d')
 import meshio
 DEG=np.arange(0,90.1,2.5)
