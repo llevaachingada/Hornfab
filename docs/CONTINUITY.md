@@ -2,6 +2,10 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2027-01-01 00:38 UTC - Senior-review proposal for rules, skills, and structural checks
+
+- Wrote [08_SENIOR_REVIEW_SKILLS_AND_FIXES.md](handoffs/shape_tuning_roadmap_2026-12-31/08_SENIOR_REVIEW_SKILLS_AND_FIXES.md): line-cited root-cause taxonomy (F1–F9, including `docs_health.py:73-77` blind spot to 9+ package CLI modules, `system_best.py:66`, `2026*` globs, `phase_delay_tau`, `open12`/`open10` 1″ throat & flange OD), exact proposed edits P1–P10 (`AGENTS.md`, 3 skills + `sync_skills.py`, `START_HERE.md`, `ACTIVE_STATE.md`, `TOOLS.md`, `SCORING_REFERENCE.md`, `KH-068`, and code/CI checks), and 7 adversarial review questions. **Proposal only — none of those rule/skill files edited; branch `task/two-way-spacing-xo-workflow` NOT merged to `main`.**
+
 ## 2027-01-01 00:33 UTC - Config 6 & 7 renders, dimensioned sections, and next-agent brief
 
 - Rendered studio 3D views (including driver cutaway) and exact real-mesh orthographic section cuts for `open12` (Config 6) and `open10` (Config 7) in [two_way_workflow_2026-12-31](evidence/two_way_workflow_2026-12-31/README.md#7-combined-3d-renders-dimensioned-section-cuts--mechanical-catches).
