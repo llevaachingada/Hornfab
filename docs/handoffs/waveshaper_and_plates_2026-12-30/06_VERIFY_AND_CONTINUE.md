@@ -12,13 +12,13 @@
 ## Ten minutes to a working setup
 
 ```
-git fetch origin claude/optimistic-euler-oj4max && git checkout claude/optimistic-euler-oj4max
-python -m venv env && env/bin/pip install numpy scipy matplotlib scikit-fem
-env/bin/python docs/evidence/macdonald_method_checks_2026-12-30/scripts/verify.py     # half a minute, 31 checks, should all say OK
-env/bin/python docs/evidence/macdonald_method_checks_2026-12-30/scripts/run_all.py    # about 5 minutes, rewrites results/, git diff should stay empty
+git fetch origin main && git checkout -b task/<your-branch> origin/main
+python -m venv scratch/env && scratch/env/bin/pip install numpy scipy matplotlib scikit-fem pandas pyvista pyyaml
+scratch/env/bin/python docs/evidence/macdonald_method_checks_2026-12-30/scripts/verify.py     # half a minute, 31 checks, should all say OK
+scratch/env/bin/python docs/evidence/macdonald_method_checks_2026-12-30/scripts/run_all.py    # about 5 minutes, rewrites results/, git diff should stay empty
 ```
 
-Tested on 2026-12-31 from a fresh clone with a fresh environment: every run passed and the numbers were identical. `scratch/` is git-ignored, put your environment there. Not needed for this: GPU, project `.venv`, PR 97. For the two-way numbers and tools: [setup in 07](07_TWO_WAY.md#tools). The horn solver for step 8 is a separate setup: [run it again](01_WHAT_WAS_TRIED.md#run-it-again).
+Tested on 2026-12-31 from `main` (PRs 95 to 99 merged) with a fresh environment in `scratch/env`: every run passed and the numbers were identical. `scratch/` is git-ignored, put your environment there. Not needed for this: GPU, project `.venv`, or unpacking old PRs. For the two-way numbers and tools: [setup in 07](07_TWO_WAY.md#tools). The horn solver for step 8 is a separate setup: [run it again](01_WHAT_WAS_TRIED.md#run-it-again).
 
 **Papers, Celestion's pictures and every key chart** are in the [library](library/README.md), 2 PDFs and 45 pictures.
 
@@ -62,7 +62,7 @@ Tested on 2026-12-31 from a fresh clone with a fresh environment: every run pass
 ```text
 Verify a plan in the Hornfab repo. Do not continue the work and do not fix anything.
 
-git fetch origin claude/optimistic-euler-oj4max, work from that branch (draft PR 98).
+git fetch origin main, work on a fresh branch from origin/main (pull requests 95 to 99 are merged).
 Read docs/handoffs/waveshaper_and_plates_2026-12-30/06_VERIFY_AND_CONTINUE.md, then 04_PLAN.md,
 03_DISSERTATION_FINDINGS.md, 05_LOOP_PAPER_2023.md, 07_TWO_WAY.md and 08_ASSUMPTIONS.md in the same folder.
 Both papers are in the library folder there.

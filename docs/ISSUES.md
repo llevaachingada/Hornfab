@@ -2,6 +2,16 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-31 22:05 PT - Waveshaper two-way: Job 1 independent verification findings
+
+- OPEN (blocker for 800–1000 Hz): first-pass outer mouth height is `315.0 mm`, which exceeds the `S <= 0.7λ` flush spacing ceiling (`274 -> 154 mm` on 12-inch, `329 -> 209 mm` on 10-inch from 800 to 1000 Hz). Must size mouth height backward from the Job 3 joint map ([09_VERIFICATION_2026-12-31.md](handoffs/waveshaper_and_plates_2026-12-30/09_VERIFICATION_2026-12-31.md)).
+- OPEN (blocker for driver load & top octave): first-pass `1018 -> 503 mm²` 2:1 ring squeeze + hand-drawn blunt ellipsoid nose + abrupt `80°` post-slot walls produce a 700 Hz quarter-wave impedance spike (`Re(Z) > 20`), an under-loaded 1–1.2 kHz trough (`Re(Z) = 0.21–0.25` whether plates are absent, smooth, or rippled), and a 3D nose choke at 12.7–14 kHz (`3.92 dB` ring unevenness, `Re(Z) = 0.01`). Eliminate the squeeze (`S_ring >= 1018 mm²`) and ease initial post-slot flare in Job 4.
+- OPEN (blocker for buildability): unclamped left/right waveshaper air gaps self-intersect across `z = 0` by `2.12 mm` at the top and bottom seam; clamping a `0.4 mm` core web degrades slot unevenness from `3.42 dB` to `5.27 dB` at 13.5 kHz unless designed with a real septum/seam inside the Laplace domain.
+- OPEN: in 3D without plates, the bi-apex `50°` curved slot + `80°` straight walls bloom horizontally to `127–128°` at 12.7 kHz (`41° V` pinch at 8 kHz); smooth plates hold `0.71 dB` at 16 kHz and beat the current 3-ripple plates (`1.13 dB`, `L/gap = 2.5 < 5`) for a `9 mm` slot.
+- BUG FOUND (study script, left unedited per verification rules): `loop.py` averages `1/g` uniformly in `da` instead of `du = (du/da) da`, causing Round 5 to regress (`2.16 -> 2.23 dB`) on 3D curved surfaces (`1.99 dB` when Jacobian-weighted).
+- RECONCILED 2026-12-31: `alignment_study.py` gave `0.25 ms` on `B1_12p` vs `0.495 ms` flattened / `0.521 ms` geometric because raw unflattened horn pressure rises ~8 dB/oct across 600–1000 Hz, adding `+70°` (`~0.25 ms`) minimum-phase lead that vanishes once DSP EQ flattens both passbands.
+- CLOSED 2026-12-31: stale branch/PR-unpack instructions (`claude/optimistic-euler-oj4max`, `scratch/pr97`, `scratch/pr99`) updated to `origin/main` across `docs/handoffs/waveshaper_and_plates_2026-12-30/`.
+
 ## 2026-12-31 18:20 ET - Waveshaper two-way
 
 - OPEN: the whole assembly has never been solved. Beam, load and crossover of our own horn are unknown ([five tests to do first](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md#test-these-five-first)).

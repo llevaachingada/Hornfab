@@ -2,6 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-31 22:05 PT - Waveshaper & plates two-way: Job 1 independent verification complete, stale branch instructions updated
+
+- Branched `task/101-lensguide-two-way` from `origin/main` (`2de544ce`, PRs 95 to 99 merged). Baseline scripts (`verify.py` 31/31 OK, `solves.py restore`, `spacing_sweep.py`, `delay_check.py`) reproduced byte-for-byte from the repo root; removed stale branch/PR-unpack instructions across `docs/handoffs/waveshaper_and_plates_2026-12-30/`.
+- Independently tested all 28 rows of `08_ASSUMPTIONS.md` and 8 claims of `06_VERIFY_AND_CONTINUE.md` using standalone pure-NumPy/SciPy 1D conical T-matrix + Rayleigh mouth impedance (validated on B1 `wall.npy` vs BEM `z_throat`), intrinsic P1 triangular manifold, P1 3D tetrahedral Helmholtz, and Bode minimum-phase solvers ([09_VERIFICATION_2026-12-31.md](handoffs/waveshaper_and_plates_2026-12-30/09_VERIFICATION_2026-12-31.md)).
+- Confirmed: idealized quarter waveshaper (`3.42 dB / 1.66 mm` to 16 kHz, `0.631` grating dip at 10.2 kHz), channel-wedge (`2.46 / 6.25 / 12.25 dB` at 3/4/5 kHz), 12-inch BEM wider than lab cones (`117.5°` vs `~93°` at 900 Hz), and reconciled `alignment_study.py`'s `0.25 ms` vs `0.495 ms` flattened delay (`+70°` minimum-phase lead on rising raw horn response). Found `da`-vs-`du` Jacobian slip in `loop.py` (`2.23 dB` regression -> `1.99 dB` convergence, still ripple-count limited).
+- Three blockers found in the first-pass drawing before optimization: (1) `315 mm` outer mouth exceeds `S <= 0.7λ` ceiling across `800–1000 Hz` on 12-inch (`274–154 mm`) and above `818 Hz` on 10-inch (`329–209 mm`); (2) `1018 -> 503 mm²` 2:1 ring squeeze + immediate `80°` walls cause a 700 Hz pipe resonance (`Re(Z) > 20`), `0.21–0.25` trough at 1–1.2 kHz (plates alone do not fix 800 Hz load), and a `3.92 dB` / `Re(Z) = 0.01` 3D nose choke at 12.7–14 kHz; (3) top/bottom seam collides by `2.12 mm` (`5.27 dB` when clamped), while in 3D *no plates* blooms to `128° H` at 12.7 kHz from astigmatism and *smooth plates* (`0.71 dB`) beat the current 3-ripple plates (`1.13 dB`) at 16 kHz.
+- Stopped at Job 1 checkpoint with to-scale assembly + mouth-budget drawing and 500 Hz–11 kHz combined beam maps; waiting for owner OK before Jobs 2–3. No complete-speaker solve, no GPU, zero edits in `hornlab_search/`.
+
 ## 2026-12-31 20:00 ET - New first job: how to choose spacing, crossover and delay together
 
 - Owner: agents lock the crossover and guess the spacing although the project has tools for this. Correct. No list named them. Closest is `crossover_map.py` of 14 December: horn, box, spacing, position and crossover in one map, 126 of 134 verdicts right against real solves.
