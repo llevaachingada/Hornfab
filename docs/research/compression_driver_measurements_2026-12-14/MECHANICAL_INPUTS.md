@@ -21,26 +21,33 @@ Notes:
 - The 8PR155 has an ovalised flange (223.7 / 207.9 mm), so the cutout is the number to use.
 - The 10PR320/12PR320 pair has the longer throw (Xmax 7.37, Xdamage 17 mm) and the lower published
   range, at the same NET volume as the 300 versions.
+- Primary PDF CAD drawings (re-verified 2027-01-01) also give front flange+gasket thickness and mounting slots:
+  - `10PR320`: flange+gasket **12.0 mm**, **4x slots 6×8 mm at 90°** on 246 mm PCD (clocking 45° removes any bolt/washer from 12 o'clock beneath a close horn lip).
+  - `12PR300`: flange+gasket **12.1 mm**, **8x slots 7.4×9.5 mm at 45°** on 298.5 mm PCD.
+  - `12PR320`: flange+gasket **12.0 mm**, **8x slots 7.4×9.5 mm at 45°** on 298.5 mm PCD.
 
 ## 2. Compression drivers (published dimensions)
 
-| Driver | Exit | OD x depth (mm) | Mounting |
-|---|---|---|---|
-| BMS 5530ND | 25.4 mm | 72 x 35 | 3x M5, 120°, 57.15 mm PCD |
-| BMS 4550 | 25.4 mm | 123 x 52 | 2x M6, 180°, 76.2 mm |
-| BMS 4552ND | 25.4 mm | not captured | not captured |
-| PRV D290Py-B | 25.4 mm | 120 x 64 | 2/3 bolts M6, 76.2 / 61.1 mm |
-| Celestion CDX1-1720 | 25.4 mm | 88.5 x 55 | 4x M6, 76 mm PCD |
-| Celestion CDX1-1425 | 25.4 mm | 90 x 58 | 2x M6, 76 mm PCD |
-| RCF CD350 | 25 mm | 102 x 50 | 4x M6 at 90° |
-| Faital HF108 | 25.4 mm | 87 x 41 | not captured |
-| Faital HF1440 | 35.8 mm | not captured | not captured |
-| Faital HF146 | 35.6 mm | not captured | not captured |
-| 18 Sound HD1050 | 25.4 mm | not captured | not captured |
-| 18 Sound ND1460A | 35.6 mm (1.4") | not captured | not captured |
+| Driver | Exit | OD x depth (mm) | Mounting | Published min XO & notes (primary PDFs, 2027-01-01) |
+|---|---|---|---|---|
+| BMS 5530ND | 25.4 mm | 72 x 35 | 3x M5, 120°, 57.15 mm PCD | — |
+| BMS 4550 | 25.4 mm | 123 x 52 | 2x M6, 180°, 76.2 mm PCD | **800 Hz** (slope not printed); 80 W AES, 44.4 mm VC; impedance $f_s$ peak **~650–680 Hz (~24 Ω)**, 10 W HD rises sharply < 800 Hz |
+| BMS 4552ND | 25.4 mm | **85 (±0.1) x 36** | **2x M5 (2021 catalog p. 53) / Two M6 (legacy BMS sheet)**, 180°, 76.2 mm PCD | **1000 Hz** (slope not printed); 80 W AES, 0.83 kg; impedance $f_s$ peak **~780 Hz**, 10 W HD rises sharply < 1000 Hz |
+| PRV D290Py-B | 25.4 mm | 120 x 64 | 2/3 bolts M6, 76.2 / 61.1 mm | — |
+| Celestion CDX1-1720 | 25.4 mm | 88.5 x 55 | 4x M6, 76 mm PCD | — |
+| Celestion CDX1-1425 | 25.4 mm | 90 x 58 | 2x M6, 76 mm PCD | — |
+| RCF CD350 | 25 mm | 102 x 50 | 4x M6 at 90° | — |
+| Faital HF108 | 25.4 mm | 87 x 41 | not captured | — |
+| Faital HF1440 | 35.8 mm | **124 x 75** | **4x M6 at 90°, 102 mm PCD** | **700 Hz @ ≥12 dB/oct** (Footnote 3); 0.55 dm³ net air vol, 86 mm VC, 3.6 mm winding in 4.0 mm gap (±0.20 mm); Footnote 5: zero adaptation throat |
+| Faital HF146 | 35.6 mm | not captured | not captured | — |
+| 18 Sound HD1050 | 25.4 mm | not captured | not captured | — |
+| 18 Sound ND1460A | 35.6 mm (1.4") | not captured | not captured | — |
 
-The "not captured" cells are honest gaps: the datasheet text acquired for those models prints the
-throat but not the flange drawing values, and no number was invented.
+The remaining "not captured" cells are honest gaps: the datasheet text acquired for those models prints the
+throat but not the flange drawing values, and no number was invented. Neither BMS 4550/4552ND nor FaitalPRO
+HF1440 prints internal acoustic path length from mounting flange to diaphragm (bounded geometrically by total
+driver depth `< 52 mm` / `< 36 mm`, and for HF1440 Footnote 5 states the exit coincides with the end of the
+phase plug with no adaptation throat, leaving only the radial phase-plug channel length inside the 75 mm body).
 
 ## 3. B&C 8MBX51 (stand-in driver) — resolved from the primary page
 
@@ -75,9 +82,14 @@ correct the note that claims no frequency range is published. The frozen file is
 
 ## 4. Still missing for a full mechanical model
 
-- Flange drawings for BMS 4552ND, Faital HF1440/HF146/HF108, 18 Sound HD1050/ND1460A: needed for
-  bolt pattern and rear clearance.
-- Rear chamber / magnet clearance of every driver, if a rear volume is to be modelled.
+- Flange drawings for Faital HF146/HF108 and 18 Sound HD1050/ND1460A (`BMS 4552ND` and `Faital HF1440`
+  were resolved from primary PDFs on 2027-01-01; verify physical M5 vs M6 thread on `BMS 4552ND` due to
+  2021 catalog vs legacy sheet discrepancy).
+- Internal acoustic path length (flange to diaphragm through phase plug, typically ~15–35 mm / 0.04–0.10 ms)
+  is not printed on BMS or FaitalPRO external CAD sheets and must be measured by impulse/phase test on the
+  physical driver + horn.
+- Rear chamber / magnet clearance of every driver, if a rear volume is to be modelled (`HF1440` publishes
+  `0.55 dm³` net displaced volume).
 - The intended horn's throat adapter geometry and the actual horn cutoff, which decide whether a
   1.4" driver is used at its exit or through a 1" adapter (an adapter changes both the acoustic
   load and the mounting depth).

@@ -103,6 +103,9 @@ Workflow, first candidate, cavity rules and what to write into the repo: [03 Mul
 | [03 Multiple entry](03_MULTIPLE_ENTRY.md) | Port map, chamber and canal, ladder, repo set-up |
 | [04 Sources](04_SOURCES.md) | What was read, how deeply, and what it supports |
 | **[06 Assignment](06_FIND_THE_WORKFLOW.md)** | **First job:** audit of our tools and sessions, research, one workflow, how to make agents use it |
+| **[07 Next-agent brief](07_NEXT_AGENT_BRIEF.md)** | Renders, section cuts, 1-inch throat & flange catches, past agent mistakes, Phase A–D plan |
+| **[08 Senior-review proposal](08_SENIOR_REVIEW_SKILLS_AND_FIXES.md)** | Line-cited root-cause taxonomy F1–F9, proposed edits P1–P10, and 7 adversarial questions |
+| **[09 Senior-review grounded verdict](09_SENIOR_REVIEW_GROUNDED_VERDICT_2027-01-01.md)** | Primary-paper & PDF datasheet audit, answers to all 7 questions, `bass_reference` box designs, and exact binding diffs awaiting owner yes |
 | **[05 Handoff](05_NEXT_AGENT.md)** | **Start here to continue:** open doubts, rules, files, commands, next steps, start prompt |
 | [desk_numbers](desk_numbers.txt), [time_align](time_align.txt), [spacing_check](spacing_check.txt), [crossover_free](crossover_free.txt), `scripts/`, `bodies/` | The arithmetic, the pictures, the two bodies and how to build them |
 

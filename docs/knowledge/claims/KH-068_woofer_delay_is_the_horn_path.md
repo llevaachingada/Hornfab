@@ -34,9 +34,18 @@ evidence:
     ref: "https://www.ranecommercial.com/legacy/note160.html"
     locator: "Time or Phase Correction, Figures 6 and 7"
     note: "[published, read 2026-12-31] delay the forward driver, otherwise the lobe tilts toward the lagging one"
-review: {by: parent, on: 2026-12-31, level: checked}
+  - relation: supports
+    ref: "docs/evidence/two_way_workflow_2026-12-31/README.md"
+    locator: "Section 3 (Delay reconciliation)"
+    note: "[calculated 2026-12-31/2027-01-01] raw speaker_score.phase_delay_tau differs from min-phase EQ'd delay by the un-equalized min-phase tilt (-0.260 ms on Config 4, -0.198 ms on sloop_tw_B1_12p; reconciled residual 0.004-0.006 ms)"
+  - relation: supports
+    ref: "Linkwitz 1976, Active Crossover Networks for Noncoincident Drivers, JAES v24 n1 pp. 2-8"
+    locator: "Sections 4-5, Eqs. (26), (33)-(38), Fig. 9"
+    note: "[published, full text read 2027-01-01] zero lobing tilt requires matched total acoustic phase slopes and active arrival-time delay tau = d2 / c on the forward transducer"
+review: {by: parent, on: 2027-01-01, level: checked}
 code_anchors:
   - {path: docs/handoffs/waveshaper_and_plates_2026-12-30/scripts/delay_check.py, symbol: res}
+  - {path: hornlab_search/system/alignment_study.py, symbol: reconcile_delay}
 supersedes: []
 ---
-How to use it for a new layout: [two-way page](../../handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md#delay-follows-the-geometry).
+How to use it for a new layout: [two-way page](../../handoffs/waveshaper_and_plates_2026-12-30/07_TWO_WAY.md#delay-follows-the-geometry) and [joint-map delay reconciliation](../../evidence/two_way_workflow_2026-12-31/README.md#3-delay-reconciliation-025-ms-vs-051-ms-solved).
