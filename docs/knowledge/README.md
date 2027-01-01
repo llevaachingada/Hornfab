@@ -43,7 +43,7 @@ not evidence and not an authorization.
 | Salmon / X-shape | [Family card](typologies/salmon.md) |
 | Multicell | [Family card](typologies/multicell.md) |
 | Thin corrugated channels, waveshapers, Lensguide, 1P waves (not a horn type here) | [Research](../research/typologies/lensguide_1p_2026-12-30/README.md), [design method](../handoffs/waveshaper_and_plates_2026-12-30/03_DISSERTATION_FINDINGS.md), claims KH-010 and KH-060 to KH-067. Delay between horn and woofer: KH-068 |
-| MEH / multiple-entry | [Family card](typologies/meh.md) |
+| MEH / multiple-entry, SAWMOD, Solana, JMOD | [Family card](typologies/meh.md), skill `hornlab-meh`, claim KH-069 |
 | Derived morphs / rolled and experimental forms | [Family card](typologies/experimental_morphs.md) |
 | Directional sculpt, RX-style free-standing (HF throat sculpts) | [Family card](typologies/directional_sculpt_rx.md) |
 | Sculpted R-OSSE (v2p and add-ons), FAV-008, Crowe-inspired | [Family card](typologies/sculpted_rosse_crowe.md) |

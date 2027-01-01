@@ -2,6 +2,14 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2026-12-31 19:55 ET (newest) - Multiple-entry horns: research assignment, rules, skill, and what his designs really do
+
+- Owner, after #96 reached `main`: put it all into handoffs, rules and findings, and make the next agent truly understand these horns first. New [assignment](handoffs/meh_research_2026-12-31/README.md) with an understanding check (predict, commit, then solve), owner note in [AGENTS.md](../AGENTS.md), skill `hornlab-meh`, route `multiple_entry_horn`, [card](knowledge/typologies/meh.md) rewritten.
+- **Read and measured:** JMOD, Solana 2.0, DH350 horn, SAWMOD. Entry holes are 9 to 17 % of the cone. Each design does something else with the back of its cones ([KH-069](knowledge/claims/KH-069_four_meh_builds_hole_area_and_back_path.md)).
+- **Corrected:** the method page said "seal every mid's back" and did not know vents into the horn. JMOD vents its 12s into the horn corners. The roadmap said no multiple-entry horn is known that crosses at 500 to 700 Hz. JMOD does, at 500.
+- **Owner's hypothesis recorded, not as fact:** the two-wave (adjoint) map may explain the ripples of Solana and SAWMOD. New fact beside it: in both, the large bulges carry the ports toward the centre. Four explanations and [tests](handoffs/meh_research_2026-12-31/02_RIPPLES_AND_TWO_WAVES.md), nothing solved.
+- Status change as the agent reads the owner: research open, design still waits for route A, B or C. No solve, no solver, score or generator change.
+
 ## 2026-12-31 20:00 ET - New first job: how to choose spacing, crossover and delay together
 
 - Owner: agents lock the crossover and guess the spacing although the project has tools for this. Correct. No list named them. Closest is `crossover_map.py` of 14 December: horn, box, spacing, position and crossover in one map, 126 of 134 verdicts right against real solves.

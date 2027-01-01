@@ -383,6 +383,44 @@ routes:
       project module, and the pilot that builds the map on the GPU has not run yet.
     authorization: none
 
+  - id: multiple_entry_horn
+    question: >
+      A multiple-entry horn (SAWMOD, Solana, JMOD, Synergy, Unity): where does every cone's front and back go, where may a hole sit,
+      what does it cost the treble, and what must be in the model before a result counts?
+    triggers:
+      terms: ["MEH", "multiple entry", "multiple-entry", "multi entry", "Synergy horn", "Unity horn", "co-entrant", "coentrant", "SAWMOD", "Solana", "JMOD", "shared aperture", "bandpass port", "entry port", "entry hole", "woofer tap", "knuckle", "knuckles", "ripples", "ripples in the horn wall", "rippled horn wall", "wall bulge", "side bay", "slot loaded woofer", "front chamber", "rear chamber", "vent into the horn"]
+      symptoms: ["notch in the compression driver from open ports", "side null when woofers and mids play together", "mids cancel at the crossover", "second peak in the woofers through the ports", "ripples in the horn wall"]
+    required_evidence:
+      - "an air map: every air space, both sides of every cone, every opening"
+      - "a model that contains the holes and chambers, with each driver group driven separately"
+      - "the acoustic crossover stated separately from the electrical filter"
+    required_source_ids: [SRC-DANLEY-US8284976B2, SRC-DANLEY-US6411718B1, SRC-JWSOUND-SAWMOD-2026, SRC-JWSOUND-JMOD-2-03, SRC-JWSOUND-SOLANA-2-0, SRC-WASLO-SYNERGYCALC-V5]
+    contrary_source_ids: []
+    historical_source_ids: []
+    code_anchors:
+      - {path: tools/cad/sawmod.py, symbol: build}
+      - {path: tools/cad/meh.py, symbol: "flat-wall builder"}
+      - {path: hornlab_search/meh/synthesis.py, symbol: "network synthesis"}
+    forbidden_equivalences:
+      - "horn driven at the throat == the mid or woofer response"
+      - "SAWMOD woofers == woofers in the horn"
+      - "ported == bass reflex (name the space and the hole)"
+      - "sealed back == a law (KH-069)"
+      - "ripples in Solana or SAWMOD == proven adjoint result (hypothesis, not tested)"
+      - "coax in a box == a multiple-entry horn"
+      - "multiple-entry score == two-way score"
+    next_step: "Use the hornlab-meh skill. Air map first, owner agrees, then numbers. Design waits for the owner's choice of route."
+    coverage: partial
+    coverage_note: >
+      Four designs by one author measured on his parts (KH-069), SAWMOD solved here as a coupled model, two flat-wall horns searched in
+      November. Not solved here: vents that open into the horn, the effect of open holes on the treble in 3D, and whether the two-wave
+      (adjoint) map explains the wall ripples. Key builder documents refuse automated reading. No paper on tuning such a horn was found.
+    authorization: none
+    out_of_corpus_evidence:
+      - "docs/handoffs/meh_research_2026-12-31/README.md"
+      - "docs/handoffs/meh_method_2026-12-27/README.md"
+      - "docs/research/typologies/MINI_MEH_RESEARCH_2026-10-29.md"
+
   - id: bem_validity
     question: "Does a BEM result show behaviour, or does it show the mesh?"
     triggers:

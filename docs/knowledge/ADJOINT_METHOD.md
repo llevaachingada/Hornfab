@@ -88,6 +88,10 @@ A rigid wall must stop the air at every instant, so loudness **and** timing must
 
 The scripts are the record of the tests: paths point to the cloud session that wrote them, and they need edits to run elsewhere. They contain their own scratch assembly code. **Hard rule 2 still holds: do not copy that into `hornlab_search/`.** A project module would use the solver's wall pressure output (`surface_traces`) and only multiply two pressures. That step waits for the owner ([plan](../evidence/field_first_2026-12-29/PLAN.md)).
 
+## Open question: does this explain the ripples of Solana and SAWMOD?
+
+The owner suspects it. **Not tested, do not state it as a fact.** Evidence for and against, and a four-solve first test: [ripples and the two waves](../handoffs/meh_research_2026-12-31/02_RIPPLES_AND_TWO_WAVES.md). A horn with open holes is also outside what has been checked here, because a hole is not a rigid wall.
+
 ## Limits
 
 - Three horn families, one goal (80 x 50), ideal flat source. A real driver's exit wave matters most in the top octave.

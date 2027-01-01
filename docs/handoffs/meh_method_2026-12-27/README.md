@@ -1,5 +1,7 @@
 # How SAWMOD, multiple-entry horns and Boundary Lab work: read before designing one
 
+> **2026-12-31: corrected and continued.** The next job is the [research assignment](../meh_research_2026-12-31/README.md). Rule 6 below was too strict, and this page said nothing about vents that open into the horn, which is how JW Sound's JMOD uses the back of its 12-inch woofers: [his designs, one by one](../meh_research_2026-12-31/01_HIS_DESIGNS.md).
+
 2026-12-27. **Status: LIVE, knowledge handoff. No solve or design is authorized here.** Parent integrator: the session that owns the pull
 request for `claude/busy-keller-e915ln`. Written after a session got this wrong (see [section 7](#7-what-went-wrong-last-time)).
 
@@ -70,8 +72,8 @@ One horn, several drivers entering at different depths, so all bands leave the s
 | 2 | **The mid must hand over below its own reflection notch** | Its sound also runs back to the closed throat and returns out of phase | The simple c / 4d rule is on the safe side in a cone. **Measure d to the diaphragm, not to the driver flange**: a 35 mm duct in the driver pulls the notch down to about 1.6 to 1.9 kHz [dossier] |
 | 3 | **Ports are holes in the treble horn** | Port + chamber act as a side branch and cut a notch in the 1-inch driver | Notch near 1.15 to 1.4 x the port corner. Entries very close to the throat make it deeper: -18 dB at 20 mm, -9 dB at 50 mm in the 1-D study [dossier] |
 | 4 | **Chamber + port = low-pass** | Trapped air is the spring, port air is the mass | `f = c/2pi * sqrt(S / (V * L_eff))`. Aim near the crossover. Small chamber good, but watch cone clearance and port air speed |
-| 5 | **Port area is a trade, not a rule** | Bigger: less noise and compression. Smaller: less damage to the treble | Search 0.07 to 0.25 x cone area [dossier] |
-| 6 | **Seal every mid's back** | Otherwise other bands push the cone | One sealed volume per band |
+| 5 | **Port area is a trade, not a rule** | Bigger: less noise and compression. Smaller: less damage to the treble | Search 0.07 to 0.25 x cone area [dossier]. Four JW Sound designs: 0.09 to 0.17 [measured 2026-12-31] |
+| 6 | **Seal the back of a cone that shares air with a lower band.** Corrected 2026-12-31 | Otherwise the lower band pushes it. The patent only calls sealed backs "generally preferred" | Mids: own closed back. The lowest cones on the horn may be sealed, vented into the horn (JMOD), vented outside (Solana) or on passive radiators (DH350 horn) |
 | 7 | **Mouth size sets the lowest controlled frequency** | A small mouth cannot aim long waves | 300 mm at 90 degrees: about 940 Hz [dossier, Keele estimate, conical horns only] |
 | 8 | **Delay and polarity are part of the design** | Entries sit at different depths | Find them from complex pressure, never from level curves alone |
 | 9 | **Mids cannot make real bass** | Cone area x stroke | High-pass them. Separate sub or woofers |
@@ -151,7 +153,7 @@ Step 0 for a new model builder: rebuild the unchanged SAWMOD with `sawmod.py`, r
 
 **HornFab's own route.** `hornlab_search/meh/` and [`docs/meh/`](../../meh/README.md) solve the horn with flush driven patches at the ports and add chambers and drivers as circuits.
 Fast, good for searching, two solved examples in [`meh_2026-11-01`](../../evidence/meh_2026-11-01/README.md). It needs flat walls: it cannot put a port on a SAWMOD knuckle, and it has no slot-loaded bay.
-**New MEH work was paused by the owner on 2026-11-12.** Ask before starting a search or a solve campaign.
+**New MEH work was paused by the owner on 2026-11-12. Since 2026-12-31 research is open, design is not.** Ask before starting a search or a solve campaign.
 
 ## 5. Making it smaller: what the owner asked for
 
@@ -218,10 +220,10 @@ Rev 1.03 itself, its model and its evidence folder are not affected.
 
 ## 9. Open
 
-1. **Owner**: route A, B or C? And may MEH work restart?
+1. **Owner**: route A, B or C? Research restarted on 2026-12-31, design waits for this answer.
 2. Can a 25 mm or larger entry and two ports live within about 35 mm (route A)? Not studied.
 3. The side null with woofers and mids together: not explained by him, not studied here.
-4. His DH350 page was last read 2026-10-29. Re-read it, and check for plans and their terms, before using route B.
+4. ~~His DH350 page was last read 2026-10-29.~~ Read again 2026-12-31: printable horn and DSP file are public, no terms stated, faults listed ([his designs](../meh_research_2026-12-31/01_HIS_DESIGNS.md#dh350-horn-the-small-one-with-its-faults-listed)).
 5. No mesh refinement study of the Rev 1.03 model yet, and no levels or EQ set.
 
 Publication: this file, its register and index lines, the MEH card and both log entries go in one commit on `claude/busy-keller-e915ln`. Push, check the remote SHA, no dirty files left.

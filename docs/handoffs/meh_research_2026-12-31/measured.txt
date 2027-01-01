@@ -1,0 +1,15 @@
+DH350  one funnel at the horn skin 11.1 cm2, z 48 to 99 mm, centre 77
+       two per 6.5-inch: 22.2 cm2 = 17 % of 132 cm2. Quarter wave at 1000 / 1200 Hz: 86 / 71 mm
+Solana one hole on the cone side 12.3 cm2 = 9 % of 132 cm2, on the diagonal. Quarter wave at 1200 Hz: 71 mm
+       z  30 mm, wall radius at (1, 15, 45, 75, 89) degrees: [25.5, 29.1, 20.3, 29.6, 25.5]
+       z  45 mm, wall radius at (1, 15, 45, 75, 89) degrees: [37.6, 43.9, 28.2, 44.7, 37.5]
+       z  60 mm, wall radius at (1, 15, 45, 75, 89) degrees: [50.8, 59.8, 37.1, 61.0, 50.8]
+       z  65 mm, wall radius at (1, 15, 45, 75, 89) degrees: [55.6, 65.4, 40.3, 66.7, 55.5]
+       z  70 mm, wall radius at (1, 15, 45, 75, 89) degrees: [60.4, 71.1, 84.0, 72.5, 60.3]
+       z  90 mm, wall radius at (1, 15, 45, 75, 89) degrees: [80.7, 94.8, 75.2, 96.6, 80.7]
+       z  95 mm, wall radius at (1, 15, 45, 75, 89) degrees: [86.4, 101.1, 73.8, 103.0, 86.3]
+       z 100 mm, wall radius at (1, 15, 45, 75, 89) degrees: [92.6, 107.8, 72.5, 109.7, 92.5]
+       (at 45 degrees the radius jumps where the ray enters the hole: between 66 and about 101 mm)
+JMOD   one entry slot 37.8 cm2, z 76 to 158 mm, centre 121. Two per 12-inch: 76 cm2 = 14 % of 522 cm2. Quarter wave at 500 Hz: 172 mm
+       one corner vent 21.1 cm2, z 177 to 244 mm, centre 217. Four: 84 cm2
+       tuning, box 86 l estimated from the CAD, air plug 84 to 56 mm: 59 to 72 Hz. Published: 70

@@ -1,5 +1,7 @@
 # MEH implementation handoff (mini multiple-entry horn top + bass box)
 
+> **Work packages of October, code done, lane paused since 2026-11-12.** To understand multiple-entry horns or plan a new one start with the skill `hornlab-meh` and the [assignment of 2026-12-31](../handoffs/meh_research_2026-12-31/README.md).
+
 2026-10-30. Owner un-deferred MEH for implementation ("you control labels, architecture, design, typologies, solves
 and scoring; hand the rest to cheaper sub-agents"). This folder is the hand-off: one frozen contracts file plus one
 task file per work package. **A sub-agent reads `00_MEH_CONTRACTS.md` and its own task file, nothing else is

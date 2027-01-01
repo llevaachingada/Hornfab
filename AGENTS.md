@@ -70,6 +70,17 @@ woofer, or if it does, it should be minimally."
 - Not covered, as the agent reads it: multiple-entry horns, where the cone plays into a closed chamber and out through ports, and a lip that runs round
   the woofer without covering it. A separate horn that hangs in front of the cone is out too: this wins over the 2026-12-14 amendment below.
 
+## Owner note 2026-12-31: multiple-entry horns, understand first, then design
+
+Owner: "The next agent needs to do a serious research pass and understanding of multiple entry horns, especially those made by JW Sound [...] and how this all goes together to be solved in Boundary Lab."
+Covers SAWMOD, Solana, JMOD, Synergy and anything where cones play into a horn through holes. Use the skill `hornlab-meh`.
+
+- **Research is open, design waits.** Reading, air maps and small learning solves of horns that already exist are allowed, as the agent reads it. No new speaker, search or campaign until the owner picks a route.
+- **Air map first:** every air space, both sides of every cone, every hole and what it opens into. The owner agrees to it before any CAD, solve or picture.
+- **The back of the cones is a design choice,** never assumed: sealed, vented into the horn, vented outside, passive radiator, side bay.
+- **Ripples and bulges in his horns:** the owner suspects the two-wave (adjoint) map explains them. Treat it as a hypothesis, test it, never write it as a fact.
+- [Assignment](docs/handoffs/meh_research_2026-12-31/README.md), with an understanding check that comes before design.
+
 ## Owner note 2026-12-31: do not lock the crossover or the spacing (interim, until the workflow is settled)
 
 Owner: agents "are kind of locking crossover settings instead of dynamically selecting or trying different spacing settings, and crossover settings".
@@ -388,7 +399,7 @@ Skills (`.claude/skills/`): `hornlab-gpu-job`, `hornlab-night-queue`, `hornlab-e
 `hornlab-shape-check`, `hornlab-search-economy`, `hornlab-render`, `hornlab-acoustic-grounding`, `hornlab-directional-sculpt`,
 `hornlab-typology-research`, `hornlab-brief-scoring`, `hornlab-generator-family`, `hornlab-find`,
 `hornlab-research-routing`, `hornlab-acoustic-integrity`, `hornlab-system-integration`,
-`hornlab-archive-selection`, `hornlab-test-targeting`.
+`hornlab-archive-selection`, `hornlab-test-targeting`, `hornlab-meh`.
 Domain specialists (project config, `agents.<id>`): `horn-acoustics`, `horn-geometry`,
 `horn-optimization`, `horn-systems`, `horn-research` (read-only) and `horn-verifier` (read-only).
 They are advisory routing plus explicit skills; they do not add scientific authority.
