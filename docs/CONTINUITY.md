@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2027-01-01 00:33 UTC - Config 6 & 7 renders, dimensioned sections, and next-agent brief
+
+- Rendered studio 3D views (including driver cutaway) and exact real-mesh orthographic section cuts for `open12` (Config 6) and `open10` (Config 7) in [two_way_workflow_2026-12-31](evidence/two_way_workflow_2026-12-31/README.md#7-combined-3d-renders-dimensioned-section-cuts--mechanical-catches).
+- Measured directly on `faces.npz`: both meshes have a **Ø25.4 mm (1″) throat** (`HF1440` Ø35.8 needs adapter/resize; `BMS 4550` Ø123×52 bolts directly); horn-to-woofer **front flange OD clearance** is only **`+5.0 mm`** (`open12`) / **`+7.1 mm`** (`open10`) at `(0, −102.4, −0.7)` (`+16.7 / +18.8 mm` behind flange); gross outer volumes are `208.8 L` / `185.0 L` (placeholders with `Ø60` port).
+- Wrote [07_NEXT_AGENT_BRIEF.md](handoffs/shape_tuning_roadmap_2026-12-31/07_NEXT_AGENT_BRIEF.md) listing past agent mistakes, ordered Phase A–D plan, and open research gaps. Registered in `docs/handoffs/README.md`. **No solve run; no rule file edited pending owner approval.**
+
 ## 2027-01-01 00:26 UTC - Two-way spacing, crossover and delay workflow audited and prototyped
 
 - Audited [`crossover_map.py`](evidence/crowex_1in_system_2026-12-14/scripts/crossover_map.py) (`cross_validation.csv`): `126/134` hides 19 dropped single-sided rows (2 at ≤1000 Hz, 16 at 1200 Hz), `-1.18 dB` bias (`2.25 dB` max error) at 1100 Hz, and `24/30` (80%) agreement at 900 Hz. Corrected `06_FIND_THE_WORKFLOW.md`: R1 (+80 mm forward) was solved on 15 Dec and failed because the woofer field shifted `3.01 dB / 6.8°` (`±20° V`).

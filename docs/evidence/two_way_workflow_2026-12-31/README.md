@@ -106,3 +106,18 @@ PC-only files still needed to replay Dec 14's exact `crossover_map.py`:
 - `pytest tests/system/test_alignment_study.py -q` → **16 passed**
 - `python -m hornlab_search.system.alignment_study joint-map --help` → exit 0 (after escaping `0%%` in `--s-min-legal` help text)
 - `tests/test_family_map.py::test_every_registered_family_has_a_map_row` fails in the cloud venv (`ModuleNotFoundError: No module named 'hornlab_mesher'`), unrelated to these changes.
+
+## 7. Combined 3D renders, dimensioned section cuts & mechanical catches
+
+Measured directly on `bodies/open12/faces.npz` and `bodies/open10/faces.npz` (next-agent brief: [`07_NEXT_AGENT_BRIEF.md`](../../handoffs/shape_tuning_roadmap_2026-12-31/07_NEXT_AGENT_BRIEF.md)):
+
+- **1-inch throat catch:** both `open12` and `open10` have a **Ø25.4 mm** exit at `z = −243.7 mm` (`BMS 4550` Ø123×52 bolts directly; `HF1440` Ø35.8 / 1.4″ needs a throat resize or adapter).
+- **Tight flange clearance catch:** horn-to-woofer **front flange OD** (`z = −10..0`) is **`+5.0 mm`** (`open12`, `12PR300`) and **`+7.1 mm`** (`open10`, `10PR320`) at `(0, −102.4, −0.7)` (`+16.7 / +18.8 mm` behind flange; `+32.8 / +34.3 mm` to cutout).
+- **Flush & open:** `ahead = +0.02 mm`, `cone hidden = 0.0%` (`free_view.py`). Mouth midpoint sits **`+16.1 mm` above driver axis** on `x = 0` (`y = −102.4..+134.5`), dipping to `−127.3 mm` at `x = ±116 mm`.
+- **Oversized placeholder enclosures:** `208.8 L` gross (`open12`) / `185.0 L` gross (`open10`) with `Ø60 mm` placeholder port — size with `bass_reference.py` / `tools/bassbox.py` before cutting wood or printing.
+
+![3D studio renders and internal cutaway of Config 6 and Config 7](renders_cfg6_cfg7_3d.png)
+
+![Dimensioned section cuts for Config 6 (open12)](sections_cfg6_open12.png)
+
+![Dimensioned section cuts for Config 7 (open10)](sections_cfg7_open10.png)
