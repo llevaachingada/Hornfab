@@ -1,7 +1,7 @@
 # 03 Multiple entry: where the ports go, and the chamber behind them
 
 **Answer: one map of the horn shows where a port may sit. Multiple entry is the way to cross at 1000 to 1500 Hz, where a direct woofer sits too far away. That takes small mids and a horn that opens fast. With 8-inch cones, cross at 475 to 700 Hz. Start with the map and its check, both small, and only after the open two-way is running.** 2026-12-31, planning only. Labels as in the [README](README.md).
-Read first: the [method page in #96][method], which explains air spaces, rules and Boundary Lab. This page adds the port map, the low crossover and the chamber. New multiple-entry work is **paused** since 2026-11-12, so nothing here starts without the owner's yes.
+Read first: the [method page in #96][method], which explains air spaces, rules and Boundary Lab. This page adds the port map, the low crossover and the chamber. New multiple-entry work was paused on 2026-11-12. **Later on 31 December the owner opened research** ([assignment](../meh_research_2026-12-31/README.md)). Design, and the ladder below from stage 3 on, still wait for a yes.
 
 **The no-tuck rule and this page:** a cone under a lip plays into the room past an obstacle. Here the cone plays into a closed chamber and leaves through ports on purpose. My reading is that the rule does not touch it. Owner may correct.
 
@@ -56,8 +56,8 @@ Working names. Nothing here is solved.
 | Mids or woofers | 2 x 8-inch, one on top, one below. A 10-inch frame is about 260 mm, longer than the horn | 2 x 6.5-inch or 4 x 5-inch, and a separate woofer or sub |
 | Ports | Four slots, two per cone, left and right of the middle, 100 to 140 mm from the exit. Above 600 Hz stay under 108 mm | In the corners, 35 to 50 mm from the exit when counted from the diaphragm. JW Sound counted the quarter wave from the exit, 70 to 85 mm, and it worked |
 | Port area | 10 % of the cone area, search 7 to 15 %. Air speed 17 m/s at 105 dB and 60 Hz for 2 x 8-inch (C) | The same |
-| Behind the cones | One sealed or ported box each, otherwise they push each other | The same |
-| Built examples | None known here | JW Sound DH350, two 6.5-inch at 1.0 to 1.2 kHz. SAWMOD, two 5-inch at 1.6 kHz, ports 53.5 mm from the throat plane (P) |
+| Behind the cones | Cones of the same band may share a box: JMOD, Solana and the DH350 horn do. Different bands need their own | The same |
+| Built examples | **JW Sound JMOD 2.0: two 12-inch crossed at 500 Hz, slots centred 121 mm from the driver exit, backs vented into the horn corners** (P, measured on his CAD) | JW Sound DH350, two 6.5-inch at 1.0 to 1.2 kHz. SAWMOD, two 5-inch at 1.6 kHz, ports 53.5 mm from the throat plane (P) |
 
 **It has to beat the plain speaker:** configurations 6 and 7, crossed at 850 to 900 Hz ([02](02_ONE_SURFACE.md)). If it does not, multiple entry is only a matter of size and looks.
 
@@ -100,12 +100,12 @@ Before stage 4 look at the October score: `lw_resid` was 7.8 of its 9.5 points. 
 
 ## Set up the repo so agents get this right
 
-- [ ] **Merge #96.** Its method page is the best thing we have on this, and `main` does not have it.
-- [ ] **Say the status in one place.** The pause is only in an old backlog page and the card. Put it in ACTIVE_STATE, with the date and what is allowed.
-- [ ] **Rewrite the card** `docs/knowledge/typologies/meh.md`: air spaces, port map, the two notches, crossover table, stop signs. Today it is four lines.
-- [ ] **Add a research route** for multiple entry to `docs/knowledge/research_routes.yaml`. There is none, so agents land on two-way crossover advice.
+- [x] **Merge #96.** Done. Its method page is the best thing we have on this, and `main` does not have it.
+- [x] **Say the status in one place.** Done 31 December, AGENTS and ACTIVE_STATE. The pause is only in an old backlog page and the card. Put it in ACTIVE_STATE, with the date and what is allowed.
+- [x] **Rewrite the card** Done 31 December. `docs/knowledge/typologies/meh.md`: air spaces, port map, the two notches, crossover table, stop signs. Today it is four lines.
+- [x] **Add a research route** Done 31 December, `multiple_entry_horn`. for multiple entry to `docs/knowledge/research_routes.yaml`. There is none, so agents land on two-way crossover advice.
 - [ ] **New claims only after the gates.** "The returned wave is a port map" becomes a `KH` claim after stage 2, not before.
-- [ ] **One skill for the wall map:** how to make it, keep it, read it for walls and for ports, and when it is not valid.
+- [ ] (the skill `hornlab-meh` covers the horns, not this) **One skill for the wall map:** how to make it, keep it, read it for walls and for ports, and when it is not valid.
 - [ ] **A home for the waves:** local store, checksum list in the repo, mesh hash, sign convention, frequencies.
 - [ ] **Family map row** when the first geometry is real. Existing builder `tools/cad/meh.py` needs flat walls. A port in B1's curved wall needs the SAWMOD route (`tools/cad/sawmod.py` in #96).
 - [ ] **Keep out of the repo:** other people's CAD, guides and meshes. It is public.

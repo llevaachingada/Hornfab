@@ -6,7 +6,7 @@ description: Route a HornFab two-way system question — crossover, driver model
 # System integration
 
 A horn's standalone J is not a speaker. Before a system claim, name the system mode
-(free-standing two-way, installed, MEH), the fidelity level, and the artifact that carries
+(free-standing two-way, installed, MEH: use `hornlab-meh` first), the fidelity level, and the artifact that carries
 the claim.
 
 ## 1. Read the contract, not the prose

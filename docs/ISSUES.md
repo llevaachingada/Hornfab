@@ -2,6 +2,15 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2026-12-31 19:55 ET - Multiple-entry horns
+
+- OPEN, owner: seven pages refuse automated reading, among them Scott Hinson's design document that JMOD comes from ([list to open and save](handoffs/meh_research_2026-12-31/03_SOURCES.md#blocked-for-agents-the-owner-can-open-these-in-a-browser)).
+- OPEN: does the two-wave map explain the ripples? Hypothesis, test T0 is four solves ([plan](handoffs/meh_research_2026-12-31/02_RIPPLES_AND_TWO_WAVES.md#the-tests-cheapest-first)).
+- OPEN: our wall map has never been checked on a horn with open holes. A hole is not a rigid wall.
+- OPEN: `solana_osse.yaml` has a 450 mm mouth, his is 353. Do not use it to judge Solana's ripples.
+- OPEN, owner: the Solana guide (PDF) is in this public repo since November too, without stated terms. Same question as for the SAWMOD paper below.
+- CLOSED: the status of multiple-entry work is now in AGENTS.md and ACTIVE_STATE.
+
 ## 2026-12-31 18:20 ET - Waveshaper two-way
 
 - OPEN: the whole assembly has never been solved. Beam, load and crossover of our own horn are unknown ([five tests to do first](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md#test-these-five-first)).
@@ -42,7 +51,6 @@ Problems and open questions, newest first. Owner decisions are collected in [ACT
 - OPEN: the one-surface lane starts from horn `3c0f5201c601` and crosses at 800 Hz, the two-way lane found B1 and 400 to 600 Hz best. Neither page names the other.
 - OPEN: **the whole-speaker score with free DSP (`system_best.py`, pull request 97) prefers 400 to 600 Hz partly because of what it does not see.** Its beam term is the horn alone, up and down only from 2 kHz up, and it has no loading term (B1: 0.18 at 500 Hz, 0.32 at 755). Replayed, 800 to 900 Hz holds the vertical beam far better ([table](handoffs/shape_tuning_roadmap_2026-12-31/crossover_free.txt)). Add the angle of the sum from the crossover up, and loading.
 - OPEN: side to side the bare woofer is wider than the horn. Estimate for the sum at the crossover: configuration 6 94 degrees, 7 99, the horn above it 80.
-- OPEN: the status of multiple-entry work (paused 2026-11-12) is written only in an old backlog page, the card and pull request 96.
 
 ## 2026-12-30 18:55 ET - Waveshaper and plates
 

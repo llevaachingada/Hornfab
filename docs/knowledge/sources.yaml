@@ -1792,3 +1792,107 @@
   what_source_actually_establishes: "Only plane, cylindrical and spherical waves are true one-parameter waves in fixed rigid walls."
   what_it_does_not_establish: "Full derivation not read."
   verified_on: 2026-12-29
+
+- id: SRC-DANLEY-US8284976B2
+  type: patent
+  title: "Sound reproduction with improved performance characteristics (Synergy horn)"
+  year: 2012
+  identity:
+    patent_publication: US8284976B2
+    authors: Thomas J. Danley
+    landing_url: https://patents.google.com/patent/US8284976B2/en
+  access_status: relevant_sections_read
+  rights: public_document
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-31', note: "description and claims 1 to 6 read as text", proof: "public page fetched 2026-12-31"}
+  dossier_refs:
+    - docs/handoffs/meh_research_2026-12-31/03_SOURCES.md
+  what_source_actually_establishes: "Lower driver ends below its first cancellation notch, sits where the section is at most one wave round, short ports. Separate sealed backs are generally preferred."
+  what_it_does_not_establish: "No vents from the back of the cones, no formula for the notch, no order of work."
+  verified_on: 2026-12-31
+
+- id: SRC-DANLEY-US6411718B1
+  type: patent
+  title: "Sound reproduction employing unity summation aperture loudspeakers (Unity horn)"
+  year: 2002
+  identity:
+    patent_publication: US6411718B1
+    authors: Thomas J. Danley, Bradford J. Skuran
+    landing_url: https://patents.google.com/patent/US6411718B1/en
+  access_status: relevant_sections_read
+  rights: public_document
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-31', note: "description and 19 claims read as text", proof: "public page fetched 2026-12-31"}
+  dossier_refs:
+    - docs/handoffs/meh_research_2026-12-31/03_SOURCES.md
+  what_source_actually_establishes: "Lower drivers enter about a quarter wave from the one above. Work from the highest crossover outward. Out-of-phase sweep finds the crossover."
+  what_it_does_not_establish: "Says nothing about the back of the cones or a front chamber."
+  verified_on: 2026-12-31
+
+- id: SRC-JWSOUND-SAWMOD-2026
+  type: report
+  title: "Shared Aperture Waveguide Module, theory and design reference"
+  year: 2026
+  identity:
+    authors: John White (JW Sound)
+    landing_url: https://www.jwsound.live/designs/sawmod
+  access_status: full_text_read
+  rights: restricted
+  access_observations:
+    - {level: full_text_read, 'on': '2026-12-31', note: "all 15 pages as text", proof: "docs/research/typologies/sawmod_2026-11-01/SAWMOD_Whitepaper_layout.txt"}
+  dossier_refs:
+    - docs/handoffs/meh_research_2026-12-31/03_SOURCES.md
+  what_source_actually_establishes: "Knuckles bring the mid ports closer to the centre and widen 3 to 7 kHz. Reversed woofers in side bays, slot behaviour measured on a prototype."
+  what_it_does_not_establish: "The side null with woofers and mids together is not explained. The comparison with and without knuckles has no ports in it."
+  verified_on: 2026-12-31
+
+- id: SRC-JWSOUND-JMOD-2-03
+  type: report
+  title: "JMOD Multiple Entry Horn, DIY instructions, Rev 2.03"
+  year: 2026
+  identity:
+    authors: John White (JW Sound)
+    landing_url: https://www.jwsound.live/designs/jmod
+  access_status: full_text_read
+  rights: restricted
+  access_observations:
+    - {level: full_text_read, 'on': '2026-12-31', note: "all 25 pages, licence CC BY-NC-ND 4.0, file not in this repo", proof: "sha256 48013f27177d15ca4a6f0ee6c4487aef61077d23d496db5d82816c8c31e9a930 fetched 2026-12-31"}
+  dossier_refs:
+    - docs/handoffs/meh_research_2026-12-31/03_SOURCES.md
+  what_source_actually_establishes: "Two 12-inch enter through corner slots, their backs vent into the horn corners, 70 Hz tuning, 500 and 4000 Hz acoustic crossovers, measurements."
+  what_it_does_not_establish: "No port sizing method."
+  verified_on: 2026-12-31
+
+- id: SRC-JWSOUND-SOLANA-2-0
+  type: report
+  title: "Solana, DIY instructions, Rev 2.0"
+  year: 2026
+  identity:
+    authors: John White (JW Sound)
+    landing_url: https://www.jwsound.live/designs/solana-diy
+  access_status: full_text_read
+  rights: restricted
+  access_observations:
+    - {level: full_text_read, 'on': '2026-12-31', note: "all 16 pages as text", proof: "docs/research/typologies/solana_2026-11-01/Solana_DIY_Guide_layout.txt"}
+  dossier_refs:
+    - docs/handoffs/meh_research_2026-12-31/03_SOURCES.md
+  what_source_actually_establishes: "Four 6.5-inch on one horn, about 25 l tuned to 70 Hz with a rear port, 1200 Hz acoustic crossover, shape from a genetic algorithm with over 4,400 candidates."
+  what_it_does_not_establish: "The goal function of the algorithm is described in words only. No word on adjoint methods."
+  verified_on: 2026-12-31
+
+- id: SRC-WASLO-SYNERGYCALC-V5
+  type: report
+  title: "Synergy Calc V5, guide"
+  year: 2014
+  identity:
+    authors: Bill Waslo
+    landing_url: http://libinst.com/SynergyCalc/Synergy%20Calc%20V5.pdf
+  access_status: full_text_read
+  rights: unknown
+  access_observations:
+    - {level: full_text_read, 'on': '2026-12-31', note: "all 19 pages as text", proof: "sha256 fb949700ee1384edc47c77cd314d6d180372f250e09d72b72c5ec44d68338b67 fetched 2026-12-31"}
+  dossier_refs:
+    - docs/handoffs/meh_research_2026-12-31/03_SOURCES.md
+  what_source_actually_establishes: "A complete order of work: pattern and size, then each driver group in Hornresp, then fit, build, measure. Mids sealed in tubes, woofers open into the ported box."
+  what_it_does_not_establish: "One builder, straight-walled horns, drivers mostly out of production."
+  verified_on: 2026-12-31
