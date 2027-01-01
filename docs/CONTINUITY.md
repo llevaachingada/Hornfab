@@ -2,6 +2,12 @@
 
 Log of what happened, newest first. **What is true now is in [ACTIVE_STATE](ACTIVE_STATE.md).** Read the first 60 to 80 lines, search the rest.
 
+## 2027-01-01 00:26 UTC - Two-way spacing, crossover and delay workflow audited and prototyped
+
+- Audited [`crossover_map.py`](evidence/crowex_1in_system_2026-12-14/scripts/crossover_map.py) (`cross_validation.csv`): `126/134` hides 19 dropped single-sided rows (2 at ≤1000 Hz, 16 at 1200 Hz), `-1.18 dB` bias (`2.25 dB` max error) at 1100 Hz, and `24/30` (80%) agreement at 900 Hz. Corrected `06_FIND_THE_WORKFLOW.md`: R1 (+80 mm forward) was solved on 15 Dec and failed because the woofer field shifted `3.01 dB / 6.8°` (`±20° V`).
+- Verified paper-move accuracy on 6 real same-horn pairs: GREEN ≤10 mm (`d20` err `0.0–0.2 dB`), YELLOW 10–25 mm (`0.1–0.4 dB`), RED >25 mm (`+2.4..+3.5 dB` on `B1_12p`). Reconciled delay: raw `phase_delay_tau` `0.246 ms` vs min-phase EQ'd `0.510 ms` vs geometry `0.536 ms` on Config 4 (`0.004 ms` residual).
+- Extended [`alignment_study.py`](../hornlab_search/system/alignment_study.py) with opt-in `joint_map` (`alignment_joint_map_v1`), `reconcile_delay`, `effective_spacing_mm`, and `joint-map` CLI (`16 passed` in `tests/system/test_alignment_study.py`; fixed `%` escape in `--help`). Generated maps and 500 Hz–4 kHz H/V beam maps in [evidence](evidence/two_way_workflow_2026-12-31/README.md). **No solve run; no rule file (`AGENTS.md`, skills, `START_HERE.md`, `TOOLS.md`) changed pending owner approval.**
+
 ## 2026-12-31 20:00 ET - New first job: how to choose spacing, crossover and delay together
 
 - Owner: agents lock the crossover and guess the spacing although the project has tools for this. Correct. No list named them. Closest is `crossover_map.py` of 14 December: horn, box, spacing, position and crossover in one map, 126 of 134 verdicts right against real solves.

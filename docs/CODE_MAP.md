@@ -729,7 +729,7 @@ In each module's own words, first sentence. Add a proper line above when you wor
 
 **`system/`**
 
-- `alignment_study.py`: Crossover alignment comparison on stored installed fields (owner decisions D2-D4, 2026-12-14).
+- `alignment_study.py`: Crossover alignment comparison on stored installed fields (owner decisions D2-D4, 2026-12-14), plus opt-in `joint_map` (`alignment_joint_map_v1` / `joint-map` CLI), `reconcile_delay`, and `effective_spacing_mm` (2027-01-01).
 - `installed_replay.py`: CPU-only installed-field DSP replay for the HornFab GUI (handoff §5, slice B).
 - `installed_session.py`: One installed two-way session: assembly -> verified solver input -> result -> comparison.
 - `installed_work_audit.py`: Read-only diagnostic of stored installed-source work and sphere radiation.

@@ -2,6 +2,15 @@
 
 Problems and open questions, newest first. Owner decisions are collected in [ACTIVE_STATE](ACTIVE_STATE.md#waiting-for-the-owner), wanted work in the [backlog](NEXT_DEV_PRIORITIES.md). Open GitHub issues: none on 2026-12-24.
 
+## 2027-01-01 00:26 UTC - Two-way spacing/crossover/delay workflow
+
+- RESOLVED (code + verification): `alignment_study.py` delay discrepancy (`0.246 ms` raw `phase_delay_tau` vs `0.510 ms` EQ'd vs `0.536 ms` geometry on Config 4). Difference is the raw minimum-phase tilt (`−0.260 ms` at 898 Hz; reconciled residual `0.004 ms`). Implemented in `reconcile_delay` ([evidence](evidence/two_way_workflow_2026-12-31/README.md)).
+- NOTE (correction to `06_FIND_THE_WORKFLOW.md`): R1 (+80 mm forward) *was* solved on 15 Dec (`r1_decomposition.txt`); woofer field shifted `3.01 dB / 6.8°`, breaking the paper move at large overhang.
+- OPEN, owner: review proposed edits to `AGENTS.md`, `hornlab-system-integration`, `docs/START_HERE.md`, and `docs/TOOLS.md` (left untouched until approved), and decide whether to solve Config 6 (`265` / `290 mm`) and Config 7 (`240` / `265 mm`) to replace RED screening estimates.
+- OPEN (minor): `driver_note` in `alignment_study.joint_map` checks target `fc_hz` rather than horn HP corner `fh`; check `fh` manually for asymmetric `LR2/LR4` splits.
+- OPEN (PC data): Dec 14 `crossover_map.py` inputs (`system_runs/`, `runs/analysis/senior_review_2026-12-14/full.csv`, standalone `response.npz` for `7432`, `X01`, `4f95`, `ddef`) remain PC-only.
+- OPEN (env): `tests/test_family_map.py::test_every_registered_family_has_a_map_row` fails without `hornlab_mesher` in the cloud venv.
+
 ## 2026-12-31 18:20 ET - Waveshaper two-way
 
 - OPEN: the whole assembly has never been solved. Beam, load and crossover of our own horn are unknown ([five tests to do first](handoffs/waveshaper_and_plates_2026-12-30/08_ASSUMPTIONS.md#test-these-five-first)).

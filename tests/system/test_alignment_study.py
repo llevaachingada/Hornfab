@@ -192,3 +192,94 @@ def test_validate_comparable_refuses_each_incompatible_field_aspect(tmp_path):
                 "angular sampling differs")
     edit_fields(lambda d: d.__setitem__("channel_tags", np.array([2, 3, 5])),
                 "channel tags differ")
+
+
+def test_reconcile_delay_separates_travel_delay_from_minimum_phase_tilt():
+    """Pure 0.51 ms horn delay plus a 2nd-order high-pass shape: raw phase_delay_tau shifts, minphase recovers 0.51."""
+    f = np.geomspace(40.0, 4000.0, 65)
+    dist = 10.0
+    tau_true_ms = 0.51
+    # Causal exp(+jwt) minimum-phase magnitude tilt on horn (2nd-order HP at 650 Hz) + pure delay.
+    s = 1j * f / 650.0
+    h_causal = (s ** 2 / (s ** 2 + math.sqrt(2.0) * s + 1.0)) * np.exp(-2j * np.pi * f * tau_true_ms * 1e-3)
+    w_causal = np.ones_like(h_causal)
+    # Convert to stored exp(-iwt) at distance_m = 10 m.
+    prop = np.exp(+2j * np.pi * f * dist / al.C_AIR_MPS)
+    h_stored = np.conj(h_causal) * prop
+    w_stored = np.conj(w_causal) * prop
+    rec = al.reconcile_delay(f, h_stored, w_stored, distance_m=dist, fc_hz=900.0,
+                             horn_z_m=-0.175, cone_z_m=0.0)
+    assert rec["minphase_woofer_delay_ms"] == pytest.approx(tau_true_ms, abs=0.02)
+    assert rec["raw_phase_delay_tau_ms"] < tau_true_ms - 0.15
+    assert rec["reconciled_diff_ms"] == pytest.approx(0.0, abs=0.03)
+    assert rec["geom_woofer_delay_ms"] == pytest.approx(0.175 / al.C_AIR_MPS * 1000.0, abs=1e-6)
+
+
+def test_effective_spacing_recovers_two_point_separation():
+    """Two point sources at y = +0.265 m and y = 0 m report ~265 mm across 500-1600 Hz."""
+    f = np.geomspace(500.0, 1600.0, 12)
+    ang = np.linspace(-90.0, 90.0, 73)
+    th = np.radians(ang)
+    k = 2.0 * np.pi * f[:, None] / al.C_AIR_MPS
+    # Causal exp(+jwt): source at +y arrives earlier at +theta -> phase +k*y*sin(th); store exp(-iwt).
+    h_stored = np.conj(np.exp(+1j * k * 0.265 * np.sin(th)[None, :]))
+    w_stored = np.ones_like(h_stored)
+    eff = al.effective_spacing_mm(f, ang, h_stored, w_stored, max_deg=20.0)
+    assert len(eff["spacing_mm"]) == len(f)
+    assert np.allclose(eff["spacing_mm"], 265.0, atol=0.5)
+
+
+def test_joint_map_runs_on_synthetic_case_and_preserves_legal_and_confidence(tmp_path):
+    """joint_map runs end-to-end on a synthetic exp(-iwt) case, flags legal/confidence, and keeps alignment_study_v1 intact."""
+    f = np.geomspace(40.0, 4000.0, 41)
+    ang = np.linspace(-90.0, 90.0, 37)
+    th = np.radians(ang)
+    k = 2.0 * np.pi * f[:, None] / al.C_AIR_MPS
+    dist = 10.0
+    tz = -0.175
+    s0 = 0.250
+    prop = np.exp(+2j * np.pi * f[:, None] * dist / al.C_AIR_MPS)
+    # Two simple directional sources in causal exp(+jwt), converted to exp(-iwt).
+    dir_h = np.exp(-(th / np.radians(40.0)) ** 2)
+    dir_w = np.exp(-(th / np.radians(65.0)) ** 2)
+    h_v = np.conj(dir_h[None, :] * np.exp(-1j * k * (-tz * np.cos(th) - s0 * np.sin(th))[None, :])) * prop
+    h_h = np.conj(dir_h[None, :] * np.exp(-1j * k * (-tz * np.cos(th))[None, :])) * prop
+    w_v = np.conj(dir_w[None, :]) * prop
+    w_h = np.conj(dir_w[None, :]) * prop
+    pressure = np.zeros((f.size, 2, 2, ang.size), dtype=np.complex128)
+    pressure[:, 0, 0] = h_h
+    pressure[:, 0, 1] = h_v
+    pressure[:, 1, 0] = w_h
+    pressure[:, 1, 1] = w_v
+    case_dir = tmp_path / "synth_case"
+    case_dir.mkdir()
+    np.savez(case_dir / "fields.npz", freqs_hz=f, angles_deg=ang, pressure=pressure,
+             channel_tags=np.array([2, 3]))
+    case = {
+        "distance_m": dist, "horn_translation_m": [0.0, s0, tz],
+        "cone_center_m": [0.0, 0.0, 0.0], "frame_origin_m": [0.0, 0.0, 0.0],
+        "pose": {"horn_bbox_mm": [-200, -100, 0, 200, 100, 235]},
+        "box": "synth", "design_hash": "0123456789ab",
+    }
+    (case_dir / "case.json").write_text(json.dumps(case), encoding="utf-8")
+    res = al.joint_map(
+        case_dir,
+        spacings_mm=[200.0, 250.0, 300.0],
+        fcs_hz=[800.0, 900.0],
+        dz_mm=-60.0,
+        s_min_legal_mm=240.0,
+        slope_pairs=[("LR4", "LR4"), ("LR2", "LR4")],
+        corner_ratios=[1.0],
+        gains_db=[0.0],
+        delay_offsets_ms=[-0.05, 0.0, 0.05],
+    )
+    assert res["map_id"] == al.JOINT_MAP_ID
+    assert res["n_cells"] == 6
+    assert res["delay_reconciliation_900hz"]["minphase_woofer_delay_ms"] == pytest.approx(0.510, abs=0.02)
+    by_s = {c["spacing_mm"]: c for c in res["cells"]}
+    assert by_s[200.0]["legal"] is False
+    assert by_s[250.0]["legal"] is True
+    assert all(c["confidence"] == "RED" for c in res["cells"])  # overhang=60 mm and dz=-60 mm
+    assert all(c["legal"] is not False for c in res["shortlist"])
+    assert al.STUDY_ID == "alignment_study_v1"
+
